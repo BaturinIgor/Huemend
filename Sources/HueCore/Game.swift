@@ -183,6 +183,7 @@ public final class Game {
         refreshRace()
         refreshQuests()
         refreshTrailSeason()
+        refreshAlbum()
         // пиньята
         if t >= state.nextPinataAt {
             let hasPinata = state.cells.contains { if case .pinata? = $0 { return true }; return false }

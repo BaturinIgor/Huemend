@@ -100,6 +100,11 @@ extension Game {
         events.append(.orderDelivered(id: order.id))
         addRacePoints(Game.racePoints(for: order) * (isGoldenHour ? 2 : 1))
         addDice(order.bigOfDay ? 3 : 1)
+        if order.bigOfDay {
+            givePack(.silver)
+        } else if random() < orderPackChance {
+            givePack(.copper)
+        }
         progressQuest(.order, 1)
         addXP(order.xp)
         refillOrders()
@@ -114,6 +119,7 @@ extension Game {
             addEnergy(balance.levelUpEnergy)
             state.gems += balance.levelUpGems
             placeOrPend(.chest(.energy, state.level % 5 == 0 ? 1 : 0))
+            if state.level % 2 == 0 { givePack(.copper) }
             events.append(.levelUp(state.level))
         }
     }

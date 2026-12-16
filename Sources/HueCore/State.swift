@@ -55,12 +55,25 @@ public struct GameState: Codable, Equatable {
     public var trailPos: Int = 0
     public var trailLap: Int = 0
     public var trailSeason: Int = -1
+    /// Сколько кубиков брошено за все время и сколько вех выдано.
+    public var diceThrown: Int = 0
+    public var diceMilestones: Int = 0
 
     /// Задания дня.
     public var questDay: Int = Int.min
     public var quests: [Quest] = []
     public var questChestClaimed = false
     public var questStreak: Int = 0
+
+    /// Альбом месяца: номер месяца, карточки (id -> сколько), конверты в запасе, звезды дублей.
+    public var albumMonth: Int = -1
+    public var cards: [String: Int] = [:]
+    public var packs: [String: Int] = [:]
+    public var dupeStars: Int = 0
+    public var jokers: Int = 0
+    public var setsClaimed: [Int] = []
+    public var albumClaimed = false
+    public var packsSinceNew: Int = 0
 
     /// Магазин и донат.
     public var purchased: [String] = []

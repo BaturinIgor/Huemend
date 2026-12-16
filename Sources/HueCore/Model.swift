@@ -136,7 +136,12 @@ public enum GameEvent: Equatable {
     case raceStarted(endsAt: Date)
     case diceRolled(Int, Int, bet: Int, cell: Int)
     case lapCompleted(Int)
+    case diceMilestone(Int, threshold: Int)
     case questDone(Quest.Kind)
+    case packReceived(PackKind)
+    case packOpened(PackKind, [String])
+    case setCompleted(Int)
+    case albumCompleted
     case swapped(Int, Int)
     case moved(Int, Int)
 }

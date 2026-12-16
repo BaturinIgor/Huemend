@@ -143,6 +143,13 @@ extension Game {
             let chain = state.unlockedChains.max { (state.bestTier[$0] ?? 0) < (state.bestTier[$1] ?? 0) } ?? "paint"
             placeOrPend(.generator(Generator(chain, (catalog.chain(chain)?.generatorTiers ?? 5) - 1)))
         }
+        switch r.chest {
+        case .copper?: givePack(.silver)
+        case .silver?: givePack(.gold)
+        case .gold?: givePack(.gold); givePack(.silver)
+        case .diamond?: givePack(.diamond)
+        case nil: break
+        }
         if let skin = r.skin, !state.purchased.contains("skin_" + skin) { state.purchased.append("skin_" + skin) }
     }
 }

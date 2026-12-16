@@ -14,6 +14,8 @@ public struct ProductDef: Equatable {
     /// Пакет кристаллов: на первую покупку вдвое больше.
     public var isGemPack = false
     public var dice = 0
+    public var packs: [PackKind] = []
+    public var jokers = 0
 }
 
 /// Пункт награды пропуска.
@@ -40,6 +42,10 @@ public struct Offer: Equatable {
         case frenzyTease
         /// Гонка кончается через 12 часов, до следующего сундука осталось меньше 20%.
         case raceAlmost
+        /// В наборе не хватает одной карточки: джокер закроет набор.
+        case albumOneAway
+        /// Последние дни месяца, альбом почти собран: алмазный конверт.
+        case albumFinal
     }
     public let reason: Reason
     public let productId: String?
@@ -64,6 +70,10 @@ public enum Shop {
         ProductDef(id: "race_push", gems: 20, energy: 400),
         ProductDef(id: "dice_s", dice: 30),
         ProductDef(id: "dice_l", gems: 50, dice: 120),
+        ProductDef(id: "pack_gold", packs: [.gold]),
+        ProductDef(id: "pack_diamond", packs: [.diamond]),
+        ProductDef(id: "joker", packs: [.silver], jokers: 1),
+        ProductDef(id: "album_bundle", gems: 100, packs: [.diamond, .diamond, .gold], jokers: 2),
         ProductDef(id: "lucky", gems: 40, luckyBoost: 2 * 3600),
         ProductDef(id: "vip_week", vipDays: 7),
         ProductDef(id: "gems_1", gems: 80, isGemPack: true),
@@ -115,6 +125,11 @@ extension Game {
         }
         if p.frenzy { startFrenzy() }
         if p.dice > 0 { addDice(p.dice, capped: false) }
+        for k in p.packs { givePack(k) }
+        if p.jokers > 0 {
+            refreshAlbum()
+            state.jokers += p.jokers
+        }
         if productId == "piggy" {
             state.gems += state.piggyGems
             state.piggyGems = 0
@@ -216,6 +231,12 @@ extension Game {
         if let r = state.race, r.endsAt.timeIntervalSince(t) <= 12 * 3600, let next = raceNextChest,
            next.progress >= 0.8, cooled(.raceAlmost, 4 * 3600) {
             result.append(Offer(reason: .raceAlmost, productId: "race_push", expiresAt: r.endsAt))
+        }
+        if !setsOneAway.isEmpty, state.jokers == 0, cooled(.albumOneAway, 8 * 3600) {
+            result.append(Offer(reason: .albumOneAway, productId: "joker", expiresAt: nil))
+        }
+        if isAlbumFinal, albumProgress >= 0.85, !state.albumClaimed, cooled(.albumFinal, 12 * 3600) {
+            result.append(Offer(reason: .albumFinal, productId: "pack_diamond", expiresAt: nil))
         }
         if state.piggyGems >= Shop.piggyMax, cooled(.piggyFull, 12 * 3600) {
             result.append(Offer(reason: .piggyFull, productId: "piggy", expiresAt: nil))

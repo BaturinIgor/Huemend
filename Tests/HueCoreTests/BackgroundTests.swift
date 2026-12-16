@@ -24,26 +24,33 @@ final class TrailTests: XCTestCase {
         XCTAssertFalse(g.rollDice(bet: 4), "ставка только 1/2/3/5")
     }
 
-    func testLapReward() {
-        let clock = Clock()
-        let g = makeGame(clock)
-        g.testMutate { $0.dice = 5; $0.trailPos = Trail.cells.count - 1; $0.trailSeason = g.trailSeason }
-        let gems = g.state.gems
-        g.rollDice(bet: 1)
-        XCTAssertEqual(g.state.trailLap, 1)
-        XCTAssertTrue(g.events.contains(.lapCompleted(1)))
-        XCTAssertGreaterThanOrEqual(g.state.gems, gems + Trail.lapReward(1).gems)
+    func testMilestoneThresholds() {
+        XCTAssertEqual((0..<11).map(Trail.milestone), [5, 10, 25, 50, 100, 250, 500, 1000, 1100, 1200, 1300])
     }
 
-    func testTenthLapGivesDecorAndSeasonResets() {
+    func testMilestonesByDiceThrownWithBets() {
         let clock = Clock()
         let g = makeGame(clock)
-        g.testMutate { $0.dice = 5; $0.trailPos = Trail.cells.count - 1; $0.trailLap = 9; $0.trailSeason = g.trailSeason }
-        g.rollDice()
-        XCTAssertTrue(g.state.purchased.contains("decor_trail_\(g.trailSeason % 4)"))
-        clock.advance(7 * 86400)
-        g.update()
-        XCTAssertEqual(g.state.trailLap, 0)
+        g.testMutate { $0.dice = 100 }
+        g.rollDice(bet: 5)
+        XCTAssertEqual(g.state.diceMilestones, 1)
+        XCTAssertTrue(g.events.contains(.diceMilestone(0, threshold: 5)))
+        g.rollDice(bet: 5)
+        XCTAssertEqual(g.state.diceThrown, 10)
+        XCTAssertEqual(g.state.diceMilestones, 2)
+        for _ in 0..<3 { g.rollDice(bet: 5) }
+        XCTAssertEqual(g.state.diceMilestones, 3, "25 кубиков")
+    }
+
+    func testMilestone1000GivesDecorAndContinues() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.dice = 10; $0.diceThrown = 999; $0.diceMilestones = 7 }
+        g.rollDice(bet: 1)
+        XCTAssertTrue(g.state.purchased.contains("decor_dice_7"))
+        g.testMutate { $0.diceThrown = 1099 }
+        g.rollDice(bet: 1)
+        XCTAssertEqual(g.state.diceMilestones, 9)
     }
 
     func testDiceFromOrdersCapped() {

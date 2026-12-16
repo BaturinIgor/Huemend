@@ -87,6 +87,7 @@ extension Game {
         addDice(3 + s, capped: false)
         if s >= 3 { placeOrPend(.chest(.energy, s >= 7 ? 2 : 1)) }
         if s == 7 { placeOrPend(.gift(3)) }
+        givePack(s >= 5 ? .silver : .copper)
         return true
     }
 }

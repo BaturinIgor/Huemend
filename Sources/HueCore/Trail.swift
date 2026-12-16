@@ -16,11 +16,10 @@ public enum TrailCell: Equatable {
 
 /// Тропа Плюм: кубики копятся от заказов, бросок двигает Плюм по кругу из 24 клеток.
 /// Ставка ×1/×2/×3/×5 тратит столько же кубиков и во столько же раз умножает награду.
-/// За круги - растущие награды, 10 кругов за сезон (неделю), на 10-м эксклюзивный декор.
+/// Награды за число брошенных кубиков (вехи), круги только для красоты.
 public enum Trail {
     public static let bets = [1, 2, 3, 5]
     public static let diceCap = 50
-    public static let lapsPerSeason = 10
     public static let seasonDays = 7
 
     public static let cells: [TrailCell] = [
@@ -30,9 +29,23 @@ public enum Trail {
         .gift(1), .energy(30), .gems(5), .chest(.energy, 1), .coins(200), .jackpot
     ]
 
-    /// Награда за круг lap (с 1): растет к 10-му.
-    public static func lapReward(_ lap: Int) -> (energy: Int, gems: Int, giftTier: Int?, decor: Bool) {
-        (energy: 40 + lap * 20, gems: 5 + lap * 2, giftTier: lap % 3 == 0 ? min(3, lap / 3) : nil, decor: lap == lapsPerSeason)
+    /// Вехи по числу брошенных кубиков (ставка ×5 считается как 5 кубиков): 5, 10, 25, 50, 100, 250, 500, 1000,
+    /// дальше каждые 100. Счетчик за все время, поэтому цель есть всегда.
+    public static let firstMilestones = [5, 10, 25, 50, 100, 250, 500, 1000]
+
+    /// Порог вехи номер n (с 0).
+    public static func milestone(_ n: Int) -> Int {
+        n < firstMilestones.count ? firstMilestones[n] : 1000 + (n - firstMilestones.count + 1) * 100
+    }
+
+    /// Награда вехи n: растет до 1000 кубиков, дальше ровная, каждая 5-я после 1000 с декором.
+    public static func milestoneReward(_ n: Int) -> (energy: Int, gems: Int, giftTier: Int?, pack: PackKind?, decor: Bool) {
+        if n < firstMilestones.count {
+            return (energy: 30 + n * 40, gems: 3 + n * 4, giftTier: n >= 3 ? min(3, n / 2) : nil,
+                    pack: n >= 4 ? (n >= 7 ? .diamond : .gold) : .copper, decor: n == firstMilestones.count - 1)
+        }
+        let k = n - firstMilestones.count + 1
+        return (energy: 200, gems: 25, giftTier: 2, pack: k % 5 == 0 ? .diamond : .silver, decor: k % 5 == 0)
     }
 }
 
@@ -73,17 +86,22 @@ extension Game {
         events.append(.diceRolled(a, b, bet: bet, cell: state.trailPos))
         if newPos >= count {
             state.trailLap += 1
-            if state.trailLap <= Trail.lapsPerSeason {
-                let r = Trail.lapReward(state.trailLap)
-                addEnergy(r.energy)
-                state.gems += r.gems
-                if let t = r.giftTier { placeOrPend(.gift(t)) }
-                if r.decor {
-                    let id = "decor_trail_\(state.trailSeason % 4)"
-                    if !state.purchased.contains(id) { state.purchased.append(id) }
-                }
-                events.append(.lapCompleted(state.trailLap))
+            events.append(.lapCompleted(state.trailLap))
+        }
+        state.diceThrown += bet
+        while state.diceThrown >= Trail.milestone(state.diceMilestones) {
+            let n = state.diceMilestones
+            state.diceMilestones += 1
+            let r = Trail.milestoneReward(n)
+            addEnergy(r.energy)
+            state.gems += r.gems
+            if let t = r.giftTier { placeOrPend(.gift(t)) }
+            if let p = r.pack { givePack(p) }
+            if r.decor {
+                let id = "decor_dice_\(n)"
+                if !state.purchased.contains(id) { state.purchased.append(id) }
             }
+            events.append(.diceMilestone(n, threshold: Trail.milestone(n)))
         }
         grantTrailCell(Trail.cells[state.trailPos], bet: bet)
         progressQuest(.dice, 1)
@@ -112,6 +130,7 @@ extension Game {
             state.gems += 25 * bet
             addEnergy(100 * bet)
             placeOrPend(.chest(.gems, 2))
+            givePack(bet >= 3 ? .diamond : .gold)
         }
     }
 }

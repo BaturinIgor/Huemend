@@ -1,0 +1,132 @@
+import XCTest
+@testable import HueCore
+
+final class AlbumTests: XCTestCase {
+    func freshGame(_ clock: Clock) -> Game {
+        let g = makeGame(clock)
+        g.update()
+        return g
+    }
+
+    func testStructure() {
+        XCTAssertEqual(Album.allCards.count, 108)
+        XCTAssertEqual(Album.allCards.filter { $0.stars == 5 }.count, 12)
+    }
+
+    func testPackSizesAndGuarantee() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        for kind in PackKind.allCases {
+            g.givePack(kind)
+            let drops = g.openPack(kind)
+            XCTAssertEqual(drops.count, kind.size)
+            if let min = kind.guaranteedStars { XCTAssertGreaterThanOrEqual(drops[0].stars, min) }
+        }
+        XCTAssertTrue(g.openPack(.copper).isEmpty, "без конверта ничего не открывается")
+    }
+
+    func testCopperAndSilverNeverGold() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        g.testMutate { $0.packs = ["copper": 200, "silver": 200] }
+        var stars: [Int] = []
+        for _ in 0..<200 {
+            stars += g.openPack(.copper).map(\.stars)
+            stars += g.openPack(.silver).map(\.stars)
+        }
+        XCTAssertFalse(stars.contains(5))
+    }
+
+    func testDuplicatesGiveDupeStars() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        g.testMutate { s in for c in Album.allCards where c.stars < 5 { s.cards[c.id] = 1 } }
+        g.givePack(.copper)
+        let drops = g.openPack(.copper)
+        XCTAssertTrue(drops.allSatisfy { !$0.isNew })
+        XCTAssertEqual(g.state.dupeStars, drops.map(\.stars).reduce(0, +))
+    }
+
+    func testPityGivesNewCard() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        g.testMutate { s in
+            for c in Album.allCards.prefix(60) { s.cards[c.id] = 1 }
+            s.packsSinceNew = Album.pity - 1
+        }
+        g.givePack(.copper)
+        XCTAssertTrue(g.openPack(.copper).contains { $0.isNew })
+        XCTAssertEqual(g.state.packsSinceNew, 0)
+    }
+
+    func testSetRewardAndJoker() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        g.testMutate { s in for c in 0..<8 { s.cards[Album.cardId(set: 0, card: c)] = 1 } }
+        // не хватает золотой - джокер не поможет
+        XCTAssertTrue(g.setsOneAway.isEmpty)
+        g.testMutate { s in
+            s.cards[Album.cardId(set: 0, card: 8)] = 1
+            s.cards[Album.cardId(set: 0, card: 7)] = nil
+        }
+        XCTAssertEqual(g.setsOneAway, [0])
+        XCTAssertEqual(g.offers().first { $0.reason == .albumOneAway }?.productId, "joker")
+        g.grantPurchase("joker", transactionId: "j")
+        XCTAssertEqual(g.state.jokers, 1)
+        XCTAssertFalse(g.useJoker(card: Album.cardId(set: 1, card: 8)), "золотую джокером нельзя")
+        let energy = g.state.energy
+        XCTAssertTrue(g.useJoker(card: Album.cardId(set: 0, card: 7)))
+        XCTAssertTrue(g.state.setsClaimed.contains(0))
+        XCTAssertGreaterThanOrEqual(g.state.energy, energy + Album.setReward(0).energy)
+    }
+
+    func testFullAlbumReward() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        g.testMutate { s in for c in Album.allCards { s.cards[c.id] = 1 } }
+        let energy = g.state.energy
+        g.checkAlbumRewards()
+        XCTAssertTrue(g.state.albumClaimed)
+        XCTAssertTrue(g.events.contains(.albumCompleted))
+        XCTAssertGreaterThanOrEqual(g.state.energy, energy + Album.albumEnergy)
+    }
+
+    func testDupeShop() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        XCTAssertFalse(g.buyPackWithDupes(.gold))
+        g.testMutate { $0.dupeStars = 130 }
+        XCTAssertTrue(g.buyPackWithDupes(.gold))
+        XCTAssertEqual(g.state.dupeStars, 10)
+        XCTAssertEqual(g.state.packs["gold"], 1)
+    }
+
+    func testNewMonthResetsAndConvertsDupes() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        g.testMutate { $0.cards["s0c0"] = 3; $0.dupeStars = 200; $0.energy = 0; $0.energyUpdatedAt = clock.t }
+        clock.advance(32 * 86400)
+        g.update()
+        XCTAssertTrue(g.state.cards.isEmpty)
+        XCTAssertEqual(g.state.dupeStars, 0)
+        XCTAssertGreaterThanOrEqual(g.state.energy, 200)
+    }
+
+    func testBigOrderGivesSilverPack() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        let order = Order(id: 77, villager: "bun", needs: [Item("paint", 1)], coins: 1, stars: 1, xp: 0, bigOfDay: true)
+        g.testMutate { $0.orders = [order] }
+        g.testSet(0, .item(Item("paint", 1)))
+        g.deliver(orderId: 77)
+        XCTAssertEqual(g.state.packs["silver"], 1)
+    }
+
+    func testMonthMath() {
+        // 2027-01-30 12:00 UTC: январь, 1 день до конца
+        let d = Date(timeIntervalSince1970: 1_801_310_400)
+        let m = Album.month(d)
+        XCTAssertEqual(m.index, 2027 * 12)
+        XCTAssertEqual(m.daysLeft, 1)
+    }
+}
