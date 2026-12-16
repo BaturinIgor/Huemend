@@ -99,7 +99,7 @@ extension Game {
         if order.bigOfDay { placeOrPend(.gift(balance.bigOrderGiftTier)) }
         events.append(.orderDelivered(id: order.id))
         addRacePoints(Game.racePoints(for: order) * (isGoldenHour ? 2 : 1))
-        addDice(order.bigOfDay ? 3 : 1)
+        addSpins(order.bigOfDay ? 3 : 1)
         if order.bigOfDay {
             givePack(.silver)
         } else if random() < orderPackChance {

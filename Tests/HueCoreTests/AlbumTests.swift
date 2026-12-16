@@ -76,7 +76,7 @@ final class AlbumTests: XCTestCase {
         XCTAssertEqual(g.offers().first { $0.reason == .albumOneAway }?.productId, "joker")
         g.grantPurchase("joker", transactionId: "j")
         XCTAssertEqual(g.state.jokers, 1)
-        XCTAssertFalse(g.useJoker(card: Album.cardId(set: 1, card: 8)), "золотую джокером нельзя")
+        XCTAssertFalse(g.useJoker(card: Album.cardId(set: 11, card: 8)), "золотую джокером нельзя")
         let energy = g.state.energy
         XCTAssertTrue(g.useJoker(card: Album.cardId(set: 3, card: 7)))
         XCTAssertTrue(g.state.setsClaimed.contains(3))

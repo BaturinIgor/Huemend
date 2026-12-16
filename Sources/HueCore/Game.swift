@@ -182,7 +182,6 @@ public final class Game {
         placePendingGenerators()
         refreshRace()
         refreshQuests()
-        refreshTrailSeason()
         refreshAlbum()
         // пиньята
         if t >= state.nextPinataAt {
@@ -460,7 +459,7 @@ public final class Game {
             cells.append(cell)
         }
         events.append(.pinataBurst(cell: index, items: cells))
-        addDice(1)
+        addSpins(1)
     }
 
     func bumpCombo() {

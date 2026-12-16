@@ -50,14 +50,11 @@ public struct GameState: Codable, Equatable {
     public var race: RaceState?
     public var lastRaceIndex: Int?
 
-    /// Тропа Плюм: кубики, позиция, круг текущего сезона.
-    public var dice: Int = 5
-    public var trailPos: Int = 0
-    public var trailLap: Int = 0
-    public var trailSeason: Int = -1
-    /// Сколько кубиков брошено за все время и сколько вех выдано.
-    public var diceThrown: Int = 0
-    public var diceMilestones: Int = 0
+    /// Колесо красок: прокрутки в запасе, сколько сделано за все время, выданные вехи, счетчик до гарантии джекпота.
+    public var spins: Int = 5
+    public var spinsTotal: Int = 0
+    public var spinMilestones: Int = 0
+    public var spinsSinceJackpot: Int = 0
 
     /// Задания дня.
     public var questDay: Int = Int.min

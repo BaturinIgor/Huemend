@@ -13,7 +13,7 @@ public struct ProductDef: Equatable {
     public var oneTime = false
     /// Пакет кристаллов: на первую покупку вдвое больше.
     public var isGemPack = false
-    public var dice = 0
+    public var spins = 0
     public var packs: [PackKind] = []
     public var jokers = 0
 }
@@ -68,8 +68,8 @@ public enum Shop {
         ProductDef(id: "piggy"),
         ProductDef(id: "pass", oneTime: false),
         ProductDef(id: "race_push", gems: 20, energy: 400),
-        ProductDef(id: "dice_s", dice: 30),
-        ProductDef(id: "dice_l", gems: 50, dice: 120),
+        ProductDef(id: "spins_s", spins: 30),
+        ProductDef(id: "spins_l", gems: 50, spins: 120),
         ProductDef(id: "pack_gold", packs: [.gold]),
         ProductDef(id: "pack_diamond", packs: [.diamond]),
         ProductDef(id: "joker", packs: [.silver], jokers: 1),
@@ -124,7 +124,7 @@ extension Game {
             state.vipUntil = from.addingTimeInterval(Double(p.vipDays) * 86400)
         }
         if p.frenzy { startFrenzy() }
-        if p.dice > 0 { addDice(p.dice, capped: false) }
+        if p.spins > 0 { addSpins(p.spins, capped: false) }
         for k in p.packs { givePack(k) }
         if p.jokers > 0 {
             refreshAlbum()

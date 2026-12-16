@@ -134,9 +134,9 @@ public enum GameEvent: Equatable {
     /// Гонка красок: пройдена ступень (номер с 0) и, если на ней сундук, какой.
     case raceStep(Int, chest: RaceChest?)
     case raceStarted(endsAt: Date)
-    case diceRolled(Int, Int, bet: Int, cell: Int)
-    case lapCompleted(Int)
-    case diceMilestone(Int, threshold: Int)
+    case wheelSpun(sector: Int, bet: Int)
+    case spinMilestone(Int, threshold: Int)
+    case jackpot
     case questDone(Quest.Kind)
     case packReceived(PackKind)
     case packOpened(PackKind, [String])
