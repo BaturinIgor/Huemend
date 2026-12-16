@@ -98,7 +98,9 @@ extension Game {
         state.piggyGems = min(Shop.piggyMax, state.piggyGems + Shop.piggyPerOrder * (order.bigOfDay ? 3 : 1))
         if order.bigOfDay { placeOrPend(.gift(balance.bigOrderGiftTier)) }
         events.append(.orderDelivered(id: order.id))
-        addRacePoints(Game.racePoints(for: order))
+        addRacePoints(Game.racePoints(for: order) * (isGoldenHour ? 2 : 1))
+        addDice(order.bigOfDay ? 3 : 1)
+        progressQuest(.order, 1)
         addXP(order.xp)
         refillOrders()
         return true

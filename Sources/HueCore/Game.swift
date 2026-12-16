@@ -181,13 +181,15 @@ public final class Game {
         }
         placePendingGenerators()
         refreshRace()
+        refreshQuests()
+        refreshTrailSeason()
         // пиньята
         if t >= state.nextPinataAt {
             let hasPinata = state.cells.contains { if case .pinata? = $0 { return true }; return false }
             if !hasPinata, let cell = randomEmptyCell() {
                 state.cells[cell] = .pinata(hits: balance.pinataHits)
                 events.append(.pinataArrived(cell: cell))
-                state.nextPinataAt = t.addingTimeInterval(balance.pinataInterval)
+                state.nextPinataAt = t.addingTimeInterval(balance.pinataInterval * (isWeekend ? 0.5 : 1))
             } else {
                 state.nextPinataAt = t.addingTimeInterval(60)
             }
@@ -241,6 +243,7 @@ public final class Game {
             if state.energy == balance.energyMax { state.energyUpdatedAt = now() }
             state.energy -= 1
         }
+        progressQuest(.spawn, 1)
         // в раже генераторы бесплатны и выдают по два предмета
         for _ in 0..<(frenzy ? 2 : 1) {
             guard let cell = nearestEmpty(to: index) else { break }
@@ -303,6 +306,7 @@ public final class Game {
         }
         state.cells[index] = nil
         events.append(.chestOpened(cell: index, kind: kind, amount: amount))
+        progressQuest(.chest, 1)
     }
 
     // MARK: - Перетаскивание и слияние
@@ -393,7 +397,7 @@ public final class Game {
             return
         }
         var tier = item.tier + 1
-        let luck = balance.luckyChance * (isLuckyBoost ? 3 : 1)
+        let luck = balance.luckyChance * (isLuckyBoost ? 3 : 1) * (isGoldenHour ? 2 : 1)
         var lucky = false
         if tier + 1 <= maxTier, random() < luck {
             tier += 1
@@ -434,6 +438,7 @@ public final class Game {
             }
         }
         bumpCombo()
+        progressQuest(.merge, 1)
     }
 
     func burstPinata(at index: Int) {
@@ -454,6 +459,7 @@ public final class Game {
             cells.append(cell)
         }
         events.append(.pinataBurst(cell: index, items: cells))
+        addDice(1)
     }
 
     func bumpCombo() {
@@ -496,6 +502,7 @@ public final class Game {
             state.cells[index] = .chest(state.visitorsFed % 3 == 1 ? .coins : .energy, 0)
         }
         events.append(.visitorFed(cell: index, gems: gems, gift: gift))
+        progressQuest(.visitor, 1)
     }
 
     // MARK: - Альбом

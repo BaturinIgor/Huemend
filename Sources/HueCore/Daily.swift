@@ -1,0 +1,92 @@
+import Foundation
+
+/// Задание дня.
+public struct Quest: Codable, Equatable {
+    public enum Kind: String, Codable, CaseIterable {
+        case merge, order, spawn, chest, visitor, dice
+    }
+    public let kind: Kind
+    public let target: Int
+    public var progress: Int = 0
+
+    public init(kind: Kind, target: Int) {
+        self.kind = kind
+        self.target = target
+    }
+
+    public var done: Bool { progress >= target }
+}
+
+extension Game {
+    // MARK: - Золотой час
+
+    /// Начала золотых часов (секунды от полуночи UTC): 09:00 и 17:00 UTC = 12:00 и 20:00 МСК.
+    public static let goldenStarts: [TimeInterval] = [9 * 3600, 17 * 3600]
+    public static let goldenLength: TimeInterval = 30 * 60
+
+    /// Золотой час: удача ×2 и двойные очки гонки.
+    public var isGoldenHour: Bool {
+        let t = now().timeIntervalSince1970
+        let sinceMidnight = t - floor(t / 86400) * 86400
+        return Game.goldenStarts.contains { sinceMidnight >= $0 && sinceMidnight < $0 + Game.goldenLength }
+    }
+
+    /// Выходные (сб, вс по UTC): пиньята прилетает вдвое чаще.
+    public var isWeekend: Bool {
+        // 1 января 1970 - четверг: день 2 - суббота, 3 - воскресенье
+        let wd = now().utcDay % 7
+        return wd == 2 || wd == 3
+    }
+
+    // MARK: - Задания дня
+
+    static let questTargets: [Quest.Kind: [Int]] = [
+        .merge: [30, 50, 80], .order: [5, 8, 12], .spawn: [40, 70, 100],
+        .chest: [2, 3, 5], .visitor: [1, 2, 3], .dice: [5, 10, 15]
+    ]
+
+    /// Новые 3 задания каждый день UTC. Сложность растет с уровнем.
+    func refreshQuests() {
+        let today = now().utcDay
+        guard state.questDay != today else { return }
+        // серия рвется, если вчерашний сундук не забран
+        if state.questDay != Int.min, !(state.questDay == today - 1 && state.questChestClaimed) {
+            state.questStreak = 0
+        }
+        state.questDay = today
+        state.questChestClaimed = false
+        var kinds = Quest.Kind.allCases.filter { k in k != .dice || state.level >= Race.minLevel }
+        kinds.shuffle(using: &rng)
+        let level = min(2, state.level / 8)
+        state.quests = kinds.prefix(3).map { Quest(kind: $0, target: Game.questTargets[$0]![level]) }
+    }
+
+    func progressQuest(_ kind: Quest.Kind, _ n: Int) {
+        refreshQuests()
+        for i in state.quests.indices where state.quests[i].kind == kind && !state.quests[i].done {
+            state.quests[i].progress += n
+            if state.quests[i].done { events.append(.questDone(kind)) }
+        }
+    }
+
+    public var canClaimQuestChest: Bool {
+        !state.questChestClaimed && state.quests.count == 3 && state.quests.allSatisfy(\.done)
+    }
+
+    /// Сундук за три задания: растет с серией дней (до 7).
+    @discardableResult
+    public func claimQuestChest() -> Bool {
+        events = []
+        refreshQuests()
+        guard canClaimQuestChest else { return false }
+        state.questChestClaimed = true
+        state.questStreak += 1
+        let s = min(7, state.questStreak)
+        state.gems += 5 + s * 3
+        addEnergy(40 + s * 10)
+        addDice(3 + s, capped: false)
+        if s >= 3 { placeOrPend(.chest(.energy, s >= 7 ? 2 : 1)) }
+        if s == 7 { placeOrPend(.gift(3)) }
+        return true
+    }
+}

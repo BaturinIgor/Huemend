@@ -13,6 +13,7 @@ public struct ProductDef: Equatable {
     public var oneTime = false
     /// Пакет кристаллов: на первую покупку вдвое больше.
     public var isGemPack = false
+    public var dice = 0
 }
 
 /// Пункт награды пропуска.
@@ -61,6 +62,8 @@ public enum Shop {
         ProductDef(id: "piggy"),
         ProductDef(id: "pass", oneTime: false),
         ProductDef(id: "race_push", gems: 20, energy: 400),
+        ProductDef(id: "dice_s", dice: 30),
+        ProductDef(id: "dice_l", gems: 50, dice: 120),
         ProductDef(id: "lucky", gems: 40, luckyBoost: 2 * 3600),
         ProductDef(id: "vip_week", vipDays: 7),
         ProductDef(id: "gems_1", gems: 80, isGemPack: true),
@@ -111,6 +114,7 @@ extension Game {
             state.vipUntil = from.addingTimeInterval(Double(p.vipDays) * 86400)
         }
         if p.frenzy { startFrenzy() }
+        if p.dice > 0 { addDice(p.dice, capped: false) }
         if productId == "piggy" {
             state.gems += state.piggyGems
             state.piggyGems = 0

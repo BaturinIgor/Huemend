@@ -50,6 +50,18 @@ public struct GameState: Codable, Equatable {
     public var race: RaceState?
     public var lastRaceIndex: Int?
 
+    /// Тропа Плюм: кубики, позиция, круг текущего сезона.
+    public var dice: Int = 5
+    public var trailPos: Int = 0
+    public var trailLap: Int = 0
+    public var trailSeason: Int = -1
+
+    /// Задания дня.
+    public var questDay: Int = Int.min
+    public var quests: [Quest] = []
+    public var questChestClaimed = false
+    public var questStreak: Int = 0
+
     /// Магазин и донат.
     public var purchased: [String] = []
     public var grantedTransactions: [String] = []
