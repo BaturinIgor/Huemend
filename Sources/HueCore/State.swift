@@ -1,0 +1,109 @@
+import Foundation
+
+/// Сохранение игрока. Новые поля добавлять с значением по умолчанию и через decodeIfPresent.
+public struct GameState: Codable, Equatable {
+    public var cells: [Piece?]
+    public var installedAt: Date
+    public var energy: Int
+    public var energyUpdatedAt: Date
+    public var coins: Int
+    public var gems: Int
+    public var stars: Int
+    public var xp: Int = 0
+    public var level: Int = 1
+
+    public var orders: [Order] = []
+    public var nextOrderId: Int = 1
+    public var ordersTotal: Int = 0
+    /// День (номер дня UTC), за который уже выдан большой заказ.
+    public var bigOrderDay: Int = Int.min
+
+    public var basket: [Item] = []
+    public var basketSize: Int
+
+    /// Лучшая собранная ступень по цепочкам: от нее зависит сложность заказов.
+    public var bestTier: [String: Int] = [:]
+    public var unlockedChains: [String] = []
+    /// Генераторы, которым не хватило места: встанут, когда место появится.
+    public var pendingGenerators: [String] = []
+    public var mergesTotal: Int = 0
+
+    /// Альбом: найденные предметы ("paint#3") и цепочки, за полную коллекцию которых забрана награда.
+    public var discovered: [String] = []
+    public var chainRewardsClaimed: [String] = []
+
+    /// Комбо и раж.
+    public var combo: Double = 0
+    public var lastMergeAt: Date?
+    public var frenzyUntil: Date?
+
+    /// Сюрпризы: когда придут следующие пиньята и гость.
+    public var nextPinataAt: Date
+    public var nextVisitorAt: Date
+    public var visitorsFed: Int = 0
+
+    /// Локации: текущая (индекс в каталоге) и починенные объекты ("square/fountain").
+    public var locationIndex: Int = 0
+    public var restored: [String] = []
+
+    /// Магазин и донат.
+    public var purchased: [String] = []
+    public var grantedTransactions: [String] = []
+    public var firstPurchaseDone = false
+    public var piggyGems: Int = 0
+    public var vipUntil: Date?
+    public var luckyBoostUntil: Date?
+    public var passSeason: Int = 0
+    public var passPoints: Int = 0
+    public var passPremium = false
+    public var passClaimedFree: [Int] = []
+    public var passClaimedPremium: [Int] = []
+    /// Когда показывали оффер (id -> дата), чтобы не надоедать.
+    public var offerShownAt: [String: Date] = [:]
+
+    public init(cells: [Piece?], installedAt: Date, energy: Int, coins: Int, gems: Int, basketSize: Int,
+                nextPinataAt: Date, nextVisitorAt: Date) {
+        self.cells = cells
+        self.installedAt = installedAt
+        self.energy = energy
+        self.energyUpdatedAt = installedAt
+        self.coins = coins
+        self.gems = gems
+        self.stars = 0
+        self.basketSize = basketSize
+        self.nextPinataAt = nextPinataAt
+        self.nextVisitorAt = nextVisitorAt
+    }
+
+    public func encoded() throws -> Data {
+        let e = JSONEncoder()
+        e.dateEncodingStrategy = .secondsSince1970
+        return try e.encode(self)
+    }
+
+    public static func decoded(_ data: Data) throws -> GameState {
+        let d = JSONDecoder()
+        d.dateDecodingStrategy = .secondsSince1970
+        return try d.decode(GameState.self, from: data)
+    }
+}
+
+/// Детерминированный генератор случайных чисел: тесты и симулятор задают зерно.
+public struct SplitMix64: RandomNumberGenerator {
+    private var state: UInt64
+
+    public init(seed: UInt64) { state = seed }
+
+    public mutating func next() -> UInt64 {
+        state &+= 0x9E37_79B9_7F4A_7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        return z ^ (z >> 31)
+    }
+}
+
+extension Date {
+    /// Номер дня UTC: для ежедневных вещей.
+    var utcDay: Int { Int(floor(timeIntervalSince1970 / 86400)) }
+}

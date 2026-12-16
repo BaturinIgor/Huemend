@@ -1,0 +1,556 @@
+import Foundation
+
+/// Правила Huemend. Без UI: сцена и SwiftUI вызывают методы и проигрывают `events`.
+/// Время и случайность передаются снаружи, поэтому все правила проверяются тестами.
+public final class Game {
+    public internal(set) var state: GameState
+    public let catalog: Catalog
+    public let balance: Balance
+    public var now: () -> Date
+    var rng: SplitMix64
+    /// События последнего действия для анимаций, звуков и хаптики.
+    public internal(set) var events: [GameEvent] = []
+
+    public init(state: GameState? = nil,
+                catalog: Catalog = .standard,
+                balance: Balance = Balance(),
+                seed: UInt64 = UInt64.random(in: 0...UInt64.max),
+                now: @escaping () -> Date = Date.init) {
+        self.catalog = catalog
+        self.balance = balance
+        self.now = now
+        self.rng = SplitMix64(seed: seed)
+        if let state, state.cells.count == balance.cellCount {
+            self.state = state
+        } else {
+            self.state = Game.newState(catalog: catalog, balance: balance, now: now())
+        }
+        refillOrders()
+        events = []
+    }
+
+    // MARK: - Новая игра
+
+    /// Низ поля открыт, верх под серым туманом. Внизу два генератора первой локации
+    /// и пары предметов, чтобы первое слияние было сразу.
+    public static func newState(catalog: Catalog, balance: Balance, now: Date) -> GameState {
+        let cols = balance.cols, rows = balance.rows
+        var cells = [Piece?](repeating: nil, count: balance.cellCount)
+        let fogRows = max(0, rows - 4)
+        for r in 0..<fogRows {
+            for c in 0..<cols {
+                // под туманом изредка лежат подарки и предметы: расчищать интересно
+                let hidden: Piece?
+                switch (r * 7 + c * 3) % 11 {
+                case 0: hidden = .gift(0)
+                case 4: hidden = .item(Item(catalog.locations.first?.chains.first ?? "paint", 1))
+                default: hidden = nil
+                }
+                cells[r * cols + c] = .fog(layers: r < fogRows / 2 ? balance.startFogLayers + 1 : balance.startFogLayers,
+                                           hidden: hidden)
+            }
+        }
+        let chains = catalog.locations.first?.chains ?? []
+        let bottom = (rows - 1) * cols
+        let mid = cols / 2
+        for (i, chain) in chains.prefix(2).enumerated() {
+            cells[bottom + (i == 0 ? mid - 1 : mid + 1)] = .generator(Generator(chain, 0))
+        }
+        if let first = chains.first {
+            let row = (rows - 2) * cols
+            cells[row + mid - 2] = .item(Item(first, 0))
+            cells[row + mid - 1] = .item(Item(first, 0))
+            cells[row + mid + 1] = .item(Item(first, 0))
+            cells[row + mid + 2] = .item(Item(first, 0))
+        }
+        var state = GameState(cells: cells,
+                              installedAt: now,
+                              energy: balance.energyMax,
+                              coins: balance.startCoins,
+                              gems: balance.startGems,
+                              basketSize: balance.basketSize,
+                              nextPinataAt: now.addingTimeInterval(balance.pinataInterval / 2),
+                              nextVisitorAt: now.addingTimeInterval(balance.visitorInterval / 2))
+        state.unlockedChains = chains
+        for chain in chains { state.bestTier[chain] = 0 }
+        state.discovered = chains.map { Item($0, 0).key }
+        return state
+    }
+
+    // MARK: - Клетки
+
+    public func piece(at index: Int) -> Piece? {
+        state.cells.indices.contains(index) ? state.cells[index] : nil
+    }
+
+    public func neighbors(of index: Int) -> [Int] {
+        let cols = balance.cols
+        let r = index / cols, c = index % cols
+        var result: [Int] = []
+        if r > 0 { result.append(index - cols) }
+        if r < balance.rows - 1 { result.append(index + cols) }
+        if c > 0 { result.append(index - 1) }
+        if c < cols - 1 { result.append(index + 1) }
+        return result
+    }
+
+    func distance(_ a: Int, _ b: Int) -> Int {
+        let cols = balance.cols
+        let dr = a / cols - b / cols, dc = a % cols - b % cols
+        return dr * dr + dc * dc
+    }
+
+    /// Ближайшая пустая клетка к данной.
+    public func nearestEmpty(to index: Int) -> Int? {
+        state.cells.indices
+            .filter { state.cells[$0] == nil }
+            .min { (distance($0, index), $0) < (distance($1, index), $1) }
+    }
+
+    public var emptyCount: Int { state.cells.filter { $0 == nil }.count }
+
+    func random() -> Double { Double.random(in: 0..<1, using: &rng) }
+
+    // MARK: - Время: энергия, гости, пиньята
+
+    /// Интервал восстановления энергии: первые дни без стены, VIP вдвое быстрее.
+    public var regenInterval: TimeInterval {
+        let t = now()
+        var interval = t.timeIntervalSince(state.installedAt) < balance.graceDuration ? balance.graceRegen : balance.energyRegen
+        if isVIP { interval /= 2 }
+        return interval
+    }
+
+    public var isVIP: Bool { (state.vipUntil ?? .distantPast) > now() }
+    public var isFrenzy: Bool { (state.frenzyUntil ?? .distantPast) > now() }
+    public var isLuckyBoost: Bool { (state.luckyBoostUntil ?? .distantPast) > now() }
+
+    /// Сколько секунд до следующей единицы энергии (nil - энергия полная).
+    public var nextEnergyIn: TimeInterval? {
+        guard state.energy < balance.energyMax else { return nil }
+        return max(0, state.energyUpdatedAt.addingTimeInterval(regenInterval).timeIntervalSince(now()))
+    }
+
+    public func refreshEnergy() {
+        let t = now()
+        if state.energyUpdatedAt > t { state.energyUpdatedAt = t }
+        guard state.energy < balance.energyMax else {
+            state.energyUpdatedAt = t
+            return
+        }
+        let interval = regenInterval
+        let gained = Int(t.timeIntervalSince(state.energyUpdatedAt) / interval)
+        guard gained > 0 else { return }
+        let room = balance.energyMax - state.energy
+        if gained >= room {
+            state.energy = balance.energyMax
+            state.energyUpdatedAt = t
+        } else {
+            state.energy += gained
+            state.energyUpdatedAt = state.energyUpdatedAt.addingTimeInterval(Double(gained) * interval)
+        }
+    }
+
+    /// Энергия сверх максимума разрешена (покупки, уровни).
+    public func addEnergy(_ amount: Int) {
+        refreshEnergy()
+        state.energy += amount
+    }
+
+    /// Вызывать по таймеру (раз в секунду): гости уходят и приходят, прилетает пиньята.
+    /// Возвращает события, чтобы сцена их показала.
+    @discardableResult
+    public func update() -> [GameEvent] {
+        events = []
+        tick()
+        return events
+    }
+
+    func tick() {
+        let t = now()
+        refreshEnergy()
+        // гости уходят
+        for i in state.cells.indices {
+            if case .visitor(let v)? = state.cells[i], v.leavesAt <= t {
+                state.cells[i] = nil
+                events.append(.visitorLeft(cell: i))
+            }
+        }
+        placePendingGenerators()
+        // пиньята
+        if t >= state.nextPinataAt {
+            let hasPinata = state.cells.contains { if case .pinata? = $0 { return true }; return false }
+            if !hasPinata, let cell = randomEmptyCell() {
+                state.cells[cell] = .pinata(hits: balance.pinataHits)
+                events.append(.pinataArrived(cell: cell))
+                state.nextPinataAt = t.addingTimeInterval(balance.pinataInterval)
+            } else {
+                state.nextPinataAt = t.addingTimeInterval(60)
+            }
+        }
+        // гость
+        if t >= state.nextVisitorAt {
+            let hasVisitor = state.cells.contains { if case .visitor? = $0 { return true }; return false }
+            if !hasVisitor, emptyCount >= 3, let cell = randomEmptyCell(), let kind = catalog.visitors.randomElement(using: &rng) {
+                let wants = visitorWish()
+                state.cells[cell] = .visitor(Visitor(kind: kind, wants: wants, leavesAt: t.addingTimeInterval(balance.visitorStay)))
+                events.append(.visitorArrived(cell: cell))
+                state.nextVisitorAt = t.addingTimeInterval(balance.visitorInterval)
+            } else {
+                state.nextVisitorAt = t.addingTimeInterval(60)
+            }
+        }
+    }
+
+    func randomEmptyCell() -> Int? {
+        state.cells.indices.filter { state.cells[$0] == nil }.randomElement(using: &rng)
+    }
+
+    /// Гость просит то, что можно собрать за пару минут: на 1-2 ступени ниже лучшей.
+    func visitorWish() -> Item {
+        let chain = state.unlockedChains.randomElement(using: &rng) ?? "paint"
+        let best = state.bestTier[chain] ?? 0
+        let hi = max(1, min(4, best - 1))
+        return Item(chain, Int.random(in: 1...hi, using: &rng))
+    }
+
+    // MARK: - Тап: генератор и подарок
+
+    /// Тап по клетке: генератор выдает предмет, подарок открывается.
+    @discardableResult
+    public func tap(at index: Int) -> Bool {
+        events = []
+        tick()
+        switch piece(at: index) {
+        case .generator(let g)?: return spawn(from: index, generator: g)
+        case .gift(let tier)?: return openGift(at: index, tier: tier)
+        default: return false
+        }
+    }
+
+    func spawn(from index: Int, generator g: Generator) -> Bool {
+        let frenzy = isFrenzy
+        guard nearestEmpty(to: index) != nil else { return false }
+        if !frenzy {
+            guard state.energy >= 1 else { return false }
+            if state.energy == balance.energyMax { state.energyUpdatedAt = now() }
+            state.energy -= 1
+        }
+        // в раже генераторы бесплатны и выдают по два предмета
+        for _ in 0..<(frenzy ? 2 : 1) {
+            guard let cell = nearestEmpty(to: index) else { break }
+            if random() < balance.giftDropChance {
+                state.cells[cell] = .gift(0)
+                events.append(.giftDropped(cell: cell, tier: 0))
+            } else {
+                let item = Item(g.chain, rollTier(g))
+                state.cells[cell] = .item(item)
+                events.append(.spawned(cell: cell, item: item))
+                discover(item)
+            }
+        }
+        return true
+    }
+
+    func rollTier(_ g: Generator) -> Int {
+        var tier = 0
+        if random() < balance.generatorUpgradeChance * Double(g.tier) { tier = 1 }
+        if g.tier >= 3, random() < 0.08 * Double(g.tier - 2) { tier = 2 }
+        return min(tier, (catalog.chain(g.chain)?.maxTier ?? 9))
+    }
+
+    /// Подарок ступени t дает t+2 предметов: чем больше подарок, тем выше ступени.
+    func openGift(at index: Int, tier: Int) -> Bool {
+        let count = tier + 2
+        guard emptyCount + 1 >= count else { return false }
+        state.cells[index] = nil
+        var cells: [Int] = []
+        for k in 0..<count {
+            guard let cell = nearestEmpty(to: index) else { break }
+            let chain = state.unlockedChains.randomElement(using: &rng) ?? "paint"
+            let maxTier = catalog.chain(chain)?.maxTier ?? 9
+            let t = min(maxTier, Int.random(in: 0...(tier + 1), using: &rng) + (k == 0 ? 1 : 0))
+            let item = Item(chain, t)
+            state.cells[cell] = .item(item)
+            cells.append(cell)
+            discover(item)
+        }
+        events.append(.giftOpened(cell: index, items: cells))
+        return true
+    }
+
+    // MARK: - Перетаскивание и слияние
+
+    /// Перетаскивание from -> to. Одинаковые предметы сливаются (пять дают два), генераторы и подарки
+    /// сливаются со своими, предмет кормит гостя, иначе обмен местами или перенос.
+    @discardableResult
+    public func move(from: Int, to: Int) -> Bool {
+        events = []
+        tick()
+        guard from != to, state.cells.indices.contains(from), state.cells.indices.contains(to),
+              let a = state.cells[from], a.isMovable else { return false }
+        let b = state.cells[to]
+        switch (a, b) {
+        case (_, nil):
+            state.cells[to] = a
+            state.cells[from] = nil
+            events.append(.moved(from, to))
+            return true
+        case (.item(let x), .item(let y)?) where x == y && x.tier < (catalog.chain(x.chain)?.maxTier ?? 9):
+            mergeItems(from: from, to: to, item: x)
+            return true
+        case (.item(let x), .visitor(let v)?) where x == v.wants:
+            feedVisitor(from: from, at: to)
+            return true
+        case (.generator(let x), .generator(let y)?) where x == y && x.tier + 1 < (catalog.chain(x.chain)?.generatorTiers ?? 5):
+            let result = Generator(x.chain, x.tier + 1)
+            state.cells[from] = nil
+            state.cells[to] = .generator(result)
+            events.append(.generatorMerged(cell: to, result: result))
+            afterMerge(at: to)
+            return true
+        case (.gift(let x), .gift(let y)?) where x == y && x < 3:
+            state.cells[from] = nil
+            state.cells[to] = .gift(x + 1)
+            events.append(.giftMerged(cell: to, tier: x + 1))
+            afterMerge(at: to)
+            return true
+        case (_, let other?) where other.isMovable:
+            state.cells[from] = other
+            state.cells[to] = a
+            events.append(.swapped(from, to))
+            return true
+        default:
+            return false
+        }
+    }
+
+    /// Связная группа одинаковых предметов, начиная с start (без исключенной клетки).
+    func group(of item: Item, from start: Int, excluding: Int) -> [Int] {
+        var seen: Set<Int> = [start, excluding]
+        var queue = [start]
+        var result: [Int] = []
+        while let cell = queue.popLast() {
+            result.append(cell)
+            for n in neighbors(of: cell) where !seen.contains(n) {
+                seen.insert(n)
+                if state.cells[n]?.item == item { queue.append(n) }
+            }
+        }
+        return result
+    }
+
+    func mergeItems(from: Int, to: Int, item: Item) {
+        let maxTier = catalog.chain(item.chain)?.maxTier ?? 9
+        let same = group(of: item, from: to, excluding: from)
+        if same.count + 1 >= 5 {
+            // пять одинаковых: два предмета следующей ступени вместо одного
+            let others = same.filter { $0 != to }
+                .sorted { (distance($0, to), $0) < (distance($1, to), $1) }
+                .prefix(3)
+            let result = Item(item.chain, item.tier + 1)
+            state.cells[from] = nil
+            for c in others { state.cells[c] = nil }
+            state.cells[to] = .item(result)
+            let second = others.first ?? from
+            state.cells[second] = .item(result)
+            events.append(.mergedFive(cells: [to, second], result: result))
+            state.mergesTotal += 2
+            discover(result)
+            afterMerge(at: to)
+            return
+        }
+        var tier = item.tier + 1
+        let luck = balance.luckyChance * (isLuckyBoost ? 3 : 1)
+        var lucky = false
+        if tier + 1 <= maxTier, random() < luck {
+            tier += 1
+            lucky = true
+        }
+        let result = Item(item.chain, tier)
+        state.cells[from] = nil
+        state.cells[to] = .item(result)
+        events.append(lucky ? .lucky(cell: to, result: result) : .merged(cell: to, result: result))
+        state.mergesTotal += 1
+        if lucky { discover(Item(item.chain, tier - 1)) }
+        discover(result)
+        afterMerge(at: to)
+    }
+
+    /// После любого слияния: туман и пиньята рядом получают удар, растет шкала комбо.
+    func afterMerge(at cell: Int) {
+        for n in neighbors(of: cell) {
+            switch state.cells[n] {
+            case .fog(let layers, let hidden)?:
+                if layers <= 1 {
+                    state.cells[n] = hidden
+                    events.append(.fogCleared(cell: n))
+                    if case .item(let i)? = hidden { discover(i) }
+                } else {
+                    state.cells[n] = .fog(layers: layers - 1, hidden: hidden)
+                    events.append(.fogThinned(cell: n, layersLeft: layers - 1))
+                }
+            case .pinata(let hits)?:
+                if hits <= 1 {
+                    burstPinata(at: n)
+                } else {
+                    state.cells[n] = .pinata(hits: hits - 1)
+                    events.append(.pinataHit(cell: n, hitsLeft: hits - 1))
+                }
+            default:
+                break
+            }
+        }
+        bumpCombo()
+    }
+
+    func burstPinata(at index: Int) {
+        state.cells[index] = nil
+        var cells: [Int] = []
+        for k in 0..<balance.pinataDrops {
+            guard let cell = nearestEmpty(to: index) else { break }
+            if k == 0 {
+                state.cells[cell] = .gift(1)
+            } else {
+                let chain = state.unlockedChains.randomElement(using: &rng) ?? "paint"
+                let item = Item(chain, Int.random(in: 1...2, using: &rng))
+                state.cells[cell] = .item(item)
+                discover(item)
+            }
+            cells.append(cell)
+        }
+        events.append(.pinataBurst(cell: index, items: cells))
+    }
+
+    func bumpCombo() {
+        let t = now()
+        guard !isFrenzy else { return }
+        if let last = state.lastMergeAt, t.timeIntervalSince(last) <= balance.comboWindow {
+            state.combo += balance.comboPerMerge + balance.comboChainBonus
+        } else if let last = state.lastMergeAt, t.timeIntervalSince(last) > balance.comboWindow * 4 {
+            state.combo = balance.comboPerMerge
+        } else {
+            state.combo += balance.comboPerMerge
+        }
+        state.lastMergeAt = t
+        if state.combo >= 1 {
+            startFrenzy()
+        } else {
+            events.append(.comboChanged(state.combo))
+        }
+    }
+
+    func startFrenzy() {
+        let until = now().addingTimeInterval(balance.frenzyDuration)
+        state.frenzyUntil = until
+        state.combo = 0
+        events.append(.comboChanged(0))
+        events.append(.frenzyStarted(until: until))
+    }
+
+    func feedVisitor(from: Int, at index: Int) {
+        state.cells[from] = nil
+        state.visitorsFed += 1
+        let gems = balance.visitorGems
+        state.gems += gems
+        // каждый третий гость оставляет подарок
+        var gift: Int?
+        if state.visitorsFed % 3 == 0 {
+            gift = 1
+            state.cells[index] = .gift(1)
+        } else {
+            state.cells[index] = nil
+        }
+        events.append(.visitorFed(cell: index, gems: gems, gift: gift))
+    }
+
+    // MARK: - Альбом
+
+    func discover(_ item: Item) {
+        if item.tier > (state.bestTier[item.chain] ?? -1) { state.bestTier[item.chain] = item.tier }
+        guard !state.discovered.contains(item.key) else { return }
+        state.discovered.append(item.key)
+        events.append(.discovered(item))
+        if let chain = catalog.chain(item.chain),
+           (0..<chain.tiers).allSatisfy({ state.discovered.contains(Item(chain.id, $0).key) }) {
+            events.append(.chainCompleted(chain.id))
+        }
+    }
+
+    public func isChainComplete(_ id: String) -> Bool {
+        guard let chain = catalog.chain(id) else { return false }
+        return (0..<chain.tiers).allSatisfy { state.discovered.contains(Item(id, $0).key) }
+    }
+
+    /// Награда за полную цепочку в альбоме: кристаллы и большой подарок.
+    @discardableResult
+    public func claimChainReward(_ id: String) -> Bool {
+        events = []
+        guard isChainComplete(id), !state.chainRewardsClaimed.contains(id) else { return false }
+        state.chainRewardsClaimed.append(id)
+        state.gems += 50
+        placeOrPend(.gift(2))
+        return true
+    }
+
+    func placeOrPend(_ piece: Piece) {
+        let center = (balance.rows - 1) * balance.cols + balance.cols / 2
+        if let cell = nearestEmpty(to: center) {
+            state.cells[cell] = piece
+        } else if case .gift = piece {
+            state.gems += 10
+        }
+    }
+
+    // MARK: - Корзина и продажа
+
+    @discardableResult
+    public func store(at index: Int) -> Bool {
+        guard let item = piece(at: index)?.item, state.basket.count < state.basketSize else { return false }
+        state.basket.append(item)
+        state.cells[index] = nil
+        return true
+    }
+
+    @discardableResult
+    public func retrieve(basketIndex: Int) -> Int? {
+        guard state.basket.indices.contains(basketIndex),
+              let cell = nearestEmpty(to: (balance.rows - 1) * balance.cols + balance.cols / 2) else { return nil }
+        state.cells[cell] = .item(state.basket.remove(at: basketIndex))
+        return cell
+    }
+
+    @discardableResult
+    public func sell(at index: Int) -> Int {
+        guard let item = piece(at: index)?.item else { return 0 }
+        state.cells[index] = nil
+        state.coins += item.value
+        return item.value
+    }
+
+    // MARK: - Генераторы новых цепочек
+
+    func unlockChain(_ id: String) {
+        guard !state.unlockedChains.contains(id) else { return }
+        state.unlockedChains.append(id)
+        state.bestTier[id] = max(state.bestTier[id] ?? 0, 0)
+        if !state.discovered.contains(Item(id, 0).key) { state.discovered.append(Item(id, 0).key) }
+        state.pendingGenerators.append(id)
+        events.append(.chainUnlocked(id))
+        placePendingGenerators()
+    }
+
+    func placePendingGenerators() {
+        let center = (balance.rows - 1) * balance.cols + balance.cols / 2
+        while let chain = state.pendingGenerators.first, let cell = nearestEmpty(to: center) {
+            state.cells[cell] = .generator(Generator(chain, 0))
+            state.pendingGenerators.removeFirst()
+        }
+    }
+
+    // MARK: - Для тестов
+
+    func testSet(_ index: Int, _ piece: Piece?) { state.cells[index] = piece }
+    func testClearBoard() { state.cells = [Piece?](repeating: nil, count: balance.cellCount) }
+    func testMutate(_ f: (inout GameState) -> Void) { f(&state) }
+}

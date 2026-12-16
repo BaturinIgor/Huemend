@@ -1,0 +1,343 @@
+import XCTest
+@testable import HueCore
+
+final class Clock {
+    var t = Date(timeIntervalSince1970: 1_800_000_000)
+    func advance(_ s: TimeInterval) { t = t.addingTimeInterval(s) }
+}
+
+func makeGame(_ clock: Clock, balance: Balance = Balance(), clear: Bool = true) -> Game {
+    var b = balance
+    // сюрпризы не мешают тестам, если тест их не ждет
+    if b.pinataInterval == Balance().pinataInterval { b.pinataInterval = 1_000_000 }
+    if b.visitorInterval == Balance().visitorInterval { b.visitorInterval = 1_000_000 }
+    let g = Game(balance: b, seed: 42, now: { clock.t })
+    g.testMutate { $0.nextPinataAt = clock.t.addingTimeInterval(b.pinataInterval); $0.nextVisitorAt = clock.t.addingTimeInterval(b.visitorInterval) }
+    if clear { g.testClearBoard() }
+    return g
+}
+
+final class BoardTests: XCTestCase {
+    func testNewGameHasGeneratorsItemsAndFog() {
+        let clock = Clock()
+        let g = makeGame(clock, clear: false)
+        let gens = g.state.cells.compactMap { p -> Generator? in if case .generator(let x)? = p { return x }; return nil }
+        XCTAssertEqual(Set(gens.map(\.chain)), ["paint", "flower"])
+        XCTAssertTrue(g.state.cells.contains { if case .fog? = $0 { return true }; return false })
+        XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, 4)
+        XCTAssertEqual(g.state.orders.count, Balance().orderSlots)
+    }
+
+    func testSpawnCostsEnergyAndPlacesItem() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(60, .generator(Generator("paint", 0)))
+        let before = g.state.energy
+        XCTAssertTrue(g.tap(at: 60))
+        XCTAssertEqual(g.state.energy, before - 1)
+        XCTAssertEqual(g.state.cells.compactMap { $0 }.count, 2)
+    }
+
+    func testNoEnergyNoSpawn() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(60, .generator(Generator("paint", 0)))
+        g.testMutate { $0.energy = 0; $0.energyUpdatedAt = clock.t }
+        XCTAssertFalse(g.tap(at: 60))
+    }
+
+    func testMergeTwo() {
+        let clock = Clock()
+        var b = Balance(); b.luckyChance = 0
+        let g = makeGame(clock, balance: b)
+        g.testSet(0, .item(Item("paint", 0)))
+        g.testSet(1, .item(Item("paint", 0)))
+        XCTAssertTrue(g.move(from: 0, to: 1))
+        XCTAssertNil(g.piece(at: 0))
+        XCTAssertEqual(g.piece(at: 1)?.item, Item("paint", 1))
+        XCTAssertTrue(g.state.discovered.contains("paint#1"))
+    }
+
+    func testLuckyMergeSkipsTier() {
+        let clock = Clock()
+        var b = Balance(); b.luckyChance = 1
+        let g = makeGame(clock, balance: b)
+        g.testSet(0, .item(Item("paint", 0)))
+        g.testSet(1, .item(Item("paint", 0)))
+        g.move(from: 0, to: 1)
+        XCTAssertEqual(g.piece(at: 1)?.item, Item("paint", 2))
+        XCTAssertTrue(g.events.contains(.lucky(cell: 1, result: Item("paint", 2))))
+    }
+
+    func testMergeFiveGivesTwo() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        // группа из 4 в ряд + пятый перетаскивается
+        for c in 0..<4 { g.testSet(c, .item(Item("flower", 1))) }
+        g.testSet(30, .item(Item("flower", 1)))
+        XCTAssertTrue(g.move(from: 30, to: 0))
+        let results = g.state.cells.compactMap { $0?.item }
+        XCTAssertEqual(results, [Item("flower", 2), Item("flower", 2)])
+    }
+
+    func testDifferentItemsSwap() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(0, .item(Item("paint", 0)))
+        g.testSet(1, .item(Item("flower", 0)))
+        XCTAssertTrue(g.move(from: 0, to: 1))
+        XCTAssertEqual(g.piece(at: 0)?.item, Item("flower", 0))
+    }
+
+    func testGeneratorsMerge() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(0, .generator(Generator("paint", 0)))
+        g.testSet(1, .generator(Generator("paint", 0)))
+        g.move(from: 0, to: 1)
+        XCTAssertEqual(g.piece(at: 1), .generator(Generator("paint", 1)))
+    }
+
+    func testFogThinsAndClears() {
+        let clock = Clock()
+        var b = Balance(); b.luckyChance = 0
+        let g = makeGame(clock, balance: b)
+        g.testSet(0, .fog(layers: 2, hidden: .gift(0)))
+        g.testSet(7, .item(Item("paint", 0)))
+        g.testSet(14, .item(Item("paint", 0)))
+        g.move(from: 14, to: 7)
+        XCTAssertEqual(g.piece(at: 0), .fog(layers: 1, hidden: .gift(0)))
+        g.testSet(14, .item(Item("paint", 1)))
+        g.move(from: 14, to: 7)
+        XCTAssertEqual(g.piece(at: 0), .gift(0))
+    }
+
+    func testGiftMergesAndOpens() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(0, .gift(0))
+        g.testSet(1, .gift(0))
+        g.move(from: 0, to: 1)
+        XCTAssertEqual(g.piece(at: 1), .gift(1))
+        XCTAssertTrue(g.tap(at: 1))
+        XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, 3)
+    }
+
+    func testPinataArrivesAndBursts() {
+        let clock = Clock()
+        var b = Balance(); b.pinataInterval = 60; b.luckyChance = 0
+        let g = makeGame(clock, balance: b)
+        clock.advance(61)
+        let ev = g.update()
+        guard case .pinataArrived(let cell)? = ev.first(where: { if case .pinataArrived = $0 { return true }; return false }) else {
+            return XCTFail("нет пиньяты")
+        }
+        g.testClearBoard()
+        g.testSet(cell, .pinata(hits: 1))
+        let n = g.neighbors(of: cell)[0]
+        let far = g.state.cells.indices.first { g.distance($0, cell) > 4 && $0 != n }!
+        g.testSet(n, .item(Item("paint", 0)))
+        g.testSet(far, .item(Item("paint", 0)))
+        g.move(from: far, to: n)
+        XCTAssertTrue(g.events.contains { if case .pinataBurst = $0 { return true }; return false })
+        XCTAssertTrue(g.state.cells.contains { $0 == .gift(1) })
+    }
+
+    func testVisitorFed() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        let wish = Item("paint", 2)
+        g.testSet(10, .visitor(Visitor(kind: "hedgehog", wants: wish, leavesAt: clock.t.addingTimeInterval(100))))
+        g.testSet(11, .item(wish))
+        let gems = g.state.gems
+        XCTAssertTrue(g.move(from: 11, to: 10))
+        XCTAssertEqual(g.state.gems, gems + Balance().visitorGems)
+        XCTAssertNil(g.piece(at: 11))
+    }
+
+    func testVisitorLeaves() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(10, .visitor(Visitor(kind: "frog", wants: Item("paint", 1), leavesAt: clock.t.addingTimeInterval(5))))
+        clock.advance(6)
+        g.update()
+        XCTAssertNil(g.piece(at: 10))
+    }
+
+    func testComboStartsFrenzyAndFrenzyIsFree() {
+        let clock = Clock()
+        var b = Balance(); b.luckyChance = 0; b.comboPerMerge = 0.3; b.comboChainBonus = 0.1
+        let g = makeGame(clock, balance: b)
+        for k in 0..<3 {
+            g.testSet(20 + k * 2, .item(Item("paint", 0)))
+            g.testSet(21 + k * 2, .item(Item("paint", 0)))
+            g.move(from: 20 + k * 2, to: 21 + k * 2)
+            clock.advance(1)
+        }
+        XCTAssertTrue(g.isFrenzy)
+        g.testSet(60, .generator(Generator("paint", 0)))
+        let e = g.state.energy
+        g.tap(at: 60)
+        XCTAssertEqual(g.state.energy, e)
+        XCTAssertEqual(g.events.filter { if case .spawned = $0 { return true }; if case .giftDropped = $0 { return true }; return false }.count, 2)
+    }
+
+    func testGraceRegenIsFast() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.energy = 0; $0.energyUpdatedAt = clock.t }
+        clock.advance(Balance().graceRegen * 10)
+        g.refreshEnergy()
+        XCTAssertEqual(g.state.energy, 10)
+        clock.advance(Balance().graceDuration)
+        g.testMutate { $0.energy = 0; $0.energyUpdatedAt = clock.t }
+        clock.advance(Balance().graceRegen * 10)
+        g.refreshEnergy()
+        XCTAssertEqual(g.state.energy, 1)
+    }
+
+    func testSaveRoundTrip() throws {
+        let clock = Clock()
+        let g = makeGame(clock, clear: false)
+        g.testSet(0, .visitor(Visitor(kind: "duck", wants: Item("flower", 1), leavesAt: clock.t)))
+        let data = try g.state.encoded()
+        XCTAssertEqual(try GameState.decoded(data), g.state)
+    }
+}
+
+final class MetaTests: XCTestCase {
+    func testDeliverOrderGivesRewardsAndRefills() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        let order = g.state.orders[0]
+        for (i, need) in order.needs.enumerated() { g.testSet(i, .item(need)) }
+        XCTAssertTrue(g.canDeliver(order))
+        XCTAssertTrue(g.deliver(orderId: order.id))
+        XCTAssertEqual(g.state.stars, order.stars)
+        XCTAssertEqual(g.state.coins, Balance().startCoins + order.coins)
+        XCTAssertEqual(g.state.piggyGems, Shop.piggyPerOrder)
+        XCTAssertEqual(g.state.orders.count, Balance().orderSlots)
+        XCTAssertFalse(g.state.orders.contains { $0.id == order.id })
+    }
+
+    func testAlmostDone() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.orders = [Order(id: 99, villager: "mira", needs: [Item("paint", 1), Item("flower", 1)], coins: 1, stars: 1, xp: 1)] }
+        g.testSet(0, .item(Item("paint", 1)))
+        XCTAssertEqual(g.almostDoneOrders.map(\.id), [99])
+        XCTAssertEqual(g.missing(for: g.state.orders[0]), [Item("flower", 1)])
+    }
+
+    func testLevelUpRefillsEnergy() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.energy = 0; $0.energyUpdatedAt = clock.t }
+        g.addXP(Balance().xpToNext(level: 1))
+        XCTAssertEqual(g.state.level, 2)
+        XCTAssertGreaterThanOrEqual(g.state.energy, Balance().levelUpEnergy)
+    }
+
+    func testRestoreLocationUnlocksNext() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        let loc = g.catalog.locations[0]
+        g.testMutate { $0.stars = 1000 }
+        for obj in loc.objects { XCTAssertTrue(g.restore(object: obj.id)) }
+        XCTAssertEqual(g.colorProgress(loc.id), 1)
+        XCTAssertEqual(g.state.locationIndex, 1)
+        XCTAssertTrue(g.state.unlockedChains.contains("bake"))
+        XCTAssertTrue(g.state.cells.contains { $0 == .generator(Generator("bake", 0)) })
+    }
+
+    func testRestoreNeedsStars() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        XCTAssertFalse(g.restore(object: "lamp"))
+    }
+
+    func testChainCompleteReward() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { s in s.discovered = (0..<10).map { Item("paint", $0).key } }
+        XCTAssertTrue(g.isChainComplete("paint"))
+        let gems = g.state.gems
+        XCTAssertTrue(g.claimChainReward("paint"))
+        XCTAssertFalse(g.claimChainReward("paint"))
+        XCTAssertEqual(g.state.gems, gems + 50)
+    }
+}
+
+final class ShopTests: XCTestCase {
+    func testFirstGemPackDoubled() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        let gems = g.state.gems
+        XCTAssertTrue(g.grantPurchase("gems_2", transactionId: "t1"))
+        XCTAssertEqual(g.state.gems, gems + 1000)
+        XCTAssertTrue(g.grantPurchase("gems_2", transactionId: "t2"))
+        XCTAssertEqual(g.state.gems, gems + 1500)
+    }
+
+    func testSameTransactionOnce() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        XCTAssertTrue(g.grantPurchase("lucky", transactionId: "x"))
+        XCTAssertFalse(g.grantPurchase("lucky", transactionId: "x"))
+        XCTAssertTrue(g.isLuckyBoost)
+    }
+
+    func testStarterOnce() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        XCTAssertTrue(g.grantPurchase("starter", transactionId: "a"))
+        XCTAssertFalse(g.grantPurchase("starter", transactionId: "b"))
+        XCTAssertTrue(g.state.cells.contains { $0 == .gift(3) })
+    }
+
+    func testPiggyBreak() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.piggyGems = 250 }
+        let gems = g.state.gems
+        g.grantPurchase("piggy", transactionId: "p")
+        XCTAssertEqual(g.state.gems, gems + 250)
+        XCTAssertEqual(g.state.piggyGems, 0)
+    }
+
+    func testRescueOfferWhenOutOfEnergyAndAlmostDone() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate {
+            $0.energy = 0
+            $0.energyUpdatedAt = clock.t
+            $0.orders = [Order(id: 5, villager: "mira", needs: [Item("paint", 1), Item("paint", 2)], coins: 1, stars: 1, xp: 1)]
+        }
+        g.testSet(0, .item(Item("paint", 1)))
+        XCTAssertEqual(g.offers().first?.reason, .rescue)
+        g.markOfferShown(.rescue)
+        XCTAssertFalse(g.offers().contains { $0.reason == .rescue })
+    }
+
+    func testPassPremiumRetroactive() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.passPoints = 50 }
+        XCTAssertEqual(g.passTier, 5)
+        XCTAssertEqual(g.passPremiumWaiting, 5)
+        XCTAssertNil(g.claimPass(tier: 0, premium: true))
+        g.grantPurchase("pass", transactionId: "pp")
+        XCTAssertNotNil(g.claimPass(tier: 0, premium: true))
+        XCTAssertNotNil(g.claimPass(tier: 0, premium: false))
+        XCTAssertNil(g.claimPass(tier: 0, premium: false))
+        XCTAssertNil(g.claimPass(tier: 5, premium: false))
+    }
+
+    func testBuyFrenzy() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        XCTAssertTrue(g.buyFrenzy())
+        XCTAssertTrue(g.isFrenzy)
+        XCTAssertFalse(g.buyFrenzy())
+    }
+}

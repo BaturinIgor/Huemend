@@ -1,0 +1,228 @@
+import Foundation
+
+/// Что дает покупка. Цены в рублях/долларах живут в App Store Connect, здесь только содержимое.
+public struct ProductDef: Equatable {
+    public let id: String
+    public var gems = 0
+    public var energy = 0
+    public var giftTier: Int?
+    public var luckyBoost: TimeInterval = 0
+    public var frenzy = false
+    public var vipDays = 0
+    public var skin: String?
+    public var oneTime = false
+    /// Пакет кристаллов: на первую покупку вдвое больше.
+    public var isGemPack = false
+}
+
+/// Пункт награды пропуска.
+public enum PassReward: Equatable {
+    case coins(Int)
+    case energy(Int)
+    case gems(Int)
+    case gift(Int)
+    case skin(String)
+}
+
+/// Оффер, который стоит показать прямо сейчас, и почему.
+public struct Offer: Equatable {
+    public enum Reason: String, Equatable {
+        /// Стартовый набор: после первой нехватки энергии или с 3 уровня, 48 часов.
+        case starter
+        /// Энергия кончилась, а заказу не хватает одного предмета.
+        case rescue
+        /// Копилка полная: разбить выгодно.
+        case piggyFull
+        /// В пропуске уже накопились премиум-награды: купишь - заберешь все сразу.
+        case passWaiting
+        /// Шкала комбо почти полная: раж прямо сейчас за кристаллы.
+        case frenzyTease
+    }
+    public let reason: Reason
+    public let productId: String?
+    public let expiresAt: Date?
+}
+
+public enum Shop {
+    public static let piggyPerOrder = 3
+    public static let piggyMax = 300
+    public static let piggyMin = 100
+    public static let passTiers = 30
+    public static let passPointsPerTier = 10
+    public static let energyForGems = [(gems: 20, energy: 100), (gems: 50, energy: 300), (gems: 120, energy: 800)]
+    public static let frenzyGems = 15
+    public static let starterWindow: TimeInterval = 48 * 3600
+
+    public static let products: [ProductDef] = [
+        ProductDef(id: "starter", gems: 150, energy: 300, giftTier: 3, luckyBoost: 3600, skin: "chef", oneTime: true),
+        ProductDef(id: "rescue", gems: 20, energy: 150, frenzy: true),
+        ProductDef(id: "piggy"),
+        ProductDef(id: "pass", oneTime: false),
+        ProductDef(id: "lucky", gems: 40, luckyBoost: 2 * 3600),
+        ProductDef(id: "vip_week", vipDays: 7),
+        ProductDef(id: "gems_1", gems: 80, isGemPack: true),
+        ProductDef(id: "gems_2", gems: 500, isGemPack: true),
+        ProductDef(id: "gems_3", gems: 1100, isGemPack: true),
+        ProductDef(id: "gems_4", gems: 2400, isGemPack: true),
+        ProductDef(id: "gems_5", gems: 6500, isGemPack: true),
+        ProductDef(id: "gems_6", gems: 14000, isGemPack: true)
+    ]
+
+    public static func product(_ id: String) -> ProductDef? { products.first { $0.id == id } }
+
+    /// Награды пропуска: бесплатная дорожка и премиум. Каждая 5-я ступень - подарок, последняя - скин.
+    public static func passReward(tier: Int, premium: Bool) -> PassReward {
+        if premium {
+            if tier == passTiers - 1 { return .skin("royal") }
+            if tier % 5 == 4 { return .gift(min(3, 1 + tier / 10)) }
+            return .gems(10 + tier)
+        }
+        if tier % 5 == 4 { return .gift(min(2, tier / 10)) }
+        return tier % 2 == 0 ? .coins(50 + tier * 10) : .energy(20 + tier)
+    }
+}
+
+extension Game {
+    // MARK: - Покупки (вызывает StoreKit после проверки транзакции)
+
+    /// Выдает покупку. Повторная выдача той же транзакции ничего не делает.
+    @discardableResult
+    public func grantPurchase(_ productId: String, transactionId: String) -> Bool {
+        events = []
+        guard let p = Shop.product(productId), !state.grantedTransactions.contains(transactionId) else { return false }
+        if p.oneTime, state.purchased.contains(productId) { return false }
+        state.grantedTransactions.append(transactionId)
+        if !state.purchased.contains(productId) { state.purchased.append(productId) }
+        var gems = p.gems
+        if p.isGemPack, !state.firstPurchaseDone { gems *= 2 }
+        state.firstPurchaseDone = true
+        state.gems += gems
+        if p.energy > 0 { addEnergy(p.energy) }
+        if let tier = p.giftTier { placeOrPend(.gift(tier)) }
+        if p.luckyBoost > 0 {
+            let from = max(now(), state.luckyBoostUntil ?? .distantPast)
+            state.luckyBoostUntil = from.addingTimeInterval(p.luckyBoost)
+        }
+        if p.vipDays > 0 {
+            let from = max(now(), state.vipUntil ?? .distantPast)
+            state.vipUntil = from.addingTimeInterval(Double(p.vipDays) * 86400)
+        }
+        if p.frenzy { startFrenzy() }
+        if productId == "piggy" {
+            state.gems += state.piggyGems
+            state.piggyGems = 0
+        }
+        if productId == "pass" { state.passPremium = true }
+        return true
+    }
+
+    // MARK: - Траты кристаллов
+
+    /// Энергия за кристаллы: чем больше пачка, тем выгоднее.
+    @discardableResult
+    public func buyEnergy(pack: Int) -> Bool {
+        guard Shop.energyForGems.indices.contains(pack) else { return false }
+        let p = Shop.energyForGems[pack]
+        guard state.gems >= p.gems else { return false }
+        state.gems -= p.gems
+        addEnergy(p.energy)
+        return true
+    }
+
+    /// Радужный раж прямо сейчас за кристаллы.
+    @discardableResult
+    public func buyFrenzy() -> Bool {
+        events = []
+        guard !isFrenzy, state.gems >= Shop.frenzyGems else { return false }
+        state.gems -= Shop.frenzyGems
+        startFrenzy()
+        return true
+    }
+
+    /// Купить место в корзине за монеты: каждое следующее дороже.
+    @discardableResult
+    public func buyBasketSlot() -> Bool {
+        let price = 300 * (state.basketSize - balance.basketSize + 1)
+        guard state.basketSize < 12, state.coins >= price else { return false }
+        state.coins -= price
+        state.basketSize += 1
+        return true
+    }
+
+    // MARK: - Пропуск
+
+    public var passTier: Int { min(Shop.passTiers, state.passPoints / Shop.passPointsPerTier) }
+
+    /// Сколько премиум-наград уже можно было бы забрать: главный аргумент купить пропуск.
+    public var passPremiumWaiting: Int {
+        guard !state.passPremium else { return 0 }
+        return (0..<passTier).filter { !state.passClaimedPremium.contains($0) }.count
+    }
+
+    @discardableResult
+    public func claimPass(tier: Int, premium: Bool) -> PassReward? {
+        events = []
+        guard tier >= 0, tier < passTier else { return nil }
+        if premium {
+            guard state.passPremium, !state.passClaimedPremium.contains(tier) else { return nil }
+            state.passClaimedPremium.append(tier)
+        } else {
+            guard !state.passClaimedFree.contains(tier) else { return nil }
+            state.passClaimedFree.append(tier)
+        }
+        let reward = Shop.passReward(tier: tier, premium: premium)
+        switch reward {
+        case .coins(let n): state.coins += n
+        case .energy(let n): addEnergy(n)
+        case .gems(let n): state.gems += n
+        case .gift(let t): placeOrPend(.gift(t))
+        case .skin(let s): if !state.purchased.contains("skin_" + s) { state.purchased.append("skin_" + s) }
+        }
+        return reward
+    }
+
+    // MARK: - Офферы
+
+    /// Офферы, которые стоит показать сейчас, по важности. Интерфейс показывает первый
+    /// и вызывает markOfferShown, чтобы не надоедать.
+    public func offers() -> [Offer] {
+        refreshEnergy()
+        let t = now()
+        var result: [Offer] = []
+        func cooled(_ r: Offer.Reason, _ cooldown: TimeInterval) -> Bool {
+            guard let shown = state.offerShownAt[r.rawValue] else { return true }
+            return t.timeIntervalSince(shown) >= cooldown
+        }
+        if state.energy < 1, !almostDoneOrders.isEmpty, cooled(.rescue, 30 * 60) {
+            result.append(Offer(reason: .rescue, productId: "rescue", expiresAt: nil))
+        }
+        if !state.purchased.contains("starter"), state.level >= 3 || state.energy < 1 {
+            let first = state.offerShownAt["starter_first"] ?? t
+            let ends = first.addingTimeInterval(Shop.starterWindow)
+            if ends > t, cooled(.starter, 6 * 3600) {
+                result.append(Offer(reason: .starter, productId: "starter", expiresAt: ends))
+            }
+        }
+        if state.combo >= 0.75, !isFrenzy, state.gems >= Shop.frenzyGems, cooled(.frenzyTease, 10 * 60) {
+            result.append(Offer(reason: .frenzyTease, productId: nil, expiresAt: nil))
+        }
+        if state.piggyGems >= Shop.piggyMax, cooled(.piggyFull, 12 * 3600) {
+            result.append(Offer(reason: .piggyFull, productId: "piggy", expiresAt: nil))
+        }
+        if passPremiumWaiting >= 3, cooled(.passWaiting, 24 * 3600) {
+            result.append(Offer(reason: .passWaiting, productId: "pass", expiresAt: nil))
+        }
+        return result
+    }
+
+    public func markOfferShown(_ reason: Offer.Reason) {
+        let t = now()
+        state.offerShownAt[reason.rawValue] = t
+        if reason == .starter, state.offerShownAt["starter_first"] == nil {
+            state.offerShownAt["starter_first"] = t
+        }
+    }
+
+    /// Копилку можно разбить, когда в ней набралось достаточно.
+    public var canBreakPiggy: Bool { state.piggyGems >= Shop.piggyMin }
+}

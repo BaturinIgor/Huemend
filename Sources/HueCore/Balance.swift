@@ -1,0 +1,56 @@
+import Foundation
+
+/// Числа баланса. Потом переедут в Remote Config.
+public struct Balance: Equatable {
+    public var cols = 7
+    public var rows = 9
+
+    // Энергия
+    public var energyMax = 100
+    public var energyRegen: TimeInterval = 120
+    /// Первые дни без стены энергии: восстановление в разы быстрее.
+    public var graceDuration: TimeInterval = 3 * 24 * 3600
+    public var graceRegen: TimeInterval = 15
+    public var levelUpEnergy = 50
+    public var levelUpGems = 3
+
+    // Генераторы
+    /// На каждую ступень генератора шанс выдать предмет на ступень выше.
+    public var generatorUpgradeChance = 0.12
+    /// Шанс, что вместо предмета выпадет подарок-загадка.
+    public var giftDropChance = 0.03
+
+    // Слияния
+    public var luckyChance = 0.04
+    /// Шкала комбо: слияния в пределах окна добавляют очки, полная шкала включает раж.
+    public var comboWindow: TimeInterval = 2.5
+    public var comboPerMerge = 0.08
+    public var comboChainBonus = 0.04
+    public var frenzyDuration: TimeInterval = 20
+
+    // Сюрпризы
+    public var pinataInterval: TimeInterval = 12 * 60
+    public var pinataHits = 3
+    public var pinataDrops = 4
+    public var visitorInterval: TimeInterval = 15 * 60
+    public var visitorStay: TimeInterval = 180
+    public var visitorGems = 3
+    public var startFogLayers = 2
+
+    // Заказы
+    public var orderSlots = 4
+    public var bigOrderGiftTier = 2
+    public var basketSize = 6
+
+    // Старт
+    public var startGems = 30
+    public var startCoins = 100
+
+    // Опыт: xpBase * уровень^2 до следующего уровня
+    public var xpBase = 10
+
+    public init() {}
+
+    public var cellCount: Int { cols * rows }
+    public func xpToNext(level: Int) -> Int { xpBase * level * level }
+}

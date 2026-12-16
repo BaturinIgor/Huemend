@@ -1,0 +1,122 @@
+import Foundation
+
+/// Предмет: цепочка и ступень (0 - самая нижняя).
+public struct Item: Codable, Hashable {
+    public let chain: String
+    public let tier: Int
+
+    public init(_ chain: String, _ tier: Int) {
+        self.chain = chain
+        self.tier = tier
+    }
+
+    /// Ценность для заказов и продажи: каждая ступень вдвое дороже.
+    public var value: Int { 1 << tier }
+    /// Ключ для альбома: "paint#3".
+    public var key: String { "\(chain)#\(tier)" }
+}
+
+/// Генератор: тап тратит энергию и выдает предметы своей цепочки.
+public struct Generator: Codable, Hashable {
+    public let chain: String
+    public let tier: Int
+
+    public init(_ chain: String, _ tier: Int) {
+        self.chain = chain
+        self.tier = tier
+    }
+}
+
+/// Зверек-гость: просит предмет, ждет до срока, за угощение оставляет награду.
+public struct Visitor: Codable, Hashable {
+    public let kind: String
+    public let wants: Item
+    public let leavesAt: Date
+
+    public init(kind: String, wants: Item, leavesAt: Date) {
+        self.kind = kind
+        self.wants = wants
+        self.leavesAt = leavesAt
+    }
+}
+
+/// Что лежит в клетке. Пустая клетка - nil.
+public indirect enum Piece: Codable, Hashable {
+    case item(Item)
+    case generator(Generator)
+    /// Подарок-загадка: сливается с таким же в подарок побольше, открывается тапом.
+    case gift(Int)
+    /// Серый туман: слияние рядом снимает слой. Под туманом может лежать награда.
+    case fog(layers: Int, hidden: Piece?)
+    /// Пиньята: слияния рядом бьют по ней, на нуле она лопается предметами.
+    case pinata(hits: Int)
+    /// Гость на поле.
+    case visitor(Visitor)
+
+    public var item: Item? {
+        if case .item(let i) = self { return i }
+        return nil
+    }
+
+    /// Можно ли взять и перетащить.
+    public var isMovable: Bool {
+        switch self {
+        case .item, .generator, .gift: return true
+        case .fog, .pinata, .visitor: return false
+        }
+    }
+}
+
+/// Заказ жителя. bigOfDay - большой заказ дня с подарком.
+public struct Order: Codable, Hashable, Identifiable {
+    public let id: Int
+    public let villager: String
+    public let needs: [Item]
+    public let coins: Int
+    public let stars: Int
+    public let xp: Int
+    public let bigOfDay: Bool
+
+    public init(id: Int, villager: String, needs: [Item], coins: Int, stars: Int, xp: Int, bigOfDay: Bool = false) {
+        self.id = id
+        self.villager = villager
+        self.needs = needs
+        self.coins = coins
+        self.stars = stars
+        self.xp = xp
+        self.bigOfDay = bigOfDay
+    }
+}
+
+/// Что произошло за последний ход: интерфейс проигрывает это как анимации и звуки.
+public enum GameEvent: Equatable {
+    case spawned(cell: Int, item: Item)
+    case giftDropped(cell: Int, tier: Int)
+    case merged(cell: Int, result: Item)
+    /// Пять одинаковых дали два предмета.
+    case mergedFive(cells: [Int], result: Item)
+    /// Счастливое слияние перепрыгнуло ступень.
+    case lucky(cell: Int, result: Item)
+    case generatorMerged(cell: Int, result: Generator)
+    case giftMerged(cell: Int, tier: Int)
+    case giftOpened(cell: Int, items: [Int])
+    case discovered(Item)
+    case fogThinned(cell: Int, layersLeft: Int)
+    case fogCleared(cell: Int)
+    case pinataHit(cell: Int, hitsLeft: Int)
+    case pinataBurst(cell: Int, items: [Int])
+    case pinataArrived(cell: Int)
+    case visitorArrived(cell: Int)
+    case visitorFed(cell: Int, gems: Int, gift: Int?)
+    case visitorLeft(cell: Int)
+    case comboChanged(Double)
+    case frenzyStarted(until: Date)
+    case orderDelivered(id: Int)
+    case levelUp(Int)
+    case objectRestored(location: String, object: String)
+    case locationCompleted(String)
+    case chainUnlocked(String)
+    case chainCompleted(String)
+    case swapped(Int, Int)
+    case moved(Int, Int)
+}
