@@ -40,6 +40,16 @@ public struct Visitor: Codable, Hashable {
     }
 }
 
+/// Сундук на поле: что внутри.
+public enum ChestKind: String, Codable, Hashable, CaseIterable {
+    case energy, gems, coins
+}
+
+/// Сундуки гонки красок по порядку ступеней.
+public enum RaceChest: Int, Codable, Hashable {
+    case copper, silver, gold, diamond
+}
+
 /// Что лежит в клетке. Пустая клетка - nil.
 public indirect enum Piece: Codable, Hashable {
     case item(Item)
@@ -52,6 +62,8 @@ public indirect enum Piece: Codable, Hashable {
     case pinata(hits: Int)
     /// Гость на поле.
     case visitor(Visitor)
+    /// Сундук энергии, кристаллов или монет, ступень 0...2. Два одинаковых сливаются, тап открывает.
+    case chest(ChestKind, Int)
 
     public var item: Item? {
         if case .item(let i) = self { return i }
@@ -61,7 +73,7 @@ public indirect enum Piece: Codable, Hashable {
     /// Можно ли взять и перетащить.
     public var isMovable: Bool {
         switch self {
-        case .item, .generator, .gift: return true
+        case .item, .generator, .gift, .chest: return true
         case .fog, .pinata, .visitor: return false
         }
     }
@@ -117,6 +129,11 @@ public enum GameEvent: Equatable {
     case locationCompleted(String)
     case chainUnlocked(String)
     case chainCompleted(String)
+    case chestMerged(cell: Int, kind: ChestKind, tier: Int)
+    case chestOpened(cell: Int, kind: ChestKind, amount: Int)
+    /// Гонка красок: пройдена ступень (номер с 0) и, если на ней сундук, какой.
+    case raceStep(Int, chest: RaceChest?)
+    case raceStarted(endsAt: Date)
     case swapped(Int, Int)
     case moved(Int, Int)
 }

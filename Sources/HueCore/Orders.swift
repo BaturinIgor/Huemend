@@ -98,6 +98,7 @@ extension Game {
         state.piggyGems = min(Shop.piggyMax, state.piggyGems + Shop.piggyPerOrder * (order.bigOfDay ? 3 : 1))
         if order.bigOfDay { placeOrPend(.gift(balance.bigOrderGiftTier)) }
         events.append(.orderDelivered(id: order.id))
+        addRacePoints(Game.racePoints(for: order))
         addXP(order.xp)
         refillOrders()
         return true
@@ -110,6 +111,7 @@ extension Game {
             state.level += 1
             addEnergy(balance.levelUpEnergy)
             state.gems += balance.levelUpGems
+            placeOrPend(.chest(.energy, state.level % 5 == 0 ? 1 : 0))
             events.append(.levelUp(state.level))
         }
     }

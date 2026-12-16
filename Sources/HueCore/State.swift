@@ -46,6 +46,10 @@ public struct GameState: Codable, Equatable {
     public var locationIndex: Int = 0
     public var restored: [String] = []
 
+    /// Текущая гонка красок (nil - не идет или еще не началась у игрока).
+    public var race: RaceState?
+    public var lastRaceIndex: Int?
+
     /// Магазин и донат.
     public var purchased: [String] = []
     public var grantedTransactions: [String] = []

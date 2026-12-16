@@ -44,6 +44,9 @@ public final class Game {
                 switch (r * 7 + c * 3) % 11 {
                 case 0: hidden = .gift(0)
                 case 4: hidden = .item(Item(catalog.locations.first?.chains.first ?? "paint", 1))
+                case 7: hidden = .chest(.energy, 0)
+                case 9: hidden = .chest(.coins, 0)
+                case 2: hidden = .chest(.gems, 0)
                 default: hidden = nil
                 }
                 cells[r * cols + c] = .fog(layers: r < fogRows / 2 ? balance.startFogLayers + 1 : balance.startFogLayers,
@@ -177,6 +180,7 @@ public final class Game {
             }
         }
         placePendingGenerators()
+        refreshRace()
         // пиньята
         if t >= state.nextPinataAt {
             let hasPinata = state.cells.contains { if case .pinata? = $0 { return true }; return false }
@@ -224,6 +228,7 @@ public final class Game {
         switch piece(at: index) {
         case .generator(let g)?: return spawn(from: index, generator: g)
         case .gift(let tier)?: return openGift(at: index, tier: tier)
+        case .chest(let kind, let tier)?: openChest(at: index, kind: kind, tier: tier); return true
         default: return false
         }
     }
@@ -279,6 +284,27 @@ public final class Game {
         return true
     }
 
+    /// Содержимое сундуков по ступеням: маленький, средний, большой.
+    public static func chestAmount(_ kind: ChestKind, tier: Int) -> Int {
+        let t = max(0, min(2, tier))
+        switch kind {
+        case .energy: return [25, 75, 200][t]
+        case .gems: return [5, 15, 40][t]
+        case .coins: return [100, 300, 800][t]
+        }
+    }
+
+    func openChest(at index: Int, kind: ChestKind, tier: Int) {
+        let amount = Game.chestAmount(kind, tier: tier)
+        switch kind {
+        case .energy: addEnergy(amount)
+        case .gems: state.gems += amount
+        case .coins: state.coins += amount
+        }
+        state.cells[index] = nil
+        events.append(.chestOpened(cell: index, kind: kind, amount: amount))
+    }
+
     // MARK: - Перетаскивание и слияние
 
     /// Перетаскивание from -> to. Одинаковые предметы сливаются (пять дают два), генераторы и подарки
@@ -313,6 +339,12 @@ public final class Game {
             state.cells[from] = nil
             state.cells[to] = .gift(x + 1)
             events.append(.giftMerged(cell: to, tier: x + 1))
+            afterMerge(at: to)
+            return true
+        case (.chest(let k1, let t1), .chest(let k2, let t2)?) where k1 == k2 && t1 == t2 && t1 < 2:
+            state.cells[from] = nil
+            state.cells[to] = .chest(k1, t1 + 1)
+            events.append(.chestMerged(cell: to, kind: k1, tier: t1 + 1))
             afterMerge(at: to)
             return true
         case (_, let other?) where other.isMovable:
@@ -411,6 +443,8 @@ public final class Game {
             guard let cell = nearestEmpty(to: index) else { break }
             if k == 0 {
                 state.cells[cell] = .gift(1)
+            } else if k == 1 {
+                state.cells[cell] = .chest(.energy, 0)
             } else {
                 let chain = state.unlockedChains.randomElement(using: &rng) ?? "paint"
                 let item = Item(chain, Int.random(in: 1...2, using: &rng))
@@ -459,7 +493,7 @@ public final class Game {
             gift = 1
             state.cells[index] = .gift(1)
         } else {
-            state.cells[index] = nil
+            state.cells[index] = .chest(state.visitorsFed % 3 == 1 ? .coins : .energy, 0)
         }
         events.append(.visitorFed(cell: index, gems: gems, gift: gift))
     }
@@ -499,6 +533,14 @@ public final class Game {
             state.cells[cell] = piece
         } else if case .gift = piece {
             state.gems += 10
+        } else if case .chest(let kind, let tier) = piece {
+            // места нет: содержимое сразу в запас
+            let amount = Game.chestAmount(kind, tier: tier)
+            switch kind {
+            case .energy: addEnergy(amount)
+            case .gems: state.gems += amount
+            case .coins: state.coins += amount
+            }
         }
     }
 

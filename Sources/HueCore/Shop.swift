@@ -37,6 +37,8 @@ public struct Offer: Equatable {
         case passWaiting
         /// Шкала комбо почти полная: раж прямо сейчас за кристаллы.
         case frenzyTease
+        /// Гонка кончается через 12 часов, до следующего сундука осталось меньше 20%.
+        case raceAlmost
     }
     public let reason: Reason
     public let productId: String?
@@ -58,6 +60,7 @@ public enum Shop {
         ProductDef(id: "rescue", gems: 20, energy: 150, frenzy: true),
         ProductDef(id: "piggy"),
         ProductDef(id: "pass", oneTime: false),
+        ProductDef(id: "race_push", gems: 20, energy: 400),
         ProductDef(id: "lucky", gems: 40, luckyBoost: 2 * 3600),
         ProductDef(id: "vip_week", vipDays: 7),
         ProductDef(id: "gems_1", gems: 80, isGemPack: true),
@@ -205,6 +208,10 @@ extension Game {
         }
         if state.combo >= 0.75, !isFrenzy, state.gems >= Shop.frenzyGems, cooled(.frenzyTease, 10 * 60) {
             result.append(Offer(reason: .frenzyTease, productId: nil, expiresAt: nil))
+        }
+        if let r = state.race, r.endsAt.timeIntervalSince(t) <= 12 * 3600, let next = raceNextChest,
+           next.progress >= 0.8, cooled(.raceAlmost, 4 * 3600) {
+            result.append(Offer(reason: .raceAlmost, productId: "race_push", expiresAt: r.endsAt))
         }
         if state.piggyGems >= Shop.piggyMax, cooled(.piggyFull, 12 * 3600) {
             result.append(Offer(reason: .piggyFull, productId: "piggy", expiresAt: nil))
