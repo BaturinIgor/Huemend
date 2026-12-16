@@ -75,6 +75,14 @@ public struct GameState: Codable, Equatable {
     public var albumClaimed = false
     public var packsSinceNew: Int = 0
 
+    /// Лавка: слоты, когда обновится сама, день бесплатного обновления; энергия за монеты; декор.
+    public var market: [MarketSlot] = []
+    public var marketRefreshAt: Date?
+    public var marketFreeRefreshDay: Int = Int.min
+    public var coinEnergyDay: Int = Int.min
+    public var coinEnergyBought: Int = 0
+    public var decor: [String: Int] = [:]
+
     /// Магазин и донат.
     public var purchased: [String] = []
     public var grantedTransactions: [String] = []

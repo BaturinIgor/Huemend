@@ -170,6 +170,8 @@ public enum GameEvent: Equatable {
     case paintDropped(path: [Bool], slot: Int, bet: Int)
     case playMilestone(Int, threshold: Int)
     case jackpot
+    case recolored(cell: Int, color: PaintColor)
+    case cut(cell: Int, other: Int)
     case questDone(Quest.Kind)
     case packReceived(PackKind)
     case packOpened(PackKind, [String])
