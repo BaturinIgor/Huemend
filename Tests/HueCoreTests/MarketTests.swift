@@ -130,7 +130,9 @@ final class StorageAndRainbowTests: XCTestCase {
         g.testSet(0, .rainbow)
         g.testSet(2, .item(Item("paint", 9)))
         g.move(from: 0, to: 2)
-        XCTAssertEqual(g.piece(at: 2)?.item, Item("paint", 9), "высшую ступень не поднимает")
+        // высшую ступень не поднимает: просто меняются местами
+        XCTAssertEqual(g.piece(at: 0)?.item, Item("paint", 9))
+        XCTAssertEqual(g.piece(at: 2), .rainbow)
     }
 
     func testStorageAnythingMovable() {
