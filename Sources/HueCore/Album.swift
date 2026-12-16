@@ -44,12 +44,27 @@ public struct CardDrop: Equatable {
     public let isNew: Bool
 }
 
-/// Альбом месяца: 12 наборов по 9 карточек. Звездность карточек в наборе: 1,1,1,2,2,3,3,4,5.
-/// Золотые (5★) выпадают только из золотых и алмазных конвертов, джокер их не берет.
+/// Альбом месяца: 12 наборов по 9 карточек. Наборы становятся тяжелее: в первых нет золотых,
+/// в последнем 4 золотые (5★). Награды растут вместе со сложностью.
+/// Золотые выпадают только из золотых и алмазных конвертов, джокер их не берет.
 public enum Album {
     public static let sets = 12
     public static let cardsPerSet = 9
-    public static let starsByIndex = [1, 1, 1, 2, 2, 3, 3, 4, 5]
+    /// Звездность карточек каждого набора (по 9 штук).
+    public static let starsBySet: [[Int]] = [
+        [1, 1, 1, 1, 2, 2, 2, 3, 3],
+        [1, 1, 1, 2, 2, 2, 3, 3, 4],
+        [1, 1, 1, 2, 2, 3, 3, 4, 4],
+        [1, 1, 2, 2, 2, 3, 3, 4, 5],
+        [1, 1, 2, 2, 3, 3, 4, 4, 5],
+        [1, 2, 2, 2, 3, 3, 4, 4, 5],
+        [1, 1, 2, 3, 3, 4, 4, 5, 5],
+        [1, 2, 2, 3, 3, 4, 4, 5, 5],
+        [2, 2, 3, 3, 4, 4, 4, 5, 5],
+        [2, 2, 3, 3, 4, 4, 5, 5, 5],
+        [2, 3, 3, 4, 4, 4, 5, 5, 5],
+        [3, 3, 4, 4, 4, 5, 5, 5, 5]
+    ]
     /// Веса выпадения по звездам 1...5 (для обычных слотов, 5★ только в гарантированном).
     public static let weights: [Double] = [50, 28, 14, 7, 0]
     /// Через сколько конвертов без новой карточки следующий гарантированно приносит новую.
@@ -59,14 +74,25 @@ public enum Album {
     public static let finalDays = 3
 
     public static func cardId(set: Int, card: Int) -> String { "s\(set)c\(card)" }
-    public static func stars(card: Int) -> Int { starsByIndex[card] }
-    public static var allCards: [(id: String, set: Int, stars: Int)] {
-        (0..<sets).flatMap { s in (0..<cardsPerSet).map { c in (cardId(set: s, card: c), s, stars(card: c)) } }
+    public static func stars(set: Int, card: Int) -> Int { starsBySet[set][card] }
+    public static let allCards: [(id: String, set: Int, stars: Int)] =
+        (0..<sets).flatMap { s in (0..<cardsPerSet).map { c in (cardId(set: s, card: c), s, starsBySet[s][c]) } }
+
+    public static func stars(of id: String) -> Int {
+        allCards.first { $0.id == id }?.stars ?? 1
     }
 
-    public static func setReward(_ set: Int) -> (energy: Int, gems: Int, chest: Piece) {
-        (energy: 100 + set * 30, gems: 10 + set * 2, chest: .chest(set >= 8 ? .gems : .energy, min(2, set / 4)))
+    /// Награда набора: чем тяжелее набор, тем она больше.
+    public static func setReward(_ set: Int) -> (energy: Int, gems: Int, chest: Piece, pack: PackKind?) {
+        let energy = [60, 80, 100, 130, 160, 200, 250, 300, 380, 460, 560, 700][set]
+        let gems = [5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60][set]
+        let chest: Piece = set < 4 ? .chest(.energy, 0) : (set < 8 ? .chest(.energy, 1) : .chest(.gems, 2))
+        let pack: PackKind? = set < 3 ? nil : (set < 6 ? .silver : (set < 9 ? .gold : .diamond))
+        return (energy, gems, chest, pack)
     }
+
+    /// Обмен звезд дублей на энергию.
+    public static let dupeEnergy: [(stars: Int, energy: Int)] = [(20, 40), (60, 130), (150, 350)]
 
     public static let albumEnergy = 2500
     public static let albumGems = 300
@@ -101,7 +127,7 @@ extension Game {
     public var setsOneAway: [Int] {
         (0..<Album.sets).filter { s in
             let missing = (0..<Album.cardsPerSet).filter { cardCount(Album.cardId(set: s, card: $0)) == 0 }
-            return missing.count == 1 && Album.stars(card: missing[0]) < 5
+            return missing.count == 1 && Album.stars(set: s, card: missing[0]) < 5
         }
     }
 
@@ -147,7 +173,7 @@ extension Game {
             } else {
                 id = randomCard(stars: rollStars())
             }
-            let stars = Album.stars(card: Int(id.split(separator: "c").last!)!)
+            let stars = Album.stars(of: id)
             let isNew = cardCount(id) == 0
             if isNew { anyNew = true } else { state.dupeStars += stars }
             state.cards[id, default: 0] += 1
@@ -186,6 +212,7 @@ extension Game {
             addEnergy(r.energy)
             state.gems += r.gems
             placeOrPend(r.chest)
+            if let p = r.pack { givePack(p) }
             events.append(.setCompleted(s))
         }
         if !state.albumClaimed, state.setsClaimed.count == Album.sets {
@@ -219,6 +246,18 @@ extension Game {
         guard let price = Album.dupeShop[kind], state.dupeStars >= price else { return false }
         state.dupeStars -= price
         givePack(kind)
+        return true
+    }
+
+    /// Энергия за звезды дублей.
+    @discardableResult
+    public func exchangeDupesForEnergy(_ option: Int) -> Bool {
+        refreshAlbum()
+        guard Album.dupeEnergy.indices.contains(option) else { return false }
+        let o = Album.dupeEnergy[option]
+        guard state.dupeStars >= o.stars else { return false }
+        state.dupeStars -= o.stars
+        addEnergy(o.energy)
         return true
     }
 

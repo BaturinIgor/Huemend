@@ -10,7 +10,10 @@ final class AlbumTests: XCTestCase {
 
     func testStructure() {
         XCTAssertEqual(Album.allCards.count, 108)
-        XCTAssertEqual(Album.allCards.filter { $0.stars == 5 }.count, 12)
+        XCTAssertEqual(Album.allCards.filter { $0.stars == 5 }.count, 19)
+        XCTAssertEqual(Album.starsBySet.last!.filter { $0 == 5 }.count, 4)
+        XCTAssertTrue(Album.starsBySet.allSatisfy { $0.count == Album.cardsPerSet })
+        XCTAssertTrue(Album.starsBySet[0...2].allSatisfy { !$0.contains(5) })
     }
 
     func testPackSizesAndGuarantee() {
@@ -40,7 +43,7 @@ final class AlbumTests: XCTestCase {
     func testDuplicatesGiveDupeStars() {
         let clock = Clock()
         let g = freshGame(clock)
-        g.testMutate { s in for c in Album.allCards where c.stars < 5 { s.cards[c.id] = 1 } }
+        g.testMutate { s in for c in Album.allCards { s.cards[c.id] = 1 }; s.setsClaimed = Array(0..<12); s.albumClaimed = true }
         g.givePack(.copper)
         let drops = g.openPack(.copper)
         XCTAssertTrue(drops.allSatisfy { !$0.isNew })
@@ -62,22 +65,23 @@ final class AlbumTests: XCTestCase {
     func testSetRewardAndJoker() {
         let clock = Clock()
         let g = freshGame(clock)
-        g.testMutate { s in for c in 0..<8 { s.cards[Album.cardId(set: 0, card: c)] = 1 } }
+        g.testMutate { s in for c in 0..<8 { s.cards[Album.cardId(set: 3, card: c)] = 1 } }
         // не хватает золотой - джокер не поможет
         XCTAssertTrue(g.setsOneAway.isEmpty)
         g.testMutate { s in
-            s.cards[Album.cardId(set: 0, card: 8)] = 1
-            s.cards[Album.cardId(set: 0, card: 7)] = nil
+            s.cards[Album.cardId(set: 3, card: 8)] = 1
+            s.cards[Album.cardId(set: 3, card: 7)] = nil
         }
-        XCTAssertEqual(g.setsOneAway, [0])
+        XCTAssertEqual(g.setsOneAway, [3])
         XCTAssertEqual(g.offers().first { $0.reason == .albumOneAway }?.productId, "joker")
         g.grantPurchase("joker", transactionId: "j")
         XCTAssertEqual(g.state.jokers, 1)
         XCTAssertFalse(g.useJoker(card: Album.cardId(set: 1, card: 8)), "золотую джокером нельзя")
         let energy = g.state.energy
-        XCTAssertTrue(g.useJoker(card: Album.cardId(set: 0, card: 7)))
-        XCTAssertTrue(g.state.setsClaimed.contains(0))
-        XCTAssertGreaterThanOrEqual(g.state.energy, energy + Album.setReward(0).energy)
+        XCTAssertTrue(g.useJoker(card: Album.cardId(set: 3, card: 7)))
+        XCTAssertTrue(g.state.setsClaimed.contains(3))
+        XCTAssertGreaterThanOrEqual(g.state.energy, energy + Album.setReward(3).energy)
+        XCTAssertEqual(g.state.packs["silver"], 2, "сереб. из джокер-набора + награда набора")
     }
 
     func testFullAlbumReward() {
@@ -89,6 +93,22 @@ final class AlbumTests: XCTestCase {
         XCTAssertTrue(g.state.albumClaimed)
         XCTAssertTrue(g.events.contains(.albumCompleted))
         XCTAssertGreaterThanOrEqual(g.state.energy, energy + Album.albumEnergy)
+    }
+
+    func testDupesForEnergy() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        g.testMutate { $0.dupeStars = 70 }
+        let e = g.state.energy
+        XCTAssertTrue(g.exchangeDupesForEnergy(1))
+        XCTAssertEqual(g.state.dupeStars, 10)
+        XCTAssertEqual(g.state.energy, e + 130)
+        XCTAssertFalse(g.exchangeDupesForEnergy(0))
+    }
+
+    func testRewardsGrow() {
+        XCTAssertLessThan(Album.setReward(0).energy, Album.setReward(11).energy)
+        XCTAssertEqual(Album.setReward(11).pack, .diamond)
     }
 
     func testDupeShop() {
