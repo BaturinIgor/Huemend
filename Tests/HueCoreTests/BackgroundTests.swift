@@ -1,74 +1,66 @@
 import XCTest
 @testable import HueCore
 
-final class WheelTests: XCTestCase {
-    func testOddsSumTo100AndJackpotIsRare() {
-        XCTAssertEqual(Wheel.sectors.reduce(0) { $0 + $1.weight }, 1000)
-        XCTAssertEqual(Wheel.odds.first { $0.prize == .jackpot }!.percent, 0.1, accuracy: 0.0001)
-        let common = Wheel.odds.prefix(2).reduce(0) { $0 + $1.percent }
-        XCTAssertEqual(common, 42, accuracy: 0.001)
+extension Clock {
+    /// Переводит часы на ближайшую неделю нужной мини-игры.
+    func moveTo(_ game: MiniGame) {
+        while MiniGames.game(at: t) != game { advance(86400) }
+    }
+}
+
+final class MiniGameTests: XCTestCase {
+    func testWeeklyRotation() {
+        let clock = Clock()
+        var seen: [MiniGame] = []
+        for _ in 0..<3 {
+            let g = MiniGames.game(at: clock.t)
+            seen.append(g)
+            clock.advance(7 * 86400)
+        }
+        XCTAssertEqual(Set(seen), Set(MiniGame.allCases))
     }
 
-    func testSpinSpendsBet() {
+    func testOnlyCurrentGamePlayable() {
         let clock = Clock()
+        clock.moveTo(.wheel)
         let g = makeGame(clock)
-        g.testMutate { $0.spins = 10 }
-        XCTAssertNotNil(g.spinWheel(bet: 3))
-        XCTAssertEqual(g.state.spinsTotal, 3)
-        XCTAssertTrue(g.events.contains { if case .wheelSpun(_, 3) = $0 { return true }; return false })
+        g.testMutate { $0.brushes = 10 }
+        XCTAssertFalse(g.rollDice())
+        XCTAssertNil(g.dropPaint())
+        XCTAssertNotNil(g.spinWheel())
+        XCTAssertEqual(g.state.brushes, 9)
     }
 
-    func testNotEnoughSpinsOrBadBet() {
+    func testMilestoneThresholds() {
+        XCTAssertEqual((0..<11).map(MiniGames.milestone), [5, 10, 25, 50, 100, 250, 500, 1000, 1100, 1200, 1300])
+    }
+
+    func testMilestonesSharedAcrossGames() {
         let clock = Clock()
+        clock.moveTo(.trail)
         let g = makeGame(clock)
-        g.testMutate { $0.spins = 2 }
+        g.testMutate { $0.brushes = 100 }
+        g.rollDice(bet: 5)
+        XCTAssertEqual(g.state.playMilestones, 1)
+        clock.moveTo(.drip)
+        g.dropPaint(bet: 5)
+        XCTAssertEqual(g.state.playsTotal, 10)
+        XCTAssertEqual(g.state.playMilestones, 2)
+        XCTAssertTrue(g.events.contains(.playMilestone(1, threshold: 10)))
+    }
+
+    func testBadBetAndNoBrushes() {
+        let clock = Clock()
+        clock.moveTo(.wheel)
+        let g = makeGame(clock)
+        g.testMutate { $0.brushes = 2 }
         XCTAssertNil(g.spinWheel(bet: 3))
         XCTAssertNil(g.spinWheel(bet: 4))
     }
 
-    func testMilestoneThresholds() {
-        XCTAssertEqual((0..<11).map(Wheel.milestone), [5, 10, 25, 50, 100, 250, 500, 1000, 1100, 1200, 1300])
-    }
-
-    func testMilestonesBySpinsWithBets() {
-        let clock = Clock()
-        let g = makeGame(clock)
-        g.testMutate { $0.spins = 100 }
-        g.spinWheel(bet: 5)
-        XCTAssertEqual(g.state.spinMilestones, 1)
-        XCTAssertTrue(g.events.contains(.spinMilestone(0, threshold: 5)))
-        g.spinWheel(bet: 5)
-        XCTAssertEqual(g.state.spinMilestones, 2)
-        for _ in 0..<3 { g.spinWheel(bet: 5) }
-        XCTAssertEqual(g.state.spinMilestones, 3, "25 прокруток")
-    }
-
-    func testMilestone1000GivesDecorAndContinues() {
-        let clock = Clock()
-        let g = makeGame(clock)
-        g.testMutate { $0.spins = 10; $0.spinsTotal = 999; $0.spinMilestones = 7 }
-        g.spinWheel()
-        XCTAssertTrue(g.state.purchased.contains("decor_wheel_7"))
-        g.testMutate { $0.spinsTotal = 1099 }
-        g.spinWheel()
-        XCTAssertEqual(g.state.spinMilestones, 9)
-    }
-
-    func testJackpotPityAndContents() {
-        let clock = Clock()
-        let g = makeGame(clock)
-        g.update()
-        g.testMutate { $0.spins = 5; $0.spinsSinceJackpot = Wheel.jackpotPity - 1; $0.energy = 0; $0.energyUpdatedAt = clock.t }
-        let idx = g.spinWheel()
-        XCTAssertEqual(Wheel.sectors[idx!].prize, .jackpot)
-        XCTAssertTrue(g.events.contains(.jackpot))
-        XCTAssertGreaterThanOrEqual(g.state.energy, Wheel.jackpotEnergy)
-        XCTAssertEqual(g.state.packs["diamond"], 1)
-        XCTAssertEqual(g.state.cards.filter { Album.stars(of: $0.key) == 5 }.count, 1)
-        XCTAssertEqual(g.state.spinsSinceJackpot, 0)
-    }
-
-    func testDistributionRoughlyMatchesOdds() {
+    func testWheelOdds() {
+        XCTAssertEqual(Wheel.sectors.reduce(0) { $0 + $1.weight }, 1000)
+        XCTAssertEqual(Wheel.odds.first { $0.prize == .jackpot }!.percent, 0.1, accuracy: 0.0001)
         let clock = Clock()
         let g = makeGame(clock)
         var counts = [Int](repeating: 0, count: Wheel.sectors.count)
@@ -76,16 +68,61 @@ final class WheelTests: XCTestCase {
         XCTAssertEqual(Double(counts[0]) / 20000, 0.22, accuracy: 0.02)
     }
 
-    func testSpinsFromOrdersCapped() {
+    func testDripOddsAndPath() {
+        XCTAssertEqual(Drip.odds.reduce(0) { $0 + $1.percent }, 100, accuracy: 0.0001)
+        XCTAssertEqual(Drip.odds[0].percent, 100.0 / 1024, accuracy: 0.0001)
+        XCTAssertEqual(Drip.odds[5].percent, 25200.0 / 1024, accuracy: 0.0001)
+        let clock = Clock()
+        clock.moveTo(.drip)
+        let g = makeGame(clock)
+        g.testMutate { $0.brushes = 10 }
+        let r = g.dropPaint(bet: 2)!
+        XCTAssertEqual(r.path.count, Drip.rows)
+        XCTAssertEqual(r.slot, r.path.filter { $0 }.count)
+    }
+
+    func testJackpotPitySharedByWheelAndDrip() {
+        let clock = Clock()
+        clock.moveTo(.drip)
+        let g = makeGame(clock)
+        g.update()
+        g.testMutate { $0.brushes = 5; $0.playsSinceJackpot = MiniGames.jackpotPity - 1; $0.energy = 0; $0.energyUpdatedAt = clock.t }
+        let r = g.dropPaint()!
+        XCTAssertEqual(r.slot, 0)
+        XCTAssertTrue(g.events.contains(.jackpot))
+        XCTAssertGreaterThanOrEqual(g.state.energy, MiniGames.jackpotEnergy)
+        XCTAssertEqual(g.state.cards.filter { Album.stars(of: $0.key) == 5 }.count, 1)
+        XCTAssertEqual(g.state.playsSinceJackpot, 0)
+    }
+
+    func testTrailMovesAndLaps() {
+        let clock = Clock()
+        clock.moveTo(.trail)
+        let g = makeGame(clock)
+        g.testMutate { $0.brushes = 10; $0.trailPos = Trail.cells.count - 1 }
+        XCTAssertTrue(g.rollDice(bet: 1))
+        XCTAssertEqual(g.state.trailLap, 1)
+        XCTAssertTrue(g.events.contains(.lapCompleted(1)))
+    }
+
+    func testBrushesFromOrdersCapped() {
         let clock = Clock()
         let g = makeGame(clock)
-        g.testMutate { $0.spins = Wheel.spinCap }
+        g.testMutate { $0.brushes = MiniGames.brushCap }
         let order = g.state.orders[0]
         for (i, need) in order.needs.enumerated() { g.testSet(i, .item(need)) }
         g.deliver(orderId: order.id)
-        XCTAssertEqual(g.state.spins, Wheel.spinCap)
-        g.grantPurchase("spins_s", transactionId: "d")
-        XCTAssertEqual(g.state.spins, Wheel.spinCap + 30)
+        XCTAssertEqual(g.state.brushes, MiniGames.brushCap)
+        g.grantPurchase("brushes_s", transactionId: "d")
+        XCTAssertEqual(g.state.brushes, MiniGames.brushCap + 30)
+    }
+
+    func testJackpotScalesWithBet() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        let e = g.state.energy
+        g.grantPrize(.energy(50), bet: 5)
+        XCTAssertEqual(g.state.energy, e + 250)
     }
 }
 

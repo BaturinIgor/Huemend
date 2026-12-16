@@ -50,11 +50,14 @@ public struct GameState: Codable, Equatable {
     public var race: RaceState?
     public var lastRaceIndex: Int?
 
-    /// Колесо красок: прокрутки в запасе, сколько сделано за все время, выданные вехи, счетчик до гарантии джекпота.
-    public var spins: Int = 5
-    public var spinsTotal: Int = 0
-    public var spinMilestones: Int = 0
-    public var spinsSinceJackpot: Int = 0
+    /// Мини-игры недели: кисти в запасе, сыграно за все время (с учетом ставок), выданные вехи,
+    /// счетчик до гарантии джекпота, позиция и круг на тропе.
+    public var brushes: Int = 5
+    public var playsTotal: Int = 0
+    public var playMilestones: Int = 0
+    public var playsSinceJackpot: Int = 0
+    public var trailPos: Int = 0
+    public var trailLap: Int = 0
 
     /// Задания дня.
     public var questDay: Int = Int.min

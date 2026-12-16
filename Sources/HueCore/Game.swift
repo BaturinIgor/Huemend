@@ -466,7 +466,7 @@ public final class Game {
             cells.append(cell)
         }
         events.append(.pinataBurst(cell: index, items: cells))
-        addSpins(1)
+        addBrushes(1)
     }
 
     func bumpCombo() {

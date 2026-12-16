@@ -3,7 +3,7 @@ import Foundation
 /// Задание дня.
 public struct Quest: Codable, Equatable {
     public enum Kind: String, Codable, CaseIterable {
-        case merge, order, spawn, chest, visitor, spin
+        case merge, order, spawn, chest, visitor, play
     }
     public let kind: Kind
     public let target: Int
@@ -42,7 +42,7 @@ extension Game {
 
     static let questTargets: [Quest.Kind: [Int]] = [
         .merge: [30, 50, 80], .order: [5, 8, 12], .spawn: [40, 70, 100],
-        .chest: [2, 3, 5], .visitor: [1, 2, 3], .spin: [5, 10, 15]
+        .chest: [2, 3, 5], .visitor: [1, 2, 3], .play: [5, 10, 15]
     ]
 
     /// Новые 3 задания каждый день UTC. Сложность растет с уровнем.
@@ -55,7 +55,7 @@ extension Game {
         }
         state.questDay = today
         state.questChestClaimed = false
-        var kinds = Quest.Kind.allCases.filter { k in k != .spin || state.level >= Race.minLevel }
+        var kinds = Quest.Kind.allCases.filter { k in k != .play || state.level >= Race.minLevel }
         kinds.shuffle(using: &rng)
         let level = min(2, state.level / 8)
         state.quests = kinds.prefix(3).map { Quest(kind: $0, target: Game.questTargets[$0]![level]) }
@@ -84,7 +84,7 @@ extension Game {
         let s = min(7, state.questStreak)
         state.gems += 5 + s * 3
         addEnergy(40 + s * 10)
-        addSpins(3 + s, capped: false)
+        addBrushes(3 + s, capped: false)
         if s >= 3 { placeOrPend(.chest(.energy, s >= 7 ? 2 : 1)) }
         if s == 7 { placeOrPend(.gift(3)) }
         givePack(s >= 5 ? .silver : .copper)
