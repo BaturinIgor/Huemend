@@ -21,6 +21,11 @@ jobs:
       - name: swift test
         shell: bash
         run: swift test 2>&1 | tee test.log
+      - name: Summary as annotation
+        if: always()
+        shell: bash
+        run: |
+          grep -E "Executed [0-9]+ tests" test.log | tail -1 | while IFS= read -r line; do echo "::notice::$line"; done || true
       - name: Errors as annotations
         if: failure()
         shell: bash
