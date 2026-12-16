@@ -90,6 +90,8 @@ public indirect enum Piece: Codable, Hashable {
     case visitor(Visitor)
     /// Сундук энергии, кристаллов или монет, ступень 0...2. Два одинаковых сливаются, тап открывает.
     case chest(ChestKind, Int)
+    /// Радужная капля: положи на предмет или генератор - он станет на ступень выше.
+    case rainbow
 
     public var item: Item? {
         if case .item(let i) = self { return i }
@@ -99,7 +101,7 @@ public indirect enum Piece: Codable, Hashable {
     /// Можно ли взять и перетащить.
     public var isMovable: Bool {
         switch self {
-        case .item, .generator, .gift, .chest: return true
+        case .item, .generator, .gift, .chest, .rainbow: return true
         case .fog, .pinata, .visitor: return false
         }
     }
@@ -171,6 +173,7 @@ public enum GameEvent: Equatable {
     case playMilestone(Int, threshold: Int)
     case jackpot
     case recolored(cell: Int, color: PaintColor)
+    case upgraded(cell: Int)
     case cut(cell: Int, other: Int)
     case questDone(Quest.Kind)
     case packReceived(PackKind)

@@ -213,6 +213,7 @@ extension Game {
             state.gems += r.gems
             placeOrPend(r.chest)
             if let p = r.pack { givePack(p) }
+            if s >= 9 { placeOrPend(.rainbow) }
             events.append(.setCompleted(s))
         }
         if !state.albumClaimed, state.setsClaimed.count == Album.sets {

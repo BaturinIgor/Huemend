@@ -71,7 +71,7 @@ public final class Game {
                               energy: balance.energyMax,
                               coins: balance.startCoins,
                               gems: balance.startGems,
-                              basketSize: balance.basketSize,
+                              storageSize: balance.storageSize,
                               nextPinataAt: now.addingTimeInterval(balance.pinataInterval / 2),
                               nextVisitorAt: now.addingTimeInterval(balance.visitorInterval / 2))
         state.unlockedChains = chains
@@ -352,6 +352,19 @@ public final class Game {
             events.append(.giftMerged(cell: to, tier: x + 1))
             afterMerge(at: to)
             return true
+        case (.rainbow, .item(let y)?) where y.tier < (catalog.chain(y.chain)?.maxTier ?? 9):
+            let result = Item(y.chain, y.tier + 1, y.color)
+            state.cells[from] = nil
+            state.cells[to] = .item(result)
+            events.append(.upgraded(cell: to))
+            discover(result)
+            afterMerge(at: to)
+            return true
+        case (.rainbow, .generator(let y)?) where y.tier + 1 < (catalog.chain(y.chain)?.generatorTiers ?? 5):
+            state.cells[from] = nil
+            state.cells[to] = .generator(Generator(y.chain, y.tier + 1))
+            events.append(.upgraded(cell: to))
+            return true
         case (.chest(let k1, let t1), .chest(let k2, let t2)?) where k1 == k2 && t1 == t2 && t1 < 2:
             state.cells[from] = nil
             state.cells[to] = .chest(k1, t1 + 1)
@@ -541,39 +554,50 @@ public final class Game {
         return true
     }
 
+    /// Кладет награду на поле у нижнего центра. Если места нет, награда уходит на склад
+    /// (даже сверх размера склада: награды не теряются, просто пока нельзя убрать новое).
     func placeOrPend(_ piece: Piece) {
         let center = (balance.rows - 1) * balance.cols + balance.cols / 2
         if let cell = nearestEmpty(to: center) {
             state.cells[cell] = piece
-        } else if case .gift = piece {
-            state.gems += 10
-        } else if case .chest(let kind, let tier) = piece {
-            // места нет: содержимое сразу в запас
-            let amount = Game.chestAmount(kind, tier: tier)
-            switch kind {
-            case .energy: addEnergy(amount)
-            case .gems: state.gems += amount
-            case .coins: state.coins += amount
-            }
+        } else {
+            state.storage.append(piece)
         }
     }
 
-    // MARK: - Корзина и продажа
+    // MARK: - Склад и продажа
 
+    /// Убрать на склад что угодно подвижное.
     @discardableResult
     public func store(at index: Int) -> Bool {
-        guard let item = piece(at: index)?.item, state.basket.count < state.basketSize else { return false }
-        state.basket.append(item)
+        guard let p = piece(at: index), p.isMovable, state.storage.count < state.storageSize else { return false }
+        state.storage.append(p)
         state.cells[index] = nil
         return true
     }
 
+    /// Достать со склада в ближайшую к низу свободную клетку (или в клетку near).
     @discardableResult
-    public func retrieve(basketIndex: Int) -> Int? {
-        guard state.basket.indices.contains(basketIndex),
-              let cell = nearestEmpty(to: (balance.rows - 1) * balance.cols + balance.cols / 2) else { return nil }
-        state.cells[cell] = .item(state.basket.remove(at: basketIndex))
+    public func retrieve(storageIndex: Int, near: Int? = nil) -> Int? {
+        let target = near ?? (balance.rows - 1) * balance.cols + balance.cols / 2
+        guard state.storage.indices.contains(storageIndex), let cell = nearestEmpty(to: target) else { return nil }
+        state.cells[cell] = state.storage.remove(at: storageIndex)
         return cell
+    }
+
+    /// Цена следующего места на складе в кристаллах (nil - склад максимальный).
+    public var storageSlotPrice: Int? {
+        let prices = [10, 15, 20, 30, 40, 50, 60, 75, 90, 110, 130, 150, 175, 200, 250, 300, 350, 400, 500, 600]
+        let bought = state.storageSize - balance.storageSize
+        return bought < prices.count ? prices[bought] : nil
+    }
+
+    @discardableResult
+    public func buyStorageSlot() -> Bool {
+        guard let price = storageSlotPrice, state.gems >= price else { return false }
+        state.gems -= price
+        state.storageSize += 1
+        return true
     }
 
     @discardableResult

@@ -14,6 +14,7 @@ public struct MarketSlot: Codable, Equatable {
         case pack(PackKind)
         case brushes(Int)
         case energy(Int)
+        case rainbow
     }
     public let goods: Goods
     public let price: Int
@@ -26,7 +27,8 @@ public enum Market {
     public static let slots = 6
     /// Лавка обновляется каждые 8 часов; раз в день обновить бесплатно, дальше за кристаллы.
     public static let refreshInterval: TimeInterval = 8 * 3600
-    public static let refreshGems = 10
+    /// Платные обновления за день: 10, 20, 40, дальше 40.
+    public static let refreshGems = [10, 20, 40]
     /// Энергия за монеты: 3 раза в день, каждый раз дороже.
     public static let coinEnergy = 50
     public static let coinEnergyPrices = [400, 800, 1600]
@@ -70,7 +72,11 @@ extension Game {
         } else {
             slots.append(MarketSlot(goods: .brushes(10), price: 40, currency: .gems))
         }
-        slots.append(MarketSlot(goods: .gift(2), price: 35, currency: .gems))
+        if random() < 0.3 {
+            slots.append(MarketSlot(goods: .rainbow, price: 50, currency: .gems))
+        } else {
+            slots.append(MarketSlot(goods: .gift(2), price: 35, currency: .gems))
+        }
         return slots
     }
 
@@ -115,6 +121,7 @@ extension Game {
         case .pack(let p): givePack(p)
         case .brushes(let n): addBrushes(n, capped: false)
         case .energy(let n): addEnergy(n)
+        case .rainbow: placeOrPend(.rainbow)
         }
         return true
     }
@@ -125,12 +132,20 @@ extension Game {
         let today = now().utcDay
         if state.marketFreeRefreshDay != today {
             state.marketFreeRefreshDay = today
+            state.marketPaidRefreshes = 0
         } else {
-            guard pay(Market.refreshGems, .gems) else { return false }
+            guard pay(marketRefreshPrice ?? 0, .gems) else { return false }
+            state.marketPaidRefreshes += 1
         }
         state.market = makeMarket()
         state.marketRefreshAt = now().addingTimeInterval(Market.refreshInterval)
         return true
+    }
+
+    /// Цена обновления лавки сейчас (nil - бесплатно).
+    public var marketRefreshPrice: Int? {
+        guard state.marketFreeRefreshDay == now().utcDay else { return nil }
+        return Market.refreshGems[min(state.marketPaidRefreshes, Market.refreshGems.count - 1)]
     }
 
     // MARK: - Энергия за монеты

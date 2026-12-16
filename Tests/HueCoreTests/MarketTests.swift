@@ -108,3 +108,82 @@ final class MarketTests: XCTestCase {
         XCTAssertEqual(v.leavesAt, leave.addingTimeInterval(Balance().visitorStay))
     }
 }
+
+final class StorageAndRainbowTests: XCTestCase {
+    func testRainbowUpgradesItemKeepsColor() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(0, .rainbow)
+        g.testSet(1, .item(Item("bake", 4, .purple)))
+        XCTAssertTrue(g.move(from: 0, to: 1))
+        XCTAssertEqual(g.piece(at: 1)?.item, Item("bake", 5, .purple))
+        XCTAssertNil(g.piece(at: 0))
+    }
+
+    func testRainbowUpgradesGeneratorNotMax() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(0, .rainbow)
+        g.testSet(1, .generator(Generator("paint", 2)))
+        g.move(from: 0, to: 1)
+        XCTAssertEqual(g.piece(at: 1), .generator(Generator("paint", 3)))
+        g.testSet(0, .rainbow)
+        g.testSet(2, .item(Item("paint", 9)))
+        g.move(from: 0, to: 2)
+        XCTAssertEqual(g.piece(at: 2)?.item, Item("paint", 9), "высшую ступень не поднимает")
+    }
+
+    func testStorageAnythingMovable() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(0, .generator(Generator("flower", 1)))
+        g.testSet(1, .chest(.gems, 0))
+        g.testSet(2, .fog(layers: 1, hidden: nil))
+        XCTAssertTrue(g.store(at: 0))
+        XCTAssertTrue(g.store(at: 1))
+        XCTAssertFalse(g.store(at: 2))
+        XCTAssertEqual(g.state.storage.count, 2)
+        let cell = g.retrieve(storageIndex: 0)
+        XCTAssertEqual(g.piece(at: cell!), .generator(Generator("flower", 1)))
+    }
+
+    func testStorageSlotsForGemsEscalate() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.gems = 25 }
+        XCTAssertEqual(g.storageSlotPrice, 10)
+        XCTAssertTrue(g.buyStorageSlot())
+        XCTAssertEqual(g.storageSlotPrice, 15)
+        XCTAssertTrue(g.buyStorageSlot())
+        XCTAssertFalse(g.buyStorageSlot())
+        XCTAssertEqual(g.state.storageSize, Balance().storageSize + 2)
+    }
+
+    func testFullBoardRewardGoesToStorage() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { s in for i in s.cells.indices { s.cells[i] = .item(Item("paint", 0)) } }
+        g.placeOrPend(.rainbow)
+        XCTAssertEqual(g.state.storage, [.rainbow])
+    }
+
+    func testMarketRefreshEscalates() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.gems = 100 }
+        XCTAssertNil(g.marketRefreshPrice)
+        g.refreshMarketNow()
+        XCTAssertEqual(g.marketRefreshPrice, 10)
+        g.refreshMarketNow()
+        XCTAssertEqual(g.marketRefreshPrice, 20)
+        g.refreshMarketNow()
+        XCTAssertEqual(g.marketRefreshPrice, 40)
+        XCTAssertEqual(g.state.gems, 70)
+    }
+
+    func testPassAndRaceGiveRainbow() {
+        XCTAssertEqual(Shop.passReward(tier: 2, premium: true), .rainbow)
+        XCTAssertEqual(Race.reward(step: 9).chests, [.rainbow])
+        XCTAssertEqual(Race.reward(step: 10).chests, [.rainbow])
+    }
+}

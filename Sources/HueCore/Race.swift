@@ -66,6 +66,9 @@ public enum Race {
             r.chests = [.chest(.energy, 2), .chest(.gems, 2), .chest(.coins, 2)]
             r.topGenerator = true
             r.skin = "painter_diamond"
+        case nil where step >= 9:
+            // предпоследние ступени: радужная капля
+            r.energy = 80; r.chests = [.rainbow]
         case nil:
             // мелкие ступени чередуют энергию, монеты и подарок
             switch step % 3 {

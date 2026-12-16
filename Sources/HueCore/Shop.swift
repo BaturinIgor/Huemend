@@ -25,6 +25,7 @@ public enum PassReward: Equatable {
     case gems(Int)
     case gift(Int)
     case skin(String)
+    case rainbow
 }
 
 /// Оффер, который стоит показать прямо сейчас, и почему.
@@ -91,6 +92,7 @@ public enum Shop {
         if premium {
             if tier == passTiers - 1 { return .skin("royal") }
             if tier % 5 == 4 { return .gift(min(3, 1 + tier / 10)) }
+            if tier % 5 == 2 { return .rainbow }
             return .gems(10 + tier)
         }
         if tier % 5 == 4 { return .gift(min(2, tier / 10)) }
@@ -161,16 +163,6 @@ extension Game {
         return true
     }
 
-    /// Купить место в корзине за монеты: каждое следующее дороже.
-    @discardableResult
-    public func buyBasketSlot() -> Bool {
-        let price = 300 * (state.basketSize - balance.basketSize + 1)
-        guard state.basketSize < 12, state.coins >= price else { return false }
-        state.coins -= price
-        state.basketSize += 1
-        return true
-    }
-
     // MARK: - Пропуск
 
     public var passTier: Int { min(Shop.passTiers, state.passPoints / Shop.passPointsPerTier) }
@@ -198,6 +190,7 @@ extension Game {
         case .energy(let n): addEnergy(n)
         case .gems(let n): state.gems += n
         case .gift(let t): placeOrPend(.gift(t))
+        case .rainbow: placeOrPend(.rainbow)
         case .skin(let s): if !state.purchased.contains("skin_" + s) { state.purchased.append("skin_" + s) }
         }
         return reward

@@ -18,8 +18,9 @@ public struct GameState: Codable, Equatable {
     /// День (номер дня UTC), за который уже выдан большой заказ.
     public var bigOrderDay: Int = Int.min
 
-    public var basket: [Item] = []
-    public var basketSize: Int
+    /// Склад: что угодно подвижное (предметы, сундуки, подарки, генераторы, капли).
+    public var storage: [Piece] = []
+    public var storageSize: Int
 
     /// Лучшая собранная ступень по цепочкам: от нее зависит сложность заказов.
     public var bestTier: [String: Int] = [:]
@@ -79,6 +80,7 @@ public struct GameState: Codable, Equatable {
     public var market: [MarketSlot] = []
     public var marketRefreshAt: Date?
     public var marketFreeRefreshDay: Int = Int.min
+    public var marketPaidRefreshes: Int = 0
     public var coinEnergyDay: Int = Int.min
     public var coinEnergyBought: Int = 0
     public var decor: [String: Int] = [:]
@@ -98,7 +100,7 @@ public struct GameState: Codable, Equatable {
     /// Когда показывали оффер (id -> дата), чтобы не надоедать.
     public var offerShownAt: [String: Date] = [:]
 
-    public init(cells: [Piece?], installedAt: Date, energy: Int, coins: Int, gems: Int, basketSize: Int,
+    public init(cells: [Piece?], installedAt: Date, energy: Int, coins: Int, gems: Int, storageSize: Int,
                 nextPinataAt: Date, nextVisitorAt: Date) {
         self.cells = cells
         self.installedAt = installedAt
@@ -107,7 +109,7 @@ public struct GameState: Codable, Equatable {
         self.coins = coins
         self.gems = gems
         self.stars = 0
-        self.basketSize = basketSize
+        self.storageSize = storageSize
         self.nextPinataAt = nextPinataAt
         self.nextVisitorAt = nextVisitorAt
     }

@@ -75,6 +75,7 @@ extension Game {
             state.gems += r.gems
             if let t = r.giftTier { placeOrPend(.gift(t)) }
             if let p = r.pack { givePack(p) }
+            if n >= 4 { placeOrPend(.rainbow) }
             if r.decor {
                 let id = "decor_play_\(n)"
                 if !state.purchased.contains(id) { state.purchased.append(id) }

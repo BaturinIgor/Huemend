@@ -40,7 +40,7 @@ public struct Balance: Equatable {
     // Заказы
     public var orderSlots = 4
     public var bigOrderGiftTier = 2
-    public var basketSize = 6
+    public var storageSize = 4
 
     // Старт
     public var startGems = 30
