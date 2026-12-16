@@ -38,7 +38,7 @@ extension Game {
         }
         let value = needs.reduce(0) { $0 + $1.value }
         let mult = big ? 3 : 1
-        let order = Order(id: state.nextOrderId,
+        var order = Order(id: state.nextOrderId,
                           villager: villager,
                           needs: needs.sorted { ($0.chain, $0.tier) < ($1.chain, $1.tier) },
                           coins: value * 4 * mult,
@@ -46,34 +46,49 @@ extension Game {
                           xp: (2 + value / 4) * mult,
                           bigOfDay: big)
         state.nextOrderId += 1
+        if colorsUnlocked, random() < 0.5 {
+            // составные цвета чаще в дальних локациях: их надо смешивать
+            let secondary = random() < min(0.7, 0.2 + 0.1 * Double(state.locationIndex))
+            order.bonusColor = (secondary ? PaintColor.secondaries : PaintColor.primaries).randomElement(using: &rng)
+        }
         return order
     }
 
-    /// Клетки поля, которые закрывают заказ (по одной на каждую нужду, если есть).
-    public func matchingCells(for order: Order) -> [Int] {
+    /// Подбор клеток под заказ: сначала предметы цвета бонуса, потом любые подходящие.
+    /// Возвращает клетки и то, что осталось ненайденным.
+    func match(_ order: Order) -> (cells: [Int], missing: [Item], bonus: Bool) {
         var used: Set<Int> = []
-        var result: [Int] = []
+        var cells: [Int] = []
+        var missing: [Item] = []
+        var allColored = order.bonusColor != nil
         for need in order.needs {
-            if let cell = state.cells.indices.first(where: { !used.contains($0) && state.cells[$0]?.item == need }) {
+            let fits = state.cells.indices.filter { i in
+                guard !used.contains(i), let it = state.cells[i]?.item else { return false }
+                return it.sameKind(need)
+            }
+            let colored = fits.first { state.cells[$0]?.item?.color == order.bonusColor }
+            if let cell = (order.bonusColor != nil ? colored : nil) ?? fits.first {
                 used.insert(cell)
-                result.append(cell)
+                cells.append(cell)
+                if state.cells[cell]?.item?.color != order.bonusColor { allColored = false }
+            } else {
+                missing.append(need)
+                allColored = false
             }
         }
-        return result
+        return (cells, missing, allColored)
     }
 
+    /// Клетки поля, которые закрывают заказ (по одной на каждую нужду, если есть).
+    public func matchingCells(for order: Order) -> [Int] { match(order).cells }
+
     /// Чего не хватает для заказа. Пусто - можно отдавать.
-    public func missing(for order: Order) -> [Item] {
-        var used: Set<Int> = []
-        var result: [Item] = []
-        for need in order.needs {
-            if let cell = state.cells.indices.first(where: { !used.contains($0) && state.cells[$0]?.item == need }) {
-                used.insert(cell)
-            } else {
-                result.append(need)
-            }
-        }
-        return result
+    public func missing(for order: Order) -> [Item] { match(order).missing }
+
+    /// Сдача сейчас даст цветной бонус ×2.
+    public func bonusReady(_ order: Order) -> Bool {
+        let m = match(order)
+        return m.missing.isEmpty && m.bonus
     }
 
     public func canDeliver(_ order: Order) -> Bool { missing(for: order).isEmpty }
@@ -89,16 +104,19 @@ extension Game {
         guard let idx = state.orders.firstIndex(where: { $0.id == orderId }) else { return false }
         let order = state.orders[idx]
         guard canDeliver(order) else { return false }
-        for cell in matchingCells(for: order) { state.cells[cell] = nil }
+        let m = match(order)
+        let mult = m.bonus ? 2 : 1
+        for cell in m.cells { state.cells[cell] = nil }
         state.orders.remove(at: idx)
-        state.coins += order.coins
-        state.stars += order.stars
-        state.passPoints += order.stars
+        state.coins += order.coins * mult
+        state.stars += order.stars * mult
+        state.passPoints += order.stars * mult
+        if m.bonus { events.append(.colorBonus(id: order.id)) }
         state.ordersTotal += 1
         state.piggyGems = min(Shop.piggyMax, state.piggyGems + Shop.piggyPerOrder * (order.bigOfDay ? 3 : 1))
         if order.bigOfDay { placeOrPend(.gift(balance.bigOrderGiftTier)) }
         events.append(.orderDelivered(id: order.id))
-        addRacePoints(Game.racePoints(for: order) * (isGoldenHour ? 2 : 1))
+        addRacePoints(Game.racePoints(for: order) * (isGoldenHour ? 2 : 1) * mult)
         addSpins(order.bigOfDay ? 3 : 1)
         if order.bigOfDay {
             givePack(.silver)

@@ -251,13 +251,20 @@ public final class Game {
                 state.cells[cell] = .gift(0)
                 events.append(.giftDropped(cell: cell, tier: 0))
             } else {
-                let item = Item(g.chain, rollTier(g))
+                let item = Item(g.chain, rollTier(g), randomPrimary())
                 state.cells[cell] = .item(item)
                 events.append(.spawned(cell: cell, item: item))
                 discover(item)
             }
         }
         return true
+    }
+
+    /// Цвета открываются со 2-й локации: до этого все предметы натуральные.
+    public var colorsUnlocked: Bool { state.locationIndex >= 1 }
+
+    func randomPrimary() -> PaintColor? {
+        colorsUnlocked ? PaintColor.primaries.randomElement(using: &rng) : nil
     }
 
     func rollTier(_ g: Generator) -> Int {
@@ -278,7 +285,7 @@ public final class Game {
             let chain = state.unlockedChains.randomElement(using: &rng) ?? "paint"
             let maxTier = catalog.chain(chain)?.maxTier ?? 9
             let t = min(maxTier, Int.random(in: 0...(tier + 1), using: &rng) + (k == 0 ? 1 : 0))
-            let item = Item(chain, t)
+            let item = Item(chain, t, randomPrimary())
             state.cells[cell] = .item(item)
             cells.append(cell)
             discover(item)
@@ -326,10 +333,10 @@ public final class Game {
             state.cells[from] = nil
             events.append(.moved(from, to))
             return true
-        case (.item(let x), .item(let y)?) where x == y && x.tier < (catalog.chain(x.chain)?.maxTier ?? 9):
-            mergeItems(from: from, to: to, item: x)
+        case (.item(let x), .item(let y)?) where x.sameKind(y) && x.tier < (catalog.chain(x.chain)?.maxTier ?? 9):
+            mergeItems(from: from, to: to, item: x, onto: y)
             return true
-        case (.item(let x), .visitor(let v)?) where x == v.wants:
+        case (.item(let x), .visitor(let v)?) where x.sameKind(v.wants):
             feedVisitor(from: from, at: to)
             return true
         case (.generator(let x), .generator(let y)?) where x == y && x.tier + 1 < (catalog.chain(x.chain)?.generatorTiers ?? 5):
@@ -370,13 +377,13 @@ public final class Game {
             result.append(cell)
             for n in neighbors(of: cell) where !seen.contains(n) {
                 seen.insert(n)
-                if state.cells[n]?.item == item { queue.append(n) }
+                if let i = state.cells[n]?.item, i.sameKind(item) { queue.append(n) }
             }
         }
         return result
     }
 
-    func mergeItems(from: Int, to: Int, item: Item) {
+    func mergeItems(from: Int, to: Int, item: Item, onto target: Item) {
         let maxTier = catalog.chain(item.chain)?.maxTier ?? 9
         let same = group(of: item, from: to, excluding: from)
         if same.count + 1 >= 5 {
@@ -384,7 +391,7 @@ public final class Game {
             let others = same.filter { $0 != to }
                 .sorted { (distance($0, to), $0) < (distance($1, to), $1) }
                 .prefix(3)
-            let result = Item(item.chain, item.tier + 1)
+            let result = Item(item.chain, item.tier + 1, PaintColor.mix(item.color, target.color))
             state.cells[from] = nil
             for c in others { state.cells[c] = nil }
             state.cells[to] = .item(result)
@@ -403,7 +410,7 @@ public final class Game {
             tier += 1
             lucky = true
         }
-        let result = Item(item.chain, tier)
+        let result = Item(item.chain, tier, PaintColor.mix(item.color, target.color))
         state.cells[from] = nil
         state.cells[to] = .item(result)
         events.append(lucky ? .lucky(cell: to, result: result) : .merged(cell: to, result: result))
@@ -452,7 +459,7 @@ public final class Game {
                 state.cells[cell] = .chest(.energy, 0)
             } else {
                 let chain = state.unlockedChains.randomElement(using: &rng) ?? "paint"
-                let item = Item(chain, Int.random(in: 1...2, using: &rng))
+                let item = Item(chain, Int.random(in: 1...2, using: &rng), randomPrimary())
                 state.cells[cell] = .item(item)
                 discover(item)
             }

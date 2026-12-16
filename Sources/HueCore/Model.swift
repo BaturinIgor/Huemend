@@ -1,14 +1,40 @@
 import Foundation
 
-/// Предмет: цепочка и ступень (0 - самая нижняя).
+/// Цвет краски предмета. Основные смешиваются в составные.
+public enum PaintColor: String, Codable, CaseIterable {
+    case red, yellow, blue, orange, green, purple
+
+    public static let primaries: [PaintColor] = [.red, .yellow, .blue]
+    public static let secondaries: [PaintColor] = [.orange, .green, .purple]
+
+    /// Цвет результата слияния: одинаковые остаются, две разные основные дают составную,
+    /// иначе остается цвет предмета, на который положили (b).
+    public static func mix(_ a: PaintColor?, _ b: PaintColor?) -> PaintColor? {
+        guard let a, let b else { return b ?? a }
+        if a == b { return a }
+        let pair: Set<PaintColor> = [a, b]
+        if pair == [.red, .yellow] { return .orange }
+        if pair == [.yellow, .blue] { return .green }
+        if pair == [.red, .blue] { return .purple }
+        return b
+    }
+}
+
+/// Предмет: цепочка, ступень (0 - самая нижняя) и цвет (nil - натуральный).
+/// Сливаются предметы одной цепочки и ступени любого цвета.
 public struct Item: Codable, Hashable {
     public let chain: String
     public let tier: Int
+    public let color: PaintColor?
 
-    public init(_ chain: String, _ tier: Int) {
+    public init(_ chain: String, _ tier: Int, _ color: PaintColor? = nil) {
         self.chain = chain
         self.tier = tier
+        self.color = color
     }
+
+    /// Та же цепочка и ступень, цвет не важен.
+    public func sameKind(_ other: Item) -> Bool { chain == other.chain && tier == other.tier }
 
     /// Ценность для заказов и продажи: каждая ступень вдвое дороже.
     public var value: Int { 1 << tier }
@@ -84,6 +110,8 @@ public struct Order: Codable, Hashable, Identifiable {
     public let id: Int
     public let villager: String
     public let needs: [Item]
+    /// Цветной бонус: если все предметы этого цвета, награда ×2.
+    public var bonusColor: PaintColor? = nil
     public let coins: Int
     public let stars: Int
     public let xp: Int
@@ -124,6 +152,8 @@ public enum GameEvent: Equatable {
     case comboChanged(Double)
     case frenzyStarted(until: Date)
     case orderDelivered(id: Int)
+    /// Заказ сдан в цвете бонуса: награда ×2.
+    case colorBonus(id: Int)
     case levelUp(Int)
     case objectRestored(location: String, object: String)
     case locationCompleted(String)
