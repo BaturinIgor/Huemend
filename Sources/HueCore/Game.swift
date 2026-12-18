@@ -360,11 +360,6 @@ public final class Game {
             discover(result)
             afterMerge(at: to)
             return true
-        case (.rainbow, .generator(let y)?) where y.tier + 1 < (catalog.chain(y.chain)?.generatorTiers ?? 5):
-            state.cells[from] = nil
-            state.cells[to] = .generator(Generator(y.chain, y.tier + 1))
-            events.append(.upgraded(cell: to))
-            return true
         case (.chest(let k1, let t1), .chest(let k2, let t2)?) where k1 == k2 && t1 == t2 && t1 < 2:
             state.cells[from] = nil
             state.cells[to] = .chest(k1, t1 + 1)
