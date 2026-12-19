@@ -50,7 +50,7 @@ public enum FeatureIntro: String, Codable, CaseIterable {
 
 /// Состояние обучения. Хранится отдельно от GameState и двигается только событиями ядра.
 public struct TutorialState: Codable, Equatable {
-    public private(set) var step: TutorialStep = .intro
+    public internal(set) var step: TutorialStep = .intro
     public private(set) var seenFeatures: [FeatureIntro] = []
     public private(set) var taps: Int = 0
     public var skippedIntro = false
