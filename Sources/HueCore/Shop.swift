@@ -5,6 +5,8 @@ public struct ProductDef: Equatable {
     public let id: String
     public var gems = 0
     public var energy = 0
+    /// Звезды для починки объектов (наборы «глава почти»).
+    public var stars = 0
     public var giftTier: Int?
     public var luckyBoost: TimeInterval = 0
     public var frenzy = false
@@ -47,6 +49,10 @@ public struct Offer: Equatable {
         case albumOneAway
         /// Последние дни месяца, альбом почти собран: алмазный конверт.
         case albumFinal
+        /// В главе осталось 1-2 непочиненных объекта, а звезд не хватает: досмотри финал сейчас.
+        case chapterAlmost
+        /// До нового уровня меньше 10% опыта, а энергия на нуле.
+        case levelAlmost
     }
     public let reason: Reason
     public let productId: String?
@@ -75,6 +81,8 @@ public enum Shop {
         ProductDef(id: "pack_diamond", packs: [.diamond]),
         ProductDef(id: "joker", packs: [.silver], jokers: 1),
         ProductDef(id: "album_bundle", gems: 100, packs: [.diamond, .diamond, .gold], jokers: 2),
+        ProductDef(id: "chapter_push", gems: 30, energy: 300, stars: 40),
+        ProductDef(id: "level_push", gems: 10, energy: 200),
         ProductDef(id: "lucky", gems: 40, luckyBoost: 2 * 3600),
         ProductDef(id: "vip_week", vipDays: 7),
         ProductDef(id: "gems_1", gems: 80, isGemPack: true),
@@ -116,6 +124,7 @@ extension Game {
         state.firstPurchaseDone = true
         state.gems += gems
         if p.energy > 0 { addEnergy(p.energy) }
+        state.stars += p.stars
         if let tier = p.giftTier { placeOrPend(.gift(tier)) }
         if p.luckyBoost > 0 {
             let from = max(now(), state.luckyBoostUntil ?? .distantPast)
@@ -230,6 +239,17 @@ extension Game {
         }
         if isAlbumFinal, albumProgress >= 0.85, !state.albumClaimed, cooled(.albumFinal, 12 * 3600) {
             result.append(Offer(reason: .albumFinal, productId: "pack_diamond", expiresAt: nil))
+        }
+        if let loc = currentLocation {
+            let left = loc.objects.filter { !isRestored(location: loc.id, object: $0.id) }
+            if (1...2).contains(left.count), let cheapest = left.map(\.stars).min(),
+               state.stars < cheapest, cooled(.chapterAlmost, 6 * 3600) {
+                result.append(Offer(reason: .chapterAlmost, productId: "chapter_push", expiresAt: nil))
+            }
+        }
+        let need = balance.xpToNext(level: state.level)
+        if state.energy < 1, need > 0, need - state.xp <= max(1, need / 10), cooled(.levelAlmost, 3 * 3600) {
+            result.append(Offer(reason: .levelAlmost, productId: "level_push", expiresAt: nil))
         }
         if state.piggyGems >= Shop.piggyMax, cooled(.piggyFull, 12 * 3600) {
             result.append(Offer(reason: .piggyFull, productId: "piggy", expiresAt: nil))
