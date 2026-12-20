@@ -46,7 +46,7 @@ public final class Game {
         let cols = balance.cols, rows = balance.rows
         var cells = [Piece?](repeating: nil, count: balance.cellCount)
         let chains = catalog.locations.first?.chains ?? []
-        let fogRows = max(0, rows - 6)
+        let fogRows = max(0, rows - 5)
         // Genre rule (Travel Town, Merge Restyle): the board is full from the first second.
         // Locked cells show the real thing inside: an item to aim for, a gift or a chest.
         for r in 0..<fogRows {
@@ -79,15 +79,13 @@ public final class Game {
             // a gift and an energy chest, spread over the middle rows
             let second = chains.count > 1 ? chains[1] : first
             // tiers 3+ only: early orders ask for 1–2, so nothing here is "deliverable" before the lesson
+            let R = { (r: Int, c: Int) in (fogRows + r) * cols + c }
             let extras: [(Int, Piece)] = [
-                (fogRows * cols + 1, .item(Item(first, 3))),
-                (fogRows * cols + 5, .item(Item(second, 3))),
-                ((fogRows + 1) * cols + 3, .gift(0)),
-                ((fogRows + 2) * cols + 0, .item(Item(second, 4))),
-                ((fogRows + 2) * cols + 6, .item(Item(first, 4))),
-                ((fogRows + 3) * cols + 2, .chest(.energy, 0)),
-                ((fogRows + 3) * cols + 4, .item(Item(first, 5))),
-                ((fogRows + 1) * cols + 0, .item(Item(second, 5))),
+                (R(0, 1), .item(Item(first, 3))), (R(0, 3), .gift(0)), (R(0, 5), .item(Item(second, 3))),
+                (R(1, 0), .item(Item(second, 5))), (R(1, 2), .item(Item(first, 6))), (R(1, 4), .chest(.coins, 0)),
+                (R(1, 6), .item(Item(first, 4))),
+                (R(2, 1), .chest(.energy, 0)), (R(2, 3), .item(Item(second, 4))), (R(2, 5), .item(Item(first, 5))),
+                (R(3, 0), .item(Item(second, 6))), (R(3, 6), .item(Item(first, 7))),
             ]
             for (k, p) in extras where cells.indices.contains(k) && cells[k] == nil { cells[k] = p }
         }
