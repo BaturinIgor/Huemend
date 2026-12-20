@@ -303,6 +303,7 @@ struct SelectionInfo: View {
         case .visitor: return L10n.t("piece.visitor")
         case .pinata: return L10n.t("piece.pinata")
         case .fog: return L10n.t("piece.fog")
+        case .bubble(let it, _): return L10n.t("chain.\(it.chain)") + " · " + L10n.t("lvl", it.tier + 1)
         }
     }
 }

@@ -38,6 +38,11 @@ public struct Balance: Equatable {
     public var startFogLayers = 2
     /// Boxes in the top locked rows open by player level, so the board unfolds over 1–2 weeks
     /// (Igor, Dec 20): row 0 → level 11 (~day 10), row 1 → 8 (~day 4), row 2 → 5 (day 1–2). Row 3 is ice.
+    /// Пузырь с копией: шанс после слияния в предмет 3-й ступени и выше, время жизни, цена.
+    public var bubbleChance = 0.05
+    public var bubbleLife: TimeInterval = 60
+    public var bubbleMinTier = 3
+    public var bubbleMinLevel = 3
     public var boxRowLevels = [11, 8, 5]
 
     // Заказы

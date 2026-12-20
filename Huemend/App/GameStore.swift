@@ -273,7 +273,12 @@ final class GameStore: ObservableObject {
                 return
             }
         }
-        guard game.tap(at: cell) else { bump(cell); return }
+        guard game.tap(at: cell) else {
+            bump(cell)
+            // not enough gems for a bubble: the shop, while the bubble keeps floating
+            if case .bubble? = piece { Sound.play(.fail); present(.shop) }
+            return
+        }
         if case .generator? = piece {
             tutorial.generatorTapped()
             bump(cell)
@@ -695,6 +700,16 @@ final class GameStore: ObservableObject {
                 Sound.play(.fanfare)
             case .chainUnlocked(let id):
                 if tutorial.isDone { present(.chain(id)) }
+            case .bubbleAppeared(let cell, _):
+                bump(cell)
+                Sound.play(.sparkle, volume: 0.6)
+            case .bubbleBought(let cell, _):
+                fx.append(BoardFX(cell: cell, kind: .burst(big: false)))
+                bump(cell)
+                Sound.play(.pack)
+            case .bubblePopped(let cell):
+                fx.append(BoardFX(cell: cell, kind: .burst(big: false)))
+                Sound.play(.hop, pitch: -3, volume: 0.5)
             case .chestOpened(let cell, let kind, let amount):
                 fx.append(BoardFX(cell: cell, kind: .burst(big: true)))
                 let (sprite, hud) = kind == .energy ? ("ic_energy", "energy") : kind == .gems ? ("ic_gem", "gems") : ("ic_coin", "coins")

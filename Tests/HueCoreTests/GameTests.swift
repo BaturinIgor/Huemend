@@ -51,6 +51,29 @@ final class BoardTests: XCTestCase {
         if case .fog(1, _)? = g.state.cells[8] {} else { XCTFail("box must turn into ice at its level") }
     }
 
+    func testBubbleBuysCopyOrPops() {
+        let clock = Clock()
+        var b = Balance(); b.bubbleChance = 1; b.luckyChance = 0
+        let g = makeGame(clock, balance: b)
+        g.testMutate { $0.level = 5; $0.gems = 100 }
+        g.testSet(30, .item(Item("paint", 2)))
+        g.testSet(31, .item(Item("paint", 2)))
+        XCTAssertTrue(g.move(from: 31, to: 30))
+        guard let k = g.state.cells.firstIndex(where: { if case .bubble? = $0 { return true }; return false }) else {
+            return XCTFail("a bubble must float up")
+        }
+        XCTAssertTrue(g.tap(at: k))
+        XCTAssertEqual(g.piece(at: k), .item(Item("paint", 3)))
+        XCTAssertEqual(g.state.gems, 100 - Game.bubblePrice(Item("paint", 3)))
+        // a second one is left alone and pops after its minute
+        g.testSet(31, .item(Item("paint", 2)))
+        g.testSet(32, .item(Item("paint", 2)))
+        g.move(from: 32, to: 31)
+        clock.advance(b.bubbleLife + 1)
+        g.tick()
+        XCTAssertFalse(g.state.cells.contains { if case .bubble? = $0 { return true }; return false })
+    }
+
     func testSpawnCostsEnergyAndPlacesItem() {
         let clock = Clock()
         let g = makeGame(clock)

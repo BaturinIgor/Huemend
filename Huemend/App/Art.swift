@@ -81,6 +81,7 @@ enum Art {
         case .visitor(let v): return "visitor_\(v.kind)"
         case .chest(let k, let t): return "chest_\(k.rawValue)_\(max(0, min(2, t)))"
         case .rainbow: return "rainbow_drop"
+        case .bubble(let i, _): return itemName(i)
         }
     }
 }

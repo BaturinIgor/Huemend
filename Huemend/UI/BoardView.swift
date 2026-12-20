@@ -312,6 +312,22 @@ struct PieceView: View {
             } else {
                 Sprite("lock_ice").frame(width: size * 0.98, height: size * 0.98)
             }
+        case .bubble(let it, _):
+            // a copy of the fresh merge in a soap bubble: tap to keep it for gems, or it pops in a minute
+            ZStack(alignment: .bottom) {
+                Sprite(Art.itemName(it)).frame(width: size * 0.66, height: size * 0.66)
+                    .frame(width: size, height: size)
+                Sprite("bubble").frame(width: size * 0.98, height: size * 0.98)
+                    .frame(width: size, height: size)
+                    .scaleEffect(beat % 2 == 0 ? 1.04 : 0.97)
+                    .animation(.easeInOut(duration: 1.2), value: beat)
+                HStack(spacing: 1) {
+                    Sprite("ic_gem").frame(width: size * 0.22, height: size * 0.22)
+                    Outlined(text: "\(Game.bubblePrice(it))", size: max(9, size * 0.2))
+                }
+                .padding(.horizontal, 3)
+                .background(Capsule().fill(Theme.ink.opacity(0.5)))
+            }
         case .visitor(let v):
             ZStack(alignment: .topTrailing) {
                 Sprite("visitor_\(v.kind)").frame(width: size * 0.84, height: size * 0.84)

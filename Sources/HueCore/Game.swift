@@ -207,11 +207,15 @@ public final class Game {
     func tick() {
         let t = now()
         refreshEnergy()
-        // гости уходят
+        // гости уходят, пузыри лопаются
         for i in state.cells.indices {
             if case .visitor(let v)? = state.cells[i], v.leavesAt <= t {
                 state.cells[i] = nil
                 events.append(.visitorLeft(cell: i))
+            }
+            if case .bubble(_, let until)? = state.cells[i], until <= t {
+                state.cells[i] = nil
+                events.append(.bubblePopped(cell: i))
             }
         }
         placePendingGenerators()
@@ -266,8 +270,30 @@ public final class Game {
         case .generator(let g)?: return spawn(from: index, generator: g)
         case .gift(let tier)?: return openGift(at: index, tier: tier)
         case .chest(let kind, let tier)?: openChest(at: index, kind: kind, tier: tier); return true
+        case .bubble(let item, _)?: return buyBubble(at: index, item: item)
         default: return false
         }
+    }
+
+    /// Gem price of a bubble: grows with the tier, cheap enough to be an impulse.
+    public static func bubblePrice(_ item: Item) -> Int { max(2, (item.tier - 1) * 3) }
+
+    func buyBubble(at index: Int, item: Item) -> Bool {
+        let price = Game.bubblePrice(item)
+        guard state.gems >= price else { return false }
+        state.gems -= price
+        state.cells[index] = .item(item)
+        events.append(.bubbleBought(cell: index, item: item))
+        return true
+    }
+
+    /// After a merge: now and then a bubble with a copy of the result floats up next to it.
+    func maybeBubble(near cell: Int, result: Item) {
+        guard state.level >= balance.bubbleMinLevel, result.tier >= balance.bubbleMinTier,
+              !state.cells.contains(where: { if case .bubble? = $0 { return true }; return false }),
+              random() < balance.bubbleChance, let spot = nearestEmpty(to: cell) else { return }
+        state.cells[spot] = .bubble(result, until: now().addingTimeInterval(balance.bubbleLife))
+        events.append(.bubbleAppeared(cell: spot, item: result))
     }
 
     func spawn(from index: Int, generator g: Generator) -> Bool {
@@ -470,6 +496,7 @@ public final class Game {
         if lucky { discover(Item(item.chain, tier - 1)) }
         discover(result)
         afterMerge(at: to)
+        maybeBubble(near: to, result: result)
     }
 
     /// Level a closed box waits for, nil once it can be opened (or for ice/other cells).

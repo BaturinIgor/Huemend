@@ -92,6 +92,9 @@ public indirect enum Piece: Codable, Hashable {
     case chest(ChestKind, Int)
     /// Радужная капля: положи на предмет - он станет на ступень выше (генераторы не поднимает).
     case rainbow
+    /// Пузырь с копией предмета после слияния (жанровая классика): тап за кристаллы - предмет твой,
+    /// иначе через минуту лопается.
+    case bubble(Item, until: Date)
 
     public var item: Item? {
         if case .item(let i) = self { return i }
@@ -102,7 +105,7 @@ public indirect enum Piece: Codable, Hashable {
     public var isMovable: Bool {
         switch self {
         case .item, .generator, .gift, .chest, .rainbow: return true
-        case .fog, .pinata, .visitor: return false
+        case .fog, .pinata, .visitor, .bubble: return false
         }
     }
 }
@@ -169,6 +172,9 @@ public enum GameEvent: Equatable {
     case visitorLeft(cell: Int)
     case comboChanged(Double)
     case frenzyStarted(until: Date)
+    case bubbleAppeared(cell: Int, item: Item)
+    case bubbleBought(cell: Int, item: Item)
+    case bubblePopped(cell: Int)
     case orderDelivered(id: Int)
     /// Заказ сдан в цвете бонуса: награда ×2.
     case colorBonus(id: Int)
