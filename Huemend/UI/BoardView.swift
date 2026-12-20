@@ -298,7 +298,9 @@ struct PieceView: View {
                     Sprite("lock_box").frame(width: size * 0.9, height: size * 0.9)
                     if let lv = boxLevel {
                         // the box opens by level: a goal for the coming days
-                        Outlined(text: L10n.t("lvl", lv), size: max(9, size * 0.2), color: Theme.gold)
+                        // plain text on a dark chip: up to 27 boxes, so no 4-shadow outline here (r6 perf)
+                        Text(L10n.t("lvl", lv)).font(Theme.font(max(11, size * 0.2))).foregroundColor(Theme.gold)
+                            .lineLimit(1).minimumScaleFactor(0.8)
                             .padding(.horizontal, 4)
                             .background(Capsule().fill(Theme.ink.opacity(0.55)))
                             .offset(y: -size * 0.02)
