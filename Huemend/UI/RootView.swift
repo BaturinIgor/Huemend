@@ -25,8 +25,8 @@ struct RootView: View {
             let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
             // villagers stand above the board (genre layout); the board takes the rest, edge to edge
             let orderH: CGFloat = min(190, max(118, H * 0.19))
-            let bottomH: CGFloat = 80
-            let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 28 - 26
+            let bottomH: CGFloat = 68
+            let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 44 - 26
             let cell = floor(min((W - 10) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
             let UW = min(W, 7 * cell + 60)
@@ -44,7 +44,16 @@ struct RootView: View {
                             .frame(height: 56)
                         OrderStrip(store: store, width: UW, height: orderH)
                             .zIndex(5)
-                        ComboBar(store: store, clock: store.clock, width: UW)
+                        // Plum's hint gets the full width between the orders and the board (Igor: text didn't fit
+                        // in the bottom bar); the combo bar takes this row when there is nothing to say
+                        Group {
+                            if store.plumLine != nil {
+                                PlumHelper(store: store, width: UW, compact: true, strip: true)
+                            } else {
+                                ComboBar(store: store, clock: store.clock, width: UW)
+                            }
+                        }
+                        .frame(height: 44)
                         Spacer(minLength: 0)
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(4)
@@ -256,7 +265,7 @@ struct SelectionInfo: View {
                 .frame(maxWidth: .infinity)
                 .transition(.scale.combined(with: .opacity))
             } else if store.plumLine != nil {
-                PlumHelper(store: store, width: 0, compact: true)
+                Spacer(minLength: 0)
             } else {
                 Text(L10n.t("hint.select")).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
                     .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.6)
@@ -288,23 +297,25 @@ struct PlumHelper: View {
     let width: CGFloat
     /// Inside the bottom bar (board screen): never covers the board.
     var compact = false
+    /// Full-width row above the board: small Plum, two lines of text.
+    var strip = false
     @State private var bob: CGFloat = 0
 
     var body: some View {
         if let key = store.plumLine {
-            let tight = compact && PopupHost.compact
+            let tight = compact && PopupHost.compact && !strip
             HStack(alignment: compact ? .center : .bottom, spacing: compact ? 0 : -6) {
                 if !tight {
                 Sprite(store.tutorial.isDone ? (store.state.equippedSkin.map { "plum_skin_\($0)" } ?? "plum_happy") : "plum_pointing")
-                    .frame(width: compact ? 58 : 78, height: compact ? 58 : 78)
+                    .frame(width: strip ? 46 : compact ? 58 : 78, height: strip ? 46 : compact ? 58 : 78)
                     .offset(y: bob)
-                    .padding(.top, compact ? -14 : 0)
+                    .padding(.top, strip ? 0 : compact ? -14 : 0)
                 }
                 Text(L10n.t(key))
                     .font(Theme.font(tight ? 12 : compact ? 13 : 14))
                     .foregroundColor(Theme.ink)
                     .multilineTextAlignment(.leading)
-                    .lineLimit(compact ? 4 : nil)
+                    .lineLimit(strip ? 2 : compact ? 4 : nil)
                     .minimumScaleFactor(compact ? 0.75 : 0.7)
                     .fixedSize(horizontal: false, vertical: !compact)
                     .padding(.horizontal, tight ? 8 : compact ? 12 : 10).padding(.vertical, compact ? 6 : 10)
@@ -313,6 +324,7 @@ struct PlumHelper: View {
                     .padding(.bottom, compact ? 0 : 26)
             }
             .padding(.leading, compact ? 0 : 8)
+            .padding(.horizontal, strip ? 8 : 0)
             .id(key)
             .transition(.move(edge: .leading).combined(with: .opacity))
             .onTapGesture {

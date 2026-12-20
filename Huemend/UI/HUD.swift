@@ -202,22 +202,13 @@ struct OrderCard: View {
             )
             // reward chip on the bubble's top edge, like the genre's "+280"
             .overlay(alignment: .top) {
-                HStack(spacing: 2) {
-                    Sprite("ic_star").frame(width: 15, height: 15)
-                    Outlined(text: "+\(order.stars)", size: 14)
-                    if order.coins > 0 {
-                        Sprite("ic_coin").frame(width: 15, height: 15).padding(.leading, 3)
-                        Outlined(text: "+\(order.coins)", size: 14)
-                    }
-                    if order.bigOfDay { Sprite("ic_gift").frame(width: 16, height: 16) }
-                    if let c = order.bonusColor {
-                        // the colour is a bonus, not a condition: "any colour fits, this one pays ×2"
-                        Sprite("ic_potion").frame(width: 14, height: 14).colorMultiply(colorOf(c))
-                        Outlined(text: "×2", size: 11, color: Theme.gold)
-                    }
+                // narrow cards (4 orders on a small phone) drop the coins, then the extras: never "…"
+                ViewThatFits(in: .horizontal) {
+                    rewardChip(coins: true, extras: true)
+                    rewardChip(coins: false, extras: true)
+                    rewardChip(coins: false, extras: false)
                 }
-                .padding(.horizontal, 8).padding(.vertical, 2)
-                .background(Stretch("reward_chip", corner: 0.45))
+                .frame(width: width - 4)
                 .offset(y: -11)
             }
         }
@@ -239,6 +230,31 @@ struct OrderCard: View {
         }
         .animation(.spring(response: 0.3, dampingFraction: 0.6), value: store.orderLine)
         .accessibilityAddTraits(.isButton)
+    }
+
+    private func rewardChip(coins: Bool, extras: Bool) -> some View {
+        HStack(spacing: 2) {
+            Sprite("ic_star").frame(width: 15, height: 15)
+            Text("+\(order.stars)").font(Theme.font(14)).foregroundColor(.white).fixedSize()
+                .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
+            if coins && order.coins > 0 {
+                Sprite("ic_coin").frame(width: 15, height: 15).padding(.leading, 3)
+                Text("+\(order.coins)").font(Theme.font(14)).foregroundColor(.white).fixedSize()
+                    .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
+            }
+            if extras {
+                if order.bigOfDay { Sprite("ic_gift").frame(width: 16, height: 16) }
+                if let c = order.bonusColor {
+                    // the colour is a bonus, not a condition: "any colour fits, this one pays ×2"
+                    Sprite("ic_potion").frame(width: 14, height: 14).colorMultiply(colorOf(c))
+                    Text("×2").font(Theme.font(11)).foregroundColor(Theme.gold).fixedSize()
+                        .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
+                }
+            }
+        }
+        .padding(.horizontal, 8).padding(.vertical, 2)
+        .background(Stretch("reward_chip", corner: 0.45))
+        .fixedSize()
     }
 
     private func colorOf(_ c: PaintColor) -> Color {
