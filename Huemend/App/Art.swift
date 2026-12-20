@@ -148,7 +148,15 @@ enum Theme {
     static let cream = Color(red: 0.99, green: 0.95, blue: 0.86)
     static let dim = Color.black.opacity(0.45)
 
-    static func font(_ size: CGFloat) -> Font { .custom("Nunito-Black", size: size) }
+    /// Nunito has Latin, Cyrillic and Vietnamese. Scripts it lacks (Arabic, Devanagari, Thai, CJK) use the
+    /// system rounded heavy face, so a line never mixes two fonts; Arabic and Hindi are a touch smaller (taller glyphs).
+    static func font(_ size: CGFloat) -> Font {
+        switch L10n.lang {
+        case "ar", "hi": return .system(size: size * 0.9, weight: .heavy, design: .rounded)
+        case "th", "ja", "ko", "zh-Hans", "zh-Hant": return .system(size: size * 0.95, weight: .heavy, design: .rounded)
+        default: return .custom("Nunito-Black", size: size)
+        }
+    }
 }
 
 /// Text with a soft dark outline so numbers read on any art.

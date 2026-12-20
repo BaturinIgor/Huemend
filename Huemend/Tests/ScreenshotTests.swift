@@ -62,7 +62,8 @@ final class ScreenshotTests: XCTestCase {
         let popups: [(String, Overlay)] = [("levelup", .levelUp(5)), ("energy", .noEnergy), ("storage", .storage),
                                            ("settings", .settings), ("chain", .chain("bake")),
                                            ("chapter", .chapter("meadow", finale: true)), ("shop", .shop),
-                                           ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue))]
+                                           ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue)),
+                                           ("daily", .daily)]
         for (n, o) in popups {
             let s = GameStore(preview: Self.midState(), tutorial: Self.doneTutorial())
             s.overlay = o
@@ -107,6 +108,10 @@ final class ScreenshotTests: XCTestCase {
         cells[56] = .item(Item("paint", 8, .purple)); cells[62] = .chest(.energy, 0)
         s.cells = cells
         s.storage = [.item(Item("flower", 4, .red)), .gift(0)]
+        var q1 = Quest(kind: .merge, target: 50); q1.progress = 50
+        var q2 = Quest(kind: .order, target: 8); q2.progress = 5
+        var q3 = Quest(kind: .spawn, target: 70); q3.progress = 22
+        s.quests = [q1, q2, q3]; s.questDay = Int(floor(now.timeIntervalSince1970 / 86400)); s.questStreak = 2
         return s
     }
 }

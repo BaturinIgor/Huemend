@@ -23,6 +23,8 @@ struct RootView: View {
             let bottomH: CGFloat = 74
             let avail = H - safeTop - max(safeBottom, 8) - 56 - orderH - bottomH - 30 - 30
             let cell = floor(min((W - 16) / 7, avail / 9, 86))
+            // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
+            let UW = min(W, 7 * cell + 90)
             let loc = store.game.currentLocation?.id ?? "square"
             ZStack {
                 // the board's backdrop is grey and fills with colour as the location is restored
@@ -33,10 +35,10 @@ struct RootView: View {
                 Color.white.opacity(store.screen == .board ? 0.18 : 0).ignoresSafeArea()
                 if store.screen == .board {
                     VStack(spacing: 6) {
-                        TopBar(store: store, width: W)
+                        TopBar(store: store, width: UW)
                             .frame(height: 56)
-                        OrderStrip(store: store, width: W, height: orderH)
-                        ComboBar(store: store, clock: store.clock, width: W)
+                        OrderStrip(store: store, width: UW, height: orderH)
+                        ComboBar(store: store, clock: store.clock, width: UW)
                         Spacer(minLength: 0)
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(6)
@@ -44,9 +46,10 @@ struct RootView: View {
                             .shadow(color: store.game.isFrenzy ? Color(red: 1, green: 0.6, blue: 0.9).opacity(0.9) : .clear, radius: 14)
                             .hudAnchor("board")
                         Spacer(minLength: 0)
-                        BottomBar(store: store, selected: $selected, width: W)
+                        BottomBar(store: store, selected: $selected, width: UW)
                             .frame(height: bottomH)
                     }
+                    .frame(width: UW)
                     .padding(.top, safeTop)
                     .padding(.bottom, max(safeBottom, 8))
                     .transition(.opacity)
