@@ -42,6 +42,8 @@ public enum Market {
     public static func scissorsGems(_ item: Item) -> Int { 4 * item.tier }
     /// Кисть-ластик: снять слой тумана.
     public static let fogEraserCoins = 150
+    /// Открыть коробку раньше её уровня (платный обход ожидания, «можно купить»).
+    public static let boxSkipGems = 25
     /// Задержать гостя еще на 3 минуты.
     public static let visitorStayGems = 5
     /// Скины Плюм за кристаллы (эксклюзивы из гонок, альбомов и джекпота здесь не продаются).
@@ -199,7 +201,14 @@ extension Game {
     @discardableResult
     public func eraseFog(at index: Int) -> Bool {
         events = []
-        guard case .fog(let layers, let hidden)? = piece(at: index), pay(Market.fogEraserCoins, .coins) else { return false }
+        guard case .fog(let layers, let hidden)? = piece(at: index) else { return false }
+        if boxLevel(index) != nil {
+            guard pay(Market.boxSkipGems, .gems) else { return false }
+            state.cells[index] = .fog(layers: 1, hidden: hidden)
+            events.append(.fogThinned(cell: index, layersLeft: 1))
+            return true
+        }
+        guard pay(Market.fogEraserCoins, .coins) else { return false }
         if layers <= 1 {
             state.cells[index] = hidden
             events.append(.fogCleared(cell: index))

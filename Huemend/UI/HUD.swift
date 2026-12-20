@@ -27,10 +27,10 @@ struct TopBar: View {
 
     var body: some View {
         let s = store.state
-        let pill = min(118, (width - 32 - 60) / 3)
-        HStack(spacing: 6) {
+        let pill = min(132, (width - 16 - 62) / 3)
+        HStack(spacing: 4) {
             LevelBadge(level: s.level, xp: s.xp, need: store.game.balance.xpToNext(level: s.level))
-                .frame(width: 52, height: 52)
+                .frame(width: 56, height: 56)
                 .hudAnchor("level")
             Spacer(minLength: 0)
             EnergyCounter(store: store, clock: store.clock)
@@ -46,7 +46,7 @@ struct TopBar: View {
                 .hudAnchor("gems")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 8)
     }
 
 }
@@ -100,7 +100,7 @@ struct Counter: View {
         ZStack(alignment: .leading) {
             Sprite(icon)
             VStack(spacing: -2) {
-                Text(value).font(Theme.font(17)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
+                Text(value).font(Theme.font(20)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
                 if let sub { Text(sub).font(Theme.font(10)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
             }
             .frame(maxWidth: .infinity)
@@ -109,7 +109,7 @@ struct Counter: View {
         }
         // the text box is exactly the plaque art: numbers never run past its end cap (iPad, long numbers)
         .aspectRatio(Self.aspect(icon), contentMode: .fit)
-        .frame(maxHeight: 34)
+        .frame(maxHeight: 40)
         .environment(\.layoutDirection, .leftToRight)
         .scaleEffect(scale)
         .onChange(of: bump) { _ in
@@ -202,7 +202,11 @@ struct OrderCard: View {
             .overlay(alignment: .top) {
                 HStack(spacing: 2) {
                     Sprite("ic_star").frame(width: 15, height: 15)
-                    Outlined(text: "+\(order.stars)", size: 13)
+                    Outlined(text: "+\(order.stars)", size: 14)
+                    if order.coins > 0 {
+                        Sprite("ic_coin").frame(width: 15, height: 15).padding(.leading, 3)
+                        Outlined(text: "+\(order.coins)", size: 14)
+                    }
                     if order.bigOfDay { Sprite("ic_gift").frame(width: 16, height: 16) }
                     if let c = order.bonusColor {
                         // the colour is a bonus, not a condition: "any colour fits, this one pays ×2"

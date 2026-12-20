@@ -68,7 +68,7 @@ struct BoardView: View {
                 if let p = cells[i], !store.hidden.contains(i) {
                     PieceView(piece: p, size: cell, pop: store.pops[i] ?? 0, beat: store.idleBeat,
                               hint: store.hintPair.contains(i), lifted: dragFrom == i && dragging,
-                              selected: selected == i, index: i)
+                              selected: selected == i, index: i, boxLevel: store.game.boxLevel(i))
                         .equatable()
                         .frame(width: cell, height: cell)
                         .position(center(i))
@@ -237,6 +237,8 @@ struct PieceView: View {
     let lifted: Bool
     let selected: Bool
     var index = 0
+    /// Level a closed box opens at (nil = already open to merges).
+    var boxLevel: Int? = nil
 
     @State private var scale: CGFloat = 1
     @State private var tilt: Double = 0
@@ -285,7 +287,16 @@ struct PieceView: View {
         case .fog(let layers, let hidden):
             if layers >= 2 {
                 // far cells: a closed gift box, what is inside stays a surprise
-                Sprite("lock_box").frame(width: size * 0.9, height: size * 0.9)
+                ZStack(alignment: .bottom) {
+                    Sprite("lock_box").frame(width: size * 0.9, height: size * 0.9)
+                    if let lv = boxLevel {
+                        // the box opens by level: a goal for the coming days
+                        Outlined(text: L10n.t("lvl", lv), size: max(9, size * 0.2), color: Theme.gold)
+                            .padding(.horizontal, 4)
+                            .background(Capsule().fill(Theme.ink.opacity(0.55)))
+                            .offset(y: -size * 0.02)
+                    }
+                }
             } else if let h = hidden, let n = Art.pieceName(h) {
                 // near cells: the real piece frozen in ice, so the player wants it
                 ZStack {
@@ -317,7 +328,19 @@ struct PieceView: View {
             }
         default:
             if let n = Art.pieceName(piece) {
-                Sprite(n).frame(width: size * 0.94, height: size * 0.94)
+                ZStack(alignment: .bottomLeading) {
+                    Sprite(n).frame(width: size * 0.94, height: size * 0.94)
+                    switch piece {
+                    case .generator:
+                        // genre cue: "tap me, costs energy"
+                        Sprite("ic_energy").frame(width: size * 0.28, height: size * 0.28)
+                            .offset(x: size * 0.02, y: -size * 0.02)
+                    case .chest, .gift, .rainbow:
+                        Sparkle(size: size, beat: beat + index).frame(width: size * 0.94, height: size * 0.94)
+                    default:
+                        EmptyView()
+                    }
+                }
             }
         }
     }
@@ -411,6 +434,6 @@ extension PieceView: Equatable {
     /// Lets SwiftUI skip pieces whose inputs did not change when any store value is published.
     static func == (a: PieceView, b: PieceView) -> Bool {
         a.piece == b.piece && a.size == b.size && a.pop == b.pop && a.beat == b.beat &&
-        a.hint == b.hint && a.lifted == b.lifted && a.selected == b.selected && a.index == b.index
+        a.hint == b.hint && a.lifted == b.lifted && a.selected == b.selected && a.index == b.index && a.boxLevel == b.boxLevel
     }
 }

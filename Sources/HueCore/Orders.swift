@@ -183,6 +183,7 @@ extension Game {
                 }
             }
             events.append(.levelUp(state.level))
+            openBoxesByLevel()
         }
     }
 }

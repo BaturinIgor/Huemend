@@ -36,6 +36,9 @@ public struct Balance: Equatable {
     public var visitorStay: TimeInterval = 180
     public var visitorGems = 3
     public var startFogLayers = 2
+    /// Boxes in the top locked rows open by player level, so the board unfolds over 1–2 weeks
+    /// (Igor, Dec 20): row 0 → level 11 (~day 10), row 1 → 8 (~day 4), row 2 → 5 (day 1–2). Row 3 is ice.
+    public var boxRowLevels = [11, 8, 5]
 
     // Заказы
     public var orderSlots = 4

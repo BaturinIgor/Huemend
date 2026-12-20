@@ -34,6 +34,7 @@ public final class Game {
         } else {
             self.state = Game.newState(catalog: catalog, balance: balance, now: now())
         }
+        openBoxesByLevel()
         refillOrders()
         events = []
     }
@@ -61,8 +62,8 @@ public final class Game {
                     let chain = chains.isEmpty ? "paint" : chains[(k + r) % chains.count]
                     hidden = .item(Item(chain, 1 + (k * 7 + r) % 4))
                 }
-                // far rows: closed gift boxes (2 hits), near rows: ice with the piece visible (1 hit)
-                cells[k] = .fog(layers: r < fogRows / 2 ? 2 : 1, hidden: hidden)
+                // far rows: gift boxes that open by player level, nearest row: ice with the piece visible
+                cells[k] = .fog(layers: r < balance.boxRowLevels.count ? 2 : 1, hidden: hidden)
             }
         }
         let bottom = (rows - 1) * cols
@@ -80,11 +81,17 @@ public final class Game {
             let second = chains.count > 1 ? chains[1] : first
             // tiers 3+ only: early orders ask for 1–2, so nothing here is "deliverable" before the lesson
             let R = { (r: Int, c: Int) in (fogRows + r) * cols + c }
+            // ~80 % full like the genre leaders: single goals of tier 3+ (no ready pairs), gifts, chests,
+            // a rainbow drop; a few empty cells stay next to the workshops for the first taps
             let extras: [(Int, Piece)] = [
-                (R(0, 1), .item(Item(first, 3))), (R(0, 3), .gift(0)), (R(0, 5), .item(Item(second, 3))),
-                (R(1, 0), .item(Item(second, 5))), (R(1, 2), .item(Item(first, 6))), (R(1, 4), .chest(.coins, 0)),
+                (R(0, 0), .item(Item(second, 7))), (R(0, 1), .item(Item(first, 3))), (R(0, 2), .chest(.gems, 0)),
+                (R(0, 3), .gift(0)), (R(0, 4), .item(Item(first, 8))), (R(0, 5), .item(Item(second, 3))),
+                (R(0, 6), .chest(.coins, 1)),
+                (R(1, 0), .item(Item(second, 5))), (R(1, 1), .gift(1)), (R(1, 2), .item(Item(first, 6))),
+                (R(1, 3), .rainbow), (R(1, 4), .chest(.coins, 0)), (R(1, 5), .item(Item(second, 8))),
                 (R(1, 6), .item(Item(first, 4))),
-                (R(2, 1), .chest(.energy, 0)), (R(2, 3), .item(Item(second, 4))), (R(2, 5), .item(Item(first, 5))),
+                (R(2, 0), .chest(.energy, 1)), (R(2, 1), .chest(.energy, 0)), (R(2, 3), .item(Item(second, 4))),
+                (R(2, 5), .item(Item(first, 5))), (R(2, 6), .gift(2)),
                 (R(3, 0), .item(Item(second, 6))), (R(3, 6), .item(Item(first, 7))),
             ]
             for (k, p) in extras where cells.indices.contains(k) && cells[k] == nil { cells[k] = p }
@@ -465,11 +472,31 @@ public final class Game {
         afterMerge(at: to)
     }
 
+    /// Level a closed box waits for, nil once it can be opened (or for ice/other cells).
+    public func boxLevel(_ cell: Int) -> Int? {
+        guard case .fog(let layers, _)? = state.cells[cell], layers >= 2 else { return nil }
+        let row = cell / balance.cols
+        guard row < balance.boxRowLevels.count else { return nil }
+        let need = balance.boxRowLevels[row]
+        return state.level >= need ? nil : need
+    }
+
+    /// Boxes whose level has come turn into ice (piece visible, one merge next to it opens it).
+    func openBoxesByLevel() {
+        for k in state.cells.indices {
+            if case .fog(let layers, let hidden)? = state.cells[k], layers >= 2, boxLevel(k) == nil,
+               k / balance.cols < balance.boxRowLevels.count {
+                state.cells[k] = .fog(layers: 1, hidden: hidden)
+                events.append(.fogThinned(cell: k, layersLeft: 1))
+            }
+        }
+    }
+
     /// После любого слияния: туман и пиньята рядом получают удар, растет шкала комбо.
     func afterMerge(at cell: Int) {
         for n in neighbors(of: cell) {
             switch state.cells[n] {
-            case .fog(let layers, let hidden)?:
+            case .fog(let layers, let hidden)? where boxLevel(n) == nil:
                 if layers <= 1 {
                     state.cells[n] = hidden
                     events.append(.fogCleared(cell: n))

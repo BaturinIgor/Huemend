@@ -24,13 +24,31 @@ final class BoardTests: XCTestCase {
         let gens = g.state.cells.compactMap { p -> Generator? in if case .generator(let x)? = p { return x }; return nil }
         XCTAssertEqual(Set(gens.map(\.chain)), ["paint", "flower"])
         XCTAssertTrue(g.state.cells.contains { if case .fog? = $0 { return true }; return false })
-        // full from the first second: 2 starter pieces + 9 single goals, and still no ready pair
+        // full from the first second: 2 starter pieces + 12 single goals, and still no ready pair
         let items = g.state.cells.compactMap { $0?.item }
-        XCTAssertEqual(items.count, 11)
+        XCTAssertEqual(items.count, 14)
         XCTAssertEqual(Set(items.map(\.key)).count, items.count)
         // every locked cell shows something real inside
         XCTAssertTrue(g.state.cells.allSatisfy { if case .fog(_, nil)? = $0 { return false }; return true })
         XCTAssertEqual(g.state.orders.count, min(Balance().orderSlots, 3)) // one card per villager: 3 in the square
+    }
+
+    func testBoxesOpenByLevelNotByMerges() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        // a box in row 1 (opens at level 8) with a pair right under it in row 2
+        g.testSet(8, .fog(layers: 2, hidden: .gift(0)))
+        g.testSet(15, .item(Item("paint", 1)))
+        g.testSet(16, .item(Item("paint", 1)))
+        XCTAssertEqual(g.boxLevel(8), 8)
+        XCTAssertTrue(g.move(from: 16, to: 15))
+        if case .fog(2, _)? = g.state.cells[8] {} else { XCTFail("box must stay closed below its level") }
+        // reaching the level turns the box into ice, one merge next to it frees it
+        g.testMutate { $0.level = 7; $0.xp = 0 }
+        g.addXP(10 * 7 * 7)
+        XCTAssertEqual(g.state.level, 8)
+        XCTAssertNil(g.boxLevel(8))
+        if case .fog(1, _)? = g.state.cells[8] {} else { XCTFail("box must turn into ice at its level") }
     }
 
     func testSpawnCostsEnergyAndPlacesItem() {

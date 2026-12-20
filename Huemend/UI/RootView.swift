@@ -26,7 +26,7 @@ struct RootView: View {
             // villagers stand above the board (genre layout); the board takes the rest, edge to edge
             let orderH: CGFloat = min(190, max(118, H * 0.19))
             let bottomH: CGFloat = 64
-            let avail = H - safeTop - max(safeBottom, 6) - 52 - orderH - bottomH - 28 - 26
+            let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 28 - 26
             let cell = floor(min((W - 10) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
             let UW = min(W, 7 * cell + 60)
@@ -41,7 +41,7 @@ struct RootView: View {
                 if store.screen == .board {
                     VStack(spacing: 4) {
                         TopBar(store: store, width: UW)
-                            .frame(height: 52)
+                            .frame(height: 56)
                         OrderStrip(store: store, width: UW, height: orderH)
                             .zIndex(5)
                         ComboBar(store: store, clock: store.clock, width: UW)
