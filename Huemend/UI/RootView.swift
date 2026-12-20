@@ -354,6 +354,12 @@ struct PlumHelper: View {
                 }
             }
             .onAppear {
+                // r5: after the tutorial a tip over the board leaves on its own, so the orders stay clear
+                if strip, store.tutorial.isDone {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                        if store.plumLine == key, store.tutorial.isDone { withAnimation(.easeOut(duration: 0.3)) { store.plumLine = nil } }
+                    }
+                }
                 withAnimation(.easeInOut(duration: 0.5).repeatCount(3, autoreverses: true)) { bob = -6 }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { withAnimation(.spring()) { bob = 0 } }
                 if store.tutorial.isDone || !store.tutorial.step.isBlocking {

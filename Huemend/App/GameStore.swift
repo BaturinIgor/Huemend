@@ -416,7 +416,7 @@ final class GameStore: ObservableObject {
 
     func buyFrenzy() {
         if game.buyFrenzy() {
-            Sound.play(.fanfare); Haptic.heavy(); bumpHUD("gems")
+            Sound.play(.win); Haptic.heavy(); bumpHUD("gems")
             play(game.events, origin: 31)
             rev += 1; save()
         } else { Sound.play(.fail) }
@@ -500,7 +500,7 @@ final class GameStore: ObservableObject {
 
     func claimDaily() {
         if game.claimQuestChest() {
-            Sound.play(.fanfare); Haptic.success()
+            Sound.play(.win); Haptic.success()
             bumpHUD("gems"); bumpHUD("energy")
             Track.log("daily_chest", ["streak": game.state.questStreak])
             play(game.events)
@@ -576,15 +576,15 @@ final class GameStore: ObservableObject {
     }
 
     func claimLadder() {
-        if game.claimLadderFree() { Sound.play(.fanfare); bumpHUD("gems"); bumpHUD("energy"); rev += 1; save() } else { Sound.play(.fail) }
+        if game.claimLadderFree() { Sound.play(.win); bumpHUD("gems"); bumpHUD("energy"); rev += 1; save() } else { Sound.play(.fail) }
     }
 
     func claimOnePlus() {
-        if game.claimOnePlusFree() { Sound.play(.fanfare); bumpHUD("gems"); bumpHUD("energy"); rev += 1; save() } else { Sound.play(.fail) }
+        if game.claimOnePlusFree() { Sound.play(.win); bumpHUD("gems"); bumpHUD("energy"); rev += 1; save() } else { Sound.play(.fail) }
     }
 
     func claimChain(_ id: String) {
-        if game.claimChainReward(id) { Sound.play(.fanfare); bumpHUD("gems"); rev += 1; save() }
+        if game.claimChainReward(id) { Sound.play(.win); bumpHUD("gems"); rev += 1; save() }
     }
 
     func finishTutorialStepIfSoft() {
@@ -703,7 +703,7 @@ final class GameStore: ObservableObject {
                 Sound.play(.crumble, volume: 0.7)
             case .fogCleared(let cell):
                 fx.append(BoardFX(cell: cell, kind: .poof)); bump(cell)
-                Sound.play(.reveal, volume: 0.7)
+                Sound.play(.sparkle, volume: 0.6)   // r5: the 2.4 s bell on every ice cell was tiring
             case .pinataHit(let cell, _):
                 bump(cell); Sound.play(.thud)
             case .pinataArrived(let cell), .visitorArrived(let cell):
@@ -718,7 +718,7 @@ final class GameStore: ObservableObject {
                 comboSteps = Int(v * 12)
             case .frenzyStarted:
                 floats.append(FloatText(cell: origin, text: L10n.t("fx.frenzy"), gold: true))
-                Sound.play(.fanfare)
+                Sound.play(.win)
                 Sound.playEventMusic(seconds: game.balance.frenzyDuration)
                 Haptic.heavy()
             case .colorBonus:
@@ -736,7 +736,7 @@ final class GameStore: ObservableObject {
                 bumpHUD("marathon")
             case .marathonStep:
                 bumpHUD("marathon")
-                Sound.play(.fanfare)
+                Sound.play(.win)
                 Haptic.success()
             case .bubbleAppeared(let cell, _):
                 bump(cell)
@@ -763,7 +763,7 @@ final class GameStore: ObservableObject {
                 bumpHUD("daily")
             case .setCompleted:
                 showToast("album.done")
-                Sound.play(.fanfare); Haptic.success()
+                Sound.play(.win); Haptic.success()
             case .albumCompleted:
                 Sound.play(.win); Haptic.heavy()
             case .jackpot:
@@ -771,9 +771,9 @@ final class GameStore: ObservableObject {
                 Sound.play(.win); Haptic.heavy()
             case .lapCompleted:
                 showToast("mg.lap")
-                Sound.play(.fanfare)
+                Sound.play(.win)
             case .playMilestone:
-                Sound.play(.fanfare)
+                Sound.play(.win)
                 bumpHUD("mini")
             case .raceStarted:
                 showToast("race.started")
@@ -783,8 +783,10 @@ final class GameStore: ObservableObject {
                 bumpHUD("race")
                 if chest != nil {
                     present(.raceChest(step))
-                    Sound.play(.fanfare)
+                    Sound.play(.win)
                     Haptic.heavy()
+                } else {
+                    Sound.play(.sparkle, volume: 0.5)   // r5: race steps were silent
                 }
             case .locationCompleted(let id):
                 Sound.setLocation(game.state.locationIndex)
@@ -828,7 +830,7 @@ final class GameStore: ObservableObject {
         case .hud(let k):
             bumpHUD(k)
             // one tick per coin in the flight, each a step higher
-            for i in 0..<min(6, max(1, flight.count)) {
+            for i in 0..<min(3, max(1, flight.count)) {   // r5: 3 at most per flight
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.05 * Double(i)) {
                     Sound.play(.tick, pitch: Float(2 + i), volume: 0.45)
                 }
@@ -876,8 +878,13 @@ final class TickClock: ObservableObject {
 
 enum Haptic {
     static var on: Bool { !UserDefaults.standard.bool(forKey: "opt.hapticsOff") }
-    static func light() { if on { UIImpactFeedbackGenerator(style: .light).impactOccurred() } }
-    static func heavy() { if on { UIImpactFeedbackGenerator(style: .heavy).impactOccurred() } }
-    static func rigid() { if on { UIImpactFeedbackGenerator(style: .rigid).impactOccurred() } }
-    static func success() { if on { UINotificationFeedbackGenerator().notificationOccurred(.success) } }
+    // r5 perf: three prepared generators instead of a new one per tap
+    private static let lightGen = UIImpactFeedbackGenerator(style: .light)
+    private static let heavyGen = UIImpactFeedbackGenerator(style: .heavy)
+    private static let rigidGen = UIImpactFeedbackGenerator(style: .rigid)
+    private static let notifyGen = UINotificationFeedbackGenerator()
+    static func light() { guard on else { return }; lightGen.impactOccurred(); lightGen.prepare() }
+    static func heavy() { guard on else { return }; heavyGen.impactOccurred(); heavyGen.prepare() }
+    static func rigid() { guard on else { return }; rigidGen.impactOccurred(); rigidGen.prepare() }
+    static func success() { guard on else { return }; notifyGen.notificationOccurred(.success); notifyGen.prepare() }
 }

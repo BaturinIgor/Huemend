@@ -19,6 +19,7 @@ enum Sound {
     private static var players: [AVAudioPlayerNode] = []
     private static var pitches: [AVAudioUnitTimePitch] = []
     private static var next = 0
+    private static var stingNext = 0
     private static var music: AVAudioPlayer?
     static var sfxOn: Bool { !UserDefaults.standard.bool(forKey: "opt.sfxOff") }
     static var musicOn: Bool { !UserDefaults.standard.bool(forKey: "opt.musicOff") }
@@ -67,13 +68,32 @@ enum Sound {
                 try? AVAudioSession.sharedInstance().setActive(true)
                 do { try engine.start() } catch { return }
             }
-            let i = next % players.count; next += 1
+            // r5: voices 0-1 are kept for stings, so a burst of ticks can't cut a fanfare short
+            let sting = s == .fanfare || s == .win
+            let i: Int
+            if sting { i = stingNext % 2; stingNext += 1 } else { i = 2 + next % (players.count - 2); next += 1 }
             let p = players[i]
-            pitches[i].pitch = pitch * 100
+            // a little detune on the pops so a merge streak never sounds like a machine gun
+            let detune: Float = s == .pop ? Float.random(in: -0.4...0.4) : 0
+            pitches[i].pitch = (pitch + detune) * 100
             p.stop()
             p.volume = volume
             p.scheduleBuffer(buf, at: nil, options: [], completionHandler: nil)
             p.play()
+            if sting { DispatchQueue.main.async { duck(seconds: s == .fanfare ? 2.6 : 1.4) } }
+        }
+    }
+
+    /// Music dips under a sting, then comes back (r5 sound review: "no ducking").
+    private static var duckUntil = Date.distantPast
+    static func duck(seconds: TimeInterval) {
+        guard let m = music, event == nil else { return }
+        let until = Date().addingTimeInterval(seconds)
+        if until > duckUntil { duckUntil = until }
+        m.setVolume(0.15, fadeDuration: 0.15)
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) {
+            guard Date() >= duckUntil, event == nil else { return }
+            music?.setVolume(0.35, fadeDuration: 0.5)
         }
     }
 

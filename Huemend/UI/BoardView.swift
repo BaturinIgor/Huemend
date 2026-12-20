@@ -457,9 +457,27 @@ struct TutorialPulse: View {
 }
 
 extension PieceView: Equatable {
+    /// What the idle beat actually changes for this piece. r5 perf: comparing the raw beat made all
+    /// 63 cells rebuild every 4 s; ice/boxes, visitors and the pinata never use it, items only flip
+    /// their breath/twinkle, so most pieces now compare equal.
+    var beatPhase: Int {
+        let h = hint ? beat % 2 : 0
+        switch piece {
+        case .generator: return beat
+        case .bubble: return beat % 2
+        case .item(let it):
+            let breathOn = (beat + index) % 3 == 0 ? 1 : 0
+            let twinkle = it.tier >= 4 ? (beat + index) % 2 : 0
+            return breathOn + 2 * twinkle + 4 * h
+        case .gift, .chest, .rainbow:
+            return ((beat + index) % 3 == 0 ? 1 : 0) + 2 * ((beat + index) % 2) + 4 * h
+        default: return h
+        }
+    }
+
     /// Lets SwiftUI skip pieces whose inputs did not change when any store value is published.
     static func == (a: PieceView, b: PieceView) -> Bool {
-        a.piece == b.piece && a.size == b.size && a.pop == b.pop && a.beat == b.beat &&
+        a.piece == b.piece && a.size == b.size && a.pop == b.pop && a.beatPhase == b.beatPhase &&
         a.hint == b.hint && a.lifted == b.lifted && a.selected == b.selected && a.index == b.index && a.boxLevel == b.boxLevel
     }
 }
