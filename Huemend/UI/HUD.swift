@@ -269,6 +269,12 @@ struct ComboBar: View {
                     .frame(width: max(18, barW * CGFloat(min(1, max(0, fill)))))
                     .opacity(fill > 0.01 ? 1 : 0)
                     .animation(.spring(response: 0.35, dampingFraction: 0.7), value: fill)
+                if !frenzy && fill < 0.05 {
+                    // empty meter: say what it is
+                    Outlined(text: L10n.t("fx.combo"), size: 11)
+                        .opacity(0.85)
+                        .frame(maxWidth: .infinity)
+                }
                 if frenzy {
                     Outlined(text: L10n.t("fx.frenzy") + "  \(left)", size: 13)
                         .frame(maxWidth: .infinity)

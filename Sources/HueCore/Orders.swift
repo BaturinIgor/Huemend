@@ -152,12 +152,12 @@ extension Game {
     }
 
     /// Chain of the weakest generator on the board (tier 0 first): the gift then merges with it at once.
-    func spareGeneratorChain() -> String? {
+    func spareGenerator() -> (String, Int)? {
         var best: (String, Int)?
         for case .generator(let g)? in state.cells where state.unlockedChains.contains(g.chain) {
             if g.tier + 1 < (catalog.chain(g.chain)?.generatorTiers ?? 5), best == nil || g.tier < best!.1 { best = (g.chain, g.tier) }
         }
-        return best?.0
+        return best
     }
 
     func addXP(_ amount: Int) {
@@ -171,9 +171,16 @@ extension Game {
             if state.level % 2 == 0 { givePack(.copper) }
             // every 3rd level from 4: a second generator of a chain whose generator is still tier 0,
             // so generators can be merged into stronger ones
-            if state.level >= 4 && state.level % 3 == 1, let chain = spareGeneratorChain() {
-                state.pendingGenerators.append(chain)
-                placePendingGenerators()
+            if state.level >= 4 && state.level % 3 == 1, let spare = spareGenerator() {
+                let chain = spare.0, tier = spare.1
+                // same tier as the weakest one, so the two merge right away
+                let center = (balance.rows - 1) * balance.cols + balance.cols / 2
+                if tier == 0 || nearestEmpty(to: center) == nil {
+                    state.pendingGenerators.append(chain)
+                    placePendingGenerators()
+                } else if let cell = nearestEmpty(to: center) {
+                    state.cells[cell] = .generator(Generator(chain, tier))
+                }
             }
             events.append(.levelUp(state.level))
         }
