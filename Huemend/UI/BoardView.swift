@@ -127,7 +127,7 @@ struct BoardView: View {
                 }
                 let dist = hypot(v.translation.width, v.translation.height)
                 if dist > 8, dragFrom != nil {
-                    if !dragging { dragging = true; Haptic.light() }
+                    if !dragging { dragging = true; Haptic.light(); Sound.play(.flip, pitch: 3, volume: 0.45) }
                     dragOffset = v.translation
                     hoverCell = cellAt(v.location)
                 }

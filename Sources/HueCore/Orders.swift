@@ -23,8 +23,21 @@ extension Game {
     }
 
     func makeOrder(big: Bool) -> Order {
-        let villager = activeVillagers.randomElement(using: &rng) ?? "willow"
+        // a villager who is not already waiting, and never the same list twice on screen
+        let busy = Set(state.orders.map(\.villager))
+        let free = activeVillagers.filter { !busy.contains($0) }
+        let villager = (free.isEmpty ? activeVillagers : free).randomElement(using: &rng) ?? "willow"
         let maxNeeds = big ? 3 : min(3, 1 + state.level / 3)
+        var needs: [Item] = []
+        for _ in 0..<6 {
+            needs = makeNeeds(big: big, maxNeeds: maxNeeds)
+            let key = needs.sorted { ($0.chain, $0.tier) < ($1.chain, $1.tier) }
+            if !state.orders.contains(where: { $0.needs == key }) { break }
+        }
+        return finishOrder(villager: villager, needs: needs, big: big)
+    }
+
+    private func makeNeeds(big: Bool, maxNeeds: Int) -> [Item] {
         let count = big ? 3 : Int.random(in: 1...max(1, maxNeeds), using: &rng)
         var needs: [Item] = []
         for _ in 0..<count {
@@ -36,6 +49,10 @@ extension Game {
             let lo = max(1, hi - 2)
             needs.append(Item(chain, Int.random(in: lo...hi, using: &rng)))
         }
+        return needs
+    }
+
+    private func finishOrder(villager: String, needs: [Item], big: Bool) -> Order {
         let value = needs.reduce(0) { $0 + $1.value }
         let mult = big ? 3 : 1
         var order = Order(id: state.nextOrderId,

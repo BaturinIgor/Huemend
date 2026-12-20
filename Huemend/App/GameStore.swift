@@ -215,6 +215,8 @@ final class GameStore: ObservableObject {
     func move(_ from: Int, _ to: Int) {
         lastAction = Date()
         guard game.move(from: from, to: to) else { Sound.play(.thud, volume: 0.6); return }
+        let merged = game.events.contains { if case .merged = $0 { return true }; if case .mergedFive = $0 { return true }; return false }
+        if !merged { Sound.play(.hop, pitch: -3, volume: 0.45) }
         play(game.events, origin: from)
         afterAction()
     }
@@ -409,9 +411,14 @@ final class GameStore: ObservableObject {
                 hidden.insert(cell)
                 Sound.play(.sparkle)
             case .merged(let cell, let result):
-                mergeFX(cell, big: result.tier >= 5)
-            case .mergedFive(let cells, _):
-                for c in cells { mergeFX(c, big: true) }
+                mergeFX(cell, big: result.tier >= 5, tier: result.tier)
+            case .mergedFive(let cells, let result):
+                // stagger: each landing pops a little later and a little higher
+                for (i, c) in cells.enumerated() {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.07 * Double(i)) { [weak self] in
+                        self?.mergeFX(c, big: true, tier: result.tier + i)
+                    }
+                }
                 floats.append(FloatText(cell: cells[0], text: L10n.t("fx.five"), gold: true))
             case .lucky(let cell, _):
                 mergeFX(cell, big: true)
@@ -484,11 +491,11 @@ final class GameStore: ObservableObject {
         trimFX()
     }
 
-    private func mergeFX(_ cell: Int, big: Bool) {
+    private func mergeFX(_ cell: Int, big: Bool, tier: Int = 1) {
         fx.append(BoardFX(cell: cell, kind: .burst(big: big)))
         bump(cell)
-        // rising pitch while the combo grows: the "one more" feel
-        let pitch = Float(min(12, comboSteps))
+        // higher tiers ring higher, and the combo lifts it more: the "one more" feel
+        let pitch = Float(min(14, tier - 1 + comboSteps / 2))
         Sound.play(.pop, pitch: pitch)
         big ? Haptic.heavy() : Haptic.light()
     }
