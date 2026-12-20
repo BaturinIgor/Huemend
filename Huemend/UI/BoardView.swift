@@ -347,7 +347,10 @@ struct PieceView: View {
         case .item(let it):
             ZStack {
                 Sprite(Art.itemName(it)).frame(width: size * 0.94, height: size * 0.94)
-                if it.tier >= 7 { Sparkle(size: size, beat: beat) }
+                    // a soft contact shadow lifts the item off the flat cell (candy look)
+                    .shadow(color: Color.black.opacity(0.18), radius: 2, x: 0, y: size * 0.03)
+                // sparkles from tier 5 (was 7), staggered per cell so the board twinkles, not blinks
+                if it.tier >= 4 { Sparkle(size: size, beat: beat + index) }
             }
         default:
             if let n = Art.pieceName(piece) {
