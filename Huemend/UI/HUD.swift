@@ -40,9 +40,11 @@ struct TopBar: View {
             Counter(icon: "hud_coin", value: L10n.num(s.coins), sub: nil, bump: store.hudBump["coins"] ?? 0)
                 .frame(width: pill)
                 .hudAnchor("coins")
+                .onTapGesture { Sound.play(.click); store.overlay = .shop }
             Counter(icon: "hud_gem", value: L10n.num(s.gems), sub: nil, bump: store.hudBump["gems"] ?? 0)
                 .frame(width: pill)
                 .hudAnchor("gems")
+                .onTapGesture { Sound.play(.click); store.overlay = .shop }
         }
         .padding(.horizontal, 16)
     }

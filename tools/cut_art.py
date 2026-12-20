@@ -146,6 +146,14 @@ def spec():
     for vz in VISITORS:
         s.append((f"visitor_{vz}", [f"visitor_{vz}"], 256))
         s.append((f"visitor_{vz}_happy", [f"visitor_{vz}_happy"], 256))
+    s.append(("shop_gem_packs", [f"shop_gems_{i}" for i in range(6)], 256))
+    s.append(("shop_energy", [f"shop_energy_{i}" for i in range(4)], 256))
+    s.append(("shop_coin_packs", [f"shop_coins_{i}" for i in range(6)], 256))
+    s.append(("shop_tags", ["tag_ribbon_gold", "tag_ribbon_teal", "tag_burst", "tag_corner", "tag_timer", "tag_strike"], 320))
+    s.append(("piggy", [f"piggy_{i}" for i in range(4)], 320))
+    for sk in ("chef", "pirate", "princess", "astronaut", "detective", "royal"):
+        s.append((f"plum_skin_{sk}", [f"plum_skin_{sk}"], 384))
+    s.append(("offer_starter", ["offer_starter"], 512))
     for single in ("pinata", "rainbow_drop", "bubble", "logo", "critter_bird", "critter_butterfly", "critter_cat"):
         s.append((single, None, 512))
     return s

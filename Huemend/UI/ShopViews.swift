@@ -1,0 +1,262 @@
+//
+//  ShopViews.swift
+//  Gem shop (first purchase ×2), piggy bank, and "so close" offers: rescue when energy runs out
+//  next to a nearly done order, level/chapter push, starter pack with a 48 h timer.
+//  All art from the shop sheets; no system UI.
+//
+
+import SwiftUI
+import HueCore
+
+/// What a product gives, as icon + amount chips.
+struct ProductChips: View {
+    let id: String
+    var size: CGFloat = 40
+    var firstDouble = false
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ForEach(Array(chips.enumerated()), id: \.offset) { _, c in
+                VStack(spacing: 0) {
+                    Sprite(c.0).frame(width: size, height: size)
+                    Outlined(text: c.1, size: max(12, size * 0.36))
+                }
+            }
+        }
+    }
+
+    private var chips: [(String, String)] {
+        guard let p = Shop.product(id) else { return [] }
+        var r: [(String, String)] = []
+        if p.gems > 0 { r.append(("ic_gems", "+\(L10n.num(p.isGemPack && firstDouble ? p.gems * 2 : p.gems))")) }
+        if p.energy > 0 { r.append(("ic_energy", "+\(p.energy)")) }
+        if p.stars > 0 { r.append(("ic_star", "+\(p.stars)")) }
+        if let t = p.giftTier { r.append(("gift_\(min(3, t))", "+1")) }
+        if p.frenzy { r.append(("rainbow_drop", "×2")) }
+        if p.luckyBoost > 0 { r.append(("ic_hourglass", "\(Int(p.luckyBoost / 3600))h")) }
+        if let s = p.skin { r.append(("plum_skin_\(s)", "")) }
+        return r
+    }
+}
+
+/// Price button: store price, grey while a purchase runs.
+struct PriceButton: View {
+    @ObservedObject var shop = Purchases.shared
+    let id: String
+    var size: CGFloat = 18
+    var skin = "btn_green"
+
+    var body: some View {
+        ArtButton(title: shop.price(id), skin: skin, size: size, enabled: shop.busy == nil) {
+            shop.buy(id)
+        }
+    }
+}
+
+struct ShopPopup: View {
+    @ObservedObject var store: GameStore
+    let width: CGFloat
+
+    var body: some View {
+        let s = store.state
+        let col = (width - 32 - 16) / 3
+        PopupCard(title: L10n.t("shop.title"), width: width, close: { store.overlay = nil }) {
+            if !s.purchased.contains("starter") {
+                starterRow
+            }
+            if s.piggyGems > 0 {
+                piggyRow
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(col), spacing: 8), count: 3), spacing: 8) {
+                ForEach(1...6, id: \.self) { i in
+                    gemTile(i, width: col)
+                }
+            }
+        }
+    }
+
+    private var starterRow: some View {
+        HStack(spacing: 8) {
+            Sprite("offer_starter").frame(width: 70, height: 70)
+            VStack(alignment: .leading, spacing: 4) {
+                Outlined(text: L10n.t("offer.starter.t"), size: 16)
+                ProductChips(id: "starter", size: 26)
+            }
+            Spacer(minLength: 0)
+            PriceButton(id: "starter", size: 15, skin: "btn_orange")
+        }
+        .padding(8)
+        .background(Stretch("panel_paper", corner: 0.25))
+    }
+
+    private var piggyRow: some View {
+        let g = store.state.piggyGems
+        let stage = g >= Shop.piggyMax ? 2 : (g >= Shop.piggyMin ? 1 : 0)
+        return HStack(spacing: 8) {
+            Sprite("piggy_\(stage)").frame(width: 64, height: 64)
+            VStack(alignment: .leading, spacing: 4) {
+                Outlined(text: L10n.t("shop.piggy"), size: 16)
+                HStack(spacing: 3) {
+                    Sprite("ic_gem").frame(width: 18, height: 18)
+                    Outlined(text: "\(g) / \(Shop.piggyMax)", size: 14)
+                }
+            }
+            Spacer(minLength: 0)
+            if store.game.canBreakPiggy {
+                PriceButton(id: "piggy", size: 15, skin: "btn_purple")
+            } else {
+                Text(L10n.t("shop.piggyMin", Shop.piggyMin))
+                    .font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7))
+                    .multilineTextAlignment(.trailing)
+                    .frame(width: 96)
+            }
+        }
+        .padding(8)
+        .background(Stretch("panel_paper", corner: 0.25))
+    }
+
+    private func gemTile(_ i: Int, width: CGFloat) -> some View {
+        let id = "gems_\(i)"
+        let p = Shop.product(id)!
+        let double = !store.state.firstPurchaseDone
+        return VStack(spacing: 2) {
+            Sprite("shop_gems_\(i - 1)").frame(width: width * 0.72, height: width * 0.6)
+            Outlined(text: L10n.num(double ? p.gems * 2 : p.gems), size: 17)
+            PriceButton(id: id, size: 13)
+        }
+        .padding(.vertical, 6)
+        .frame(width: width)
+        .background(Stretch("panel_paper", corner: 0.25))
+        .overlay(alignment: .topTrailing) {
+            if double {
+                ZStack {
+                    Sprite("tag_burst")
+                    Outlined(text: "×2", size: 14)
+                }
+                .frame(width: 38, height: 38)
+                .rotationEffect(.degrees(12))
+                .offset(x: 6, y: -8)
+            }
+        }
+    }
+}
+
+/// A full-screen offer card for one reason.
+struct OfferPopup: View {
+    @ObservedObject var store: GameStore
+    let reason: Offer.Reason
+    let width: CGFloat
+    @State private var shown = false
+
+    var body: some View {
+        let id = OfferPopup.product(reason)
+        PopupCard(title: L10n.t(OfferPopup.titleKey(reason)), width: width, close: { store.overlay = nil }) {
+            Sprite(OfferPopup.picture(reason, piggy: store.state.piggyGems))
+                .frame(height: 130)
+                .scaleEffect(shown ? 1 : 0.6)
+            Text(L10n.t(OfferPopup.lineKey(reason)))
+                .font(Theme.font(15)).foregroundColor(Theme.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            if reason == .piggyFull {
+                HStack(spacing: 3) {
+                    Sprite("ic_gems").frame(width: 34, height: 34)
+                    Outlined(text: "+\(store.state.piggyGems)", size: 20)
+                }
+            } else {
+                ProductChips(id: id, size: 40)
+            }
+            if reason == .starter, let ends = store.state.offerShownAt["starter_first"] {
+                CountdownPill(ends: ends.addingTimeInterval(Shop.starterWindow))
+            }
+            PriceButton(id: id, size: 20, skin: "btn_orange")
+        }
+        .onAppear {
+            store.markShown(reason)
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.5)) { shown = true }
+        }
+    }
+
+    static func product(_ r: Offer.Reason) -> String {
+        switch r {
+        case .starter: return "starter"
+        case .rescue: return "rescue"
+        case .chapterAlmost: return "chapter_push"
+        case .levelAlmost: return "level_push"
+        case .piggyFull: return "piggy"
+        default: return "gems_2"
+        }
+    }
+
+    static func titleKey(_ r: Offer.Reason) -> String {
+        switch r {
+        case .starter: return "offer.starter.t"
+        case .rescue: return "offer.rescue.t"
+        case .chapterAlmost: return "offer.chapter.t"
+        case .levelAlmost: return "offer.level.t"
+        case .piggyFull: return "shop.piggy"
+        default: return "shop.title"
+        }
+    }
+
+    static func lineKey(_ r: Offer.Reason) -> String {
+        switch r {
+        case .starter: return "offer.starter"
+        case .rescue: return "offer.rescue"
+        case .chapterAlmost: return "offer.chapter"
+        case .levelAlmost: return "offer.level"
+        case .piggyFull: return "offer.piggy"
+        default: return "shop.title"
+        }
+    }
+
+    static func picture(_ r: Offer.Reason, piggy: Int) -> String {
+        switch r {
+        case .starter: return "offer_starter"
+        case .rescue: return "shop_energy_3"
+        case .chapterAlmost: return "plum_pointing"
+        case .levelAlmost: return "plum_cheer"
+        case .piggyFull: return "piggy_2"
+        default: return "shop_gems_3"
+        }
+    }
+}
+
+/// Compact offer strip inside the energy popup: the "so close" moment.
+struct OfferBanner: View {
+    @ObservedObject var store: GameStore
+    let reason: Offer.Reason
+
+    var body: some View {
+        let id = OfferPopup.product(reason)
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 3) {
+                Outlined(text: L10n.t(OfferPopup.titleKey(reason)), size: 15)
+                ProductChips(id: id, size: 26)
+            }
+            Spacer(minLength: 0)
+            PriceButton(id: id, size: 15, skin: "btn_orange")
+        }
+        .padding(8)
+        .background(Stretch("panel_paper", corner: 0.25))
+        .overlay(alignment: .topLeading) {
+            Sprite("tag_corner").frame(width: 34, height: 34).offset(x: -6, y: -6)
+        }
+        .onAppear { store.markShown(reason) }
+    }
+}
+
+struct CountdownPill: View {
+    let ends: Date
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { ctx in
+            let s = max(0, Int(ends.timeIntervalSince(ctx.date)))
+            HStack(spacing: 4) {
+                Sprite("ic_timer").frame(width: 20, height: 20)
+                Outlined(text: String(format: "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60), size: 14)
+            }
+            .padding(.horizontal, 10).padding(.vertical, 4)
+            .background(Stretch("panel_tooltip", corner: 0.4))
+        }
+    }
+}

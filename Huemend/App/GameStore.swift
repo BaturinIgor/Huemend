@@ -42,6 +42,8 @@ enum Overlay: Equatable {
     case chapter(String, finale: Bool)
     case settings
     case storage
+    case shop
+    case offer(Offer.Reason)
 }
 
 @MainActor
@@ -176,6 +178,8 @@ final class GameStore: ObservableObject {
         // "almost there": point at the next restoration when the stars already cover it
         if let next = game.nextObject, game.state.stars >= next.stars, tutorial.isDone || tutorial.step == .watchWave {
             say("tut.watchWave")
+        } else if game.state.piggyGems >= Shop.piggyMax {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in self?.offerAfterHappyMoment() }
         }
     }
 
@@ -212,6 +216,40 @@ final class GameStore: ObservableObject {
             self.rev += 1
             self.save()
         }
+    }
+
+    // MARK: - Shop
+
+    /// A verified purchase: the core grants it once per transaction, then gems fly to the HUD.
+    func grant(_ productId: String, transaction: String) {
+        guard game.grantPurchase(productId, transactionId: transaction) else { return }
+        Sound.play(.fanfare)
+        Haptic.success()
+        flights.append(Flight(sprite: "ic_gem", from: 31, to: .hud("gems"), count: 8))
+        if (Shop.product(productId)?.energy ?? 0) > 0 {
+            flights.append(Flight(sprite: "ic_energy", from: 31, to: .hud("energy"), count: 6))
+        }
+        play(game.events, origin: 31)
+        overlay = nil
+        rev += 1
+        save()
+    }
+
+    /// The most fitting offer right now (rescue, almost-level, almost-chapter, starter, piggy), if any.
+    func currentOffer(_ allowed: Set<Offer.Reason>) -> Offer.Reason? {
+        guard tutorial.isDone else { return nil }
+        return game.offers().first { allowed.contains($0.reason) && $0.productId.map { Purchases.ids.contains($0) } == true }?.reason
+    }
+
+    func markShown(_ r: Offer.Reason) {
+        game.markOfferShown(r)
+        save()
+    }
+
+    /// After a happy moment: show the starter or full piggy once in a while.
+    func offerAfterHappyMoment() {
+        guard overlay == nil, !isPreview, let r = currentOffer([.starter, .piggyFull]) else { return }
+        overlay = .offer(r)
     }
 
     func store(_ cell: Int) {

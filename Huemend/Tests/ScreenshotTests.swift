@@ -59,7 +59,8 @@ final class ScreenshotTests: XCTestCase {
         ]
         let popups: [(String, Overlay)] = [("levelup", .levelUp(5)), ("energy", .noEnergy), ("storage", .storage),
                                            ("settings", .settings), ("chain", .chain("bake")),
-                                           ("chapter", .chapter("meadow", finale: true))]
+                                           ("chapter", .chapter("meadow", finale: true)), ("shop", .shop),
+                                           ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue))]
         for (n, o) in popups {
             let s = GameStore(preview: Self.midState(), tutorial: Self.doneTutorial())
             s.overlay = o
@@ -86,7 +87,7 @@ final class ScreenshotTests: XCTestCase {
         var s = Game(seed: 11, now: { now }).state
         s.locationIndex = 1
         s.unlockedChains = ["paint", "flower", "bake"]
-        s.level = 6; s.xp = 120; s.stars = 14; s.coins = 2450; s.gems = 85; s.energy = 64
+        s.level = 6; s.xp = 120; s.stars = 14; s.coins = 2450; s.gems = 85; s.energy = 64; s.piggyGems = 120
         s.restored = ["square/fountain", "square/bench", "square/lamp", "square/flower_cart", "square/notice_board",
                       "square/well", "square/cottage_door", "square/clock_post", "meadow/windmill", "meadow/beehive", "meadow/haystack"]
         var cells = [Piece?](repeating: nil, count: 63)

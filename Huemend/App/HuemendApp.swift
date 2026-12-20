@@ -26,6 +26,7 @@ struct HuemendApp: App {
                 .onAppear {
                     Sound.start()
                     Ads.shared.start()
+                    Purchases.shared.start()
                 }
                 .onChange(of: phase) { p in
                     if p == .background { store.save() }

@@ -21,6 +21,8 @@ struct PopupHost: View {
         case .chapter(let loc, let finale): ChapterPopup(store: store, loc: loc, finale: finale, width: width)
         case .settings: SettingsPopup(store: store, width: width)
         case .storage: StoragePopup(store: store, width: width, selected: $selected)
+        case .shop: ShopPopup(store: store, width: width)
+        case .offer(let r): OfferPopup(store: store, reason: r, width: width)
         }
     }
 }
@@ -79,6 +81,7 @@ struct LevelUpPopup: View {
             ArtButton(title: L10n.t("btn.great"), skin: "btn_green", size: 20) {
                 store.overlay = nil
                 store.bumpHUD("energy"); store.bumpHUD("gems")
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { store.offerAfterHappyMoment() }
             }
         }
         .onAppear { withAnimation(.spring(response: 0.5, dampingFraction: 0.45)) { shown = true } }
@@ -96,9 +99,13 @@ struct EnergyPopup: View {
     @ObservedObject var store: GameStore
     @ObservedObject var ads = Ads.shared
     let width: CGFloat
+    @State private var offer: Offer.Reason?
 
     var body: some View {
         PopupCard(title: L10n.t("energy.title"), width: width, close: { store.overlay = nil }) {
+            if let r = offer {
+                OfferBanner(store: store, reason: r)
+            }
             HStack(spacing: 8) {
                 Sprite("plum_sad").frame(width: 80, height: 80)
                 Text(store.state.energy > 0 ? L10n.t("energy.more") : L10n.t("energy.empty"))
@@ -131,6 +138,9 @@ struct EnergyPopup: View {
             if let t = store.game.nextEnergyIn, store.state.energy < store.game.balance.energyMax {
                 Text(L10n.t("energy.next", Int(t.rounded(.up)))).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7))
             }
+        }
+        .onAppear {
+            if offer == nil { offer = store.currentOffer([.rescue, .levelAlmost, .chapterAlmost, .starter]) }
         }
     }
 }
