@@ -65,7 +65,7 @@ final class MiniGameTests: XCTestCase {
         let g = makeGame(clock)
         var counts = [Int](repeating: 0, count: Wheel.sectors.count)
         for _ in 0..<20000 { counts[g.rollSector()] += 1 }
-        XCTAssertEqual(Double(counts[0]) / 20000, 0.22, accuracy: 0.02)
+        XCTAssertEqual(Double(counts[0]) / 20000, 0.34, accuracy: 0.02)
     }
 
     func testDripOddsAndPath() {

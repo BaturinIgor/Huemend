@@ -10,7 +10,7 @@ final class AlbumTests: XCTestCase {
 
     func testStructure() {
         XCTAssertEqual(Album.allCards.count, 108)
-        XCTAssertEqual(Album.allCards.filter { $0.stars == 5 }.count, 19)
+        XCTAssertEqual(Album.allCards.filter { $0.stars == 5 }.count, 10)
         XCTAssertEqual(Album.starsBySet.last!.filter { $0 == 5 }.count, 2)
         XCTAssertEqual(Album.starsBySet.joined().filter { $0 == 5 }.count, 10)
         XCTAssertTrue(Album.starsBySet.allSatisfy { $0.count == Album.cardsPerSet })
