@@ -253,9 +253,11 @@ struct ComboBar: View {
         let luckyLeft = max(0, Int((store.state.luckyBoostUntil ?? .distantPast).timeIntervalSinceNow))
         let lucky = luckyLeft > 0
         let daily = store.tutorial.isDone
-        let barW = width - 32 - (tease ? 92 : 0) - (lucky ? 84 : 0) - (daily ? 44 : 0)
+        let race = daily && store.state.race != nil
+        let barW = width - 32 - (tease ? 92 : 0) - (lucky ? 84 : 0) - (daily ? 44 : 0) - (race ? 44 : 0)
         HStack(spacing: 8) {
             if daily { DailyButton(store: store) }
+            if race { RaceButton(store: store) }
             if lucky {
                 // lucky hour bought in the starter pack: visible, with time left
                 HStack(spacing: 3) {

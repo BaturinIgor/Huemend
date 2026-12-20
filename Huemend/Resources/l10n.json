@@ -102,7 +102,18 @@
 "intro.panel4": "By morning the valley woke up grey.",
 "intro.panel5": "But one drop was left!",
 "intro.skip": "Skip",
-"intro.next": "Next"
+"intro.next": "Next",
+"race.title": "Paint Race",
+"race.desc": "Every order brings points. Climb the steps and open the chests!",
+"race.points": "Points: %d",
+"race.started": "The Paint Race has begun!",
+"race.chest": "Chest opened!",
+"race.c0": "Copper chest",
+"race.c1": "Silver chest",
+"race.c2": "Golden chest",
+"race.c3": "Diamond chest",
+"race.need": "%d more points",
+"race.done": "Race complete!"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -207,7 +218,18 @@
 "intro.panel4": "Утром долина проснулась серой.",
 "intro.panel5": "Но одна капля осталась!",
 "intro.skip": "Пропустить",
-"intro.next": "Дальше"
+"intro.next": "Дальше",
+"race.title": "Гонка красок",
+"race.desc": "Каждый заказ приносит очки. Поднимайся по ступеням и открывай сундуки!",
+"race.points": "Очки: %d",
+"race.started": "Началась Гонка красок!",
+"race.chest": "Сундук открыт!",
+"race.c0": "Медный сундук",
+"race.c1": "Серебряный сундук",
+"race.c2": "Золотой сундук",
+"race.c3": "Алмазный сундук",
+"race.need": "Ещё %d очков",
+"race.done": "Гонка пройдена!"
 },
 "de": {
 "btn.give": "Geben",
@@ -381,7 +403,18 @@
 "intro.panel4": "Am Morgen erwachte das Tal ganz grau.",
 "intro.panel5": "Doch ein Tropfen war geblieben!",
 "intro.skip": "Überspringen",
-"intro.next": "Weiter"
+"intro.next": "Weiter",
+"race.title": "Farbrennen",
+"race.desc": "Jeder Auftrag bringt Punkte. Erklimm die Stufen und öffne die Truhen!",
+"race.points": "Punkte: %d",
+"race.started": "Das Farbrennen hat begonnen!",
+"race.chest": "Truhe geöffnet!",
+"race.c0": "Kupfertruhe",
+"race.c1": "Silbertruhe",
+"race.c2": "Goldtruhe",
+"race.c3": "Diamanttruhe",
+"race.need": "Noch %d Punkte",
+"race.done": "Rennen geschafft!"
 },
 "fr": {
 "btn.give": "Donner",
@@ -555,7 +588,18 @@
 "intro.panel4": "Au matin, la vallée se réveilla toute grise.",
 "intro.panel5": "Mais il restait une goutte !",
 "intro.skip": "Passer",
-"intro.next": "Suivant"
+"intro.next": "Suivant",
+"race.title": "Course des couleurs",
+"race.desc": "Chaque commande rapporte des points. Grimpe les marches et ouvre les coffres !",
+"race.points": "Points : %d",
+"race.started": "La Course des couleurs commence !",
+"race.chest": "Coffre ouvert !",
+"race.c0": "Coffre de cuivre",
+"race.c1": "Coffre d'argent",
+"race.c2": "Coffre d'or",
+"race.c3": "Coffre de diamant",
+"race.need": "Encore %d points",
+"race.done": "Course terminée !"
 },
 "es": {
 "btn.give": "Dar",
@@ -729,7 +773,18 @@
 "intro.panel4": "Por la mañana el valle despertó gris.",
 "intro.panel5": "¡Pero quedó una gota!",
 "intro.skip": "Saltar",
-"intro.next": "Siguiente"
+"intro.next": "Siguiente",
+"race.title": "Carrera de colores",
+"race.desc": "Cada pedido da puntos. ¡Sube los escalones y abre los cofres!",
+"race.points": "Puntos: %d",
+"race.started": "¡Empezó la Carrera de colores!",
+"race.chest": "¡Cofre abierto!",
+"race.c0": "Cofre de cobre",
+"race.c1": "Cofre de plata",
+"race.c2": "Cofre de oro",
+"race.c3": "Cofre de diamante",
+"race.need": "Faltan %d puntos",
+"race.done": "¡Carrera completada!"
 },
 "it": {
 "btn.give": "Dai",
@@ -903,7 +958,18 @@
 "intro.panel4": "Al mattino la valle si svegliò grigia.",
 "intro.panel5": "Ma una goccia era rimasta!",
 "intro.skip": "Salta",
-"intro.next": "Avanti"
+"intro.next": "Avanti",
+"race.title": "Corsa dei colori",
+"race.desc": "Ogni ordine dà punti. Sali i gradini e apri i forzieri!",
+"race.points": "Punti: %d",
+"race.started": "La Corsa dei colori è iniziata!",
+"race.chest": "Forziere aperto!",
+"race.c0": "Forziere di rame",
+"race.c1": "Forziere d'argento",
+"race.c2": "Forziere d'oro",
+"race.c3": "Forziere di diamante",
+"race.need": "Ancora %d punti",
+"race.done": "Corsa completata!"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1077,7 +1143,18 @@
 "intro.panel4": "De manhã, o vale acordou cinza.",
 "intro.panel5": "Mas sobrou uma gota!",
 "intro.skip": "Pular",
-"intro.next": "Próximo"
+"intro.next": "Próximo",
+"race.title": "Corrida das Cores",
+"race.desc": "Cada pedido dá pontos. Suba os degraus e abra os baús!",
+"race.points": "Pontos: %d",
+"race.started": "A Corrida das Cores começou!",
+"race.chest": "Baú aberto!",
+"race.c0": "Baú de cobre",
+"race.c1": "Baú de prata",
+"race.c2": "Baú de ouro",
+"race.c3": "Baú de diamante",
+"race.need": "Faltam %d pontos",
+"race.done": "Corrida concluída!"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1251,7 +1328,18 @@
 "intro.panel4": "'s Ochtends werd het dal grijs wakker.",
 "intro.panel5": "Maar er was één druppel over!",
 "intro.skip": "Overslaan",
-"intro.next": "Verder"
+"intro.next": "Verder",
+"race.title": "Verfrace",
+"race.desc": "Elke bestelling geeft punten. Klim de treden op en open de kisten!",
+"race.points": "Punten: %d",
+"race.started": "De Verfrace is begonnen!",
+"race.chest": "Kist geopend!",
+"race.c0": "Koperen kist",
+"race.c1": "Zilveren kist",
+"race.c2": "Gouden kist",
+"race.c3": "Diamanten kist",
+"race.need": "Nog %d punten",
+"race.done": "Race voltooid!"
 },
 "sv": {
 "btn.give": "Ge",
@@ -1425,7 +1513,18 @@
 "intro.panel4": "På morgonen vaknade dalen grå.",
 "intro.panel5": "Men en droppe fanns kvar!",
 "intro.skip": "Hoppa över",
-"intro.next": "Nästa"
+"intro.next": "Nästa",
+"race.title": "Färgracet",
+"race.desc": "Varje beställning ger poäng. Klättra upp för stegen och öppna kistorna!",
+"race.points": "Poäng: %d",
+"race.started": "Färgracet har börjat!",
+"race.chest": "Kistan öppnad!",
+"race.c0": "Kopparkista",
+"race.c1": "Silverkista",
+"race.c2": "Guldkista",
+"race.c3": "Diamantkista",
+"race.need": "%d poäng kvar",
+"race.done": "Racet klart!"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -1599,7 +1698,18 @@
 "intro.panel4": "Rano dolina obudziła się szara.",
 "intro.panel5": "Ale została jedna kropla!",
 "intro.skip": "Pomiń",
-"intro.next": "Dalej"
+"intro.next": "Dalej",
+"race.title": "Wyścig barw",
+"race.desc": "Każde zamówienie daje punkty. Wspinaj się po stopniach i otwieraj skrzynie!",
+"race.points": "Punkty: %d",
+"race.started": "Wyścig barw się zaczął!",
+"race.chest": "Skrzynia otwarta!",
+"race.c0": "Miedziana skrzynia",
+"race.c1": "Srebrna skrzynia",
+"race.c2": "Złota skrzynia",
+"race.c3": "Diamentowa skrzynia",
+"race.need": "Jeszcze %d pkt",
+"race.done": "Wyścig ukończony!"
 },
 "tr": {
 "btn.give": "Ver",
@@ -1773,7 +1883,18 @@
 "intro.panel4": "Sabah vadi gri uyandı.",
 "intro.panel5": "Ama bir damla kalmıştı!",
 "intro.skip": "Geç",
-"intro.next": "İleri"
+"intro.next": "İleri",
+"race.title": "Renk Yarışı",
+"race.desc": "Her sipariş puan getirir. Basamakları çık, sandıkları aç!",
+"race.points": "Puan: %d",
+"race.started": "Renk Yarışı başladı!",
+"race.chest": "Sandık açıldı!",
+"race.c0": "Bakır sandık",
+"race.c1": "Gümüş sandık",
+"race.c2": "Altın sandık",
+"race.c3": "Elmas sandık",
+"race.need": "%d puan kaldı",
+"race.done": "Yarış tamamlandı!"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -1947,7 +2068,18 @@
 "intro.panel4": "Вранці долина прокинулася сірою.",
 "intro.panel5": "Але одна крапля лишилася!",
 "intro.skip": "Пропустити",
-"intro.next": "Далі"
+"intro.next": "Далі",
+"race.title": "Перегони фарб",
+"race.desc": "Кожне замовлення дає очки. Підіймайся сходинками й відкривай скрині!",
+"race.points": "Очки: %d",
+"race.started": "Почалися Перегони фарб!",
+"race.chest": "Скриню відкрито!",
+"race.c0": "Мідна скриня",
+"race.c1": "Срібна скриня",
+"race.c2": "Золота скриня",
+"race.c3": "Діамантова скриня",
+"race.need": "Ще %d очок",
+"race.done": "Перегони пройдено!"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -2121,7 +2253,18 @@
 "intro.panel4": "في الصباح استيقظ الوادي رماديًا.",
 "intro.panel5": "لكن بقيت قطرة واحدة!",
 "intro.skip": "تخطٍّ",
-"intro.next": "التالي"
+"intro.next": "التالي",
+"race.title": "سباق الألوان",
+"race.desc": "كل طلب يمنحك نقاطًا. اصعد الدرجات وافتح الصناديق!",
+"race.points": "النقاط: %d",
+"race.started": "بدأ سباق الألوان!",
+"race.chest": "فُتح الصندوق!",
+"race.c0": "صندوق نحاسي",
+"race.c1": "صندوق فضي",
+"race.c2": "صندوق ذهبي",
+"race.c3": "صندوق ماسي",
+"race.need": "باقي %d نقطة",
+"race.done": "اكتمل السباق!"
 },
 "id": {
 "btn.give": "Berikan",
@@ -2295,7 +2438,18 @@
 "intro.panel4": "Paginya lembah terbangun kelabu.",
 "intro.panel5": "Tapi satu tetes masih tersisa!",
 "intro.skip": "Lewati",
-"intro.next": "Lanjut"
+"intro.next": "Lanjut",
+"race.title": "Balapan Warna",
+"race.desc": "Setiap pesanan memberi poin. Naiki anak tangga dan buka petinya!",
+"race.points": "Poin: %d",
+"race.started": "Balapan Warna dimulai!",
+"race.chest": "Peti terbuka!",
+"race.c0": "Peti tembaga",
+"race.c1": "Peti perak",
+"race.c2": "Peti emas",
+"race.c3": "Peti berlian",
+"race.need": "Kurang %d poin",
+"race.done": "Balapan selesai!"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -2469,7 +2623,18 @@
 "intro.panel4": "พอเช้า หุบเขาก็ตื่นมาเป็นสีเทา",
 "intro.panel5": "แต่ยังเหลืออยู่หนึ่งหยด!",
 "intro.skip": "ข้าม",
-"intro.next": "ถัดไป"
+"intro.next": "ถัดไป",
+"race.title": "การแข่งสี",
+"race.desc": "ทุกออร์เดอร์ได้แต้ม ไต่ขั้นบันไดแล้วเปิดหีบ!",
+"race.points": "แต้ม: %d",
+"race.started": "การแข่งสีเริ่มแล้ว!",
+"race.chest": "เปิดหีบแล้ว!",
+"race.c0": "หีบทองแดง",
+"race.c1": "หีบเงิน",
+"race.c2": "หีบทอง",
+"race.c3": "หีบเพชร",
+"race.need": "อีก %d แต้ม",
+"race.done": "แข่งจบแล้ว!"
 },
 "vi": {
 "btn.give": "Giao",
@@ -2643,7 +2808,18 @@
 "intro.panel4": "Sáng ra, thung lũng thức dậy xám xịt.",
 "intro.panel5": "Nhưng vẫn còn một giọt!",
 "intro.skip": "Bỏ qua",
-"intro.next": "Tiếp"
+"intro.next": "Tiếp",
+"race.title": "Cuộc đua sắc màu",
+"race.desc": "Mỗi đơn hàng cho điểm. Leo bậc và mở rương nào!",
+"race.points": "Điểm: %d",
+"race.started": "Cuộc đua sắc màu bắt đầu!",
+"race.chest": "Đã mở rương!",
+"race.c0": "Rương đồng",
+"race.c1": "Rương bạc",
+"race.c2": "Rương vàng",
+"race.c3": "Rương kim cương",
+"race.need": "Còn %d điểm",
+"race.done": "Hoàn thành cuộc đua!"
 },
 "ja": {
 "btn.give": "渡す",
@@ -2817,7 +2993,18 @@
 "intro.panel4": "朝、谷は 灰色のまま 目を覚ましました。",
 "intro.panel5": "でも、一滴だけ 残っていたのです！",
 "intro.skip": "スキップ",
-"intro.next": "つぎへ"
+"intro.next": "つぎへ",
+"race.title": "カラーレース",
+"race.desc": "注文をこなすとポイント！ 段をのぼって宝箱をあけよう！",
+"race.points": "ポイント: %d",
+"race.started": "カラーレース開始！",
+"race.chest": "宝箱オープン！",
+"race.c0": "銅の宝箱",
+"race.c1": "銀の宝箱",
+"race.c2": "金の宝箱",
+"race.c3": "ダイヤの宝箱",
+"race.need": "あと%dポイント",
+"race.done": "レース達成！"
 },
 "ko": {
 "btn.give": "전달",
@@ -2991,7 +3178,18 @@
 "intro.panel4": "아침이 되자 골짜기는 잿빛으로 깨어났어요.",
 "intro.panel5": "하지만 한 방울이 남아 있었어요!",
 "intro.skip": "건너뛰기",
-"intro.next": "다음"
+"intro.next": "다음",
+"race.title": "물감 레이스",
+"race.desc": "주문마다 점수를 얻어요. 계단을 올라 상자를 열어요!",
+"race.points": "점수: %d",
+"race.started": "물감 레이스 시작!",
+"race.chest": "상자 열림!",
+"race.c0": "구리 상자",
+"race.c1": "은 상자",
+"race.c2": "금 상자",
+"race.c3": "다이아몬드 상자",
+"race.need": "%d점 남음",
+"race.done": "레이스 완료!"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -3165,7 +3363,18 @@
 "intro.panel4": "第二天早上，山谷醒来一片灰色。",
 "intro.panel5": "但还剩下一滴！",
 "intro.skip": "跳过",
-"intro.next": "下一页"
+"intro.next": "下一页",
+"race.title": "颜料竞赛",
+"race.desc": "每完成一单都能得分。登上台阶，打开宝箱！",
+"race.points": "积分：%d",
+"race.started": "颜料竞赛开始了！",
+"race.chest": "宝箱打开了！",
+"race.c0": "铜宝箱",
+"race.c1": "银宝箱",
+"race.c2": "金宝箱",
+"race.c3": "钻石宝箱",
+"race.need": "还差%d分",
+"race.done": "竞赛完成！"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -3339,7 +3548,18 @@
 "intro.panel4": "第二天早上，山谷醒來一片灰色。",
 "intro.panel5": "但還剩下一滴！",
 "intro.skip": "跳過",
-"intro.next": "下一頁"
+"intro.next": "下一頁",
+"race.title": "顏料競賽",
+"race.desc": "每完成一單都能得分。登上台階，打開寶箱！",
+"race.points": "積分：%d",
+"race.started": "顏料競賽開始了！",
+"race.chest": "寶箱打開了！",
+"race.c0": "銅寶箱",
+"race.c1": "銀寶箱",
+"race.c2": "金寶箱",
+"race.c3": "鑽石寶箱",
+"race.need": "還差%d分",
+"race.done": "競賽完成！"
 },
 "hi": {
 "btn.give": "दें",
@@ -3513,7 +3733,18 @@
 "intro.panel4": "सुबह घाटी धूसर होकर जागी।",
 "intro.panel5": "पर एक बूँद बच गई थी!",
 "intro.skip": "छोड़ें",
-"intro.next": "आगे"
+"intro.next": "आगे",
+"race.title": "रंगों की दौड़",
+"race.desc": "हर ऑर्डर से अंक मिलते हैं। सीढ़ियाँ चढ़ो और संदूक खोलो!",
+"race.points": "अंक: %d",
+"race.started": "रंगों की दौड़ शुरू!",
+"race.chest": "संदूक खुल गया!",
+"race.c0": "ताँबे का संदूक",
+"race.c1": "चाँदी का संदूक",
+"race.c2": "सोने का संदूक",
+"race.c3": "हीरे का संदूक",
+"race.need": "%d अंक और",
+"race.done": "दौड़ पूरी!"
 },
 "ms": {
 "btn.give": "Beri",
@@ -3687,6 +3918,17 @@
 "intro.panel4": "Pagi itu lembah bangun kelabu.",
 "intro.panel5": "Tetapi setitis masih tinggal!",
 "intro.skip": "Langkau",
-"intro.next": "Seterusnya"
+"intro.next": "Seterusnya",
+"race.title": "Perlumbaan Warna",
+"race.desc": "Setiap pesanan memberi mata. Daki anak tangga dan buka peti!",
+"race.points": "Mata: %d",
+"race.started": "Perlumbaan Warna bermula!",
+"race.chest": "Peti dibuka!",
+"race.c0": "Peti tembaga",
+"race.c1": "Peti perak",
+"race.c2": "Peti emas",
+"race.c3": "Peti berlian",
+"race.need": "Lagi %d mata",
+"race.done": "Perlumbaan selesai!"
 }
 }

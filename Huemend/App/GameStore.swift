@@ -45,6 +45,8 @@ enum Overlay: Equatable {
     case shop
     case offer(Offer.Reason)
     case daily
+    case race
+    case raceChest(Int)
 }
 
 @MainActor
@@ -602,6 +604,17 @@ final class GameStore: ObservableObject {
                 showToast("daily.done")
                 Sound.play(.sparkle)
                 bumpHUD("daily")
+            case .raceStarted:
+                showToast("race.started")
+                Sound.play(.sparkle)
+                bumpHUD("race")
+            case .raceStep(let step, let chest):
+                bumpHUD("race")
+                if chest != nil {
+                    present(.raceChest(step))
+                    Sound.play(.fanfare)
+                    Haptic.heavy()
+                }
             case .locationCompleted(let id):
                 heldLocation = id
                 present(.chapter(id, finale: true))

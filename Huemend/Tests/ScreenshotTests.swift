@@ -63,7 +63,7 @@ final class ScreenshotTests: XCTestCase {
                                            ("settings", .settings), ("chain", .chain("bake")),
                                            ("chapter", .chapter("meadow", finale: true)), ("shop", .shop),
                                            ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue)),
-                                           ("daily", .daily)]
+                                           ("daily", .daily), ("race", .race), ("race_chest", .raceChest(5))]
         for (n, o) in popups {
             let s = GameStore(preview: Self.midState(), tutorial: Self.doneTutorial())
             s.overlay = o
@@ -108,6 +108,8 @@ final class ScreenshotTests: XCTestCase {
         cells[57] = .generator(Generator("paint", 2)); cells[59] = .generator(Generator("flower", 1)); cells[61] = .generator(Generator("bake", 0))
         cells[56] = .item(Item("paint", 8, .purple)); cells[62] = .chest(.energy, 0)
         s.cells = cells
+        s.race = RaceState(index: 1, endsAt: Date().addingTimeInterval(30 * 3600 + 1500))
+        s.race?.points = 820; s.race?.stepsGiven = 5
         s.storage = [.item(Item("flower", 4, .red)), .gift(0)]
         var q1 = Quest(kind: .merge, target: 50); q1.progress = 50
         var q2 = Quest(kind: .order, target: 8); q2.progress = 5

@@ -146,6 +146,7 @@ struct Portrait: View {
 enum Theme {
     static let ink = Color(red: 0.33, green: 0.20, blue: 0.13)
     static let cream = Color(red: 0.99, green: 0.95, blue: 0.86)
+    static let gold = Color(red: 1.0, green: 0.82, blue: 0.25)
     static let dim = Color.black.opacity(0.45)
 
     /// Nunito has Latin, Cyrillic and Vietnamese. Scripts it lacks (Arabic, Devanagari, Thai, CJK) use the
