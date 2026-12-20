@@ -163,7 +163,8 @@
 "album.odds.min": "one card ★%d or better",
 "album.odds.gold": "golden card %d%%, sure within %d packs",
 "album.odds.new": "A new card is sure after %d packs without one.",
-"plum.canRestore": "You have enough stars! Open the valley and bring back some colour."
+"plum.canRestore": "You have enough stars! Open the valley and bring back some colour.",
+"mg.pity": "The jackpot is sure within %d plays."
 },
 "ru": {
 "btn.give": "Отдать",
@@ -329,7 +330,8 @@
 "album.odds.min": "одна ★%d или лучше",
 "album.odds.gold": "золотая %d%%, точно за %d конв.",
 "album.odds.new": "Новая карточка точно выпадет после %d конвертов без новых.",
-"plum.canRestore": "Звёзд уже хватает! Открой долину и верни ей цвет."
+"plum.canRestore": "Звёзд уже хватает! Открой долину и верни ей цвет.",
+"mg.pity": "Джекпот гарантирован через %d игр."
 },
 "de": {
 "btn.give": "Geben",
@@ -564,7 +566,8 @@
 "album.odds.min": "eine Karte ★%d oder besser",
 "album.odds.gold": "goldene Karte %d%%, sicher in %d Päckchen",
 "album.odds.new": "Nach %d Päckchen ohne neue Karte kommt sicher eine neue.",
-"plum.canRestore": "Du hast genug Sterne! Öffne das Tal und bring Farbe zurück."
+"plum.canRestore": "Du hast genug Sterne! Öffne das Tal und bring Farbe zurück.",
+"mg.pity": "Der Jackpot kommt sicher in %d Spielen."
 },
 "fr": {
 "btn.give": "Donner",
@@ -799,7 +802,8 @@
 "album.odds.min": "une carte ★%d ou mieux",
 "album.odds.gold": "carte dorée %d%%, sûre en %d paquets",
 "album.odds.new": "Une nouvelle carte est sûre après %d paquets sans nouveauté.",
-"plum.canRestore": "Tu as assez d'étoiles ! Ouvre la vallée et rends-lui ses couleurs."
+"plum.canRestore": "Tu as assez d'étoiles ! Ouvre la vallée et rends-lui ses couleurs.",
+"mg.pity": "Le jackpot est garanti dans %d parties."
 },
 "es": {
 "btn.give": "Dar",
@@ -1034,7 +1038,8 @@
 "album.odds.min": "una carta ★%d o mejor",
 "album.odds.gold": "carta dorada %d%%, segura en %d sobres",
 "album.odds.new": "Una carta nueva es segura tras %d sobres sin ninguna.",
-"plum.canRestore": "¡Ya tienes estrellas! Abre el valle y devuélvele el color."
+"plum.canRestore": "¡Ya tienes estrellas! Abre el valle y devuélvele el color.",
+"mg.pity": "El premio mayor es seguro en %d jugadas."
 },
 "it": {
 "btn.give": "Dai",
@@ -1269,7 +1274,8 @@
 "album.odds.min": "una carta ★%d o migliore",
 "album.odds.gold": "carta d'oro %d%%, sicura in %d buste",
 "album.odds.new": "Una carta nuova è sicura dopo %d buste senza novità.",
-"plum.canRestore": "Hai abbastanza stelle! Apri la valle e ridalle colore."
+"plum.canRestore": "Hai abbastanza stelle! Apri la valle e ridalle colore.",
+"mg.pity": "Il jackpot è garantito entro %d giocate."
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1504,7 +1510,8 @@
 "album.odds.min": "uma carta ★%d ou melhor",
 "album.odds.gold": "carta dourada %d%%, certa em %d pacotes",
 "album.odds.new": "Uma carta nova é certa após %d pacotes sem novidade.",
-"plum.canRestore": "Você já tem estrelas! Abra o vale e devolva a cor."
+"plum.canRestore": "Você já tem estrelas! Abra o vale e devolva a cor.",
+"mg.pity": "O prêmio máximo é garantido em %d jogadas."
 },
 "nl": {
 "btn.give": "Geven",
@@ -1739,7 +1746,8 @@
 "album.odds.min": "één kaart ★%d of beter",
 "album.odds.gold": "gouden kaart %d%%, zeker binnen %d pakjes",
 "album.odds.new": "Na %d pakjes zonder nieuwe kaart komt er zeker een.",
-"plum.canRestore": "Je hebt genoeg sterren! Open het dal en breng de kleur terug."
+"plum.canRestore": "Je hebt genoeg sterren! Open het dal en breng de kleur terug.",
+"mg.pity": "De jackpot komt zeker binnen %d beurten."
 },
 "sv": {
 "btn.give": "Ge",
@@ -1974,7 +1982,8 @@
 "album.odds.min": "ett kort ★%d eller bättre",
 "album.odds.gold": "guldkort %d%%, säkert inom %d paket",
 "album.odds.new": "Ett nytt kort är säkert efter %d paket utan nytt.",
-"plum.canRestore": "Du har tillräckligt med stjärnor! Öppna dalen och ge tillbaka färgen."
+"plum.canRestore": "Du har tillräckligt med stjärnor! Öppna dalen och ge tillbaka färgen.",
+"mg.pity": "Jackpotten kommer säkert inom %d spel."
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2209,7 +2218,8 @@
 "album.odds.min": "jedna karta ★%d lub lepsza",
 "album.odds.gold": "złota karta %d%%, pewna w %d paczkach",
 "album.odds.new": "Nowa karta jest pewna po %d paczkach bez nowej.",
-"plum.canRestore": "Masz dość gwiazdek! Otwórz dolinę i przywróć jej kolory."
+"plum.canRestore": "Masz dość gwiazdek! Otwórz dolinę i przywróć jej kolory.",
+"mg.pity": "Jackpot jest pewny w ciągu %d gier."
 },
 "tr": {
 "btn.give": "Ver",
@@ -2444,7 +2454,8 @@
 "album.odds.min": "bir kart ★%d veya üstü",
 "album.odds.gold": "altın kart %%%d, %d pakette kesin",
 "album.odds.new": "Yenisiz %d paketten sonra yeni kart kesin.",
-"plum.canRestore": "Yeterince yıldızın var! Vadiyi aç ve rengini geri getir."
+"plum.canRestore": "Yeterince yıldızın var! Vadiyi aç ve rengini geri getir.",
+"mg.pity": "Büyük ödül %d oyun içinde kesin."
 },
 "uk": {
 "btn.give": "Віддати",
@@ -2679,7 +2690,8 @@
 "album.odds.min": "одна ★%d або краща",
 "album.odds.gold": "золота %d%%, точно за %d конв.",
 "album.odds.new": "Нова картка точно випаде після %d конвертів без нових.",
-"plum.canRestore": "Зірок уже досить! Відкрий долину й поверни їй колір."
+"plum.canRestore": "Зірок уже досить! Відкрий долину й поверни їй колір.",
+"mg.pity": "Джекпот гарантовано через %d ігор."
 },
 "ar": {
 "btn.give": "سلّم",
@@ -2914,7 +2926,8 @@
 "album.odds.min": "بطاقة ★%d أو أفضل",
 "album.odds.gold": "بطاقة ذهبية %d%%، مؤكدة خلال %d ظروف",
 "album.odds.new": "بطاقة جديدة مؤكدة بعد %d ظروف بلا جديد.",
-"plum.canRestore": "لديك نجوم كافية! افتح الوادي وأعِد إليه ألوانه."
+"plum.canRestore": "لديك نجوم كافية! افتح الوادي وأعِد إليه ألوانه.",
+"mg.pity": "الجائزة الكبرى مؤكدة خلال %d محاولة."
 },
 "id": {
 "btn.give": "Berikan",
@@ -3149,7 +3162,8 @@
 "album.odds.min": "satu kartu ★%d atau lebih",
 "album.odds.gold": "kartu emas %d%%, pasti dalam %d paket",
 "album.odds.new": "Kartu baru pasti setelah %d paket tanpa yang baru.",
-"plum.canRestore": "Bintangmu sudah cukup! Buka lembah dan kembalikan warnanya."
+"plum.canRestore": "Bintangmu sudah cukup! Buka lembah dan kembalikan warnanya.",
+"mg.pity": "Jackpot pasti dalam %d permainan."
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3384,7 +3398,8 @@
 "album.odds.min": "การ์ด ★%d ขึ้นไป 1 ใบ",
 "album.odds.gold": "การ์ดทอง %d%% ได้แน่ภายใน %d ซอง",
 "album.odds.new": "การ์ดใหม่ได้แน่หลังเปิด %d ซองที่ไม่มีใบใหม่",
-"plum.canRestore": "ดาวพอแล้ว! เปิดหุบเขาแล้วคืนสีสันให้มันเลย"
+"plum.canRestore": "ดาวพอแล้ว! เปิดหุบเขาแล้วคืนสีสันให้มันเลย",
+"mg.pity": "แจ็คพอตได้แน่ภายใน %d ครั้ง"
 },
 "vi": {
 "btn.give": "Giao",
@@ -3619,7 +3634,8 @@
 "album.odds.min": "một thẻ ★%d trở lên",
 "album.odds.gold": "thẻ vàng %d%%, chắc chắn trong %d gói",
 "album.odds.new": "Chắc chắn có thẻ mới sau %d gói không có thẻ mới.",
-"plum.canRestore": "Bạn đủ sao rồi! Mở thung lũng và trả lại màu sắc nhé."
+"plum.canRestore": "Bạn đủ sao rồi! Mở thung lũng và trả lại màu sắc nhé.",
+"mg.pity": "Chắc chắn trúng giải lớn trong %d lượt."
 },
 "ja": {
 "btn.give": "渡す",
@@ -3854,7 +3870,8 @@
 "album.odds.min": "★%d以上を1枚",
 "album.odds.gold": "金のカード%d%%、%dパック以内に確定",
 "album.odds.new": "新しいカードが出ないパックが%d回続くと次は確定。",
-"plum.canRestore": "星がたまったよ！谷を開いて色を取り戻そう。"
+"plum.canRestore": "星がたまったよ！谷を開いて色を取り戻そう。",
+"mg.pity": "%d回以内にジャックポット確定。"
 },
 "ko": {
 "btn.give": "전달",
@@ -4089,7 +4106,8 @@
 "album.odds.min": "★%d 이상 1장",
 "album.odds.gold": "황금 카드 %d%%, %d팩 안에 확정",
 "album.odds.new": "새 카드 없이 %d팩을 열면 다음엔 확정이에요.",
-"plum.canRestore": "별이 충분해요! 골짜기를 열고 색을 되찾아요."
+"plum.canRestore": "별이 충분해요! 골짜기를 열고 색을 되찾아요.",
+"mg.pity": "%d번 안에 잭팟이 확정돼요."
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4324,7 +4342,8 @@
 "album.odds.min": "一张★%d或更好",
 "album.odds.gold": "金卡%d%%，%d包内必出",
 "album.odds.new": "连续%d包没有新卡后，下一张必是新卡。",
-"plum.canRestore": "星星够啦！打开山谷，把颜色找回来吧。"
+"plum.canRestore": "星星够啦！打开山谷，把颜色找回来吧。",
+"mg.pity": "%d次内必出大奖。"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -4559,7 +4578,8 @@
 "album.odds.min": "一張★%d或更好",
 "album.odds.gold": "金卡%d%%，%d包內必出",
 "album.odds.new": "連續%d包沒有新卡後，下一張必是新卡。",
-"plum.canRestore": "星星夠啦！打開山谷，把顏色找回來吧。"
+"plum.canRestore": "星星夠啦！打開山谷，把顏色找回來吧。",
+"mg.pity": "%d次內必出大獎。"
 },
 "hi": {
 "btn.give": "दें",
@@ -4794,7 +4814,8 @@
 "album.odds.min": "एक कार्ड ★%d या बेहतर",
 "album.odds.gold": "सुनहरा कार्ड %d%%, %d पैक में पक्का",
 "album.odds.new": "%d पैक बिना नए कार्ड के बाद नया कार्ड पक्का।",
-"plum.canRestore": "तारे काफ़ी हो गए! घाटी खोलो और रंग वापस लाओ।"
+"plum.canRestore": "तारे काफ़ी हो गए! घाटी खोलो और रंग वापस लाओ।",
+"mg.pity": "%d खेलों के भीतर जैकपॉट पक्का।"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5029,6 +5050,7 @@
 "album.odds.min": "satu kad ★%d atau lebih",
 "album.odds.gold": "kad emas %d%%, pasti dalam %d pek",
 "album.odds.new": "Kad baharu pasti selepas %d pek tanpa yang baharu.",
-"plum.canRestore": "Bintang anda sudah cukup! Buka lembah dan kembalikan warnanya."
+"plum.canRestore": "Bintang anda sudah cukup! Buka lembah dan kembalikan warnanya.",
+"mg.pity": "Jackpot pasti dalam %d permainan."
 }
 }

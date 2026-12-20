@@ -111,7 +111,14 @@ struct MiniGamePopup: View {
 
                 ZStack {
                     if showOdds {
-                        OddsTable(kind: kind, width: inner).transition(.opacity)
+                        VStack(spacing: 4) {
+                            OddsTable(kind: kind, width: inner, trailPos: s.trailPos)
+                            if kind != .trail {
+                                Text(L10n.t("mg.pity", max(1, MiniGames.jackpotPity - s.playsSinceJackpot)))
+                                    .font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
+                            }
+                        }
+                        .transition(.opacity)
                     } else {
                         board(inner: inner, height: boardH).transition(.opacity)
                     }
@@ -350,6 +357,7 @@ struct MiniGamePopup: View {
 struct OddsTable: View {
     let kind: MiniGame
     let width: CGFloat
+    var trailPos = 0
 
     var body: some View {
         let rows: [(Prize, Double)] = {
@@ -357,8 +365,12 @@ struct OddsTable: View {
             case .wheel: return Wheel.odds.map { ($0.prize, $0.percent) }
             case .drip: return Drip.odds.map { ($0.prize, $0.percent) }
             case .trail:
-                let n = Double(Trail.cells.count)
-                return Trail.cells.map { ($0, 100 / n) }
+                // two dice from where the token stands: the 11 stones it can reach this roll
+                let n = Trail.cells.count
+                return (2...12).map { sum -> (Prize, Double) in
+                    let ways = 6 - abs(sum - 7)
+                    return (Trail.cells[(trailPos + sum) % n], Double(ways) * 100 / 36)
+                }
             }
         }()
         let cols = 2
