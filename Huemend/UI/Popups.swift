@@ -132,8 +132,24 @@ struct EnergyPopup: View {
                     .buttonStyle(Squish())
                 }
             }
-            if ads.ready {
-                ArtButton(title: L10n.t("energy.ad"), skin: "btn_blue", icon: "ic_ticket", size: 17) { store.adEnergy() }
+            HStack(spacing: 8) {
+                if let price = store.game.coinEnergyPrice {
+                    // coins finally buy something: +50 energy, up to 3 times a day, price doubles
+                    Button { store.buyEnergyForCoins() } label: {
+                        HStack(spacing: 4) {
+                            Sprite("ic_energy").frame(width: 22, height: 22)
+                            Outlined(text: "+\(Market.coinEnergy)", size: 15)
+                            Sprite("ic_coin").frame(width: 18, height: 18)
+                            Outlined(text: L10n.num(price), size: 15)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                        .background(Stretch(store.state.coins >= price ? "btn_orange" : "btn_grey"))
+                    }
+                    .buttonStyle(Squish())
+                }
+                if ads.ready {
+                    ArtButton(title: L10n.t("energy.ad"), skin: "btn_blue", icon: "ic_ticket", size: 17) { store.adEnergy() }
+                }
             }
             if let t = store.game.nextEnergyIn, t <= 3600, store.state.energy < store.game.balance.energyMax {
                 Text(L10n.t("energy.next", Int(t.rounded(.up)))).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7))

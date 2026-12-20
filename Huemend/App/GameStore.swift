@@ -288,6 +288,14 @@ final class GameStore: ObservableObject {
         }
     }
 
+    func buyEnergyForCoins() {
+        if game.buyEnergyForCoins() {
+            Sound.play(.coin); bumpHUD("energy"); bumpHUD("coins"); Haptic.success()
+            Track.log("coin_energy")
+            rev += 1; save()
+        } else { Sound.play(.fail) }
+    }
+
     func adEnergy() {
         Ads.shared.showRewarded { [weak self] ok in
             guard let self, ok else { return }
