@@ -347,8 +347,6 @@ struct PieceView: View {
         case .item(let it):
             ZStack {
                 Sprite(Art.itemName(it)).frame(width: size * 0.94, height: size * 0.94)
-                    // a soft contact shadow lifts the item off the flat cell (candy look)
-                    .shadow(color: Color.black.opacity(0.18), radius: 2, x: 0, y: size * 0.03)
                 // sparkles from tier 5 (was 7), staggered per cell so the board twinkles, not blinks
                 if it.tier >= 4 { Sparkle(size: size, beat: beat + index) }
             }
@@ -473,19 +471,22 @@ struct PaintBurst: View {
     let size: CGFloat
     @State private var frame = 0
     @State private var grow: CGFloat = 0.6
+    @State private var fade: Double = 1
 
     var body: some View {
         Sprite("paint_burst_\(frame)")
             .colorMultiply(color)
+            .saturation(1.25)
             .frame(width: size, height: size)
             .scaleEffect(grow)
-            .opacity(frame == 3 ? 0.7 : 0.95)
+            .opacity(fade)
             .allowsHitTesting(false)
             .onAppear {
+                // r5 juice: 0.09 s a frame, hold the full splash, then fade out softly
                 withAnimation(.easeOut(duration: 0.25)) { grow = 1 }
-                for k in 1...3 {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.07 * Double(k)) { frame = k }
-                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.09) { frame = 1 }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) { frame = 2 }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.40) { withAnimation(.easeIn(duration: 0.22)) { fade = 0 } }
             }
     }
 }

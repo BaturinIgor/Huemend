@@ -263,6 +263,8 @@ final class GameStore: ObservableObject {
         lastAction = Date()
         let piece = game.piece(at: cell)
         if case .generator? = piece {
+            // a boost the player can't pay for steps down by itself instead of blocking the tap
+            if !game.isFrenzy, game.state.energy >= 1, game.state.energy < game.state.spawnBoost { game.fitBoost() }
             if game.state.energy < max(1, game.state.spawnBoost) && !game.isFrenzy {
                 Sound.play(.fail)
                 bump(cell)
@@ -276,6 +278,15 @@ final class GameStore: ObservableObject {
                 return
             }
         }
+        // a bubble costs gems: the first tap shows the price, the second buys (r5: no one-tap spending)
+        if case .bubble(let it, _)? = piece, armedBubble != cell {
+            armedBubble = cell
+            bump(cell)
+            Sound.play(.click)
+            floats.append(FloatText(cell: cell, text: L10n.t("bubble.confirm", Game.bubblePrice(it)), gold: true))
+            return
+        }
+        armedBubble = nil
         guard game.tap(at: cell) else {
             bump(cell)
             // not enough gems for a bubble: the shop, while the bubble keeps floating
@@ -349,8 +360,8 @@ final class GameStore: ObservableObject {
         let done = loc.objects.filter { game.isRestored(location: loc.id, object: $0.id) }.count
         if Story.clueDue(restored: done, total: total) { present(.chapter(loc.id, finale: false)) }
         afterAction()
-        // Rating: ask at a happy moment (second restoration, then Apple throttles it).
-        if game.state.restored.count == 8 || game.state.restored.count == 24 { reviewPending = true; if overlay == nil { popupClosed() } }
+        // Rating: ask at a happy moment (3rd restoration = first session, then 12th; Apple throttles it).
+        if game.state.restored.count == 3 || game.state.restored.count == 12 { reviewPending = true; if overlay == nil { popupClosed() } }
     }
 
     func buyEnergy(_ pack: Int) {
@@ -399,7 +410,7 @@ final class GameStore: ObservableObject {
         let b = game.cycleBoost()
         Sound.play(.click, pitch: Float(b == 1 ? 0 : b == 2 ? 2 : b == 4 ? 4 : 7))
         Haptic.light()
-        if b > 1 { say("boost.hint") }
+        if b > 1 { showToast("boost.hint") }
         rev += 1; save()
     }
 
@@ -627,6 +638,8 @@ final class GameStore: ObservableObject {
     }
 
     @Published var toast: String?
+    private var armedBubble: Int?
+
     func showToast(_ key: String) {
         toast = key
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) { [weak self] in

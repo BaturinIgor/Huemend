@@ -153,11 +153,12 @@ public struct GameState: Codable, Equatable {
               let saved = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             return try d.decode(GameState.self, from: data)
         }
-        for (k, v) in saved where base[k] != nil { base[k] = v }
+        // every saved key, including optionals a fresh state leaves out (r5 QA: vipUntil, race… were lost)
+        for (k, v) in saved { base[k] = v }
         if let s = try? d.decode(GameState.self, from: JSONSerialization.data(withJSONObject: base)) { return s }
         // A field changed type: keep the keys that still decode one by one.
         var merged = try JSONSerialization.jsonObject(with: fresh) as! [String: Any]
-        for (k, v) in saved where merged[k] != nil {
+        for (k, v) in saved {
             var trial = merged
             trial[k] = v
             if (try? d.decode(GameState.self, from: JSONSerialization.data(withJSONObject: trial))) != nil { merged = trial }

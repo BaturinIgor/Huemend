@@ -44,9 +44,18 @@ struct RootView: View {
                             .frame(height: 56)
                         OrderStrip(store: store, width: UW, height: orderH)
                             .zIndex(5)
-                        // Plum's hint gets the full width between the orders and the board (Igor: text didn't fit
-                        // in the bottom bar); the combo bar takes this row when there is nothing to say
-                        Group {
+                        // the event/boost row never hides (r5: Plum lines used to replace it); lines float over the board top
+                        ComboBar(store: store, clock: store.clock, width: UW)
+                            .frame(height: 44)
+                        Spacer(minLength: 0)
+                        BoardView(store: store, cell: cell, selected: $selected)
+                            .padding(4)
+                            .background(Stretch("panel_dark", corner: 0.2).opacity(0.35))
+                            .overlay { if store.game.isFrenzy { FrenzyFrame(beat: store.idleBeat, size: cell * 2.2).transition(.opacity) } }
+                            .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
+                            .hudAnchor("board")
+                            .overlay(alignment: .top) {
+                                Group {
                             if let line = store.orderLine {
                                 // the villager's line about its order (the scrolling strip would clip a popup)
                                 HStack(spacing: 6) {
@@ -64,19 +73,11 @@ struct RootView: View {
                                 .transition(.opacity)
                             } else if store.plumLine != nil {
                                 PlumHelper(store: store, width: UW, compact: true, strip: true)
-                            } else {
-                                ComboBar(store: store, clock: store.clock, width: UW)
+                                    }
+                                }
+                                .padding(.top, 2)
+                                .animation(.easeInOut(duration: 0.2), value: store.orderLine)
                             }
-                        }
-                        .frame(height: 44)
-                        .animation(.easeInOut(duration: 0.2), value: store.orderLine)
-                        Spacer(minLength: 0)
-                        BoardView(store: store, cell: cell, selected: $selected)
-                            .padding(4)
-                            .background(Stretch("panel_dark", corner: 0.2).opacity(0.35))
-                            .overlay { if store.game.isFrenzy { FrenzyFrame(beat: store.idleBeat, size: cell * 2.2).transition(.opacity) } }
-                            .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
-                            .hudAnchor("board")
                         Spacer(minLength: 0)
                         BottomBar(store: store, selected: $selected, width: UW)
                             .frame(height: bottomH)

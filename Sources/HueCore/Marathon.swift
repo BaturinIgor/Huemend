@@ -27,7 +27,8 @@ public extension Game {
     /// Opens today's window on the first visit of the day from the unlock level.
     internal func refreshMarathon() {
         let day = now().utcDay
-        guard state.level >= balance.marathonLevel, state.marathonDay != day else { return }
+        // only forward: turning the clock back never restarts a finished day (r5)
+        guard state.level >= balance.marathonLevel, day > state.marathonDay else { return }
         state.marathonDay = day
         state.marathonEnds = now().addingTimeInterval(balance.marathonLength)
         state.marathonSpent = 0
@@ -48,6 +49,14 @@ public extension Game {
     /// Boost values the player may pick now (always starts with 1).
     var boostOptions: [Int] {
         [1] + balance.boostLevels.filter { state.level >= $0.value }.map(\.key).sorted()
+    }
+
+    /// Drops the boost to the biggest one the player can pay for now (never blocks a tap).
+    func fitBoost() {
+        while state.spawnBoost > 1, state.energy < state.spawnBoost {
+            let lower = boostOptions.filter { $0 < state.spawnBoost }.max() ?? 1
+            state.spawnBoost = lower
+        }
     }
 
     /// Cycle ×1 → ×2 → ×4 → ×8 → ×1 among the unlocked ones.

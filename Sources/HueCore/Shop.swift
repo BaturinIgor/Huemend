@@ -130,7 +130,7 @@ extension Game {
         }
         let bonus = bumpBuyChain()
         state.gems += gems + gems * bonus / 100
-        grantSpecial(productId)
+        grantSpecial(productId, bonus: bonus)
         if p.energy > 0 { addEnergy(p.energy) }
         state.stars += p.stars
         if let tier = p.giftTier { placeOrPend(.gift(tier)) }

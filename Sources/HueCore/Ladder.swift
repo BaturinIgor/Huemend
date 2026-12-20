@@ -31,13 +31,14 @@ public extension Game {
     internal func refreshLadder() {
         guard isLadderOpen else { return }
         let period = now().utcDay / Game.ladderPeriodDays
-        guard state.ladderDay != period else { return }
+        guard period > state.ladderDay else { return }
         state.ladderDay = period
         state.ladderStep = 0
     }
 
     /// Seconds until the current ladder resets.
     var ladderSecondsLeft: TimeInterval {
+        guard state.ladderDay != Int.min else { return 0 }
         let next = Double((state.ladderDay + 1) * Game.ladderPeriodDays) * 86400
         return max(0, next - now().timeIntervalSince1970)
     }
@@ -81,7 +82,7 @@ public extension Game {
 
     // MARK: - Growing reward
 
-    static let buyChainBonus = [0, 10, 25, 50]
+    static let buyChainBonus = [0, 10, 25]
 
     /// Bonus percent the NEXT paid purchase would get.
     var buyChainNextBonus: Int {
@@ -97,14 +98,20 @@ public extension Game {
     }
 
     /// Paid-side handling for ladder and 1+1 products; called from grantPurchase.
-    internal func grantSpecial(_ productId: String) {
+    /// Gems in a reward with the growing-reward bonus on top (it is advertised for every purchase).
+    private func boosted(_ r: OrderReward, _ bonus: Int) -> OrderReward {
+        if case .gems(let n) = r { return .gems(n + n * bonus / 100) }
+        return r
+    }
+
+    internal func grantSpecial(_ productId: String, bonus: Int = 0) {
         if let step = Game.ladderPaid.first(where: { $0.value == productId })?.key {
             refreshLadder()
-            for r in Game.ladderRewards(step: step) { pay(r, mult: 1) }
+            for r in Game.ladderRewards(step: step) { pay(boosted(r, bonus), mult: 1) }
             if state.ladderStep == step { state.ladderStep += 1 }
         }
         if productId == "one_plus" {
-            for r in Game.onePlusRewards { pay(r, mult: 1) }
+            for r in Game.onePlusRewards { pay(boosted(r, bonus), mult: 1) }
             state.onePlusDay = now().utcDay
             state.onePlusClaimed = false
         }

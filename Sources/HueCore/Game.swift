@@ -278,7 +278,8 @@ public final class Game {
     }
 
     /// Gem price of a bubble: grows with the tier, cheap enough to be an impulse.
-    public static func bubblePrice(_ item: Item) -> Int { max(2, (item.tier - 1) * 3) }
+    /// Priced by the item's value (2^tier): cheap low tiers, dear high ones (r5 balance).
+    public static func bubblePrice(_ item: Item) -> Int { max(2, ((1 << max(0, item.tier)) + 7) / 8) }
 
     func buyBubble(at index: Int, item: Item) -> Bool {
         let price = Game.bubblePrice(item)
@@ -310,7 +311,8 @@ public final class Game {
             state.energy -= cost
             marathonSpend(cost)
         }
-        let lift = boost >= 8 ? 3 : boost >= 4 ? 2 : boost >= 2 ? 1 : 0
+        // the lift is paid for with energy: free Rainbow Rush taps never lift (r5 speedrunner hole)
+        let lift = cost == 0 ? 0 : boost >= 8 ? 3 : boost >= 4 ? 2 : boost >= 2 ? 1 : 0
         progressQuest(.spawn, 1)
         // в раже генераторы бесплатны и выдают по два предмета
         for _ in 0..<(frenzy ? 2 : 1) {

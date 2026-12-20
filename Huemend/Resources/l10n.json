@@ -176,7 +176,8 @@
 "oneplus.title": "1+1 pack",
 "oneplus.free": "Take free",
 "oneplus.tomorrow": "Free copy tomorrow",
-"shop.chain": "Next purchase +%d%% gems"
+"shop.chain": "Next purchase +%d%% gems",
+"bubble.confirm": "Tap again: %d gems"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -355,7 +356,8 @@
 "oneplus.title": "Набор 1+1",
 "oneplus.free": "Забрать даром",
 "oneplus.tomorrow": "Копия бесплатно завтра",
-"shop.chain": "Следующая покупка +%d%% кристаллов"
+"shop.chain": "Следующая покупка +%d%% кристаллов",
+"bubble.confirm": "Ещё тап: %d кристаллов"
 },
 "de": {
 "btn.give": "Geben",
@@ -603,7 +605,8 @@
 "oneplus.title": "1+1-Paket",
 "oneplus.free": "Gratis nehmen",
 "oneplus.tomorrow": "Kopie morgen gratis",
-"shop.chain": "Nächster Kauf +%d%% Edelsteine"
+"shop.chain": "Nächster Kauf +%d%% Edelsteine",
+"bubble.confirm": "Nochmal tippen: %d Edelsteine"
 },
 "fr": {
 "btn.give": "Donner",
@@ -851,7 +854,8 @@
 "oneplus.title": "Pack 1+1",
 "oneplus.free": "Prendre gratuit",
 "oneplus.tomorrow": "Copie gratuite demain",
-"shop.chain": "Prochain achat +%d%% de gemmes"
+"shop.chain": "Prochain achat +%d%% de gemmes",
+"bubble.confirm": "Touche encore : %d gemmes"
 },
 "es": {
 "btn.give": "Dar",
@@ -1099,7 +1103,8 @@
 "oneplus.title": "Pack 1+1",
 "oneplus.free": "Tomar gratis",
 "oneplus.tomorrow": "Copia gratis mañana",
-"shop.chain": "Próxima compra +%d%% de gemas"
+"shop.chain": "Próxima compra +%d%% de gemas",
+"bubble.confirm": "Toca otra vez: %d gemas"
 },
 "it": {
 "btn.give": "Dai",
@@ -1347,7 +1352,8 @@
 "oneplus.title": "Pacchetto 1+1",
 "oneplus.free": "Prendi gratis",
 "oneplus.tomorrow": "Copia gratis domani",
-"shop.chain": "Prossimo acquisto +%d%% gemme"
+"shop.chain": "Prossimo acquisto +%d%% gemme",
+"bubble.confirm": "Tocca ancora: %d gemme"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1595,7 +1601,8 @@
 "oneplus.title": "Pacote 1+1",
 "oneplus.free": "Pegar grátis",
 "oneplus.tomorrow": "Cópia grátis amanhã",
-"shop.chain": "Próxima compra +%d%% de gemas"
+"shop.chain": "Próxima compra +%d%% de gemas",
+"bubble.confirm": "Toque de novo: %d gemas"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1843,7 +1850,8 @@
 "oneplus.title": "1+1-pakket",
 "oneplus.free": "Gratis pakken",
 "oneplus.tomorrow": "Kopie morgen gratis",
-"shop.chain": "Volgende aankoop +%d%% edelstenen"
+"shop.chain": "Volgende aankoop +%d%% edelstenen",
+"bubble.confirm": "Tik nog eens: %d edelstenen"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2091,7 +2099,8 @@
 "oneplus.title": "1+1-paket",
 "oneplus.free": "Ta gratis",
 "oneplus.tomorrow": "Kopia gratis i morgon",
-"shop.chain": "Nästa köp +%d%% ädelstenar"
+"shop.chain": "Nästa köp +%d%% ädelstenar",
+"bubble.confirm": "Tryck igen: %d ädelstenar"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2339,7 +2348,8 @@
 "oneplus.title": "Pakiet 1+1",
 "oneplus.free": "Odbierz za darmo",
 "oneplus.tomorrow": "Kopia gratis jutro",
-"shop.chain": "Następny zakup +%d%% klejnotów"
+"shop.chain": "Następny zakup +%d%% klejnotów",
+"bubble.confirm": "Stuknij znowu: %d klejnotów"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2587,7 +2597,8 @@
 "oneplus.title": "1+1 paketi",
 "oneplus.free": "Bedava al",
 "oneplus.tomorrow": "Kopyası yarın bedava",
-"shop.chain": "Sonraki alım +%%%d mücevher"
+"shop.chain": "Sonraki alım +%%%d mücevher",
+"bubble.confirm": "Tekrar dokun: %d mücevher"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -2835,7 +2846,8 @@
 "oneplus.title": "Набір 1+1",
 "oneplus.free": "Забрати даром",
 "oneplus.tomorrow": "Копія безкоштовно завтра",
-"shop.chain": "Наступна покупка +%d%% кристалів"
+"shop.chain": "Наступна покупка +%d%% кристалів",
+"bubble.confirm": "Ще тап: %d кристалів"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3083,7 +3095,8 @@
 "oneplus.title": "حزمة 1+1",
 "oneplus.free": "خذ مجانًا",
 "oneplus.tomorrow": "نسخة مجانية غدًا",
-"shop.chain": "الشراء التالي +%d%% جواهر"
+"shop.chain": "الشراء التالي +%d%% جواهر",
+"bubble.confirm": "انقر مجددًا: %d جوهرة"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3331,7 +3344,8 @@
 "oneplus.title": "Paket 1+1",
 "oneplus.free": "Ambil gratis",
 "oneplus.tomorrow": "Salinan gratis besok",
-"shop.chain": "Pembelian berikut +%d%% permata"
+"shop.chain": "Pembelian berikut +%d%% permata",
+"bubble.confirm": "Ketuk lagi: %d permata"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3579,7 +3593,8 @@
 "oneplus.title": "แพ็ก 1+1",
 "oneplus.free": "รับฟรี",
 "oneplus.tomorrow": "ได้ฟรีพรุ่งนี้",
-"shop.chain": "ซื้อครั้งต่อไป +%d%% อัญมณี"
+"shop.chain": "ซื้อครั้งต่อไป +%d%% อัญมณี",
+"bubble.confirm": "แตะอีกครั้ง: %d อัญมณี"
 },
 "vi": {
 "btn.give": "Giao",
@@ -3827,7 +3842,8 @@
 "oneplus.title": "Gói 1+1",
 "oneplus.free": "Nhận miễn phí",
 "oneplus.tomorrow": "Bản sao miễn phí ngày mai",
-"shop.chain": "Lần mua tới +%d%% ngọc"
+"shop.chain": "Lần mua tới +%d%% ngọc",
+"bubble.confirm": "Chạm lần nữa: %d ngọc"
 },
 "ja": {
 "btn.give": "渡す",
@@ -4075,7 +4091,8 @@
 "oneplus.title": "1+1パック",
 "oneplus.free": "無料で受け取る",
 "oneplus.tomorrow": "明日もう1つ無料",
-"shop.chain": "次の購入で宝石+%d%%"
+"shop.chain": "次の購入で宝石+%d%%",
+"bubble.confirm": "もう一度タップ：宝石%d個"
 },
 "ko": {
 "btn.give": "전달",
@@ -4323,7 +4340,8 @@
 "oneplus.title": "1+1 팩",
 "oneplus.free": "무료로 받기",
 "oneplus.tomorrow": "내일 하나 더 무료",
-"shop.chain": "다음 구매 보석 +%d%%"
+"shop.chain": "다음 구매 보석 +%d%%",
+"bubble.confirm": "한 번 더 탭: 보석 %d개"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4571,7 +4589,8 @@
 "oneplus.title": "1+1礼包",
 "oneplus.free": "免费领取",
 "oneplus.tomorrow": "明天再送一份",
-"shop.chain": "下次购买宝石+%d%%"
+"shop.chain": "下次购买宝石+%d%%",
+"bubble.confirm": "再点一次：%d颗宝石"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -4819,7 +4838,8 @@
 "oneplus.title": "1+1禮包",
 "oneplus.free": "免費領取",
 "oneplus.tomorrow": "明天再送一份",
-"shop.chain": "下次購買寶石+%d%%"
+"shop.chain": "下次購買寶石+%d%%",
+"bubble.confirm": "再點一次：%d顆寶石"
 },
 "hi": {
 "btn.give": "दें",
@@ -5067,7 +5087,8 @@
 "oneplus.title": "1+1 पैक",
 "oneplus.free": "मुफ़्त लें",
 "oneplus.tomorrow": "कल मुफ़्त कॉपी",
-"shop.chain": "अगली खरीद +%d%% रत्न"
+"shop.chain": "अगली खरीद +%d%% रत्न",
+"bubble.confirm": "फिर टैप करें: %d रत्न"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5315,6 +5336,7 @@
 "oneplus.title": "Pek 1+1",
 "oneplus.free": "Ambil percuma",
 "oneplus.tomorrow": "Salinan percuma esok",
-"shop.chain": "Pembelian seterusnya +%d%% permata"
+"shop.chain": "Pembelian seterusnya +%d%% permata",
+"bubble.confirm": "Ketik lagi: %d permata"
 }
 }
