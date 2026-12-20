@@ -177,7 +177,9 @@
 "oneplus.free": "Take free",
 "oneplus.tomorrow": "Free copy tomorrow",
 "shop.chain": "Next purchase +%d%% gems",
-"bubble.confirm": "Tap again: %d gems"
+"bubble.confirm": "Tap again: %d gems",
+"notif.oneplus": "Your free 1+1 pack is waiting!",
+"notif.marathon": "The energy marathon ends in 1 hour: grab the next reward!"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -357,7 +359,9 @@
 "oneplus.free": "Забрать даром",
 "oneplus.tomorrow": "Копия бесплатно завтра",
 "shop.chain": "Следующая покупка +%d%% кристаллов",
-"bubble.confirm": "Ещё тап: %d кристаллов"
+"bubble.confirm": "Ещё тап: %d кристаллов",
+"notif.oneplus": "Бесплатная копия набора 1+1 ждёт тебя!",
+"notif.marathon": "Энергомарафон закончится через час: успей забрать награду!"
 },
 "de": {
 "btn.give": "Geben",
@@ -606,7 +610,9 @@
 "oneplus.free": "Gratis nehmen",
 "oneplus.tomorrow": "Kopie morgen gratis",
 "shop.chain": "Nächster Kauf +%d%% Edelsteine",
-"bubble.confirm": "Nochmal tippen: %d Edelsteine"
+"bubble.confirm": "Nochmal tippen: %d Edelsteine",
+"notif.oneplus": "Dein gratis 1+1-Paket wartet!",
+"notif.marathon": "Der Energie-Marathon endet in 1 Stunde: hol dir die nächste Belohnung!"
 },
 "fr": {
 "btn.give": "Donner",
@@ -855,7 +861,9 @@
 "oneplus.free": "Prendre gratuit",
 "oneplus.tomorrow": "Copie gratuite demain",
 "shop.chain": "Prochain achat +%d%% de gemmes",
-"bubble.confirm": "Touche encore : %d gemmes"
+"bubble.confirm": "Touche encore : %d gemmes",
+"notif.oneplus": "Ton pack 1+1 gratuit t'attend !",
+"notif.marathon": "Le marathon d'énergie finit dans 1 heure : prends la prochaine récompense !"
 },
 "es": {
 "btn.give": "Dar",
@@ -1104,7 +1112,9 @@
 "oneplus.free": "Tomar gratis",
 "oneplus.tomorrow": "Copia gratis mañana",
 "shop.chain": "Próxima compra +%d%% de gemas",
-"bubble.confirm": "Toca otra vez: %d gemas"
+"bubble.confirm": "Toca otra vez: %d gemas",
+"notif.oneplus": "¡Tu pack 1+1 gratis te espera!",
+"notif.marathon": "El maratón de energía acaba en 1 hora: ¡consigue el siguiente premio!"
 },
 "it": {
 "btn.give": "Dai",
@@ -1353,7 +1363,9 @@
 "oneplus.free": "Prendi gratis",
 "oneplus.tomorrow": "Copia gratis domani",
 "shop.chain": "Prossimo acquisto +%d%% gemme",
-"bubble.confirm": "Tocca ancora: %d gemme"
+"bubble.confirm": "Tocca ancora: %d gemme",
+"notif.oneplus": "Il tuo pacchetto 1+1 gratis ti aspetta!",
+"notif.marathon": "La maratona d'energia finisce tra 1 ora: prendi il prossimo premio!"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1602,7 +1614,9 @@
 "oneplus.free": "Pegar grátis",
 "oneplus.tomorrow": "Cópia grátis amanhã",
 "shop.chain": "Próxima compra +%d%% de gemas",
-"bubble.confirm": "Toque de novo: %d gemas"
+"bubble.confirm": "Toque de novo: %d gemas",
+"notif.oneplus": "Seu pacote 1+1 grátis está esperando!",
+"notif.marathon": "A maratona de energia acaba em 1 hora: pegue o próximo prêmio!"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1851,7 +1865,9 @@
 "oneplus.free": "Gratis pakken",
 "oneplus.tomorrow": "Kopie morgen gratis",
 "shop.chain": "Volgende aankoop +%d%% edelstenen",
-"bubble.confirm": "Tik nog eens: %d edelstenen"
+"bubble.confirm": "Tik nog eens: %d edelstenen",
+"notif.oneplus": "Je gratis 1+1-pakket wacht!",
+"notif.marathon": "De energiemarathon eindigt over 1 uur: pak de volgende beloning!"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2100,7 +2116,9 @@
 "oneplus.free": "Ta gratis",
 "oneplus.tomorrow": "Kopia gratis i morgon",
 "shop.chain": "Nästa köp +%d%% ädelstenar",
-"bubble.confirm": "Tryck igen: %d ädelstenar"
+"bubble.confirm": "Tryck igen: %d ädelstenar",
+"notif.oneplus": "Ditt gratis 1+1-paket väntar!",
+"notif.marathon": "Energimaratonet slutar om 1 timme: ta nästa belöning!"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2349,7 +2367,9 @@
 "oneplus.free": "Odbierz za darmo",
 "oneplus.tomorrow": "Kopia gratis jutro",
 "shop.chain": "Następny zakup +%d%% klejnotów",
-"bubble.confirm": "Stuknij znowu: %d klejnotów"
+"bubble.confirm": "Stuknij znowu: %d klejnotów",
+"notif.oneplus": "Twój darmowy pakiet 1+1 czeka!",
+"notif.marathon": "Maraton energii kończy się za godzinę: zgarnij kolejną nagrodę!"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2598,7 +2618,9 @@
 "oneplus.free": "Bedava al",
 "oneplus.tomorrow": "Kopyası yarın bedava",
 "shop.chain": "Sonraki alım +%%%d mücevher",
-"bubble.confirm": "Tekrar dokun: %d mücevher"
+"bubble.confirm": "Tekrar dokun: %d mücevher",
+"notif.oneplus": "Bedava 1+1 paketin seni bekliyor!",
+"notif.marathon": "Enerji maratonu 1 saat sonra bitiyor: sıradaki ödülü kap!"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -2847,7 +2869,9 @@
 "oneplus.free": "Забрати даром",
 "oneplus.tomorrow": "Копія безкоштовно завтра",
 "shop.chain": "Наступна покупка +%d%% кристалів",
-"bubble.confirm": "Ще тап: %d кристалів"
+"bubble.confirm": "Ще тап: %d кристалів",
+"notif.oneplus": "Безкоштовна копія набору 1+1 чекає!",
+"notif.marathon": "Енергомарафон закінчиться за годину: встигни забрати нагороду!"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3096,7 +3120,9 @@
 "oneplus.free": "خذ مجانًا",
 "oneplus.tomorrow": "نسخة مجانية غدًا",
 "shop.chain": "الشراء التالي +%d%% جواهر",
-"bubble.confirm": "انقر مجددًا: %d جوهرة"
+"bubble.confirm": "انقر مجددًا: %d جوهرة",
+"notif.oneplus": "حزمة 1+1 المجانية بانتظارك!",
+"notif.marathon": "ينتهي ماراثون الطاقة بعد ساعة: خذ الجائزة التالية!"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3345,7 +3371,9 @@
 "oneplus.free": "Ambil gratis",
 "oneplus.tomorrow": "Salinan gratis besok",
 "shop.chain": "Pembelian berikut +%d%% permata",
-"bubble.confirm": "Ketuk lagi: %d permata"
+"bubble.confirm": "Ketuk lagi: %d permata",
+"notif.oneplus": "Paket 1+1 gratismu menunggu!",
+"notif.marathon": "Maraton energi berakhir 1 jam lagi: ambil hadiah berikutnya!"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3594,7 +3622,9 @@
 "oneplus.free": "รับฟรี",
 "oneplus.tomorrow": "ได้ฟรีพรุ่งนี้",
 "shop.chain": "ซื้อครั้งต่อไป +%d%% อัญมณี",
-"bubble.confirm": "แตะอีกครั้ง: %d อัญมณี"
+"bubble.confirm": "แตะอีกครั้ง: %d อัญมณี",
+"notif.oneplus": "แพ็ก 1+1 ฟรีของคุณรออยู่!",
+"notif.marathon": "มาราธอนพลังงานจะจบใน 1 ชั่วโมง รีบรับรางวัลถัดไป!"
 },
 "vi": {
 "btn.give": "Giao",
@@ -3843,7 +3873,9 @@
 "oneplus.free": "Nhận miễn phí",
 "oneplus.tomorrow": "Bản sao miễn phí ngày mai",
 "shop.chain": "Lần mua tới +%d%% ngọc",
-"bubble.confirm": "Chạm lần nữa: %d ngọc"
+"bubble.confirm": "Chạm lần nữa: %d ngọc",
+"notif.oneplus": "Gói 1+1 miễn phí đang chờ bạn!",
+"notif.marathon": "Marathon năng lượng kết thúc sau 1 giờ: nhận phần thưởng tiếp theo!"
 },
 "ja": {
 "btn.give": "渡す",
@@ -4092,7 +4124,9 @@
 "oneplus.free": "無料で受け取る",
 "oneplus.tomorrow": "明日もう1つ無料",
 "shop.chain": "次の購入で宝石+%d%%",
-"bubble.confirm": "もう一度タップ：宝石%d個"
+"bubble.confirm": "もう一度タップ：宝石%d個",
+"notif.oneplus": "無料の1+1パックが届いています！",
+"notif.marathon": "エネルギーマラソンはあと1時間！次のごほうびをゲットしよう！"
 },
 "ko": {
 "btn.give": "전달",
@@ -4341,7 +4375,9 @@
 "oneplus.free": "무료로 받기",
 "oneplus.tomorrow": "내일 하나 더 무료",
 "shop.chain": "다음 구매 보석 +%d%%",
-"bubble.confirm": "한 번 더 탭: 보석 %d개"
+"bubble.confirm": "한 번 더 탭: 보석 %d개",
+"notif.oneplus": "무료 1+1 팩이 기다려요!",
+"notif.marathon": "에너지 마라톤이 1시간 후 끝나요: 다음 보상을 받으세요!"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4590,7 +4626,9 @@
 "oneplus.free": "免费领取",
 "oneplus.tomorrow": "明天再送一份",
 "shop.chain": "下次购买宝石+%d%%",
-"bubble.confirm": "再点一次：%d颗宝石"
+"bubble.confirm": "再点一次：%d颗宝石",
+"notif.oneplus": "免费的1+1礼包在等你！",
+"notif.marathon": "能量马拉松1小时后结束：快领下一个奖励！"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -4839,7 +4877,9 @@
 "oneplus.free": "免費領取",
 "oneplus.tomorrow": "明天再送一份",
 "shop.chain": "下次購買寶石+%d%%",
-"bubble.confirm": "再點一次：%d顆寶石"
+"bubble.confirm": "再點一次：%d顆寶石",
+"notif.oneplus": "免費的1+1禮包在等你！",
+"notif.marathon": "能量馬拉松1小時後結束：快領下一個獎勵！"
 },
 "hi": {
 "btn.give": "दें",
@@ -5088,7 +5128,9 @@
 "oneplus.free": "मुफ़्त लें",
 "oneplus.tomorrow": "कल मुफ़्त कॉपी",
 "shop.chain": "अगली खरीद +%d%% रत्न",
-"bubble.confirm": "फिर टैप करें: %d रत्न"
+"bubble.confirm": "फिर टैप करें: %d रत्न",
+"notif.oneplus": "आपका मुफ़्त 1+1 पैक इंतज़ार कर रहा है!",
+"notif.marathon": "ऊर्जा मैराथन 1 घंटे में खत्म: अगला इनाम ले लें!"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5337,6 +5379,8 @@
 "oneplus.free": "Ambil percuma",
 "oneplus.tomorrow": "Salinan percuma esok",
 "shop.chain": "Pembelian seterusnya +%d%% permata",
-"bubble.confirm": "Ketik lagi: %d permata"
+"bubble.confirm": "Ketik lagi: %d permata",
+"notif.oneplus": "Pek 1+1 percuma anda sedang menunggu!",
+"notif.marathon": "Maraton tenaga tamat dalam 1 jam: ambil ganjaran seterusnya!"
 }
 }

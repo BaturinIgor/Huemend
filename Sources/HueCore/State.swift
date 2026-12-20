@@ -184,5 +184,5 @@ public struct SplitMix64: RandomNumberGenerator {
 
 extension Date {
     /// Номер дня UTC: для ежедневных вещей.
-    var utcDay: Int { Int(floor(timeIntervalSince1970 / 86400)) }
+    public var utcDay: Int { Int(floor(timeIntervalSince1970 / 86400)) }
 }

@@ -2,11 +2,11 @@
 import sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from en_ru import EN, RU
-import eu1, eu2, as1, as2, shop, fix1, story1, story2, fix2, fix3, fix4, fix5, fix6, fix7, fix8, fix9, fix10, fix11, fix12, fix13
+import eu1, eu2, as1, as2, shop, fix1, story1, story2, fix2, fix3, fix4, fix5, fix6, fix7, fix8, fix9, fix10, fix11, fix12, fix13, fix14
 out = {"en": dict(EN), "ru": dict(RU)}
 for m in (eu1, eu2, as1, as2):
     out.update({k: dict(v) for k, v in m.L.items()})
-for m in (shop, fix1, story1, story2, fix2, fix3, fix4, fix5, fix6, fix7, fix8, fix9, fix10, fix11, fix12, fix13):
+for m in (shop, fix1, story1, story2, fix2, fix3, fix4, fix5, fix6, fix7, fix8, fix9, fix10, fix11, fix12, fix13, fix14):
     for l, d in m.L.items():
         out[l].update(d)
 # zh-Hant: Simplified characters that slipped through the converter

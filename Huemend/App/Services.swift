@@ -121,6 +121,15 @@ enum Notifs {
            eight.timeIntervalSinceNow > 30 * 60 {
             items.append(("streak", L10n.t("notif.streak"), eight.timeIntervalSinceNow))
         }
+        // r5 retention: the free 1+1 copy, the marathon's last hour, boxes that open at the next level
+        if game.onePlusWaiting {
+            let tomorrow = (Double(Date().utcDay + 1) * 86400) - Date().timeIntervalSince1970 + 9 * 3600
+            items.append(("oneplus", L10n.t("notif.oneplus"), tomorrow))
+        }
+        if game.isMarathon, game.marathonNext != nil, let end = game.state.marathonEnds {
+            let t = end.timeIntervalSinceNow - 3600
+            if t > 10 * 60 { items.append(("marathon", L10n.t("notif.marathon"), t)) }
+        }
         items.append(("back1", L10n.t("notif.back"), 24 * 3600))
         items.append(("back3", L10n.t("notif.back3"), 72 * 3600))
         let app = UIApplication.shared
