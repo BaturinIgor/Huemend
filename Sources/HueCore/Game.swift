@@ -607,6 +607,15 @@ public final class Game {
         return item.value
     }
 
+    /// Undo of a sale: the item goes back to the same empty cell and the coins are returned.
+    @discardableResult
+    public func unsell(at index: Int, item: Item) -> Bool {
+        guard state.cells.indices.contains(index), state.cells[index] == nil, state.coins >= item.value else { return false }
+        state.coins -= item.value
+        state.cells[index] = .item(item)
+        return true
+    }
+
     // MARK: - Генераторы новых цепочек
 
     func unlockChain(_ id: String) {

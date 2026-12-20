@@ -89,7 +89,8 @@
 "quest.play": "Play %d mini-games",
 "notif.energy": "Your energy is full! Plum is waiting to paint.",
 "notif.back": "The valley misses its colours. Come back and paint!",
-"notif.piggy": "Your piggy bank is full of gems!"
+"notif.piggy": "Your piggy bank is full of gems!",
+"btn.undo": "Undo"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -181,7 +182,8 @@
 "quest.play": "Сыграй %d мини-игр",
 "notif.energy": "Энергия полная! Плам ждёт, чтобы раскрасить долину.",
 "notif.back": "Долина скучает по краскам. Возвращайся!",
-"notif.piggy": "Копилка полна кристаллов!"
+"notif.piggy": "Копилка полна кристаллов!",
+"btn.undo": "Вернуть"
 },
 "de": {
 "btn.give": "Geben",
@@ -342,7 +344,8 @@
 "quest.play": "Spiele %d Minispiele",
 "notif.energy": "Deine Energie ist voll! Plum wartet aufs Malen.",
 "notif.back": "Das Tal vermisst seine Farben. Komm zurück und male!",
-"notif.piggy": "Dein Sparschwein ist voller Edelsteine!"
+"notif.piggy": "Dein Sparschwein ist voller Edelsteine!",
+"btn.undo": "Zurück"
 },
 "fr": {
 "btn.give": "Donner",
@@ -503,7 +506,8 @@
 "quest.play": "Joue à %d mini-jeux",
 "notif.energy": "Ton énergie est pleine ! Plum t'attend pour peindre.",
 "notif.back": "La vallée regrette ses couleurs. Reviens peindre !",
-"notif.piggy": "Ta tirelire est pleine de gemmes !"
+"notif.piggy": "Ta tirelire est pleine de gemmes !",
+"btn.undo": "Annuler"
 },
 "es": {
 "btn.give": "Dar",
@@ -664,7 +668,8 @@
 "quest.play": "Juega %d minijuegos",
 "notif.energy": "¡Tu energía está llena! Plum te espera para pintar.",
 "notif.back": "El valle echa de menos sus colores. ¡Vuelve a pintar!",
-"notif.piggy": "¡Tu hucha está llena de gemas!"
+"notif.piggy": "¡Tu hucha está llena de gemas!",
+"btn.undo": "Deshacer"
 },
 "it": {
 "btn.give": "Dai",
@@ -825,7 +830,8 @@
 "quest.play": "Gioca %d minigiochi",
 "notif.energy": "L'energia è piena! Plum ti aspetta per dipingere.",
 "notif.back": "La valle sente la mancanza dei colori. Torna a dipingere!",
-"notif.piggy": "Il tuo salvadanaio è pieno di gemme!"
+"notif.piggy": "Il tuo salvadanaio è pieno di gemme!",
+"btn.undo": "Annulla"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -986,7 +992,8 @@
 "quest.play": "Jogue %d minijogos",
 "notif.energy": "Sua energia está cheia! Plum está esperando para pintar.",
 "notif.back": "O vale sente falta das cores. Volte para pintar!",
-"notif.piggy": "Seu cofrinho está cheio de gemas!"
+"notif.piggy": "Seu cofrinho está cheio de gemas!",
+"btn.undo": "Desfazer"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1147,7 +1154,8 @@
 "quest.play": "Speel %d minigames",
 "notif.energy": "Je energie is vol! Plum wacht om te schilderen.",
 "notif.back": "De vallei mist haar kleuren. Kom terug en schilder!",
-"notif.piggy": "Je spaarvarken zit vol edelstenen!"
+"notif.piggy": "Je spaarvarken zit vol edelstenen!",
+"btn.undo": "Ongedaan"
 },
 "sv": {
 "btn.give": "Ge",
@@ -1308,7 +1316,8 @@
 "quest.play": "Spela %d minispel",
 "notif.energy": "Din energi är full! Plum väntar på att få måla.",
 "notif.back": "Dalen saknar sina färger. Kom tillbaka och måla!",
-"notif.piggy": "Din spargris är full av ädelstenar!"
+"notif.piggy": "Din spargris är full av ädelstenar!",
+"btn.undo": "Ångra"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -1469,7 +1478,8 @@
 "quest.play": "Zagraj w %d minigier",
 "notif.energy": "Energia pełna! Plum czeka, żeby malować.",
 "notif.back": "Dolina tęskni za kolorami. Wróć i maluj!",
-"notif.piggy": "Twoja skarbonka jest pełna klejnotów!"
+"notif.piggy": "Twoja skarbonka jest pełna klejnotów!",
+"btn.undo": "Cofnij"
 },
 "tr": {
 "btn.give": "Ver",
@@ -1630,7 +1640,8 @@
 "quest.play": "%d mini oyun oyna",
 "notif.energy": "Enerjin dolu! Plum boyamak için seni bekliyor.",
 "notif.back": "Vadi renklerini özledi. Geri gel ve boya!",
-"notif.piggy": "Kumbaran mücevherle dolu!"
+"notif.piggy": "Kumbaran mücevherle dolu!",
+"btn.undo": "Geri al"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -1791,7 +1802,8 @@
 "quest.play": "Зіграй %d міні-ігор",
 "notif.energy": "Енергія повна! Плам чекає, щоб розфарбувати долину.",
 "notif.back": "Долина сумує за фарбами. Повертайся!",
-"notif.piggy": "Скарбничка повна кристалів!"
+"notif.piggy": "Скарбничка повна кристалів!",
+"btn.undo": "Повернути"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -1952,7 +1964,8 @@
 "quest.play": "العب %d ألعاب صغيرة",
 "notif.energy": "طاقتك ممتلئة! بلَم ينتظرك لتلوّن.",
 "notif.back": "الوادي يشتاق إلى ألوانه. عُد ولوّن!",
-"notif.piggy": "حصّالتك ممتلئة بالجواهر!"
+"notif.piggy": "حصّالتك ممتلئة بالجواهر!",
+"btn.undo": "تراجع"
 },
 "id": {
 "btn.give": "Berikan",
@@ -2113,7 +2126,8 @@
 "quest.play": "Mainkan %d mini-game",
 "notif.energy": "Energimu penuh! Plum menunggu untuk melukis.",
 "notif.back": "Lembah rindu warnanya. Ayo kembali melukis!",
-"notif.piggy": "Celenganmu penuh permata!"
+"notif.piggy": "Celenganmu penuh permata!",
+"btn.undo": "Batalkan"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -2274,7 +2288,8 @@
 "quest.play": "เล่นมินิเกม %d ครั้ง",
 "notif.energy": "พลังงานเต็มแล้ว! พลัมรอระบายสีอยู่นะ",
 "notif.back": "หุบเขาคิดถึงสีสัน กลับมาระบายสีกันเถอะ!",
-"notif.piggy": "กระปุกออมสินเต็มไปด้วยอัญมณีแล้ว!"
+"notif.piggy": "กระปุกออมสินเต็มไปด้วยอัญมณีแล้ว!",
+"btn.undo": "ย้อนกลับ"
 },
 "vi": {
 "btn.give": "Giao",
@@ -2435,7 +2450,8 @@
 "quest.play": "Chơi %d trò chơi nhỏ",
 "notif.energy": "Năng lượng đã đầy! Plum đang chờ bạn tô màu.",
 "notif.back": "Thung lũng nhớ sắc màu. Quay lại tô màu nhé!",
-"notif.piggy": "Heo đất của bạn đầy ngọc rồi!"
+"notif.piggy": "Heo đất của bạn đầy ngọc rồi!",
+"btn.undo": "Hoàn tác"
 },
 "ja": {
 "btn.give": "渡す",
@@ -2596,7 +2612,8 @@
 "quest.play": "ミニゲームを%d回遊ぶ",
 "notif.energy": "エネルギー満タン！プラムが色塗りを待ってるよ。",
 "notif.back": "谷が色を恋しがっています。塗りに戻ってきて！",
-"notif.piggy": "貯金箱がジェムでいっぱい！"
+"notif.piggy": "貯金箱がジェムでいっぱい！",
+"btn.undo": "元に戻す"
 },
 "ko": {
 "btn.give": "전달",
@@ -2757,7 +2774,8 @@
 "quest.play": "미니게임 %d번 하기",
 "notif.energy": "에너지가 가득 찼어요! 플럼이 색칠을 기다려요.",
 "notif.back": "골짜기가 색을 그리워해요. 돌아와 색칠해요!",
-"notif.piggy": "저금통이 보석으로 가득 찼어요!"
+"notif.piggy": "저금통이 보석으로 가득 찼어요!",
+"btn.undo": "되돌리기"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -2918,7 +2936,8 @@
 "quest.play": "玩%d次小游戏",
 "notif.energy": "体力已满！梅子在等你一起上色。",
 "notif.back": "山谷想念它的色彩。快回来上色吧！",
-"notif.piggy": "你的存钱罐装满宝石了！"
+"notif.piggy": "你的存钱罐装满宝石了！",
+"btn.undo": "撤销"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -3079,7 +3098,8 @@
 "quest.play": "玩%d次小遊戲",
 "notif.energy": "體力已滿！梅子在等你一起上色。",
 "notif.back": "山谷想念它的色彩。快回來上色吧！",
-"notif.piggy": "你的存錢筒裝滿寶石了！"
+"notif.piggy": "你的存錢筒裝滿寶石了！",
+"btn.undo": "復原"
 },
 "hi": {
 "btn.give": "दें",
@@ -3240,7 +3260,8 @@
 "quest.play": "%d मिनी-गेम खेलें",
 "notif.energy": "आपकी ऊर्जा पूरी है! प्लम रंग भरने का इंतज़ार कर रहा है।",
 "notif.back": "घाटी अपने रंगों को याद कर रही है। लौटकर रंग भरें!",
-"notif.piggy": "आपकी गुल्लक रत्नों से भर गई है!"
+"notif.piggy": "आपकी गुल्लक रत्नों से भर गई है!",
+"btn.undo": "वापस लें"
 },
 "ms": {
 "btn.give": "Beri",
@@ -3401,6 +3422,7 @@
 "quest.play": "Main %d permainan mini",
 "notif.energy": "Tenaga anda penuh! Plum sedang menunggu untuk mewarna.",
 "notif.back": "Lembah merindui warnanya. Kembali dan mewarna!",
-"notif.piggy": "Tabung anda penuh dengan permata!"
+"notif.piggy": "Tabung anda penuh dengan permata!",
+"btn.undo": "Buat asal"
 }
 }

@@ -109,6 +109,19 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(paints, 2)
     }
 
+    func testSellCanBeUndone() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(3, .item(Item("paint", 3)))
+        let coins = g.state.coins
+        let v = g.sell(at: 3)
+        XCTAssertEqual(g.state.coins, coins + v)
+        XCTAssertTrue(g.unsell(at: 3, item: Item("paint", 3)))
+        XCTAssertEqual(g.state.coins, coins)
+        XCTAssertEqual(g.piece(at: 3), .item(Item("paint", 3)))
+        XCTAssertFalse(g.unsell(at: 3, item: Item("paint", 3)))
+    }
+
     func testFogThinsAndClears() {
         let clock = Clock()
         var b = Balance(); b.luckyChance = 0

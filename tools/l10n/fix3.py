@@ -72,3 +72,6 @@ R = {
 }
 assert all(len(v) == len(K) for v in R.values()), [l for l, v in R.items() if len(v) != len(K)]
 L = {l: dict(zip(K, v)) for l, v in R.items()}
+
+U = {'en': 'Undo', 'ru': 'Вернуть', 'de': 'Zurück', 'fr': 'Annuler', 'es': 'Deshacer', 'it': 'Annulla', 'pt': 'Desfazer', 'nl': 'Ongedaan', 'sv': 'Ångra', 'pl': 'Cofnij', 'tr': 'Geri al', 'uk': 'Повернути', 'ar': 'تراجع', 'id': 'Batalkan', 'th': 'ย้อนกลับ', 'vi': 'Hoàn tác', 'ja': '元に戻す', 'ko': '되돌리기', 'zh-Hans': '撤销', 'zh-Hant': '復原', 'hi': 'वापस लें', 'ms': 'Buat asal'}
+for l in L: L[l]['btn.undo'] = U[l]

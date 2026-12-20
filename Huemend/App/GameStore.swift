@@ -403,6 +403,25 @@ final class GameStore: ObservableObject {
         if game.buyStorageSlot() { Sound.play(.coin); rev += 1; save() } else { Sound.play(.fail) }
     }
 
+    /// Last sale, undoable for a few seconds.
+    @Published var lastSold: (cell: Int, item: Item)?
+    func sell(_ cell: Int) {
+        guard let it = game.piece(at: cell)?.item else { return }
+        _ = game.sell(at: cell)
+        Sound.play(.coin); bumpHUD("coins")
+        lastSold = (cell, it)
+        rev += 1; save()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+            if self?.lastSold?.cell == cell && self?.lastSold?.item == it { self?.lastSold = nil }
+        }
+    }
+    func undoSell() {
+        guard let s = lastSold else { return }
+        if game.unsell(at: s.cell, item: s.item) { bump(s.cell); Sound.play(.hop); bumpHUD("coins"); rev += 1; save() }
+        else { Sound.play(.fail) }
+        lastSold = nil
+    }
+
     func claimDaily() {
         if game.claimQuestChest() {
             Sound.play(.fanfare); Haptic.success()

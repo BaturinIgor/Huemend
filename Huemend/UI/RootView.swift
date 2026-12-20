@@ -199,7 +199,7 @@ struct SelectionInfo: View {
                     Text(title(p)).font(Theme.font(13)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
                     HStack(spacing: 6) {
                         if case .item(let it) = p {
-                            Button { _ = store.game.sell(at: c); selected = nil; Sound.play(.coin); store.bumpHUD("coins"); store.save() } label: {
+                            Button { store.sell(c); selected = nil } label: {
                                 HStack(spacing: 2) {
                                     Sprite("ic_coin").frame(width: 14, height: 14)
                                     Outlined(text: "+\(it.value)", size: 12)
@@ -222,6 +222,20 @@ struct SelectionInfo: View {
                 .padding(6)
                 .frame(maxWidth: .infinity)
                 .background(Stretch("panel_paper", corner: 0.25))
+            } else if let sold = store.lastSold {
+                Button { store.undoSell() } label: {
+                    HStack(spacing: 6) {
+                        Sprite(Art.itemName(sold.item)).frame(width: 30, height: 30)
+                        Outlined(text: L10n.t("btn.undo"), size: 14)
+                        Sprite("ic_coin").frame(width: 14, height: 14)
+                        Outlined(text: "-\(sold.item.value)", size: 12)
+                    }
+                    .padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(Stretch("btn_orange"))
+                }
+                .buttonStyle(Squish())
+                .frame(maxWidth: .infinity)
+                .transition(.scale.combined(with: .opacity))
             } else if store.plumLine != nil {
                 PlumHelper(store: store, width: 0, compact: true)
             } else {
