@@ -25,7 +25,7 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(Set(gens.map(\.chain)), ["paint", "flower"])
         XCTAssertTrue(g.state.cells.contains { if case .fog? = $0 { return true }; return false })
         XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, 2)
-        XCTAssertEqual(g.state.orders.count, Balance().orderSlots)
+        XCTAssertEqual(g.state.orders.count, min(Balance().orderSlots, 3)) // one card per villager: 3 in the square
     }
 
     func testSpawnCostsEnergyAndPlacesItem() {
@@ -240,7 +240,7 @@ final class MetaTests: XCTestCase {
         XCTAssertEqual(g.state.stars, order.stars)
         XCTAssertEqual(g.state.coins, Balance().startCoins + order.coins)
         XCTAssertEqual(g.state.piggyGems, Shop.piggyPerOrder)
-        XCTAssertEqual(g.state.orders.count, Balance().orderSlots)
+        XCTAssertEqual(g.state.orders.count, min(Balance().orderSlots, 3))
         XCTAssertFalse(g.state.orders.contains { $0.id == order.id })
     }
 
