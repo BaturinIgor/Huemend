@@ -64,6 +64,7 @@ struct PopupCard<Content: View>: View {
 
 struct LevelUpPopup: View {
     @ObservedObject var store: GameStore
+    @ObservedObject var ads = Ads.shared
     let level: Int
     let width: CGFloat
     @State private var shown = false
@@ -77,6 +78,10 @@ struct LevelUpPopup: View {
                 reward("ic_energy", "+\(store.game.balance.levelUpEnergy)")
                 reward("ic_gem", "+\(store.game.balance.levelUpGems)")
                 reward("chest_energy_0", "+1")
+            }
+            if ads.ready {
+                // a free second helping of energy for a video: the happy moment, not the stuck one
+                ArtButton(title: L10n.t("lvl.double"), skin: "btn_blue", icon: "ic_video", size: 17) { store.adLevelDouble() }
             }
             ArtButton(title: L10n.t("btn.great"), skin: "btn_green", size: 20) {
                 store.overlay = nil

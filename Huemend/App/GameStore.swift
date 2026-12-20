@@ -347,6 +347,19 @@ final class GameStore: ObservableObject {
         }
     }
 
+    func adLevelDouble() {
+        Ads.shared.showRewarded { [weak self] ok in
+            guard let self, ok else { return }
+            Track.log("ad_reward", ["kind": "level_double"])
+            self.game.addEnergy(self.game.balance.levelUpEnergy)
+            self.bumpHUD("energy"); self.bumpHUD("gems")
+            Sound.play(.coin)
+            self.overlay = nil
+            self.rev += 1
+            self.save()
+        }
+    }
+
     func buyFrenzy() {
         if game.buyFrenzy() {
             Sound.play(.fanfare); Haptic.heavy(); bumpHUD("gems")

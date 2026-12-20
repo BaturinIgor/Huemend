@@ -94,7 +94,8 @@
 "btn.close": "Close",
 "notif.back3": "Plum painted a little corner just for you. Come and see!",
 "notif.streak": "Your daily chest is waiting. Don't break the streak!",
-"fx.combo": "Quick merges fill the rainbow"
+"fx.combo": "Quick merges fill the rainbow",
+"lvl.double": "×2 energy with video"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -191,7 +192,8 @@
 "btn.close": "Закрыть",
 "notif.back3": "Плам раскрасил для тебя уголок долины. Загляни!",
 "notif.streak": "Сундук дня ждёт. Не прерывай серию!",
-"fx.combo": "Быстрые слияния копят радугу"
+"fx.combo": "Быстрые слияния копят радугу",
+"lvl.double": "×2 энергии за видео"
 },
 "de": {
 "btn.give": "Geben",
@@ -357,7 +359,8 @@
 "btn.close": "Schließen",
 "notif.back3": "Plum hat eine kleine Ecke nur für dich gemalt. Schau vorbei!",
 "notif.streak": "Deine Tagestruhe wartet. Halte die Serie!",
-"fx.combo": "Schnelles Kombinieren füllt den Regenbogen"
+"fx.combo": "Schnelles Kombinieren füllt den Regenbogen",
+"lvl.double": "×2 Energie mit Video"
 },
 "fr": {
 "btn.give": "Donner",
@@ -523,7 +526,8 @@
 "btn.close": "Fermer",
 "notif.back3": "Plum a peint un petit coin rien que pour toi. Viens voir !",
 "notif.streak": "Ton coffre du jour t'attend. Ne casse pas ta série !",
-"fx.combo": "Les fusions rapides remplissent l'arc-en-ciel"
+"fx.combo": "Les fusions rapides remplissent l'arc-en-ciel",
+"lvl.double": "×2 énergie avec une vidéo"
 },
 "es": {
 "btn.give": "Dar",
@@ -689,7 +693,8 @@
 "btn.close": "Cerrar",
 "notif.back3": "Plum pintó un rincón solo para ti. ¡Ven a verlo!",
 "notif.streak": "Tu cofre diario te espera. ¡No rompas la racha!",
-"fx.combo": "Combinar rápido llena el arcoíris"
+"fx.combo": "Combinar rápido llena el arcoíris",
+"lvl.double": "×2 energía con vídeo"
 },
 "it": {
 "btn.give": "Dai",
@@ -855,7 +860,8 @@
 "btn.close": "Chiudi",
 "notif.back3": "Plum ha dipinto un angolino solo per te. Vieni a vedere!",
 "notif.streak": "Il forziere del giorno ti aspetta. Non interrompere la serie!",
-"fx.combo": "Unioni rapide riempiono l'arcobaleno"
+"fx.combo": "Unioni rapide riempiono l'arcobaleno",
+"lvl.double": "×2 energia con video"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1021,7 +1027,8 @@
 "btn.close": "Fechar",
 "notif.back3": "Plum pintou um cantinho só para você. Venha ver!",
 "notif.streak": "Seu baú do dia está esperando. Não quebre a sequência!",
-"fx.combo": "Combinações rápidas enchem o arco-íris"
+"fx.combo": "Combinações rápidas enchem o arco-íris",
+"lvl.double": "×2 energia com vídeo"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1187,7 +1194,8 @@
 "btn.close": "Sluiten",
 "notif.back3": "Plum heeft een hoekje speciaal voor jou geschilderd. Kom kijken!",
 "notif.streak": "Je dagkist wacht. Verbreek je reeks niet!",
-"fx.combo": "Snel combineren vult de regenboog"
+"fx.combo": "Snel combineren vult de regenboog",
+"lvl.double": "×2 energie met video"
 },
 "sv": {
 "btn.give": "Ge",
@@ -1353,7 +1361,8 @@
 "btn.close": "Stäng",
 "notif.back3": "Plum har målat ett litet hörn bara för dig. Kom och titta!",
 "notif.streak": "Dagens kista väntar. Bryt inte sviten!",
-"fx.combo": "Snabba sammanslagningar fyller regnbågen"
+"fx.combo": "Snabba sammanslagningar fyller regnbågen",
+"lvl.double": "×2 energi med video"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -1519,7 +1528,8 @@
 "btn.close": "Zamknij",
 "notif.back3": "Plum pomalował kącik specjalnie dla ciebie. Zajrzyj!",
 "notif.streak": "Skrzynia dnia czeka. Nie przerywaj serii!",
-"fx.combo": "Szybkie łączenia napełniają tęczę"
+"fx.combo": "Szybkie łączenia napełniają tęczę",
+"lvl.double": "×2 energii za film"
 },
 "tr": {
 "btn.give": "Ver",
@@ -1685,7 +1695,8 @@
 "btn.close": "Kapat",
 "notif.back3": "Plum senin için küçük bir köşeyi boyadı. Gel ve gör!",
 "notif.streak": "Günlük sandığın bekliyor. Seriyi bozma!",
-"fx.combo": "Hızlı birleştirmeler gökkuşağını doldurur"
+"fx.combo": "Hızlı birleştirmeler gökkuşağını doldurur",
+"lvl.double": "Videoyla ×2 enerji"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -1851,7 +1862,8 @@
 "btn.close": "Закрити",
 "notif.back3": "Плам розфарбував для тебе куточок долини. Зазирни!",
 "notif.streak": "Скриня дня чекає. Не переривай серію!",
-"fx.combo": "Швидкі поєднання наповнюють веселку"
+"fx.combo": "Швидкі поєднання наповнюють веселку",
+"lvl.double": "×2 енергії за відео"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -2017,7 +2029,8 @@
 "btn.close": "إغلاق",
 "notif.back3": "لوّن بلَم ركنًا صغيرًا من أجلك. تعال وشاهد!",
 "notif.streak": "صندوق اليوم بانتظارك. لا تقطع سلسلتك!",
-"fx.combo": "الدمج السريع يملأ قوس قزح"
+"fx.combo": "الدمج السريع يملأ قوس قزح",
+"lvl.double": "طاقة ×2 مع فيديو"
 },
 "id": {
 "btn.give": "Berikan",
@@ -2183,7 +2196,8 @@
 "btn.close": "Tutup",
 "notif.back3": "Plum mewarnai sudut kecil khusus untukmu. Ayo lihat!",
 "notif.streak": "Peti harianmu menunggu. Jangan putus beruntunmu!",
-"fx.combo": "Gabung cepat mengisi pelangi"
+"fx.combo": "Gabung cepat mengisi pelangi",
+"lvl.double": "×2 energi dengan video"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -2349,7 +2363,8 @@
 "btn.close": "ปิด",
 "notif.back3": "พลัมระบายสีมุมเล็กๆ ไว้ให้คุณ มาดูกันเถอะ!",
 "notif.streak": "หีบประจำวันรออยู่ อย่าให้สถิติขาดนะ!",
-"fx.combo": "รวมเร็วๆ เพื่อเติมสายรุ้ง"
+"fx.combo": "รวมเร็วๆ เพื่อเติมสายรุ้ง",
+"lvl.double": "พลังงาน ×2 เมื่อดูวิดีโอ"
 },
 "vi": {
 "btn.give": "Giao",
@@ -2515,7 +2530,8 @@
 "btn.close": "Đóng",
 "notif.back3": "Plum đã tô một góc nhỏ dành riêng cho bạn. Vào xem nhé!",
 "notif.streak": "Rương hằng ngày đang chờ. Đừng để mất chuỗi nhé!",
-"fx.combo": "Ghép nhanh để lấp đầy cầu vồng"
+"fx.combo": "Ghép nhanh để lấp đầy cầu vồng",
+"lvl.double": "×2 năng lượng khi xem video"
 },
 "ja": {
 "btn.give": "渡す",
@@ -2681,7 +2697,8 @@
 "btn.close": "閉じる",
 "notif.back3": "プラムがあなたのために小さな一角を塗ったよ。見に来て！",
 "notif.streak": "今日の宝箱が待ってるよ。連続記録を途切れさせないで！",
-"fx.combo": "素早く合成で虹がたまる"
+"fx.combo": "素早く合成で虹がたまる",
+"lvl.double": "動画で エネルギー×2"
 },
 "ko": {
 "btn.give": "전달",
@@ -2847,7 +2864,8 @@
 "btn.close": "닫기",
 "notif.back3": "플럼이 당신을 위해 작은 구석을 색칠했어요. 보러 오세요!",
 "notif.streak": "오늘의 상자가 기다려요. 연속 기록을 지켜요!",
-"fx.combo": "빠르게 합치면 무지개가 차올라요"
+"fx.combo": "빠르게 합치면 무지개가 차올라요",
+"lvl.double": "영상 보고 에너지 ×2"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -3013,7 +3031,8 @@
 "btn.close": "关闭",
 "notif.back3": "梅子为你涂好了一个小角落，快来看看！",
 "notif.streak": "今日宝箱在等你，别让连续记录中断！",
-"fx.combo": "快速合成，积满彩虹"
+"fx.combo": "快速合成，积满彩虹",
+"lvl.double": "看视频体力×2"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -3179,7 +3198,8 @@
 "btn.close": "關閉",
 "notif.back3": "梅子為你塗好了一個小角落，快來看看！",
 "notif.streak": "今日寶箱在等你，別讓連續紀錄中斷！",
-"fx.combo": "快速合成，積滿彩虹"
+"fx.combo": "快速合成，積滿彩虹",
+"lvl.double": "看影片體力×2"
 },
 "hi": {
 "btn.give": "दें",
@@ -3345,7 +3365,8 @@
 "btn.close": "बंद करें",
 "notif.back3": "प्लम ने आपके लिए एक छोटा कोना रंगा है। आकर देखें!",
 "notif.streak": "आज का संदूक इंतज़ार कर रहा है। अपनी लगातार जीत न टूटने दें!",
-"fx.combo": "जल्दी मिलाएँ, इंद्रधनुष भरें"
+"fx.combo": "जल्दी मिलाएँ, इंद्रधनुष भरें",
+"lvl.double": "वीडियो देखकर ×2 ऊर्जा"
 },
 "ms": {
 "btn.give": "Beri",
@@ -3511,6 +3532,7 @@
 "btn.close": "Tutup",
 "notif.back3": "Plum mewarnakan satu sudut kecil untuk anda. Datang lihat!",
 "notif.streak": "Peti harian anda menunggu. Jangan putuskan rentetan!",
-"fx.combo": "Gabung pantas untuk mengisi pelangi"
+"fx.combo": "Gabung pantas untuk mengisi pelangi",
+"lvl.double": "×2 tenaga dengan video"
 }
 }
