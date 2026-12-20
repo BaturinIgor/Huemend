@@ -205,7 +205,9 @@ struct OrderCard: View {
                     Outlined(text: "+\(order.stars)", size: 13)
                     if order.bigOfDay { Sprite("ic_gift").frame(width: 16, height: 16) }
                     if let c = order.bonusColor {
+                        // the colour is a bonus, not a condition: "any colour fits, this one pays ×2"
                         Sprite("ic_potion").frame(width: 14, height: 14).colorMultiply(colorOf(c))
+                        Outlined(text: "×2", size: 11, color: Theme.gold)
                     }
                 }
                 .padding(.horizontal, 6).padding(.vertical, 1)
