@@ -287,11 +287,12 @@ struct PieceView: View {
             if let h = hidden, let n = Art.pieceName(h) {
                 // Locked: the real piece shows through a bubble, so the player wants it
                 ZStack {
-                    Sprite(n).frame(width: size * 0.7, height: size * 0.7)
-                        .saturation(layers >= 2 ? 0.25 : 0.6)
-                        .opacity(layers >= 2 ? 0.7 : 0.9)
-                    if layers >= 2 { Sprite("fog_2").frame(width: size * 0.92, height: size * 0.92).opacity(0.5) }
-                    Sprite("bubble").frame(width: size * 0.96, height: size * 0.96).opacity(0.85)
+                    // the bubble's milky fill sits behind; the real piece shows on top, slightly faded
+                    Sprite("bubble").frame(width: size * 0.98, height: size * 0.98).opacity(0.9)
+                    Sprite(n).frame(width: size * 0.72, height: size * 0.72)
+                        .saturation(layers >= 2 ? 0.45 : 0.8)
+                        .opacity(layers >= 2 ? 0.75 : 0.92)
+                    if layers >= 2 { Sprite("fog_2").frame(width: size * 0.9, height: size * 0.9).opacity(0.35) }
                 }
             } else {
                 Sprite(layers >= 2 ? "fog_2" : "fog_1").frame(width: size * 0.98, height: size * 0.98)
