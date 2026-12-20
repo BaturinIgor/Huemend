@@ -132,9 +132,17 @@ struct Stretch: View {
     var body: some View {
         if let img = Stretch.image(name) {
             let w = img.size.width, h = img.size.height
-            Image(uiImage: img)
-                .resizable(capInsets: EdgeInsets(top: h * corner, leading: w * corner, bottom: h * corner, trailing: w * corner),
-                           resizingMode: .stretch)
+            // The caps never get bigger than the view: a small bar scales the whole frame down
+            // instead of letting the corners spill past its bounds.
+            GeometryReader { g in
+                let k = min(1, g.size.width / max(1, 2 * w * corner + 2), g.size.height / max(1, 2 * h * corner + 2))
+                Image(uiImage: img)
+                    .resizable(capInsets: EdgeInsets(top: h * corner, leading: w * corner, bottom: h * corner, trailing: w * corner),
+                               resizingMode: .stretch)
+                    .frame(width: g.size.width / max(k, 0.05), height: g.size.height / max(k, 0.05))
+                    .scaleEffect(k)
+                    .frame(width: g.size.width, height: g.size.height)
+            }
         } else {
             Color.clear
         }
