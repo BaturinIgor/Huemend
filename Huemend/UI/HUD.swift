@@ -133,8 +133,13 @@ struct OrderStrip: View {
             ForEach(orders) { o in
                 OrderCard(store: store, order: o, width: w, height: height)
                     .zIndex(store.orderLine?.order == o.id ? 1 : 0)
+                    // a delivered card hops up and away, the new one drops in with a bounce
+                    .transition(.asymmetric(
+                        insertion: .move(edge: .top).combined(with: .scale(scale: 0.6)).combined(with: .opacity),
+                        removal: .offset(y: -40).combined(with: .scale(scale: 1.15)).combined(with: .opacity)))
             }
         }
+        .animation(.spring(response: 0.45, dampingFraction: 0.6), value: orders.map(\.id))
         .padding(.horizontal, 12)
         .frame(width: width, height: height)
         .environment(\.layoutDirection, .leftToRight)
