@@ -59,7 +59,7 @@ extension Game {
         state.questDay = today
         state.questChestClaimed = false
         // mini-games are not in the app yet: a "play" task could never be finished and would break the streak
-        var kinds = Quest.Kind.allCases.filter { k in k != .play || (Game.miniGamesLive && state.level >= Race.minLevel) }
+        var kinds = Quest.Kind.allCases.filter { k in k != .play || (Game.miniGamesLive && state.level >= MiniGames.minLevel) }
         kinds.shuffle(using: &rng)
         let level = min(2, state.level / 8)
         state.quests = kinds.prefix(3).map { Quest(kind: $0, target: Game.questTargets[$0]![level]) }

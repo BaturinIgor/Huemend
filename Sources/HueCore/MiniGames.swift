@@ -13,6 +13,9 @@ public enum MiniGame: String, Codable, CaseIterable {
 public enum MiniGames {
     /// Ставки ×1/×2/×3/×5: тратят столько же кистей и умножают награду.
     public static let bets = [1, 2, 3, 5]
+    /// Unlocks are staggered so each event gets its own moment: mini-game 5, race 6, album 7.
+    public static let minLevel = 5
+    public static let albumLevel = 7
     /// Кисти капают сами до потолка, покупки поднимают выше.
     public static let brushCap = 50
     /// После стольких игр без джекпота (колесо, краскопад) следующая дает джекпот.

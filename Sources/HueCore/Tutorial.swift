@@ -40,8 +40,8 @@ public enum FeatureIntro: String, Codable, CaseIterable {
         case .dailyTasks: return 5
         case .colors: return 6
         case .market: return 6
-        case .race: return 7
-        case .album: return 8
+        case .race: return 6
+        case .album: return 7
         }
     }
 

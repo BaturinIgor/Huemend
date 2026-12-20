@@ -93,7 +93,7 @@ enum Autoplay {
         var s = Game(seed: 11, now: { now }).state
         s.locationIndex = 1
         s.unlockedChains = ["paint", "flower", "bake"]
-        s.level = 6; s.xp = 120; s.stars = 14; s.coins = 2450; s.gems = 85; s.energy = 64; s.piggyGems = 120
+        s.level = 8; s.xp = 120; s.stars = 14; s.coins = 2450; s.gems = 85; s.energy = 64; s.piggyGems = 120
         s.restored = ["square/fountain", "square/bench", "square/lamp", "square/flower_cart", "square/notice_board",
                       "square/well", "square/cottage_door", "square/clock_post", "meadow/windmill", "meadow/beehive", "meadow/haystack"]
         var cells = [Piece?](repeating: nil, count: 63)

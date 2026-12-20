@@ -77,7 +77,7 @@ struct ShopPopup: View {
                 ForEach(1...6, id: \.self) { i in
                     gemTile(i, width: col)
                 }
-                if Game.miniGamesLive && s.level >= Race.minLevel {
+                if Game.miniGamesLive && s.level >= MiniGames.minLevel {
                     eventTile("brushes_s", art: "brush_jar", width: col)
                     eventTile("brushes_l", art: "brush_chest", width: col)
                     eventTile("album_bundle", art: "pack_3", width: col)

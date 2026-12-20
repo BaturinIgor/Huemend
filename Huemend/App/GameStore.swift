@@ -570,6 +570,10 @@ final class GameStore: ObservableObject {
         }
         var avail: Set<FeatureIntro> = [.combo, .visitors, .storage, .pinata]
         if (game.catalog.locations.firstIndex { $0.id == game.currentLocation?.id } ?? 0) >= 1 { avail.insert(.colors) }
+        avail.insert(.dailyTasks)
+        if Game.miniGamesLive && game.state.level >= MiniGames.minLevel { avail.insert(.miniGame) }
+        if game.state.race != nil { avail.insert(.race) }
+        if game.state.level >= MiniGames.albumLevel { avail.insert(.album) }
         if plumLine == nil || plumLine == tutorialLine,
            let f = tutorial.nextFeatureIntro(level: max(game.state.level, avail.contains(.colors) ? 6 : 0), available: avail) {
             plumLine = f.line

@@ -254,8 +254,8 @@ struct ComboBar: View {
         let lucky = luckyLeft > 0
         let daily = store.tutorial.isDone
         let race = daily && store.state.race != nil
-        let mini = daily && Game.miniGamesLive && store.state.level >= Race.minLevel
-        let album = mini && !(tease && lucky)
+        let mini = daily && Game.miniGamesLive && store.state.level >= MiniGames.minLevel
+        let album = daily && (store.state.level >= MiniGames.albumLevel || store.state.packs.values.contains { $0 > 0 }) && !(tease && lucky)
         let barW = width - 32 - (tease ? 92 : 0) - (lucky ? 84 : 0) - (daily ? 44 : 0) - (race ? 44 : 0) - (mini ? 44 : 0) - (album ? 44 : 0)
         HStack(spacing: 8) {
             if daily { DailyButton(store: store) }
