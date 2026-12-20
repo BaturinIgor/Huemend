@@ -164,7 +164,10 @@
 "album.odds.gold": "golden card %d%%, sure within %d packs",
 "album.odds.new": "A new card is sure after %d packs without one.",
 "plum.canRestore": "You have enough stars! Open the valley and bring back some colour.",
-"mg.pity": "The jackpot is sure within %d plays."
+"mg.pity": "The jackpot is sure within %d plays.",
+"marathon.title": "Energy marathon",
+"marathon.desc": "Spend energy before time runs out: every step pays!",
+"boost.hint": "Boost: each tap costs more energy, the item comes out higher"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -331,7 +334,10 @@
 "album.odds.gold": "золотая %d%%, точно за %d конв.",
 "album.odds.new": "Новая карточка точно выпадет после %d конвертов без новых.",
 "plum.canRestore": "Звёзд уже хватает! Открой долину и верни ей цвет.",
-"mg.pity": "Джекпот гарантирован через %d игр."
+"mg.pity": "Джекпот гарантирован через %d игр.",
+"marathon.title": "Энергомарафон",
+"marathon.desc": "Трать энергию, пока идёт время: каждая ступень даёт награду!",
+"boost.hint": "Буст: тап стоит больше энергии, предмет выходит выше уровнем"
 },
 "de": {
 "btn.give": "Geben",
@@ -567,7 +573,10 @@
 "album.odds.gold": "goldene Karte %d%%, sicher in %d Päckchen",
 "album.odds.new": "Nach %d Päckchen ohne neue Karte kommt sicher eine neue.",
 "plum.canRestore": "Du hast genug Sterne! Öffne das Tal und bring Farbe zurück.",
-"mg.pity": "Der Jackpot kommt sicher in %d Spielen."
+"mg.pity": "Der Jackpot kommt sicher in %d Spielen.",
+"marathon.title": "Energie-Marathon",
+"marathon.desc": "Verbrauche Energie, solange die Zeit läuft: Jede Stufe zahlt sich aus!",
+"boost.hint": "Boost: Jeder Tipp kostet mehr Energie, das Teil kommt eine Stufe höher"
 },
 "fr": {
 "btn.give": "Donner",
@@ -803,7 +812,10 @@
 "album.odds.gold": "carte dorée %d%%, sûre en %d paquets",
 "album.odds.new": "Une nouvelle carte est sûre après %d paquets sans nouveauté.",
 "plum.canRestore": "Tu as assez d'étoiles ! Ouvre la vallée et rends-lui ses couleurs.",
-"mg.pity": "Le jackpot est garanti dans %d parties."
+"mg.pity": "Le jackpot est garanti dans %d parties.",
+"marathon.title": "Marathon d'énergie",
+"marathon.desc": "Dépense ton énergie avant la fin : chaque palier rapporte !",
+"boost.hint": "Boost : chaque tap coûte plus d'énergie, l'objet sort plus haut"
 },
 "es": {
 "btn.give": "Dar",
@@ -1039,7 +1051,10 @@
 "album.odds.gold": "carta dorada %d%%, segura en %d sobres",
 "album.odds.new": "Una carta nueva es segura tras %d sobres sin ninguna.",
 "plum.canRestore": "¡Ya tienes estrellas! Abre el valle y devuélvele el color.",
-"mg.pity": "El premio mayor es seguro en %d jugadas."
+"mg.pity": "El premio mayor es seguro en %d jugadas.",
+"marathon.title": "Maratón de energía",
+"marathon.desc": "¡Gasta energía antes de que acabe el tiempo: cada paso da premio!",
+"boost.hint": "Impulso: cada toque cuesta más energía y el objeto sale de nivel más alto"
 },
 "it": {
 "btn.give": "Dai",
@@ -1275,7 +1290,10 @@
 "album.odds.gold": "carta d'oro %d%%, sicura in %d buste",
 "album.odds.new": "Una carta nuova è sicura dopo %d buste senza novità.",
 "plum.canRestore": "Hai abbastanza stelle! Apri la valle e ridalle colore.",
-"mg.pity": "Il jackpot è garantito entro %d giocate."
+"mg.pity": "Il jackpot è garantito entro %d giocate.",
+"marathon.title": "Maratona d'energia",
+"marathon.desc": "Spendi energia finché c'è tempo: ogni gradino ti premia!",
+"boost.hint": "Boost: ogni tocco costa più energia, l'oggetto esce di livello più alto"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1511,7 +1529,10 @@
 "album.odds.gold": "carta dourada %d%%, certa em %d pacotes",
 "album.odds.new": "Uma carta nova é certa após %d pacotes sem novidade.",
 "plum.canRestore": "Você já tem estrelas! Abra o vale e devolva a cor.",
-"mg.pity": "O prêmio máximo é garantido em %d jogadas."
+"mg.pity": "O prêmio máximo é garantido em %d jogadas.",
+"marathon.title": "Maratona de energia",
+"marathon.desc": "Gaste energia antes que o tempo acabe: cada etapa dá prêmio!",
+"boost.hint": "Turbo: cada toque custa mais energia e o item sai de nível mais alto"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1747,7 +1768,10 @@
 "album.odds.gold": "gouden kaart %d%%, zeker binnen %d pakjes",
 "album.odds.new": "Na %d pakjes zonder nieuwe kaart komt er zeker een.",
 "plum.canRestore": "Je hebt genoeg sterren! Open het dal en breng de kleur terug.",
-"mg.pity": "De jackpot komt zeker binnen %d beurten."
+"mg.pity": "De jackpot komt zeker binnen %d beurten.",
+"marathon.title": "Energiemarathon",
+"marathon.desc": "Gebruik energie zolang de tijd loopt: elke stap levert iets op!",
+"boost.hint": "Boost: elke tik kost meer energie, het voorwerp komt hoger uit"
 },
 "sv": {
 "btn.give": "Ge",
@@ -1983,7 +2007,10 @@
 "album.odds.gold": "guldkort %d%%, säkert inom %d paket",
 "album.odds.new": "Ett nytt kort är säkert efter %d paket utan nytt.",
 "plum.canRestore": "Du har tillräckligt med stjärnor! Öppna dalen och ge tillbaka färgen.",
-"mg.pity": "Jackpotten kommer säkert inom %d spel."
+"mg.pity": "Jackpotten kommer säkert inom %d spel.",
+"marathon.title": "Energimaraton",
+"marathon.desc": "Använd energi innan tiden tar slut: varje steg ger belöning!",
+"boost.hint": "Boost: varje tryck kostar mer energi, föremålet blir en nivå högre"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2219,7 +2246,10 @@
 "album.odds.gold": "złota karta %d%%, pewna w %d paczkach",
 "album.odds.new": "Nowa karta jest pewna po %d paczkach bez nowej.",
 "plum.canRestore": "Masz dość gwiazdek! Otwórz dolinę i przywróć jej kolory.",
-"mg.pity": "Jackpot jest pewny w ciągu %d gier."
+"mg.pity": "Jackpot jest pewny w ciągu %d gier.",
+"marathon.title": "Maraton energii",
+"marathon.desc": "Wydawaj energię, póki trwa czas: każdy próg daje nagrodę!",
+"boost.hint": "Wzmocnienie: każde stuknięcie kosztuje więcej energii, przedmiot wychodzi wyższy"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2455,7 +2485,10 @@
 "album.odds.gold": "altın kart %%%d, %d pakette kesin",
 "album.odds.new": "Yenisiz %d paketten sonra yeni kart kesin.",
 "plum.canRestore": "Yeterince yıldızın var! Vadiyi aç ve rengini geri getir.",
-"mg.pity": "Büyük ödül %d oyun içinde kesin."
+"mg.pity": "Büyük ödül %d oyun içinde kesin.",
+"marathon.title": "Enerji maratonu",
+"marathon.desc": "Süre bitmeden enerji harca: her basamak ödül verir!",
+"boost.hint": "Güçlendirme: her dokunuş daha çok enerji harcar, eşya daha yüksek seviyede çıkar"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -2691,7 +2724,10 @@
 "album.odds.gold": "золота %d%%, точно за %d конв.",
 "album.odds.new": "Нова картка точно випаде після %d конвертів без нових.",
 "plum.canRestore": "Зірок уже досить! Відкрий долину й поверни їй колір.",
-"mg.pity": "Джекпот гарантовано через %d ігор."
+"mg.pity": "Джекпот гарантовано через %d ігор.",
+"marathon.title": "Енергомарафон",
+"marathon.desc": "Витрачай енергію, поки йде час: кожна сходинка дає нагороду!",
+"boost.hint": "Буст: тап коштує більше енергії, предмет виходить вищого рівня"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -2927,7 +2963,10 @@
 "album.odds.gold": "بطاقة ذهبية %d%%، مؤكدة خلال %d ظروف",
 "album.odds.new": "بطاقة جديدة مؤكدة بعد %d ظروف بلا جديد.",
 "plum.canRestore": "لديك نجوم كافية! افتح الوادي وأعِد إليه ألوانه.",
-"mg.pity": "الجائزة الكبرى مؤكدة خلال %d محاولة."
+"mg.pity": "الجائزة الكبرى مؤكدة خلال %d محاولة.",
+"marathon.title": "ماراثون الطاقة",
+"marathon.desc": "أنفق الطاقة قبل انتهاء الوقت: كل درجة لها جائزة!",
+"boost.hint": "تعزيز: كل نقرة تكلّف طاقة أكثر ويخرج العنصر بمستوى أعلى"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3163,7 +3202,10 @@
 "album.odds.gold": "kartu emas %d%%, pasti dalam %d paket",
 "album.odds.new": "Kartu baru pasti setelah %d paket tanpa yang baru.",
 "plum.canRestore": "Bintangmu sudah cukup! Buka lembah dan kembalikan warnanya.",
-"mg.pity": "Jackpot pasti dalam %d permainan."
+"mg.pity": "Jackpot pasti dalam %d permainan.",
+"marathon.title": "Maraton energi",
+"marathon.desc": "Habiskan energi sebelum waktu habis: setiap tahap ada hadiahnya!",
+"boost.hint": "Boost: tiap ketukan butuh energi lebih, item keluar lebih tinggi"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3399,7 +3441,10 @@
 "album.odds.gold": "การ์ดทอง %d%% ได้แน่ภายใน %d ซอง",
 "album.odds.new": "การ์ดใหม่ได้แน่หลังเปิด %d ซองที่ไม่มีใบใหม่",
 "plum.canRestore": "ดาวพอแล้ว! เปิดหุบเขาแล้วคืนสีสันให้มันเลย",
-"mg.pity": "แจ็คพอตได้แน่ภายใน %d ครั้ง"
+"mg.pity": "แจ็คพอตได้แน่ภายใน %d ครั้ง",
+"marathon.title": "มาราธอนพลังงาน",
+"marathon.desc": "ใช้พลังงานก่อนหมดเวลา ทุกขั้นมีรางวัล!",
+"boost.hint": "บูสต์: แตะแต่ละครั้งใช้พลังงานมากขึ้น ไอเทมออกมาระดับสูงขึ้น"
 },
 "vi": {
 "btn.give": "Giao",
@@ -3635,7 +3680,10 @@
 "album.odds.gold": "thẻ vàng %d%%, chắc chắn trong %d gói",
 "album.odds.new": "Chắc chắn có thẻ mới sau %d gói không có thẻ mới.",
 "plum.canRestore": "Bạn đủ sao rồi! Mở thung lũng và trả lại màu sắc nhé.",
-"mg.pity": "Chắc chắn trúng giải lớn trong %d lượt."
+"mg.pity": "Chắc chắn trúng giải lớn trong %d lượt.",
+"marathon.title": "Marathon năng lượng",
+"marathon.desc": "Tiêu năng lượng trước khi hết giờ: mỗi bậc đều có thưởng!",
+"boost.hint": "Tăng tốc: mỗi lần chạm tốn thêm năng lượng, vật phẩm ra cấp cao hơn"
 },
 "ja": {
 "btn.give": "渡す",
@@ -3871,7 +3919,10 @@
 "album.odds.gold": "金のカード%d%%、%dパック以内に確定",
 "album.odds.new": "新しいカードが出ないパックが%d回続くと次は確定。",
 "plum.canRestore": "星がたまったよ！谷を開いて色を取り戻そう。",
-"mg.pity": "%d回以内にジャックポット確定。"
+"mg.pity": "%d回以内にジャックポット確定。",
+"marathon.title": "エネルギーマラソン",
+"marathon.desc": "時間内にエネルギーを使おう：段階ごとにごほうび！",
+"boost.hint": "ブースト：タップのエネルギーが増え、アイテムのレベルが上がる"
 },
 "ko": {
 "btn.give": "전달",
@@ -4107,7 +4158,10 @@
 "album.odds.gold": "황금 카드 %d%%, %d팩 안에 확정",
 "album.odds.new": "새 카드 없이 %d팩을 열면 다음엔 확정이에요.",
 "plum.canRestore": "별이 충분해요! 골짜기를 열고 색을 되찾아요.",
-"mg.pity": "%d번 안에 잭팟이 확정돼요."
+"mg.pity": "%d번 안에 잭팟이 확정돼요.",
+"marathon.title": "에너지 마라톤",
+"marathon.desc": "시간 안에 에너지를 써요: 단계마다 보상이 있어요!",
+"boost.hint": "부스트: 탭마다 에너지를 더 쓰고 더 높은 단계 아이템이 나와요"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4343,7 +4397,10 @@
 "album.odds.gold": "金卡%d%%，%d包内必出",
 "album.odds.new": "连续%d包没有新卡后，下一张必是新卡。",
 "plum.canRestore": "星星够啦！打开山谷，把颜色找回来吧。",
-"mg.pity": "%d次内必出大奖。"
+"mg.pity": "%d次内必出大奖。",
+"marathon.title": "能量马拉松",
+"marathon.desc": "在时间结束前消耗能量：每一阶都有奖励！",
+"boost.hint": "加速：每次点击消耗更多能量，产出更高级的物品"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -4579,7 +4636,10 @@
 "album.odds.gold": "金卡%d%%，%d包內必出",
 "album.odds.new": "連續%d包沒有新卡後，下一張必是新卡。",
 "plum.canRestore": "星星夠啦！打開山谷，把顏色找回來吧。",
-"mg.pity": "%d次內必出大獎。"
+"mg.pity": "%d次內必出大獎。",
+"marathon.title": "能量馬拉松",
+"marathon.desc": "在時間結束前消耗能量：每一階都有獎勵！",
+"boost.hint": "加速：每次點擊消耗更多能量，產出更高級的物品"
 },
 "hi": {
 "btn.give": "दें",
@@ -4815,7 +4875,10 @@
 "album.odds.gold": "सुनहरा कार्ड %d%%, %d पैक में पक्का",
 "album.odds.new": "%d पैक बिना नए कार्ड के बाद नया कार्ड पक्का।",
 "plum.canRestore": "तारे काफ़ी हो गए! घाटी खोलो और रंग वापस लाओ।",
-"mg.pity": "%d खेलों के भीतर जैकपॉट पक्का।"
+"mg.pity": "%d खेलों के भीतर जैकपॉट पक्का।",
+"marathon.title": "ऊर्जा मैराथन",
+"marathon.desc": "समय खत्म होने से पहले ऊर्जा खर्च करें: हर कदम पर इनाम!",
+"boost.hint": "बूस्ट: हर टैप में ज़्यादा ऊर्जा, चीज़ ऊँचे स्तर की निकलती है"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5051,6 +5114,9 @@
 "album.odds.gold": "kad emas %d%%, pasti dalam %d pek",
 "album.odds.new": "Kad baharu pasti selepas %d pek tanpa yang baharu.",
 "plum.canRestore": "Bintang anda sudah cukup! Buka lembah dan kembalikan warnanya.",
-"mg.pity": "Jackpot pasti dalam %d permainan."
+"mg.pity": "Jackpot pasti dalam %d permainan.",
+"marathon.title": "Maraton tenaga",
+"marathon.desc": "Belanjakan tenaga sebelum masa tamat: setiap tahap ada ganjaran!",
+"boost.hint": "Galakan: setiap ketikan guna lebih tenaga, item keluar lebih tinggi"
 }
 }

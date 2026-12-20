@@ -131,27 +131,36 @@ struct OrderStrip: View {
         // fixed card width (Igor: a strip that scrolls left/right, every reward visible on each order):
         // three cards and a peek of the fourth say "there is more"
         let w = max(108, min(170, (width - 24 - 12) / 3.25))
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                ForEach(orders) { o in
-                    OrderCard(store: store, order: o, width: w, height: height)
-                        .zIndex(store.orderLine?.order == o.id ? 1 : 0)
-                        // a delivered card hops up and away, the new one drops in with a bounce
-                        .transition(.asymmetric(
-                            insertion: .move(edge: .top).combined(with: .scale(scale: 0.6)).combined(with: .opacity),
-                            removal: .offset(y: -40).combined(with: .scale(scale: 1.15)).combined(with: .opacity)))
-                }
+        Group {
+            // ImageRenderer (CI screenshots) draws ScrollView content blank: plain row there, same layout
+            if RootView.forcedInsets != nil {
+                row(orders, w)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) { row(orders, w) }
             }
-            .padding(.horizontal, 12)
-            .padding(.top, 12)     // room for the reward chip on the bubble's top edge
-            .padding(.bottom, 8)   // and for the Give button hanging on the bubble's bottom edge
-            .frame(minWidth: width, alignment: orders.count * Int(w + 6) < Int(width) ? .center : .leading)
-            .animation(.spring(response: 0.45, dampingFraction: 0.6), value: orders.map(\.id))
         }
         .frame(width: width, height: height + 20)
         .padding(.top, -12)
         .padding(.bottom, -8)
         .environment(\.layoutDirection, .leftToRight)
+    }
+
+    private func row(_ orders: [Order], _ w: CGFloat) -> some View {
+        HStack(spacing: 6) {
+            ForEach(orders) { o in
+                OrderCard(store: store, order: o, width: w, height: height)
+                    .zIndex(store.orderLine?.order == o.id ? 1 : 0)
+                    // a delivered card hops up and away, the new one drops in with a bounce
+                    .transition(.asymmetric(
+                        insertion: .move(edge: .top).combined(with: .scale(scale: 0.6)).combined(with: .opacity),
+                        removal: .offset(y: -40).combined(with: .scale(scale: 1.15)).combined(with: .opacity)))
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 12)     // room for the reward chip on the bubble's top edge
+        .padding(.bottom, 8)   // and for the Give button hanging on the bubble's bottom edge
+        .frame(minWidth: width, alignment: orders.count * Int(w + 6) < Int(width) ? .center : .leading)
+        .animation(.spring(response: 0.45, dampingFraction: 0.6), value: orders.map(\.id))
     }
 }
 
@@ -328,9 +337,13 @@ struct ComboBar: View {
         let race = daily && store.state.race != nil
         let mini = daily && Game.miniGamesLive && store.state.level >= MiniGames.minLevel
         let album = daily && (store.state.level >= MiniGames.albumLevel || store.state.packs.values.contains { $0 > 0 }) && !(tease && lucky)
-        let barW = width - 32 - (tease ? 92 : 0) - (lucky ? 84 : 0) - (daily ? 44 : 0) - (race ? 44 : 0) - (mini ? 44 : 0) - (album ? 44 : 0)
+        let marathon = daily && store.game.isMarathon && store.game.marathonNext != nil
+        let boost = store.game.boostOptions.count > 1
+        let barW = max(40, width - 32 - (tease ? 92 : 0) - (lucky ? 84 : 0) - (daily ? 44 : 0) - (race ? 44 : 0) - (mini ? 44 : 0) - (album ? 44 : 0) - (marathon ? 44 : 0) - (boost ? 60 : 0))
         HStack(spacing: 8) {
+            if boost { BoostButton(store: store) }
             if daily { DailyButton(store: store) }
+            if marathon { MarathonButton(store: store) }
             if race { RaceButton(store: store) }
             if mini { MiniButton(store: store) }
             if album { AlbumButton(store: store) }

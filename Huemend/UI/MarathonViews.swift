@@ -1,0 +1,106 @@
+import SwiftUI
+import HueCore
+
+/// Generator boost toggle ×1/×2/×4/×8 (Igor, Dec 20): shown once ×2 is unlocked.
+struct BoostButton: View {
+    @ObservedObject var store: GameStore
+
+    var body: some View {
+        let b = store.state.spawnBoost
+        Button { store.cycleBoost() } label: {
+            HStack(spacing: 1) {
+                Sprite("ic_energy").frame(width: 16, height: 16)
+                Outlined(text: "×\(b)", size: 14, color: b > 1 ? Theme.gold : .white)
+            }
+            .frame(width: 52, height: 30)
+            .background(Stretch(b > 1 ? "btn_purple" : "btn_round_ring", corner: 0.4))
+        }
+        .buttonStyle(Squish())
+        .accessibilityLabel(L10n.t("boost.hint"))
+    }
+}
+
+/// Energy marathon button: spent / next step, the time left under it.
+struct MarathonButton: View {
+    @ObservedObject var store: GameStore
+    @State private var bounce: CGFloat = 1
+
+    var body: some View {
+        let g = store.game
+        let steps = g.balance.marathonSteps
+        let next = g.marathonNext.map { steps[$0] }
+        Button { Sound.play(.click); store.present(.marathon) } label: {
+            Sprite("chest_energy_1").frame(width: 28, height: 28)
+                .frame(width: 36, height: 36)
+                .background(Stretch("btn_round_ring"))
+                .overlay(alignment: .bottom) {
+                    if let next {
+                        Outlined(text: "\(min(store.state.marathonSpent, next))/\(next)", size: 9).offset(y: 6)
+                    }
+                }
+        }
+        .buttonStyle(Squish())
+        .scaleEffect(bounce)
+        .onChange(of: store.hudBump["marathon"] ?? 0) { _ in
+            var t = Transaction(); t.disablesAnimations = true
+            withTransaction(t) { bounce = 1.35 }
+            DispatchQueue.main.async { withAnimation(.spring(response: 0.35, dampingFraction: 0.35)) { bounce = 1 } }
+        }
+        .accessibilityLabel(L10n.t("marathon.title"))
+    }
+}
+
+struct MarathonPopup: View {
+    @ObservedObject var store: GameStore
+    @ObservedObject var clock: TickClock
+    let width: CGFloat
+
+    var body: some View {
+        let g = store.game
+        let s = store.state
+        let steps = g.balance.marathonSteps
+        let left = max(0, Int((s.marathonEnds ?? .distantPast).timeIntervalSinceNow))
+        PopupCard(title: L10n.t("marathon.title"), width: width, close: { store.overlay = nil }) {
+            Text(L10n.t("marathon.desc"))
+                .font(Theme.font(14)).foregroundColor(Theme.ink)
+                .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
+            HStack(spacing: 4) {
+                Sprite("ic_hourglass").frame(width: 18, height: 18)
+                Outlined(text: String(format: "%d:%02d:%02d", left / 3600, left / 60 % 60, left % 60), size: 15)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            .id(clock.second)
+            VStack(spacing: 6) {
+                ForEach(Array(steps.enumerated()), id: \.offset) { i, need in
+                    let paid = i < s.marathonPaid
+                    HStack(spacing: 8) {
+                        HStack(spacing: 2) {
+                            Sprite("ic_energy").frame(width: 18, height: 18)
+                            Outlined(text: "\(need)", size: 14)
+                        }
+                        .frame(width: 70, alignment: .leading)
+                        ZStack(alignment: .leading) {
+                            Stretch("bar_empty", corner: 0.45)
+                            Stretch(paid ? "bar_gold" : "bar_green", corner: 0.45)
+                                .frame(width: max(12, 80 * CGFloat(min(1, Double(s.marathonSpent) / Double(need)))))
+                        }
+                        .frame(width: 80, height: 14)
+                        Spacer(minLength: 0)
+                        HStack(spacing: 3) {
+                            ForEach(Array(Game.marathonRewards(step: i).enumerated()), id: \.offset) { _, r in
+                                HStack(spacing: 0) {
+                                    Sprite(OrderCard.icon(r)).frame(width: 26, height: 26)
+                                    if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 11) }
+                                }
+                            }
+                        }
+                        if paid { Sprite("badge_check").frame(width: 22, height: 22) }
+                    }
+                    .padding(.horizontal, 8).padding(.vertical, 5)
+                    .background(Stretch("panel_paper", corner: 0.25).opacity(paid ? 0.6 : 1))
+                    .environment(\.layoutDirection, .leftToRight)
+                }
+            }
+        }
+    }
+}

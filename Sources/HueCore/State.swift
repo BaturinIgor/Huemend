@@ -96,6 +96,13 @@ public struct GameState: Codable, Equatable {
     public var grantedTransactions: [String] = []
     public var firstPurchaseDone = false
     public var piggyGems: Int = 0
+    /// Generator boost ×1/×2/×4/×8: energy per tap, the item comes out log2(boost) tiers higher.
+    public var spawnBoost: Int = 1
+    /// Energy marathon: daily window, energy spent in it, steps already paid.
+    public var marathonDay: Int = Int.min
+    public var marathonEnds: Date? = nil
+    public var marathonSpent: Int = 0
+    public var marathonPaid: Int = 0
     public var vipUntil: Date?
     public var luckyBoostUntil: Date?
     public var passSeason: Int = 0

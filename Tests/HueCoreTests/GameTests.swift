@@ -74,6 +74,36 @@ final class BoardTests: XCTestCase {
         XCTAssertFalse(g.state.cells.contains { if case .bubble? = $0 { return true }; return false })
     }
 
+    func testBoostCostsMoreEnergyAndLiftsTier() {
+        let clock = Clock()
+        var b = Balance(); b.giftDropChance = 0; b.generatorUpgradeChance = 0
+        let g = makeGame(clock, balance: b)
+        g.testSet(60, .generator(Generator("paint", 0)))
+        g.testMutate { $0.level = 15; $0.energy = 50; $0.energyUpdatedAt = clock.t }
+        XCTAssertEqual(g.boostOptions, [1, 2, 4])
+        g.testMutate { $0.spawnBoost = 4 }
+        XCTAssertTrue(g.tap(at: 60))
+        XCTAssertEqual(g.state.energy, 46)
+        XCTAssertEqual(g.state.cells.compactMap { $0?.item }.first?.tier, 2)
+    }
+
+    func testMarathonPaysStepsBySpentEnergy() {
+        let clock = Clock()
+        var b = Balance(); b.giftDropChance = 0
+        let g = makeGame(clock, balance: b)
+        g.testSet(60, .generator(Generator("paint", 0)))
+        g.testMutate { $0.level = 6; $0.energy = 100; $0.energyUpdatedAt = clock.t; $0.gems = 0 }
+        g.tick()
+        XCTAssertTrue(g.isMarathon)
+        g.marathonSpend(260)
+        XCTAssertEqual(g.state.marathonPaid, 2)
+        XCTAssertEqual(g.state.gems, 10)
+        // the window closes: spending no longer counts
+        clock.advance(b.marathonLength + 1)
+        g.marathonSpend(1000)
+        XCTAssertEqual(g.state.marathonPaid, 2)
+    }
+
     func testSpawnCostsEnergyAndPlacesItem() {
         let clock = Clock()
         let g = makeGame(clock)

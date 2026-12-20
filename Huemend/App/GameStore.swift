@@ -49,6 +49,7 @@ enum Overlay: Equatable {
     case raceChest(Int)
     case miniGame
     case album(Int?)
+    case marathon
 }
 
 @MainActor
@@ -260,7 +261,7 @@ final class GameStore: ObservableObject {
         lastAction = Date()
         let piece = game.piece(at: cell)
         if case .generator? = piece {
-            if game.state.energy < 1 && !game.isFrenzy {
+            if game.state.energy < max(1, game.state.spawnBoost) && !game.isFrenzy {
                 Sound.play(.fail)
                 bump(cell)
                 if let r = currentOffer([.rescue, .levelAlmost]) { present(.offer(r)) } else { present(.noEnergy) }
@@ -390,6 +391,14 @@ final class GameStore: ObservableObject {
             self.rev += 1
             self.save()
         }
+    }
+
+    func cycleBoost() {
+        let b = game.cycleBoost()
+        Sound.play(.click, pitch: Float(b == 1 ? 0 : b == 2 ? 2 : b == 4 ? 4 : 7))
+        Haptic.light()
+        if b > 1 { say("boost.hint") }
+        rev += 1; save()
     }
 
     func buyFrenzy() {
@@ -700,6 +709,12 @@ final class GameStore: ObservableObject {
                 Sound.play(.fanfare)
             case .chainUnlocked(let id):
                 if tutorial.isDone { present(.chain(id)) }
+            case .marathonStarted:
+                bumpHUD("marathon")
+            case .marathonStep:
+                bumpHUD("marathon")
+                Sound.play(.fanfare)
+                Haptic.success()
             case .bubbleAppeared(let cell, _):
                 bump(cell)
                 Sound.play(.sparkle, volume: 0.6)

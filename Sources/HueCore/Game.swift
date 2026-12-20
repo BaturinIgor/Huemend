@@ -219,6 +219,7 @@ public final class Game {
             }
         }
         placePendingGenerators()
+        refreshMarathon()
         refreshRace()
         refreshQuests()
         refreshAlbum()
@@ -299,11 +300,16 @@ public final class Game {
     func spawn(from index: Int, generator g: Generator) -> Bool {
         let frenzy = isFrenzy
         guard nearestEmpty(to: index) != nil else { return false }
-        if !frenzy {
-            guard state.energy >= 1 else { return false }
+        // boost: ×2/×4/×8 energy for an item 1/2/3 tiers higher (never past the chain's top)
+        let boost = boostOptions.contains(state.spawnBoost) ? state.spawnBoost : 1
+        let cost = frenzy ? 0 : boost
+        if cost > 0 {
+            guard state.energy >= cost else { return false }
             if state.energy == balance.energyMax { state.energyUpdatedAt = now() }
-            state.energy -= 1
+            state.energy -= cost
+            marathonSpend(cost)
         }
+        let lift = boost >= 8 ? 3 : boost >= 4 ? 2 : boost >= 2 ? 1 : 0
         progressQuest(.spawn, 1)
         // в раже генераторы бесплатны и выдают по два предмета
         for _ in 0..<(frenzy ? 2 : 1) {
@@ -312,7 +318,8 @@ public final class Game {
                 state.cells[cell] = .gift(0)
                 events.append(.giftDropped(cell: cell, tier: 0))
             } else {
-                let item = Item(g.chain, rollTier(g), randomPrimary())
+                let top = catalog.chain(g.chain)?.maxTier ?? 9
+                let item = Item(g.chain, min(top - 1, rollTier(g) + lift), randomPrimary())
                 state.cells[cell] = .item(item)
                 events.append(.spawned(cell: cell, item: item))
                 discover(item)
