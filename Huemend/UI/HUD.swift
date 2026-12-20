@@ -127,21 +127,30 @@ struct OrderStrip: View {
     let height: CGFloat
 
     var body: some View {
-        let orders = Array(store.state.orders.prefix(4))
-        let w = (width - 24 - CGFloat(max(0, orders.count - 1)) * 6) / CGFloat(max(3, orders.count))
-        HStack(spacing: 6) {
-            ForEach(orders) { o in
-                OrderCard(store: store, order: o, width: w, height: height)
-                    .zIndex(store.orderLine?.order == o.id ? 1 : 0)
-                    // a delivered card hops up and away, the new one drops in with a bounce
-                    .transition(.asymmetric(
-                        insertion: .move(edge: .top).combined(with: .scale(scale: 0.6)).combined(with: .opacity),
-                        removal: .offset(y: -40).combined(with: .scale(scale: 1.15)).combined(with: .opacity)))
+        let orders = store.state.orders
+        // fixed card width (Igor: a strip that scrolls left/right, every reward visible on each order):
+        // three cards and a peek of the fourth say "there is more"
+        let w = max(108, min(170, (width - 24 - 12) / 3.25))
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                ForEach(orders) { o in
+                    OrderCard(store: store, order: o, width: w, height: height)
+                        .zIndex(store.orderLine?.order == o.id ? 1 : 0)
+                        // a delivered card hops up and away, the new one drops in with a bounce
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .top).combined(with: .scale(scale: 0.6)).combined(with: .opacity),
+                            removal: .offset(y: -40).combined(with: .scale(scale: 1.15)).combined(with: .opacity)))
+                }
             }
+            .padding(.horizontal, 12)
+            .padding(.top, 12)     // room for the reward chip on the bubble's top edge
+            .padding(.bottom, 8)   // and for the Give button hanging on the bubble's bottom edge
+            .frame(minWidth: width, alignment: orders.count * Int(w + 6) < Int(width) ? .center : .leading)
+            .animation(.spring(response: 0.45, dampingFraction: 0.6), value: orders.map(\.id))
         }
-        .animation(.spring(response: 0.45, dampingFraction: 0.6), value: orders.map(\.id))
-        .padding(.horizontal, 12)
-        .frame(width: width, height: height)
+        .frame(width: width, height: height + 20)
+        .padding(.top, -12)
+        .padding(.bottom, -8)
         .environment(\.layoutDirection, .leftToRight)
     }
 }
@@ -159,11 +168,11 @@ struct OrderCard: View {
         let almost = !ready && missing.count == 1 && order.needs.count > 1
         let n = CGFloat(max(1, order.needs.count))
         // Genre layout (Igor's references): the villager stands above the board, the order is a bubble below
-        let bubbleH = height * 0.46
+        let bubbleH = height * 0.52
         let bustH = height - bubbleH * 0.78
         // head and shoulders with air above the ears, never wider than the card (Igor: "characters don't fit")
         let figH = min(bustH / 0.66, width / 0.86)
-        let itemIcon = min((width - 14) / n, bubbleH * (ready ? 0.5 : 0.62))
+        let itemIcon = min((width - 14) / n, bubbleH * 0.5)
         ZStack(alignment: .bottom) {
             Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
                 .frame(width: figH * 0.85, height: figH)
@@ -181,18 +190,23 @@ struct OrderCard: View {
                         }
                     }
                 }
+                // everything else this order pays, always visible on the card
+                rewardRow
+            }
+            .frame(width: width, height: bubbleH)
+            .overlay(alignment: .bottom) {
                 if ready {
                     Button { store.deliver(order) } label: {
-                        Outlined(text: L10n.t("btn.give"), size: 13)
-                            .padding(.horizontal, 10).padding(.vertical, 3)
+                        Outlined(text: L10n.t("btn.give"), size: 14)
+                            .padding(.horizontal, 12).padding(.vertical, 4)
                             .background(Stretch("btn_green"))
                     }
                     .buttonStyle(Squish())
                     .scaleEffect(pulse ? 1.08 : 0.96)
+                    .offset(y: 6)
                     .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatCount(6, autoreverses: true)) { pulse = true } }
                 }
             }
-            .frame(width: width, height: bubbleH)
             .background(
                 Stretch("order_bubble", corner: 0.3)
                     .overlay(
@@ -202,34 +216,60 @@ struct OrderCard: View {
             )
             // reward chip on the bubble's top edge, like the genre's "+280"
             .overlay(alignment: .top) {
-                // narrow cards (4 orders on a small phone) drop the coins, then the extras: never "…"
-                ViewThatFits(in: .horizontal) {
-                    rewardChip(coins: true, extras: true)
-                    rewardChip(coins: false, extras: true)
-                    rewardChip(coins: false, extras: false)
-                }
-                .frame(width: width - 4)
+                rewardChip(coins: true, extras: false)
                 .offset(y: -11)
             }
         }
         .frame(width: width, height: height)
         .contentShape(Rectangle())
         .onTapGesture { store.focusOrder(order) }
-        .overlay(alignment: .bottom) {
-            if let line = store.orderLine, line.order == order.id {
-                Text(L10n.t(line.key))
-                    .font(Theme.font(12)).foregroundColor(Theme.ink)
-                    .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.8)
-                    .padding(.horizontal, 8).padding(.vertical, 5)
-                    .frame(width: max(width * 1.6, 150))
-                    .background(Stretch("panel_paper", corner: 0.3))
-                    .offset(y: 34)
-                    .transition(.scale(scale: 0.6, anchor: .top).combined(with: .opacity))
-                    .zIndex(20)
-            }
-        }
-        .animation(.spring(response: 0.3, dampingFraction: 0.6), value: store.orderLine)
         .accessibilityAddTraits(.isButton)
+    }
+
+    /// Extra rewards under the items: energy, gems, chests, gifts, album packs, brushes, the ×2 colour.
+    @ViewBuilder private var rewardRow: some View {
+        let list = order.rewards
+        if !list.isEmpty || order.bonusColor != nil {
+            HStack(spacing: 3) {
+                ForEach(Array(list.enumerated()), id: \.offset) { _, r in
+                    HStack(spacing: 0) {
+                        Sprite(Self.icon(r)).frame(width: 17, height: 17)
+                        if let n = Self.amount(r) {
+                            Text("+\(n)").font(Theme.font(11)).foregroundColor(Theme.ink).fixedSize()
+                        }
+                    }
+                }
+                if let c = order.bonusColor {
+                    // the colour is a bonus, not a condition: "any colour fits, this one pays ×2"
+                    HStack(spacing: 0) {
+                        Sprite("ic_potion").frame(width: 15, height: 15).colorMultiply(colorOf(c))
+                        Text("×2").font(Theme.font(11)).foregroundColor(Theme.ink).fixedSize()
+                    }
+                }
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(maxWidth: width - 10)
+        }
+    }
+
+    static func icon(_ r: OrderReward) -> String {
+        switch r {
+        case .energy: return "ic_energy"
+        case .gems: return "ic_gem"
+        case .brushes: return "brush_1"
+        case .chest(let k, let t): return "chest_\(k.rawValue)_\(t)"
+        case .gift(let t): return "gift_\(t)"
+        case .pack(let p): return "pack_\(PackKind.allCases.firstIndex(of: p) ?? 0)"
+        case .rainbow: return "rainbow_drop"
+        }
+    }
+
+    static func amount(_ r: OrderReward) -> Int? {
+        switch r {
+        case .energy(let n), .gems(let n), .brushes(let n): return n
+        default: return nil
+        }
     }
 
     private func rewardChip(coins: Bool, extras: Bool) -> some View {

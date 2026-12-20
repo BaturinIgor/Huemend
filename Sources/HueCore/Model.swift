@@ -107,6 +107,18 @@ public indirect enum Piece: Codable, Hashable {
     }
 }
 
+/// One extra reward a villager pays for an order, shown on the order card (Igor, Dec 20: "there will be
+/// more than stars and coins, build it in now"). Stars and coins stay on the order itself.
+public enum OrderReward: Codable, Hashable {
+    case energy(Int)
+    case gems(Int)
+    case brushes(Int)
+    case chest(ChestKind, Int)
+    case gift(Int)
+    case pack(PackKind)
+    case rainbow
+}
+
 /// Заказ жителя. bigOfDay - большой заказ дня с подарком.
 public struct Order: Codable, Hashable, Identifiable {
     public let id: Int
@@ -118,6 +130,10 @@ public struct Order: Codable, Hashable, Identifiable {
     public let stars: Int
     public let xp: Int
     public let bigOfDay: Bool
+    /// Extra rewards on top of stars and coins (optional so old saves decode).
+    public var extras: [OrderReward]? = nil
+    /// Everything this order pays besides stars and coins, in the order the card shows it.
+    public var rewards: [OrderReward] { extras ?? [] }
 
     public init(id: Int, villager: String, needs: [Item], coins: Int, stars: Int, xp: Int, bigOfDay: Bool = false) {
         self.id = id

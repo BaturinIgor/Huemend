@@ -68,12 +68,46 @@ extension Game {
                           xp: (2 + value / 4) * mult,
                           bigOfDay: big)
         state.nextOrderId += 1
+        order.extras = makeExtras(value: value, big: big)
         if colorsUnlocked, random() < 0.5 {
             // составные цвета чаще в дальних локациях: их надо смешивать
             let secondary = random() < min(0.7, 0.2 + 0.1 * Double(state.locationIndex))
             order.bonusColor = (secondary ? PaintColor.secondaries : PaintColor.primaries).randomElement(using: &rng)
         }
         return order
+    }
+
+    /// What an order pays besides stars and coins. Everything is shown on the card up front:
+    /// no hidden rolls at delivery, the player sees why this order is worth doing first.
+    func makeExtras(value: Int, big: Bool) -> [OrderReward] {
+        var r: [OrderReward] = []
+        if big {
+            r.append(.gift(balance.bigOrderGiftTier))
+            if state.level >= MiniGames.albumLevel { r.append(.pack(.silver)) }
+            r.append(.gems(5))
+        } else {
+            let roll = random()
+            if roll < 0.22 { r.append(.energy(min(20, 4 + value / 2))) }
+            else if roll < 0.32 { r.append(.gems(value >= 12 ? 3 : 1)) }
+            else if roll < 0.40, state.level >= 3 { r.append(.chest(.energy, 0)) }
+            else if roll < 0.45, state.level >= 4 { r.append(.chest(.coins, 0)) }
+            else if roll < 0.48, state.level >= 6 { r.append(.rainbow) }
+            if state.level >= MiniGames.albumLevel, random() < orderPackChance { r.append(.pack(.copper)) }
+        }
+        if Game.miniGamesLive && state.level >= MiniGames.minLevel { r.append(.brushes(big ? 3 : 1)) }
+        return r
+    }
+
+    func pay(_ reward: OrderReward, mult: Int) {
+        switch reward {
+        case .energy(let n): addEnergy(n * mult)
+        case .gems(let n): state.gems += n * mult
+        case .brushes(let n): addBrushes(n * mult)
+        case .chest(let k, let t): placeOrPend(.chest(k, t))
+        case .gift(let t): placeOrPend(.gift(t))
+        case .pack(let p): givePack(p)
+        case .rainbow: placeOrPend(.rainbow)
+        }
     }
 
     /// Подбор клеток под заказ: сначала предметы цвета бонуса, потом любые подходящие.
@@ -136,15 +170,17 @@ extension Game {
         if m.bonus { events.append(.colorBonus(id: order.id)) }
         state.ordersTotal += 1
         state.piggyGems = min(Shop.piggyMax, state.piggyGems + Shop.piggyPerOrder * (order.bigOfDay ? 3 : 1))
-        if order.bigOfDay { placeOrPend(.gift(balance.bigOrderGiftTier)) }
+        if let extras = order.extras {
+            // the card promised these: pay exactly what was shown (energy, gems and brushes count ×2 too)
+            for r in extras { pay(r, mult: mult) }
+        } else {
+            // orders from older saves keep the old hidden rewards
+            if order.bigOfDay { placeOrPend(.gift(balance.bigOrderGiftTier)); givePack(.silver) }
+            else if random() < orderPackChance { givePack(.copper) }
+            addBrushes(order.bigOfDay ? 3 : 1)
+        }
         events.append(.orderDelivered(id: order.id))
         addRacePoints(Game.racePoints(for: order) * (isGoldenHour ? 2 : 1) * mult)
-        addBrushes(order.bigOfDay ? 3 : 1)
-        if order.bigOfDay {
-            givePack(.silver)
-        } else if random() < orderPackChance {
-            givePack(.copper)
-        }
         progressQuest(.order, 1)
         addXP(order.xp)
         refillOrders()

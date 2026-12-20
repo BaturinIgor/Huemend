@@ -47,13 +47,29 @@ struct RootView: View {
                         // Plum's hint gets the full width between the orders and the board (Igor: text didn't fit
                         // in the bottom bar); the combo bar takes this row when there is nothing to say
                         Group {
-                            if store.plumLine != nil {
+                            if let line = store.orderLine {
+                                // the villager's line about its order (the scrolling strip would clip a popup)
+                                HStack(spacing: 6) {
+                                    if let o = store.state.orders.first(where: { $0.id == line.order }) {
+                                        Sprite("vil_\(o.villager)_master").frame(width: 40, height: 40).clipShape(Circle())
+                                    }
+                                    Text(L10n.t(line.key))
+                                        .font(Theme.font(13)).foregroundColor(Theme.ink)
+                                        .lineLimit(2).minimumScaleFactor(0.75)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                }
+                                .padding(.horizontal, 10).padding(.vertical, 4)
+                                .background(Stretch("panel_paper", corner: 0.25))
+                                .padding(.horizontal, 8)
+                                .transition(.opacity)
+                            } else if store.plumLine != nil {
                                 PlumHelper(store: store, width: UW, compact: true, strip: true)
                             } else {
                                 ComboBar(store: store, clock: store.clock, width: UW)
                             }
                         }
                         .frame(height: 44)
+                        .animation(.easeInOut(duration: 0.2), value: store.orderLine)
                         Spacer(minLength: 0)
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(4)

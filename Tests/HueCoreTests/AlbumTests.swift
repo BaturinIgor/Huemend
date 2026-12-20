@@ -156,6 +156,19 @@ final class AlbumTests: XCTestCase {
         XCTAssertEqual(g.state.packs["silver"], 1)
     }
 
+    func testOrderPaysEveryShownReward() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        var order = Order(id: 78, villager: "bun", needs: [Item("paint", 1)], coins: 1, stars: 1, xp: 0)
+        order.extras = [.energy(10), .gems(2), .pack(.gold)]
+        g.testMutate { $0.orders = [order]; $0.energy = 0; $0.energyUpdatedAt = clock.t; $0.gems = 0 }
+        g.testSet(0, .item(Item("paint", 1)))
+        XCTAssertTrue(g.deliver(orderId: 78))
+        XCTAssertEqual(g.state.energy, 10)
+        XCTAssertEqual(g.state.gems, 2)
+        XCTAssertEqual(g.state.packs["gold"], 1)
+    }
+
     func testMonthMath() {
         // 2027-01-30 12:00 UTC: январь, 1 день до конца
         let d = Date(timeIntervalSince1970: 1_801_310_400)

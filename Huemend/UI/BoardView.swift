@@ -58,8 +58,9 @@ struct BoardView: View {
             }
             // a small tick on every board item that some order is asking for (genre staple)
             ForEach(wantedCells(cells), id: \.self) { i in
-                Sprite("order_check").frame(width: cell * 0.36, height: cell * 0.36)
-                    .position(x: center(i).x + cell * 0.3, y: center(i).y + cell * 0.3)
+                // big enough to read at a glance (Igor: "ticks must be bigger")
+                Sprite("order_check").frame(width: cell * 0.5, height: cell * 0.5)
+                    .position(x: center(i).x + cell * 0.27, y: center(i).y + cell * 0.27)
                     .zIndex(15)
                     .allowsHitTesting(false)
             }
@@ -117,6 +118,11 @@ struct BoardView: View {
         ZStack {
             // flat, quiet cells like the genre leaders: the items are the picture, the floor is not
             Sprite(dark ? "cell_dark" : "cell_light")
+            if case .generator? = p {
+                // generators stand on a warm gold tile with a soft glow (Igor: "generators must stand out")
+                Sprite("cell_light").colorMultiply(Color(red: 1, green: 0.82, blue: 0.4))
+                Sprite("tile_glow").colorMultiply(Color(red: 1, green: 0.85, blue: 0.35)).opacity(0.7)
+            }
             if hoverCell == i, dragging, let from = dragFrom, from != i {
                 Sprite(canDrop(from, i) ? "tile_ok" : "tile_glow").opacity(0.9)
             }
@@ -333,7 +339,7 @@ struct PieceView: View {
                     switch piece {
                     case .generator:
                         // genre cue: "tap me, costs energy"
-                        Sprite("ic_energy").frame(width: size * 0.28, height: size * 0.28)
+                        Sprite("ic_energy").frame(width: size * 0.34, height: size * 0.34)
                             .offset(x: size * 0.02, y: -size * 0.02)
                     case .chest, .gift, .rainbow:
                         Sparkle(size: size, beat: beat + index).frame(width: size * 0.94, height: size * 0.94)
