@@ -64,7 +64,7 @@ final class ScreenshotTests: XCTestCase {
         let popups: [(String, Overlay)] = [("levelup", .levelUp(5)), ("energy", .noEnergy), ("storage", .storage),
                                            ("settings", .settings), ("chain", .chain("bake")),
                                            ("chapter", .chapter("meadow", finale: true)), ("shop", .shop),
-                                           ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue)),
+                                           ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue)), ("offer_race", .offer(.raceAlmost)), ("offer_joker", .offer(.albumOneAway)), ("offer_album", .offer(.albumFinal)), ("offer_piggy", .offer(.piggyFull)),
                                            ("daily", .daily), ("race", .race), ("race_chest", .raceChest(5)), ("mini_wheel", .miniGame), ("mini_drip", .miniGame), ("mini_trail", .miniGame), ("album", .album(nil)), ("album_set", .album(1))]
         for (n, o) in popups {
             let s = GameStore(preview: Self.midState(), tutorial: Self.doneTutorial())
