@@ -20,6 +20,7 @@ struct RootView: View {
     var body: some View {
         GeometryReader { geo in
             let W = geo.size.width, H = geo.size.height
+            let _ = { PopupHost.screenH = H }()
             let safeTop = Self.forcedInsets?.top ?? geo.safeAreaInsets.top
             let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
             let orderH: CGFloat = min(128, max(104, H * 0.14))

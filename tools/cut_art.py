@@ -186,7 +186,7 @@ def spec():
     for i in range(1, 13):
         s.append((f"album_cover_{i:02d}", [f"album_cover_{i:02d}"], 384))
     for w in ("offer_brushes", "offer_joker", "offer_piggy", "offer_rescue", "offer_vip", "offer_album_bundle",
-              "pinata_party", "banner_minigames", "album_set_page", "wheel_base", "wheel_jackpot", "gen_golden"):
+              "pinata_party", "banner_minigames", "album_set_page", "wheel_base", "wheel_jackpot", "gen_golden", "ui_album"):
         s.append((w, "WHOLE", 640))
     for single in ("gloom_master", "gloom_sad", "gloom_peek", "gloom_rainbow", "pinata", "rainbow_drop", "bubble", "logo", "critter_bird", "critter_butterfly", "critter_cat"):
         s.append((single, None, 512))

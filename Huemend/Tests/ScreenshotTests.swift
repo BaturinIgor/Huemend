@@ -65,7 +65,7 @@ final class ScreenshotTests: XCTestCase {
                                            ("settings", .settings), ("chain", .chain("bake")),
                                            ("chapter", .chapter("meadow", finale: true)), ("shop", .shop),
                                            ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue)),
-                                           ("daily", .daily), ("race", .race), ("race_chest", .raceChest(5)), ("mini_wheel", .miniGame), ("mini_drip", .miniGame), ("mini_trail", .miniGame)]
+                                           ("daily", .daily), ("race", .race), ("race_chest", .raceChest(5)), ("mini_wheel", .miniGame), ("mini_drip", .miniGame), ("mini_trail", .miniGame), ("album", .album(nil)), ("album_set", .album(1))]
         for (n, o) in popups {
             let s = GameStore(preview: Self.midState(), tutorial: Self.doneTutorial())
             s.overlay = o
@@ -112,6 +112,10 @@ final class ScreenshotTests: XCTestCase {
         s.cells = cells
         s.race = RaceState(index: 1, endsAt: Date().addingTimeInterval(30 * 3600 + 1500))
         s.race?.points = 820; s.race?.stepsGiven = 5
+        s.packs = ["silver": 2, "gold": 1]; s.jokers = 1; s.dupeStars = 46
+        for c in ["s0c0", "s0c1", "s0c4", "s1c0", "s1c2", "s1c3", "s1c5", "s1c7", "s2c1", "s8c3", "s9c0"] { s.cards[c] = 1 }
+        s.cards["s1c0"] = 3
+        s.albumMonth = Album.month(Date()).index
         s.brushes = 12; s.playsTotal = 7; s.playMilestones = 1; s.trailPos = 5
         s.storage = [.item(Item("flower", 4, .red)), .gift(0)]
         var q1 = Quest(kind: .merge, target: 50); q1.progress = 50

@@ -48,6 +48,7 @@ enum Overlay: Equatable {
     case race
     case raceChest(Int)
     case miniGame
+    case album(Int?)
 }
 
 @MainActor
@@ -164,6 +165,7 @@ final class GameStore: ObservableObject {
     var isPreview = false
 
     init(preview: GameState? = nil, tutorial: TutorialState? = nil) {
+        Game.miniGamesLive = true
         var loaded: GameState? = preview
         if loaded == nil, let data = UserDefaults.standard.data(forKey: "huemend.state.v1") {
             loaded = try? GameState.decoded(data)
@@ -482,6 +484,30 @@ final class GameStore: ObservableObject {
         rev += 1
     }
 
+    func openPack(_ k: PackKind) -> [CardDrop] {
+        let drops = game.openPack(k)
+        guard !drops.isEmpty else { Sound.play(.fail); return [] }
+        Sound.play(.pack); Haptic.light()
+        Track.log("pack_open", ["kind": k.rawValue])
+        let ev = game.events
+        // set and album rewards land after the cards have turned
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6 + 0.28 * Double(drops.count)) { [weak self] in
+            self?.play(ev); self?.bumpHUD("energy"); self?.bumpHUD("gems")
+        }
+        rev += 1; save()
+        return drops
+    }
+
+    func useJoker(_ id: String) -> Bool {
+        guard game.useJoker(card: id) else { Sound.play(.fail); return false }
+        play(game.events); rev += 1; save()
+        return true
+    }
+
+    func buyPackWithDupes(_ k: PackKind) {
+        if game.buyPackWithDupes(k) { Sound.play(.coin); rev += 1; save() } else { Sound.play(.fail) }
+    }
+
     func claimChain(_ id: String) {
         if game.claimChainReward(id) { Sound.play(.fanfare); bumpHUD("gems"); rev += 1; save() }
     }
@@ -635,6 +661,11 @@ final class GameStore: ObservableObject {
                 showToast("daily.done")
                 Sound.play(.sparkle)
                 bumpHUD("daily")
+            case .setCompleted:
+                showToast("album.done")
+                Sound.play(.fanfare); Haptic.success()
+            case .albumCompleted:
+                Sound.play(.win); Haptic.heavy()
             case .jackpot:
                 showToast("mg.jackpot")
                 Sound.play(.win); Haptic.heavy()

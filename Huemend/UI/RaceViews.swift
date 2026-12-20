@@ -57,12 +57,11 @@ struct RacePopup: View {
         PopupCard(title: L10n.t("race.title"), width: width, close: { store.overlay = nil }) {
             VStack(spacing: 6) {
                 HStack(spacing: 8) {
-                    Sprite("race_plum").frame(width: 58, height: 58)
+                    Sprite("race_plum").frame(width: PopupHost.compact ? 48 : 58, height: PopupHost.compact ? 48 : 58)
                     VStack(alignment: .leading, spacing: 6) {
                         Text(L10n.t("race.desc"))
                             .font(Theme.font(13)).foregroundColor(Theme.ink)
                             .lineLimit(3).minimumScaleFactor(0.7)
-                            .fixedSize(horizontal: false, vertical: true)
                         if let r {
                             HStack(spacing: 4) {
                                 Sprite("ic_timer").frame(width: 18, height: 18)
@@ -82,7 +81,7 @@ struct RacePopup: View {
                     let current = !done && (i == 0 || given > RaceUI.chestSteps[i - 1])
                     HStack(spacing: 8) {
                         Sprite(done ? "race_chest_\(i)_open" : "race_chest_\(i)")
-                            .frame(width: 44, height: 44)
+                            .frame(width: PopupHost.compact ? 36 : 44, height: PopupHost.compact ? 36 : 44)
                             .scaleEffect(current && store.idleBeat % 2 == 0 ? 1.08 : 1)
                             .animation(.spring(response: 0.35, dampingFraction: 0.4), value: store.idleBeat)
                         VStack(alignment: .leading, spacing: 4) {
@@ -138,7 +137,7 @@ struct RaceChestPopup: View {
             VStack(spacing: 8) {
                 Text(L10n.t("race.c\(i)")).font(Theme.font(16)).foregroundColor(Theme.ink)
                 Sprite("race_chest_\(i)_open")
-                    .frame(width: 112, height: 112)
+                    .frame(width: PopupHost.compact ? 88 : 112, height: PopupHost.compact ? 88 : 112)
                     .scaleEffect(shown ? 1 : 0.3)
                     .rotationEffect(.degrees(shown ? 0 : -12))
                     .animation(.spring(response: 0.45, dampingFraction: 0.5), value: shown)

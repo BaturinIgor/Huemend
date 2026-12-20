@@ -8,6 +8,9 @@ import SwiftUI
 import HueCore
 
 struct PopupHost: View {
+    /// Height of the window: tall popups tighten on small phones (iPhone SE).
+    static var screenH: CGFloat = 800
+    static var compact: Bool { screenH < 720 }
     @ObservedObject var store: GameStore
     let overlay: Overlay
     let width: CGFloat
@@ -27,6 +30,7 @@ struct PopupHost: View {
         case .race: RacePopup(store: store, clock: store.clock, width: width)
         case .raceChest(let step): RaceChestPopup(store: store, step: step, width: width)
         case .miniGame: MiniGamePopup(store: store, width: width)
+        case .album(let set): AlbumPopup(store: store, width: width, openSet: set)
         }
     }
 }
