@@ -420,7 +420,7 @@ final class ShopTests: XCTestCase {
         XCTAssertTrue(g.grantPurchase("gems_2", transactionId: "t1"))
         XCTAssertEqual(g.state.gems, gems + 1100)
         XCTAssertTrue(g.grantPurchase("gems_2", transactionId: "t2"))
-        XCTAssertEqual(g.state.gems, gems + 1650)
+        XCTAssertEqual(g.state.gems, gems + 1100 + 605)   // second buy within 24 h: +10%
     }
 
     func testSameTransactionOnce() {
