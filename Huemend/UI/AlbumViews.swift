@@ -222,7 +222,7 @@ struct AlbumPopup: View {
         let s = store.state
         let r = Album.setReward(set)
         let full = store.game.setProgress(set) == Album.cardsPerSet
-        let cw = min(PopupHost.compact ? 96 : 112, (inner - 16) / 3 / 0.72)
+        let cw = min(PopupHost.compact ? 84 : 112, (inner - 16) / 3 / 0.72)
         return VStack(spacing: 6) {
             HStack {
                 Button { Sound.play(.click); withAnimation(.easeInOut(duration: 0.2)) { openSet = nil } } label: {
@@ -235,9 +235,9 @@ struct AlbumPopup: View {
             .environment(\.layoutDirection, .leftToRight)
             if s.jokers > 0 {
                 HStack(spacing: 4) {
-                    Sprite("card_joker").frame(width: 22, height: 30)
-                    Text(L10n.t("album.joker") + "  ×\(s.jokers)").font(Theme.font(12)).foregroundColor(Theme.ink)
-                        .lineLimit(1).minimumScaleFactor(0.6)
+                    Sprite("card_joker").frame(width: 18, height: 25)
+                    Text(L10n.t("album.joker") + "  ×\(s.jokers)").font(Theme.font(PopupHost.compact ? 11 : 12)).foregroundColor(Theme.ink)
+                        .lineLimit(2).minimumScaleFactor(0.8)
                 }
             }
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(cw * 0.72), spacing: 8), count: 3), spacing: 6) {
@@ -253,7 +253,7 @@ struct AlbumPopup: View {
             .environment(\.layoutDirection, .leftToRight)
             HStack(spacing: 8) {
                 Text(L10n.t(full ? "album.done" : "album.reward")).font(Theme.font(13)).foregroundColor(Theme.ink)
-                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .lineLimit(1)
                 Sprite("ic_energy").frame(width: 20, height: 20)
                 Outlined(text: "\(r.energy)", size: 13)
                 Sprite("ic_gem").frame(width: 20, height: 20)
@@ -261,7 +261,8 @@ struct AlbumPopup: View {
                 if let p = r.pack { Sprite("pack_\(PackKind.allCases.firstIndex(of: p) ?? 0)").frame(width: 28, height: 22) }
             }
             .environment(\.layoutDirection, .leftToRight)
-            .padding(6)
+            .fixedSize()
+            .padding(.horizontal, 12).padding(.vertical, 6)
             .background(Stretch("panel_paper", corner: 0.3))
             .opacity(full ? 0.6 : 1)
         }

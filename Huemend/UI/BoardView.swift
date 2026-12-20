@@ -62,6 +62,7 @@ struct BoardView: View {
                     PieceView(piece: p, size: cell, pop: store.pops[i] ?? 0, beat: store.idleBeat,
                               hint: store.hintPair.contains(i), lifted: dragFrom == i && dragging,
                               selected: selected == i, index: i)
+                        .equatable()
                         .frame(width: cell, height: cell)
                         .position(center(i))
                         .offset(dragFrom == i ? dragOffset : .zero)
@@ -373,5 +374,13 @@ struct TutorialPulse: View {
             .scaleEffect(on ? 1.12 : 0.92)
             .opacity(on ? 1 : 0.55)
             .onAppear { withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) { on = true } }
+    }
+}
+
+extension PieceView: Equatable {
+    /// Lets SwiftUI skip pieces whose inputs did not change when any store value is published.
+    static func == (a: PieceView, b: PieceView) -> Bool {
+        a.piece == b.piece && a.size == b.size && a.pop == b.pop && a.beat == b.beat &&
+        a.hint == b.hint && a.lifted == b.lifted && a.selected == b.selected && a.index == b.index
     }
 }

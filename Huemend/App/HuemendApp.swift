@@ -33,7 +33,7 @@ struct HuemendApp: App {
                     Autoplay.start(store)
                 }
                 .onChange(of: phase) { p in
-                    if p == .background { store.save(); Notifs.schedule(store.game) }
+                    if p == .background { store.saveNow(); Notifs.schedule(store.game) }
                     if p == .active {
                         Sound.playMusic()
                         UNUserNotificationCenter.current().setBadgeCount(0)

@@ -228,11 +228,30 @@ final class GameStore: ObservableObject {
         }
     }
 
+    private var saveGen = 0
+    private static let saveQueue = DispatchQueue(label: "huemend.save", qos: .utility)
+
+    /// Coalesces rapid saves (merge streaks) into one write 0.5 s later, encoded off the main thread.
     func save() {
         guard !isPreview else { return }
-        if let d = try? game.state.encoded() { UserDefaults.standard.set(d, forKey: saveKey) }
-        if let d = try? JSONEncoder().encode(tutorial) { UserDefaults.standard.set(d, forKey: tutKey) }
-        Cloud.shared.pushSoon(game.state)
+        saveGen += 1
+        let g = saveGen
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            guard let self, g == self.saveGen else { return }
+            self.saveNow(sync: false)
+        }
+    }
+
+    /// Immediate save (app going to background).
+    func saveNow(sync: Bool = true) {
+        guard !isPreview else { return }
+        let st = game.state, tut = tutorial, sk = saveKey, tk = tutKey
+        let work = {
+            if let d = try? st.encoded() { UserDefaults.standard.set(d, forKey: sk) }
+            if let d = try? JSONEncoder().encode(tut) { UserDefaults.standard.set(d, forKey: tk) }
+        }
+        if sync { Self.saveQueue.sync(execute: work) } else { Self.saveQueue.async(execute: work) }
+        Cloud.shared.pushSoon(st)
     }
 
     // MARK: - Actions
