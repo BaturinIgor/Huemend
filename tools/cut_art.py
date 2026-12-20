@@ -132,6 +132,13 @@ def spec():
     s.append(("board_chests", [f"chest_{k}_{t}" for k in ("energy", "gems", "coins") for t in range(3)], 192))
     s.append(("icons_currency", ["ic_coin", "ic_coins", "ic_coinpile", "ic_gem", "ic_gems", "ic_energy", "ic_heart", "ic_star",
                                   "ic_key", "ic_ticket", "ic_hourglass", "ic_timer", "ic_trophy", "ic_crown", "ic_potion", "ic_gift"], 128))
+    s.append(("icons_actions", ["ic_settings", "ic_cart", "ic_home", "ic_sound", "ic_mute", "ic_music", "ic_info", "ic_help",
+                                 "ic_share", "ic_mail", "ic_daily", "ic_podium", "ic_quests", "ic_friends", "ic_play", "ic_video"], 128))
+    s.append(("ui_bars", ["bar_empty", "bar_green", "bar_gold", "bar_blue", "tab_on", "tab_off", "toggle_on", "toggle_off",
+                          "slider", "counter_plate", "btn_close", "btn_back"], 256))
+    s.append(("ui_badges", ["badge_dot", "badge_ring", "badge_check", "badge_alert", "ic_lock", "ic_unlock",
+                            "ribbon_flat", "ribbon_diag", "badge_burst"], 160))
+    s.append(("ui_storage", ["storage_tray", "storage_basket", "storage_locked", "storage_sell"], 256))
     s.append(("ui_hud", ["hud_energy", "hud_coin", "hud_gem", "hud_star", "hud_avatar", "hud_bar", "hud_bar_rainbow", "hud_plus"], 512))
     s.append(("ui_order", ["order_card", "order_card_ready", "order_card_big", "order_slot", "order_check", "order_pill"], 400))
     s.append(("ui_buttons", ["btn_orange", "btn_orange_dark", "btn_grey", "btn_green", "btn_red", "btn_yellow", "btn_blue", "btn_purple",

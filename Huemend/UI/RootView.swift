@@ -148,8 +148,7 @@ struct BottomBar: View {
                     .frame(width: 64, height: 64)
                     .background(Stretch("btn_round"))
                     if canRestore {
-                        Circle().fill(Color.red).frame(width: 14, height: 14)
-                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                        Sprite("badge_dot").frame(width: 18, height: 18)
                             .scaleEffect(store.idleBeat % 2 == 0 ? 1.2 : 0.9)
                             .animation(.spring(response: 0.4, dampingFraction: 0.4), value: store.idleBeat)
                     }
@@ -163,20 +162,22 @@ struct BottomBar: View {
 
             Button { Sound.play(.click); store.overlay = .storage } label: {
                 ZStack(alignment: .topTrailing) {
-                    Sprite("ic_gift").frame(width: 40, height: 40)
+                    Sprite("storage_basket").frame(width: 40, height: 40)
                         .frame(width: 56, height: 56)
                         .background(Stretch("btn_round"))
                     Outlined(text: "\(store.state.storage.count)/\(store.state.storageSize)", size: 11)
                 }
             }
             .buttonStyle(Squish())
+            .accessibilityLabel(L10n.t("storage.title"))
 
             Button { Sound.play(.click); store.overlay = .settings } label: {
-                Sprite("ic_timer").frame(width: 30, height: 30)
+                Sprite("ic_settings").frame(width: 30, height: 30)
                     .frame(width: 44, height: 44)
                     .background(Stretch("btn_round_ring"))
             }
             .buttonStyle(Squish())
+            .accessibilityLabel(L10n.t("settings.title"))
         }
         .padding(.horizontal, 12)
     }

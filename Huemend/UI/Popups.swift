@@ -51,10 +51,9 @@ struct PopupCard<Content: View>: View {
         .overlay(alignment: .topTrailing) {
             if let close {
                 Button { Sound.play(.click); close() } label: {
-                    Outlined(text: "✕", size: 18)
-                        .frame(width: 36, height: 36)
-                        .background(Stretch("btn_red", corner: 0.4))
+                    Sprite("btn_close").frame(width: 40, height: 40)
                 }
+                .accessibilityLabel("Close")
                 .buttonStyle(Squish())
                 .offset(x: 2, y: -8)
             }
