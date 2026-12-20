@@ -161,11 +161,13 @@ struct OrderCard: View {
         // Genre layout (Igor's references): the villager stands above the board, the order is a bubble below
         let bubbleH = height * 0.46
         let bustH = height - bubbleH * 0.78
-        let figH = bustH / 0.58          // show head and shoulders: the top 58 % of the full-body picture
+        // head and shoulders with air above the ears, never wider than the card (Igor: "characters don't fit")
+        let figH = min(bustH / 0.66, width / 0.86)
         let itemIcon = min((width - 14) / n, bubbleH * (ready ? 0.5 : 0.62))
         ZStack(alignment: .bottom) {
             Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
                 .frame(width: figH * 0.85, height: figH)
+                .padding(.top, bustH * 0.1)
                 .frame(width: width, height: bustH, alignment: .top)
                 .clipped()
                 .frame(maxHeight: .infinity, alignment: .top)

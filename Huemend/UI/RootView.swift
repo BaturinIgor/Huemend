@@ -25,7 +25,7 @@ struct RootView: View {
             let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
             // villagers stand above the board (genre layout); the board takes the rest, edge to edge
             let orderH: CGFloat = min(190, max(118, H * 0.19))
-            let bottomH: CGFloat = 64
+            let bottomH: CGFloat = 80
             let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 28 - 26
             let cell = floor(min((W - 10) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
@@ -301,13 +301,13 @@ struct PlumHelper: View {
                     .padding(.top, compact ? -14 : 0)
                 }
                 Text(L10n.t(key))
-                    .font(Theme.font(tight ? 11 : compact ? 12 : 14))
+                    .font(Theme.font(tight ? 12 : compact ? 13 : 14))
                     .foregroundColor(Theme.ink)
                     .multilineTextAlignment(.leading)
                     .lineLimit(compact ? 4 : nil)
-                    .minimumScaleFactor(compact ? 0.6 : 0.7)
+                    .minimumScaleFactor(compact ? 0.75 : 0.7)
                     .fixedSize(horizontal: false, vertical: !compact)
-                    .padding(.horizontal, tight ? 7 : compact ? 12 : 10).padding(.vertical, compact ? 4 : 10)
+                    .padding(.horizontal, tight ? 8 : compact ? 12 : 10).padding(.vertical, compact ? 6 : 10)
                     .frame(maxWidth: compact ? .infinity : min(width - 110, 320), maxHeight: compact ? .infinity : nil, alignment: .leading)
                     .background(Stretch(compact ? "panel_paper" : "panel_tooltip", corner: compact ? 0.25 : 0.3))
                     .padding(.bottom, compact ? 0 : 26)
