@@ -33,7 +33,7 @@ struct TopBar: View {
                 .frame(width: 52, height: 52)
                 .hudAnchor("level")
             Spacer(minLength: 0)
-            Counter(icon: "hud_energy", value: "\(s.energy)", sub: energyTimer, bump: store.hudBump["energy"] ?? 0)
+            EnergyCounter(store: store, clock: store.clock)
                 .frame(width: pill)
                 .hudAnchor("energy")
                 .onTapGesture { store.overlay = .noEnergy }
@@ -49,7 +49,19 @@ struct TopBar: View {
         .padding(.horizontal, 16)
     }
 
+}
+
+/// The only HUD piece that changes every second: it observes the small clock, not the whole game.
+struct EnergyCounter: View {
+    @ObservedObject var store: GameStore
+    @ObservedObject var clock: TickClock
+
+    var body: some View {
+        Counter(icon: "hud_energy", value: "\(store.state.energy)", sub: energyTimer, bump: store.hudBump["energy"] ?? 0)
+    }
+
     private var energyTimer: String? {
+        _ = clock.second
         guard store.state.energy < store.game.balance.energyMax, let t = store.game.nextEnergyIn, t <= 3600 else { return nil }
         let s = Int(t.rounded(.up))
         return String(format: "%d:%02d", s / 60, s % 60)
@@ -92,6 +104,7 @@ struct Counter: View {
             .padding(.trailing, 6)
         }
         .frame(height: 34)
+        .environment(\.layoutDirection, .leftToRight)
         .scaleEffect(scale)
         .onChange(of: bump) { _ in
             var t = Transaction(); t.disablesAnimations = true
@@ -192,5 +205,52 @@ struct OrderCard: View {
         case .green: return .green
         case .purple: return .purple
         }
+    }
+}
+
+
+/// Combo meter: fills with quick merges; full = Rainbow Frenzy (free taps for 20 s).
+/// At 75 %+ it offers to start the Frenzy right now for gems: the peak "one more" moment.
+struct ComboBar: View {
+    @ObservedObject var store: GameStore
+    @ObservedObject var clock: TickClock
+    let width: CGFloat
+
+    var body: some View {
+        let frenzy = store.game.isFrenzy
+        let left = max(0, Int((store.state.frenzyUntil ?? .distantPast).timeIntervalSinceNow.rounded(.up)))
+        let fill = frenzy ? Double(left) / 20.0 : store.state.combo
+        let tease = !frenzy && store.state.combo >= 0.75 && store.state.gems >= Shop.frenzyGems && store.tutorial.isDone
+        let barW = width - 32 - (tease ? 92 : 0)
+        HStack(spacing: 8) {
+            ZStack(alignment: .leading) {
+                Stretch("hud_bar", corner: 0.45)
+                Stretch("hud_bar_rainbow", corner: 0.45)
+                    .frame(width: max(18, barW * CGFloat(min(1, max(0, fill)))))
+                    .opacity(fill > 0.01 ? 1 : 0)
+                    .animation(.spring(response: 0.35, dampingFraction: 0.7), value: fill)
+                if frenzy {
+                    Outlined(text: L10n.t("fx.frenzy") + "  \(left)", size: 13)
+                        .frame(maxWidth: .infinity)
+                        .scaleEffect(clock.second % 2 == 0 ? 1.06 : 1)
+                        .animation(.easeInOut(duration: 0.5), value: clock.second)
+                }
+            }
+            .frame(width: barW, height: 22)
+            if tease {
+                Button { store.buyFrenzy() } label: {
+                    HStack(spacing: 3) {
+                        Sprite("ic_gem").frame(width: 16, height: 16)
+                        Outlined(text: "\(Shop.frenzyGems)", size: 14)
+                    }
+                    .frame(width: 84, height: 30)
+                    .background(Stretch("btn_purple"))
+                }
+                .buttonStyle(Squish())
+                .transition(.scale.combined(with: .opacity))
+            }
+        }
+        .frame(width: width, height: 30)
+        .environment(\.layoutDirection, .leftToRight)
     }
 }

@@ -47,6 +47,12 @@ enum Sound {
                 players.append(p); pitches.append(t)
             }
             do { try e.start(); engine = e } catch { print("[Sound] engine: \(error)") }
+            NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: nil) { n in
+                guard let raw = n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                      AVAudioSession.InterruptionType(rawValue: raw) == .ended else { return }
+                queue.async { try? AVAudioSession.sharedInstance().setActive(true); try? engine?.start() }
+                DispatchQueue.main.async { music?.play() }
+            }
             DispatchQueue.main.async { playMusic() }
         }
     }
@@ -55,7 +61,12 @@ enum Sound {
     static func play(_ s: Sfx, pitch: Float = 0, volume: Float = 1) {
         guard sfxOn else { return }
         queue.async {
-            guard let engine, engine.isRunning, let buf = buffers[s], !players.isEmpty else { return }
+            guard let engine, let buf = buffers[s], !players.isEmpty else { return }
+            // after a call / Siri / route change the engine stops: start it again on demand
+            if !engine.isRunning {
+                try? AVAudioSession.sharedInstance().setActive(true)
+                do { try engine.start() } catch { return }
+            }
             let i = next % players.count; next += 1
             let p = players[i]
             pitches[i].pitch = pitch * 100

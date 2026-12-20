@@ -108,6 +108,15 @@ public struct TutorialState: Codable, Equatable {
     }
 
     /// Фичи, которые пора представить на этом уровне (каждая один раз). Не мешают жёсткому обучению.
+    /// One intro at a time, only for features the build actually shows. The rest wait their turn.
+    public mutating func nextFeatureIntro(level: Int, available: Set<FeatureIntro>) -> FeatureIntro? {
+        guard !step.isBlocking, step != .intro else { return nil }
+        guard let f = FeatureIntro.allCases.first(where: { available.contains($0) && $0.level <= level && !seenFeatures.contains($0) })
+        else { return nil }
+        seenFeatures.append(f)
+        return f
+    }
+
     public mutating func featuresToIntroduce(level: Int) -> [FeatureIntro] {
         guard !step.isBlocking, step != .intro else { return [] }
         let due = FeatureIntro.allCases.filter { $0.level <= level && !seenFeatures.contains($0) }

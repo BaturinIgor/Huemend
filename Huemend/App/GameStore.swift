@@ -53,8 +53,54 @@ final class GameStore: ObservableObject {
     let game: Game
     @Published private(set) var rev = 0
     @Published var tutorial: TutorialState
+    /// Popups wait in line: a chapter finale is never replaced by "level up" or "new chain".
+    private var popupQueue: [Overlay] = []
+    private var reviewPending = false
+    /// While the finale of a location is on screen the valley keeps showing that location.
+    @Published var heldLocation: String?
+
+    func present(_ o: Overlay) {
+        if overlay == nil { overlay = o; return }
+        if overlay == o || popupQueue.contains(o) { return }
+        popupQueue.append(o)
+        popupQueue.sort { Self.priority($0) > Self.priority($1) }
+    }
+
+    private static func priority(_ o: Overlay) -> Int {
+        switch o {
+        case .chapter: return 5
+        case .levelUp: return 4
+        case .chain: return 3
+        case .offer: return 1
+        default: return 2
+        }
+    }
+
+    /// Called whenever a popup closes: shows the next one, or the pending rating request.
+    func popupClosed() {
+        if case .chapter(_, finale: true)? = lastOverlay { heldLocation = nil }
+        guard overlay == nil else { return }
+        if !popupQueue.isEmpty {
+            let next = popupQueue.removeFirst()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+                guard let self else { return }
+                if self.overlay == nil { self.overlay = next } else { self.popupQueue.insert(next, at: 0) }
+            }
+        } else if reviewPending {
+            reviewPending = false
+            askReview()
+        }
+    }
+    private var lastOverlay: Overlay?
     @Published var screen: Screen = .board
-    @Published var overlay: Overlay?
+    @Published var overlay: Overlay? {
+        didSet {
+            if oldValue != nil, overlay == nil {
+                lastOverlay = oldValue
+                popupClosed()
+            }
+        }
+    }
     @Published var fx: [BoardFX] = []
     @Published var flights: [Flight] = []
     @Published var floats: [FloatText] = []
@@ -109,15 +155,25 @@ final class GameStore: ObservableObject {
     }
 
     private var ticks = 0
+    /// Per-second clock for timers only (energy countdown), so the board isn't redrawn every second.
+    let clock = TickClock()
+    private var lastEnergy = -1
+    private var lastFrenzy = false
     private func tick() {
         ticks += 1
+        clock.second += 1
         let ev = game.update()
         if !ev.isEmpty { play(ev) }
         if ticks % 4 == 0 {
             idleBeat += 1
-            if Date().timeIntervalSince(lastAction) > 6 { hintPair = findPair() } else { hintPair = [] }
+            let pair = Date().timeIntervalSince(lastAction) > 6 ? findPair() : []
+            if pair != hintPair { hintPair = pair }
         }
-        rev += 1
+        if !ev.isEmpty || game.state.energy != lastEnergy || game.isFrenzy != lastFrenzy {
+            lastEnergy = game.state.energy
+            lastFrenzy = game.isFrenzy
+            rev += 1
+        }
     }
 
     func save() {
@@ -136,7 +192,7 @@ final class GameStore: ObservableObject {
             if game.state.energy < 1 && !game.isFrenzy {
                 Sound.play(.fail)
                 bump(cell)
-                overlay = .noEnergy
+                if let r = currentOffer([.rescue, .levelAlmost]) { present(.offer(r)) } else { present(.noEnergy) }
                 return
             }
             if game.emptyCount == 0 {
@@ -185,17 +241,22 @@ final class GameStore: ObservableObject {
 
     func restore(_ object: String) {
         lastAction = Date()
-        guard let loc = game.currentLocation, game.restore(object: object) else { Sound.play(.fail); return }
+        guard let loc = game.currentLocation, game.restore(object: object) else {
+            Sound.play(.fail)
+            if let r = currentOffer([.chapterAlmost]) { present(.offer(r)) }
+            return
+        }
         waveLocation = loc.id
-        Sound.play(.reveal)
+        Sound.play(.fanfare)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { Sound.play(.sparkle) }
         Haptic.success()
         play(game.events, origin: 0)
         let total = loc.objects.count
         let done = loc.objects.filter { game.isRestored(location: loc.id, object: $0.id) }.count
-        if Story.clueDue(restored: done, total: total) { overlay = .chapter(loc.id, finale: false) }
+        if Story.clueDue(restored: done, total: total) { present(.chapter(loc.id, finale: false)) }
         afterAction()
         // Rating: ask at a happy moment (second restoration, then Apple throttles it).
-        if game.state.restored.count == 2 || game.state.restored.count == 9 { askReview() }
+        if game.state.restored.count == 2 || game.state.restored.count == 9 { reviewPending = true; if overlay == nil { popupClosed() } }
     }
 
     func buyEnergy(_ pack: Int) {
@@ -218,6 +279,14 @@ final class GameStore: ObservableObject {
         }
     }
 
+    func buyFrenzy() {
+        if game.buyFrenzy() {
+            Sound.play(.fanfare); Haptic.heavy(); bumpHUD("gems")
+            play(game.events, origin: 31)
+            rev += 1; save()
+        } else { Sound.play(.fail) }
+    }
+
     // MARK: - Shop
 
     /// A verified purchase: the core grants it once per transaction, then gems fly to the HUD.
@@ -230,14 +299,17 @@ final class GameStore: ObservableObject {
             flights.append(Flight(sprite: "ic_energy", from: 31, to: .hud("energy"), count: 6))
         }
         play(game.events, origin: 31)
-        overlay = nil
+        switch overlay {
+        case .shop?, .offer?, .noEnergy?: overlay = nil
+        default: break
+        }
         rev += 1
         save()
     }
 
     /// The most fitting offer right now (rescue, almost-level, almost-chapter, starter, piggy), if any.
     func currentOffer(_ allowed: Set<Offer.Reason>) -> Offer.Reason? {
-        guard tutorial.isDone else { return nil }
+        guard tutorial.isDone, game.state.level >= 4 else { return nil }
         return game.offers().first { allowed.contains($0.reason) && $0.productId.map { Purchases.ids.contains($0) } == true }?.reason
     }
 
@@ -277,11 +349,30 @@ final class GameStore: ObservableObject {
     private func afterAction() {
         let changed = tutorial.observe(game.events)
         if changed != nil { plumLine = tutorialLine }
-        let due = tutorial.featuresToIntroduce(level: game.state.level)
-        if let f = due.first { plumLine = f.line }
+        var avail: Set<FeatureIntro> = [.combo, .visitors, .storage, .pinata]
+        if (game.catalog.locations.firstIndex { $0.id == game.currentLocation?.id } ?? 0) >= 1 { avail.insert(.colors) }
+        if plumLine == nil || plumLine == tutorialLine,
+           let f = tutorial.nextFeatureIntro(level: max(game.state.level, avail.contains(.colors) ? 6 : 0), available: avail) {
+            plumLine = f.line
+        }
         hintPair = []
         rev += 1
         save()
+    }
+
+    /// Cells the tutorial points at (the rest of the board dims).
+    var tutorialFocus: [Int] {
+        guard !tutorial.isDone else { return [] }
+        let cells = game.state.cells
+        switch tutorial.step {
+        case .tapGenerator, .tapAgain:
+            if let i = cells.firstIndex(where: { if case .generator? = $0 { return true }; return false }) { return [i] }
+            return []
+        case .mergeTwo:
+            return findPair()
+        default:
+            return []
+        }
     }
 
     var tutorialLine: String? {
@@ -359,10 +450,10 @@ final class GameStore: ObservableObject {
             case .colorBonus:
                 floats.append(FloatText(cell: origin, text: "x2", gold: true))
             case .levelUp(let lvl):
-                overlay = .levelUp(lvl)
+                present(.levelUp(lvl))
                 Sound.play(.fanfare)
             case .chainUnlocked(let id):
-                if tutorial.isDone { overlay = .chain(id) }
+                if tutorial.isDone { present(.chain(id)) }
             case .chestOpened(let cell, let kind, let amount):
                 fx.append(BoardFX(cell: cell, kind: .burst(big: true)))
                 let (sprite, hud) = kind == .energy ? ("ic_energy", "energy") : kind == .gems ? ("ic_gem", "gems") : ("ic_coin", "coins")
@@ -370,7 +461,8 @@ final class GameStore: ObservableObject {
                 floats.append(FloatText(cell: cell, text: "+\(amount)", gold: true))
                 Sound.play(.pack)
             case .locationCompleted(let id):
-                overlay = .chapter(id, finale: true)
+                heldLocation = id
+                present(.chapter(id, finale: true))
                 Sound.play(.fanfare)
             default:
                 break
@@ -437,8 +529,13 @@ final class GameStore: ObservableObject {
     }
 }
 
+final class TickClock: ObservableObject {
+    @Published var second = 0
+}
+
 enum Haptic {
-    static func light() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
-    static func heavy() { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
-    static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+    static var on: Bool { !UserDefaults.standard.bool(forKey: "opt.hapticsOff") }
+    static func light() { if on { UIImpactFeedbackGenerator(style: .light).impactOccurred() } }
+    static func heavy() { if on { UIImpactFeedbackGenerator(style: .medium).impactOccurred() } }
+    static func success() { if on { UINotificationFeedbackGenerator().notificationOccurred(.success) } }
 }

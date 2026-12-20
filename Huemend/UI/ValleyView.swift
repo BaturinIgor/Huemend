@@ -12,14 +12,19 @@ struct ValleyView: View {
     let size: CGSize
     @State private var wave: CGFloat = 1
     @State private var shownProgress: Double = 0
+    @State private var before: Double = 0
 
     var body: some View {
-        let loc = store.game.currentLocation ?? store.game.catalog.locations[0]
+        let loc = store.heldLocation.flatMap { id in store.game.catalog.locations.first { $0.id == id } }
+            ?? store.game.currentLocation ?? store.game.catalog.locations[0]
         let progress = store.game.colorProgress(loc.id)
         ZStack {
             SceneBackground(name: "loc_\(loc.id)_grey")
+            // colour already earned stays; only the new share sweeps in with the wave
             SceneBackground(name: "loc_\(loc.id)")
-                .opacity(0.15 + 0.85 * shownProgress)
+                .opacity(0.15 + 0.85 * before)
+            SceneBackground(name: "loc_\(loc.id)")
+                .opacity(max(0, shownProgress - before) * 0.85 / max(0.01, 1 - (0.15 + 0.85 * before)))
                 .mask(
                     Circle()
                         .frame(width: size.height * 2.4 * wave, height: size.height * 2.4 * wave)
@@ -32,16 +37,25 @@ struct ValleyView: View {
             }
         }
         .frame(width: size.width, height: size.height)
-        .onAppear { shownProgress = progress }
+        .onAppear { shownProgress = progress; before = progress }
         .onChange(of: store.waveLocation) { w in
             guard w != nil else { return }
+            before = shownProgress
             wave = 0.02
             shownProgress = progress
             withAnimation(.easeOut(duration: 1.4)) { wave = 1 }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { store.waveLocation = nil }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                before = shownProgress
+                store.waveLocation = nil
+            }
         }
         .onChange(of: store.state.locationIndex) { _ in
-            shownProgress = store.game.colorProgress(store.game.currentLocation?.id ?? "")
+            shownProgress = store.game.colorProgress(store.heldLocation ?? store.game.currentLocation?.id ?? "")
+            before = shownProgress
+        }
+        .onChange(of: store.heldLocation) { _ in
+            shownProgress = store.game.colorProgress(store.heldLocation ?? store.game.currentLocation?.id ?? "")
+            before = shownProgress
         }
     }
 }

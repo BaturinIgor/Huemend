@@ -19,7 +19,8 @@ struct ProductChips: View {
             ForEach(Array(chips.enumerated()), id: \.offset) { _, c in
                 VStack(spacing: 0) {
                     Sprite(c.0).frame(width: size, height: size)
-                    Outlined(text: c.1, size: max(12, size * 0.36))
+                    Outlined(text: c.1, size: max(12, size * 0.4))
+                        .fixedSize()
                 }
             }
         }
@@ -32,7 +33,7 @@ struct ProductChips: View {
         if p.energy > 0 { r.append(("ic_energy", "+\(p.energy)")) }
         if p.stars > 0 { r.append(("ic_star", "+\(p.stars)")) }
         if let t = p.giftTier { r.append(("gift_\(min(3, t))", "+1")) }
-        if p.frenzy { r.append(("rainbow_drop", "×2")) }
+        if p.frenzy { r.append(("hud_bar_rainbow", "20s")) }
         if p.luckyBoost > 0 { r.append(("ic_hourglass", "\(Int(p.luckyBoost / 3600))h")) }
         if let s = p.skin { r.append(("plum_skin_\(s)", "")) }
         return r
@@ -61,7 +62,7 @@ struct ShopPopup: View {
         let s = store.state
         let col = (width - 32 - 16) / 3
         PopupCard(title: L10n.t("shop.title"), width: width, close: { store.overlay = nil }) {
-            if !s.purchased.contains("starter") {
+            if !s.purchased.contains("starter"), starterOpen {
                 starterRow
             }
             if s.piggyGems > 0 {
@@ -75,12 +76,20 @@ struct ShopPopup: View {
         }
     }
 
+    private var starterOpen: Bool {
+        guard let first = store.state.offerShownAt["starter_first"] else { return store.state.level >= 3 }
+        return Date() < first.addingTimeInterval(Shop.starterWindow)
+    }
+
     private var starterRow: some View {
         HStack(spacing: 8) {
             Sprite("offer_starter").frame(width: 70, height: 70)
             VStack(alignment: .leading, spacing: 4) {
                 Outlined(text: L10n.t("offer.starter.t"), size: 16)
                 ProductChips(id: "starter", size: 22)
+                if let first = store.state.offerShownAt["starter_first"] {
+                    CountdownPill(ends: first.addingTimeInterval(Shop.starterWindow))
+                }
             }
             .layoutPriority(0)
             Spacer(minLength: 0)
@@ -90,6 +99,7 @@ struct ShopPopup: View {
         }
         .padding(8)
         .background(Stretch("panel_paper", corner: 0.25))
+        .onAppear { if store.state.offerShownAt["starter_first"] == nil { store.markShown(.starter) } }
     }
 
     private var piggyRow: some View {

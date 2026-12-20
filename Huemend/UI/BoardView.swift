@@ -51,11 +51,25 @@ struct BoardView: View {
                 if let p = cells[i], !store.hidden.contains(i) {
                     PieceView(piece: p, size: cell, pop: store.pops[i] ?? 0, beat: store.idleBeat,
                               hint: store.hintPair.contains(i), lifted: dragFrom == i && dragging,
-                              selected: selected == i)
+                              selected: selected == i, index: i)
                         .frame(width: cell, height: cell)
                         .position(center(i))
                         .offset(dragFrom == i ? dragOffset : .zero)
                         .zIndex(dragFrom == i ? 10 : 1)
+                }
+            }
+            // tutorial spotlight: everything but the target dims, the target glows and bounces
+            let focus = store.tutorialFocus
+            if !focus.isEmpty {
+                ForEach(0..<(cols * rows), id: \.self) { i in
+                    if !focus.contains(i) {
+                        Color.black.opacity(0.38).frame(width: cell, height: cell).position(center(i))
+                            .allowsHitTesting(false)
+                    }
+                }
+                .zIndex(12)
+                ForEach(focus, id: \.self) { i in
+                    TutorialPulse(size: cell).position(center(i)).zIndex(0.5).allowsHitTesting(false)
                 }
             }
             // effects
@@ -173,6 +187,7 @@ struct PieceView: View {
     let hint: Bool
     let lifted: Bool
     let selected: Bool
+    var index = 0
 
     @State private var scale: CGFloat = 1
     @State private var tilt: Double = 0
@@ -184,9 +199,10 @@ struct PieceView: View {
             }
             content
         }
-        .scaleEffect(scale * (lifted ? 1.15 : 1) * (hint && beat % 2 == 0 ? 1.06 : 1))
+        .scaleEffect(scale * (lifted ? 1.15 : 1) * (hint && beat % 2 == 0 ? 1.06 : 1) * breath)
         .rotationEffect(.degrees(tilt))
         .animation(.easeInOut(duration: 1.2), value: hint && beat % 2 == 0)
+        .animation(.easeInOut(duration: 1.8), value: breath)
         .animation(.spring(response: 0.25, dampingFraction: 0.6), value: lifted)
         .onChange(of: pop) { _ in
             var t = Transaction(); t.disablesAnimations = true
@@ -197,10 +213,18 @@ struct PieceView: View {
         }
         .onChange(of: beat) { b in
             // ready generators wiggle every other beat: "tap me"
-            guard case .generator = piece, b % 3 == 0 else { return }
+            guard case .generator = piece else { return }
             withAnimation(.easeInOut(duration: 0.12)) { tilt = 6 }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { withAnimation(.easeInOut(duration: 0.12)) { tilt = -5 } }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) { withAnimation(.spring(response: 0.3, dampingFraction: 0.4)) { tilt = 0 } }
+        }
+    }
+
+    /// Idle life: items "breathe" a little, staggered across the board, on the 4 s beat (no per-frame loop).
+    private var breath: CGFloat {
+        switch piece {
+        case .item, .gift, .chest, .rainbow: return (beat + index) % 3 == 0 ? 1.035 : 1
+        default: return 1
         }
     }
 
@@ -208,7 +232,7 @@ struct PieceView: View {
     private var content: some View {
         switch piece {
         case .fog(let layers, _):
-            Sprite(layers >= 2 ? "fog_2" : "fog_1").frame(width: size * 1.04, height: size * 1.04)
+            Sprite(layers >= 2 ? "fog_2" : "fog_1").frame(width: size * 0.98, height: size * 0.98)
         case .visitor(let v):
             ZStack(alignment: .topTrailing) {
                 Sprite("visitor_\(v.kind)").frame(width: size * 0.84, height: size * 0.84)
@@ -262,10 +286,12 @@ struct FXView: View {
         ZStack {
             switch fx.kind {
             case .burst(let big):
+                Sprite("tile_glow").frame(width: size, height: size)
+                    .scaleEffect(0.8 + t * (big ? 0.9 : 0.5)).opacity(Double(1 - t) * 0.9)
                 ForEach(0..<(big ? 10 : 6), id: \.self) { k in
                     let n = big ? 10 : 6
                     let a = Double(k) / Double(n) * 2 * .pi + 0.3
-                    Sprite(k % 3 == 0 ? "ic_star" : (k % 3 == 1 ? "ic_heart" : "ic_coin"))
+                    Sprite("ic_star")
                         .frame(width: size * (big ? 0.26 : 0.2), height: size * (big ? 0.26 : 0.2))
                         .offset(x: cos(a) * size * (big ? 0.95 : 0.7) * t, y: sin(a) * size * (big ? 0.95 : 0.7) * t)
                         .scaleEffect(1 - t * 0.6)
@@ -287,15 +313,34 @@ struct FXView: View {
 struct FloatTextView: View {
     let item: FloatText
     let done: () -> Void
-    @State private var t: CGFloat = 0
+    @State private var scale: CGFloat = 0.5
+    @State private var y: CGFloat = 0
+    @State private var alpha: Double = 1
     var body: some View {
         Outlined(text: item.text, size: 22, color: item.gold ? Color(red: 1, green: 0.86, blue: 0.3) : .white)
-            .scaleEffect(0.6 + min(1, t * 3) * 0.5)
-            .offset(y: -40 * t)
-            .opacity(Double(t < 0.7 ? 1 : (1 - t) / 0.3))
+            .scaleEffect(scale)
+            .offset(y: y)
+            .opacity(alpha)
             .onAppear {
-                withAnimation(.easeOut(duration: 1.1)) { t = 1 }
+                // pop in, drift up, hold, fade: three phases instead of one linear tween
+                withAnimation(.spring(response: 0.25, dampingFraction: 0.45)) { scale = 1.15 }
+                withAnimation(.easeOut(duration: 1.1)) { y = -44 }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.75) { withAnimation(.easeIn(duration: 0.35)) { alpha = 0 } }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.15) { done() }
             }
+    }
+}
+
+
+/// Glow ring that keeps pulsing only while a tutorial step waits for the player.
+struct TutorialPulse: View {
+    let size: CGFloat
+    @State private var on = false
+    var body: some View {
+        Sprite("tile_glow")
+            .frame(width: size * 1.15, height: size * 1.15)
+            .scaleEffect(on ? 1.12 : 0.92)
+            .opacity(on ? 1 : 0.55)
+            .onAppear { withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) { on = true } }
     }
 }

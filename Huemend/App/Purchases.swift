@@ -62,6 +62,14 @@ final class Purchases: ObservableObject {
         }
     }
 
+    /// Restore: re-syncs with the App Store; anything unfinished is granted once through `handle`.
+    func restore() {
+        Task {
+            try? await AppStore.sync()
+            for await r in Transaction.currentEntitlements { await handle(r) }
+        }
+    }
+
     private func handle(_ r: VerificationResult<Transaction>) async {
         switch r {
         case .verified(let t):

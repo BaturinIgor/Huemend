@@ -108,7 +108,7 @@ struct EnergyPopup: View {
             }
             HStack(spacing: 8) {
                 Sprite("plum_sad").frame(width: 80, height: 80)
-                Text(store.state.energy > 0 ? L10n.t("energy.more") : L10n.t("energy.empty"))
+                Text(store.state.energy < 1 && !store.game.almostDoneOrders.isEmpty ? L10n.t("energy.empty") : L10n.t("energy.more"))
                     .font(Theme.font(15)).foregroundColor(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -193,6 +193,7 @@ struct SettingsPopup: View {
     let width: CGFloat
     @AppStorage("opt.musicOff") private var musicOff = false
     @AppStorage("opt.sfxOff") private var sfxOff = false
+    @AppStorage("opt.hapticsOff") private var hapticsOff = false
 
     var body: some View {
         PopupCard(title: L10n.t("settings.title"), width: width, close: { store.overlay = nil }) {
@@ -202,11 +203,27 @@ struct SettingsPopup: View {
                 musicOff ? Sound.stopMusic() : Sound.playMusic()
             }
             toggle(L10n.t("settings.sfx"), on: !sfxOff) { sfxOff.toggle() }
-            ArtButton(title: L10n.t("settings.support"), skin: "btn_blue", size: 16) {
-                if let url = URL(string: "mailto:dawnwell.app%2Bhuemend@gmail.com?subject=Huemend") { UIApplication.shared.open(url) }
+            toggle(L10n.t("settings.haptics"), on: !hapticsOff) { hapticsOff.toggle() }
+            HStack(spacing: 8) {
+                ArtButton(title: L10n.t("settings.support"), skin: "btn_blue", size: 15) {
+                    UIPasteboard.general.string = "dawnwell.app+huemend@gmail.com"
+                    if let url = URL(string: "mailto:dawnwell.app%2Bhuemend@gmail.com?subject=Huemend") { UIApplication.shared.open(url) }
+                }
+                ArtButton(title: L10n.t("settings.restore"), skin: "btn_purple", size: 15) {
+                    Purchases.shared.restore()
+                }
             }
             ArtButton(title: L10n.t("btn.resume"), skin: "btn_green", size: 20) { store.overlay = nil }
-            Text("© 2026 Igor Baturin").font(Theme.font(10)).foregroundColor(Theme.ink.opacity(0.5))
+            HStack(spacing: 10) {
+                Button {
+                    if let url = URL(string: "https://baturinigor.github.io/huemend/privacy.html") { UIApplication.shared.open(url) }
+                } label: {
+                    Text(L10n.t("settings.privacy")).font(Theme.font(12)).underline().foregroundColor(Theme.ink.opacity(0.75))
+                }
+                Text("© 2026 Igor Baturin").font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.6))
+            }
+            Text("Music & sounds: Kenney (CC0), OpenGameArt artists (CC BY)").font(Theme.font(11))
+                .foregroundColor(Theme.ink.opacity(0.55)).multilineTextAlignment(.center)
         }
     }
 

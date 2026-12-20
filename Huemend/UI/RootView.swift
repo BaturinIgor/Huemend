@@ -21,22 +21,27 @@ struct RootView: View {
             let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
             let orderH: CGFloat = min(128, max(104, H * 0.14))
             let bottomH: CGFloat = 74
-            let avail = H - safeTop - max(safeBottom, 8) - 56 - orderH - bottomH - 24
+            let avail = H - safeTop - max(safeBottom, 8) - 56 - orderH - bottomH - 30 - 30
             let cell = floor(min((W - 16) / 7, avail / 9, 86))
             let loc = store.game.currentLocation?.id ?? "square"
             ZStack {
-                SceneBackground(name: "loc_\(loc)")
+                // the board's backdrop is grey and fills with colour as the location is restored
+                SceneBackground(name: "loc_\(loc)_grey")
                     .opacity(store.screen == .board ? 1 : 0)
+                SceneBackground(name: "loc_\(loc)")
+                    .opacity(store.screen == .board ? 0.3 + 0.7 * store.game.colorProgress(loc) : 0)
                 Color.white.opacity(store.screen == .board ? 0.18 : 0).ignoresSafeArea()
                 if store.screen == .board {
                     VStack(spacing: 6) {
                         TopBar(store: store, width: W)
                             .frame(height: 56)
                         OrderStrip(store: store, width: W, height: orderH)
+                        ComboBar(store: store, clock: store.clock, width: W)
                         Spacer(minLength: 0)
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(6)
                             .background(Stretch("panel_dark", corner: 0.2).opacity(0.55))
+                            .shadow(color: store.game.isFrenzy ? Color(red: 1, green: 0.6, blue: 0.9).opacity(0.9) : .clear, radius: 14)
                             .hudAnchor("board")
                         Spacer(minLength: 0)
                         BottomBar(store: store, selected: $selected, width: W)
