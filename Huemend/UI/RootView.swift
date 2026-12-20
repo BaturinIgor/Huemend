@@ -35,8 +35,8 @@ struct RootView: View {
                 // always under everything: no bare edge behind the valley either
                 SceneBackground(name: "loc_\(loc)_grey")
                 SceneBackground(name: "loc_\(loc)")
-                    .opacity(store.screen == .board ? 0.3 + 0.7 * store.game.colorProgress(loc) : 0)
-                Color.white.opacity(store.screen == .board ? 0.18 : 0).ignoresSafeArea()
+                    // the first screen must already look bright (Igor, Dec 20): colour starts at 65 %
+                    .opacity(store.screen == .board ? 0.65 + 0.35 * store.game.colorProgress(loc) : 0)
                 if store.screen == .board {
                     VStack(spacing: 6) {
                         TopBar(store: store, width: UW)

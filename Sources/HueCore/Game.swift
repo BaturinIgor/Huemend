@@ -36,24 +36,26 @@ public final class Game {
     public static func newState(catalog: Catalog, balance: Balance, now: Date) -> GameState {
         let cols = balance.cols, rows = balance.rows
         var cells = [Piece?](repeating: nil, count: balance.cellCount)
+        let chains = catalog.locations.first?.chains ?? []
         let fogRows = max(0, rows - 6)
+        // Genre rule (Travel Town, Merge Restyle): the board is full from the first second.
+        // Locked cells show the real thing inside: an item to aim for, a gift or a chest.
         for r in 0..<fogRows {
             for c in 0..<cols {
-                // под туманом изредка лежат подарки и предметы: расчищать интересно
-                let hidden: Piece?
-                switch (r * 7 + c * 3) % 11 {
+                let k = r * cols + c
+                let hidden: Piece
+                switch (r * 5 + c * 3) % 9 {
                 case 0: hidden = .gift(0)
-                case 4: hidden = .item(Item(catalog.locations.first?.chains.first ?? "paint", 1))
-                case 7: hidden = .chest(.energy, 0)
-                case 9: hidden = .chest(.coins, 0)
-                case 2: hidden = .chest(.gems, 0)
-                default: hidden = nil
+                case 4: hidden = .chest(.energy, 0)
+                case 7: hidden = .chest(r % 2 == 0 ? .coins : .gems, 0)
+                default:
+                    let chain = chains.isEmpty ? "paint" : chains[(k + r) % chains.count]
+                    hidden = .item(Item(chain, 1 + (k * 7 + r) % 4))
                 }
-                cells[r * cols + c] = .fog(layers: r < fogRows / 2 ? balance.startFogLayers + 1 : balance.startFogLayers,
-                                           hidden: hidden)
+                cells[k] = .fog(layers: r < fogRows / 2 ? balance.startFogLayers + 1 : balance.startFogLayers,
+                                hidden: hidden)
             }
         }
-        let chains = catalog.locations.first?.chains ?? []
         let bottom = (rows - 1) * cols
         let mid = cols / 2
         for (i, chain) in chains.prefix(2).enumerated() {
@@ -64,6 +66,20 @@ public final class Game {
             // lone pieces only: the first pair comes from the player's own taps (tutorial)
             cells[row + mid - 2] = .item(Item(first, 1))
             if chains.count > 1 { cells[row + mid + 2] = .item(Item(chains[1], 1)) }
+            // the open part is not empty either: single goals of higher tiers (no pairs),
+            // a gift and an energy chest, spread over the middle rows
+            let second = chains.count > 1 ? chains[1] : first
+            let extras: [(Int, Piece)] = [
+                (fogRows * cols + 1, .item(Item(first, 3))),
+                (fogRows * cols + 5, .item(Item(second, 3))),
+                ((fogRows + 1) * cols + 3, .gift(0)),
+                ((fogRows + 2) * cols + 0, .item(Item(second, 2))),
+                ((fogRows + 2) * cols + 6, .item(Item(first, 2))),
+                ((fogRows + 3) * cols + 2, .chest(.energy, 0)),
+                ((fogRows + 3) * cols + 4, .item(Item(first, 4))),
+                ((fogRows + 1) * cols + 0, .item(Item(second, 4))),
+            ]
+            for (k, p) in extras where cells.indices.contains(k) && cells[k] == nil { cells[k] = p }
         }
         var state = GameState(cells: cells,
                               installedAt: now,
@@ -340,6 +356,12 @@ public final class Game {
         case (.item(let x), .item(let y)?) where x.sameKind(y) && x.tier < (catalog.chain(x.chain)?.maxTier ?? 9):
             mergeItems(from: from, to: to, item: x, onto: y)
             return true
+        case (.item(let x), .fog(_, .item(let y)?)?) where x.sameKind(y) && x.tier < (catalog.chain(x.chain)?.maxTier ?? 9):
+            // a matching item frees the locked one and merges with it
+            state.cells[to] = .item(y)
+            events.append(.fogCleared(cell: to))
+            mergeItems(from: from, to: to, item: x, onto: y)
+            return true
         case (.item(let x), .visitor(let v)?) where x.sameKind(v.wants):
             feedVisitor(from: from, at: to)
             return true
@@ -399,7 +421,8 @@ public final class Game {
         let maxTier = catalog.chain(item.chain)?.maxTier ?? 9
         let same = group(of: item, from: to, excluding: from)
         if same.count + 1 >= 5 {
-            // пять одинаковых: два предмета следующей ступени вместо одного
+            // Five alike: THREE of the next tier (two ordinary pairs would give two and leave one).
+            // The fifth piece is a bonus, never a loss (Igor, Dec 20).
             let others = same.filter { $0 != to }
                 .sorted { (distance($0, to), $0) < (distance($1, to), $1) }
                 .prefix(3)
@@ -409,8 +432,10 @@ public final class Game {
             state.cells[to] = .item(result)
             let second = others.first ?? from
             state.cells[second] = .item(result)
-            events.append(.mergedFive(cells: [to, second], result: result))
-            state.mergesTotal += 2
+            let third = others.dropFirst().first ?? from
+            if third != second { state.cells[third] = .item(result) }
+            events.append(.mergedFive(cells: [to, second, third], result: result))
+            state.mergesTotal += 3
             discover(result)
             afterMerge(at: to)
             return

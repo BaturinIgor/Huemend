@@ -157,53 +157,58 @@ struct OrderCard: View {
         let ready = store.game.canDeliver(order)
         let missing = store.game.missing(for: order)
         let almost = !ready && missing.count == 1 && order.needs.count > 1
-        let icon = min(width * 0.5, height * 0.38)
-        let itemIcon = min((width - 12) / max(1.5, CGFloat(order.needs.count)), height * (ready ? 0.3 : 0.4))
+        let icon = min(width * 0.46, height * 0.42)
+        let n = CGFloat(max(1, order.needs.count))
+        // items are the point of the card: as big as the card allows
+        let itemIcon = min((width - 10) / n, height * (ready ? 0.42 : 0.56), n == 1 ? width * 0.62 : .infinity)
         ZStack {
             Stretch(ready ? "panel_paper" : "panel", corner: 0.28)
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
                         .stroke(ready ? Color(red: 0.4, green: 0.8, blue: 0.3) : (almost ? Color.orange : .clear), lineWidth: 3)
                 )
-            VStack(spacing: 2) {
-                HStack(spacing: 2) {
-                    Portrait(villager: order.villager, mood: ready ? "joy" : "master")
-                        .frame(width: icon * 1.05, height: icon * 1.05)
-                    Spacer(minLength: 0)
-                    VStack(spacing: 1) {
-                        HStack(spacing: 1) {
-                            Sprite("ic_star").frame(width: 15, height: 15)
-                            Outlined(text: "\(order.stars)", size: 13)
-                        }
-                        if order.bigOfDay { Sprite("ic_gift").frame(width: 18, height: 18) }
-                        if let c = order.bonusColor {
-                            Sprite("ic_potion").frame(width: 15, height: 15).colorMultiply(colorOf(c))
-                        }
+            // villager peeks from the top-left corner, reward chip top-right
+            Portrait(villager: order.villager, mood: ready ? "joy" : "master")
+                .frame(width: icon, height: icon)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .offset(x: -icon * 0.12, y: -icon * 0.14)
+            VStack(spacing: 0) {
+                HStack(spacing: 1) {
+                    Sprite("ic_star").frame(width: 16, height: 16)
+                    Outlined(text: "\(order.stars)", size: 14)
+                    if order.bigOfDay { Sprite("ic_gift").frame(width: 17, height: 17) }
+                    if let c = order.bonusColor {
+                        Sprite("ic_potion").frame(width: 15, height: 15).colorMultiply(colorOf(c))
                     }
-                    .padding(.trailing, 2)
                 }
-                Spacer(minLength: 0)
-                HStack(spacing: 2) {
+                .padding(.horizontal, 5).padding(.vertical, 1)
+                .background(Stretch("counter_plate", corner: 0.45))
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            .padding(5)
+            VStack(spacing: 2) {
+                Spacer(minLength: icon * 0.55)
+                HStack(spacing: 0) {
                     ForEach(Array(order.needs.enumerated()), id: \.offset) { _, it in
                         ZStack(alignment: .bottomTrailing) {
                             Sprite(Art.itemName(it)).frame(width: itemIcon, height: itemIcon)
-                            if !missing.contains(it) { Sprite("order_check").frame(width: itemIcon * 0.45, height: itemIcon * 0.45) }
+                            if !missing.contains(it) { Sprite("order_check").frame(width: itemIcon * 0.42, height: itemIcon * 0.42) }
                         }
                     }
                 }
-                Spacer(minLength: 0)
                 if ready {
                     Button { store.deliver(order) } label: {
                         Outlined(text: L10n.t("btn.give"), size: 13)
-                            .padding(.horizontal, 10).padding(.vertical, 4)
+                            .padding(.horizontal, 10).padding(.vertical, 3)
                             .background(Stretch("btn_green"))
                     }
                     .buttonStyle(Squish())
                     .scaleEffect(pulse ? 1.08 : 0.96)
                     .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatCount(6, autoreverses: true)) { pulse = true } }
                 }
+                Spacer(minLength: 2)
             }
-            .padding(6)
+            .padding(.horizontal, 4)
         }
         .frame(width: width, height: height)
         .contentShape(Rectangle())

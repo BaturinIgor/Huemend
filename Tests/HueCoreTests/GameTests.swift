@@ -69,7 +69,7 @@ final class BoardTests: XCTestCase {
         XCTAssertTrue(g.events.contains(.lucky(cell: 1, result: Item("paint", 2))))
     }
 
-    func testMergeFiveGivesTwo() {
+    func testMergeFiveGivesThree() {
         let clock = Clock()
         let g = makeGame(clock)
         // группа из 4 в ряд + пятый перетаскивается
@@ -77,7 +77,8 @@ final class BoardTests: XCTestCase {
         g.testSet(30, .item(Item("flower", 1)))
         XCTAssertTrue(g.move(from: 30, to: 0))
         let results = g.state.cells.compactMap { $0?.item }
-        XCTAssertEqual(results, [Item("flower", 2), Item("flower", 2)])
+        // five in → three out: better than two ordinary pairs (two out + one left)
+        XCTAssertEqual(results, [Item("flower", 2), Item("flower", 2), Item("flower", 2)])
     }
 
     func testDifferentItemsSwap() {

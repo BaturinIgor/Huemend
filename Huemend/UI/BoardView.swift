@@ -105,9 +105,10 @@ struct BoardView: View {
 
     @ViewBuilder
     private func tile(_ i: Int, _ p: Piece?) -> some View {
+        // Light, quiet cells (the items are the stars, not the floor): one tile, a soft checker by opacity.
         let dark = (i / cols + i % cols) % 2 == 1
         ZStack {
-            Sprite(dark ? "tile_dark" : "tile_light")
+            Sprite("tile_light").opacity(dark ? 0.42 : 0.62)
             if hoverCell == i, dragging, let from = dragFrom, from != i {
                 Sprite(canDrop(from, i) ? "tile_ok" : "tile_glow").opacity(0.9)
             }
@@ -122,6 +123,7 @@ struct BoardView: View {
         switch (a, b) {
         case (.item(let x), .item(let y)): return x.sameKind(y)
         case (.item(let x), .visitor(let v)): return x.sameKind(v.wants)
+        case (.item(let x), .fog(_, .item(let y)?)): return x.sameKind(y)
         case (.generator(let x), .generator(let y)): return x == y
         case (.gift(let x), .gift(let y)): return x == y
         case (.chest(let k1, let t1), .chest(let k2, let t2)): return k1 == k2 && t1 == t2
@@ -263,8 +265,19 @@ struct PieceView: View {
     @ViewBuilder
     private var content: some View {
         switch piece {
-        case .fog(let layers, _):
-            Sprite(layers >= 2 ? "fog_2" : "fog_1").frame(width: size * 0.98, height: size * 0.98)
+        case .fog(let layers, let hidden):
+            if let h = hidden, let n = Art.pieceName(h) {
+                // Locked: the real piece shows through a bubble, so the player wants it
+                ZStack {
+                    Sprite(n).frame(width: size * 0.7, height: size * 0.7)
+                        .saturation(layers >= 2 ? 0.25 : 0.6)
+                        .opacity(layers >= 2 ? 0.7 : 0.9)
+                    if layers >= 2 { Sprite("fog_2").frame(width: size * 0.92, height: size * 0.92).opacity(0.5) }
+                    Sprite("bubble").frame(width: size * 0.96, height: size * 0.96).opacity(0.85)
+                }
+            } else {
+                Sprite(layers >= 2 ? "fog_2" : "fog_1").frame(width: size * 0.98, height: size * 0.98)
+            }
         case .visitor(let v):
             ZStack(alignment: .topTrailing) {
                 Sprite("visitor_\(v.kind)").frame(width: size * 0.84, height: size * 0.84)
@@ -282,12 +295,12 @@ struct PieceView: View {
             }
         case .item(let it):
             ZStack {
-                Sprite(Art.itemName(it)).frame(width: size * 0.86, height: size * 0.86)
+                Sprite(Art.itemName(it)).frame(width: size * 0.94, height: size * 0.94)
                 if it.tier >= 7 { Sparkle(size: size, beat: beat) }
             }
         default:
             if let n = Art.pieceName(piece) {
-                Sprite(n).frame(width: size * 0.88, height: size * 0.88)
+                Sprite(n).frame(width: size * 0.94, height: size * 0.94)
             }
         }
     }
