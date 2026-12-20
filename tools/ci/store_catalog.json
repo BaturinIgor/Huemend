@@ -1,0 +1,185 @@
+{
+ "prefix": "com.dawnwell.huemend.",
+ "iaps": [
+  {
+   "productId": "com.dawnwell.huemend.starter",
+   "ref": "starter",
+   "type": "CONSUMABLE",
+   "usd": "1.99",
+   "locs": {
+    "en-US": {
+     "name": "Starter pack",
+     "description": "Gems, energy, a gift and Chef Plum"
+    },
+    "ru": {
+     "name": "Стартовый набор",
+     "description": "Кристаллы, энергия, подарок и Плам-повар"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.rescue",
+   "ref": "rescue",
+   "type": "CONSUMABLE",
+   "usd": "0.99",
+   "locs": {
+    "en-US": {
+     "name": "Rescue pack",
+     "description": "Energy, gems and a Rainbow Frenzy"
+    },
+    "ru": {
+     "name": "Спасательный набор",
+     "description": "Энергия, кристаллы и радужный раж"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.chapter_push",
+   "ref": "chapter_push",
+   "type": "CONSUMABLE",
+   "usd": "1.99",
+   "locs": {
+    "en-US": {
+     "name": "Chapter push",
+     "description": "40 stars, energy and gems"
+    },
+    "ru": {
+     "name": "Рывок главы",
+     "description": "40 звёзд, энергия и кристаллы"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.level_push",
+   "ref": "level_push",
+   "type": "CONSUMABLE",
+   "usd": "0.99",
+   "locs": {
+    "en-US": {
+     "name": "Level push",
+     "description": "Energy and gems"
+    },
+    "ru": {
+     "name": "Рывок уровня",
+     "description": "Энергия и кристаллы"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.piggy",
+   "ref": "piggy",
+   "type": "CONSUMABLE",
+   "usd": "2.99",
+   "locs": {
+    "en-US": {
+     "name": "Piggy bank",
+     "description": "Break the bank and take all gems"
+    },
+    "ru": {
+     "name": "Копилка",
+     "description": "Разбей копилку и забери кристаллы"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.gems_1",
+   "ref": "gems_1",
+   "type": "CONSUMABLE",
+   "usd": "0.99",
+   "locs": {
+    "en-US": {
+     "name": "Handful of gems",
+     "description": "80 gems"
+    },
+    "ru": {
+     "name": "Горсть кристаллов",
+     "description": "80 кристаллов"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.gems_2",
+   "ref": "gems_2",
+   "type": "CONSUMABLE",
+   "usd": "4.99",
+   "locs": {
+    "en-US": {
+     "name": "Pile of gems",
+     "description": "500 gems"
+    },
+    "ru": {
+     "name": "Кучка кристаллов",
+     "description": "500 кристаллов"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.gems_3",
+   "ref": "gems_3",
+   "type": "CONSUMABLE",
+   "usd": "9.99",
+   "locs": {
+    "en-US": {
+     "name": "Bowl of gems",
+     "description": "1100 gems"
+    },
+    "ru": {
+     "name": "Чаша кристаллов",
+     "description": "1100 кристаллов"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.gems_4",
+   "ref": "gems_4",
+   "type": "CONSUMABLE",
+   "usd": "19.99",
+   "locs": {
+    "en-US": {
+     "name": "Crate of gems",
+     "description": "2400 gems"
+    },
+    "ru": {
+     "name": "Ящик кристаллов",
+     "description": "2400 кристаллов"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.gems_5",
+   "ref": "gems_5",
+   "type": "CONSUMABLE",
+   "usd": "49.99",
+   "locs": {
+    "en-US": {
+     "name": "Chest of gems",
+     "description": "6500 gems"
+    },
+    "ru": {
+     "name": "Сундук кристаллов",
+     "description": "6500 кристаллов"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.gems_6",
+   "ref": "gems_6",
+   "type": "CONSUMABLE",
+   "usd": "99.99",
+   "locs": {
+    "en-US": {
+     "name": "Mountain of gems",
+     "description": "14000 gems"
+    },
+    "ru": {
+     "name": "Гора кристаллов",
+     "description": "14000 кристаллов"
+    }
+   }
+  }
+ ],
+ "subscriptions": [],
+ "leaderboards": [],
+ "achievements": [],
+ "subscriptionGroup": {}
+}
