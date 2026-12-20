@@ -19,6 +19,80 @@ import FirebaseFirestore
 #if canImport(GoogleMobileAds)
 import GoogleMobileAds
 #endif
+#if canImport(UserMessagingPlatform)
+import UserMessagingPlatform
+#endif
+#if canImport(FirebaseAnalytics)
+import FirebaseAnalytics
+#endif
+import AppTrackingTransparency
+
+/// Funnel events (Firebase Analytics). No personal data, only game numbers.
+enum Track {
+    static func log(_ name: String, _ params: [String: Any] = [:]) {
+        #if canImport(FirebaseAnalytics)
+        guard Boot.firebaseOn else { return }
+        Analytics.logEvent(name, parameters: params.isEmpty ? nil : params)
+        #endif
+    }
+}
+
+/// GDPR consent (Google UMP, shown only where required) before any ad request,
+/// and the ATT prompt once, after the tutorial, never at first launch.
+enum Consent {
+    @MainActor static func gatherThenStartAds() {
+        #if canImport(UserMessagingPlatform)
+        ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters()) { _ in
+            Task { @MainActor in
+                if ConsentInformation.shared.consentStatus == .required, let vc = Ads.topVC() {
+                    ConsentForm.loadAndPresentIfRequired(from: vc) { _ in
+                        Task { @MainActor in
+                            Track.log("consent_result", ["status": ConsentInformation.shared.consentStatus == .obtained ? "obtained" : "other"])
+                            if ConsentInformation.shared.canRequestAds { Ads.shared.start() }
+                        }
+                    }
+                } else if ConsentInformation.shared.canRequestAds {
+                    Ads.shared.start()
+                }
+            }
+        }
+        // Returning players with consent already given: start at once.
+        if ConsentInformation.shared.canRequestAds { Ads.shared.start() }
+        #else
+        Ads.shared.start()
+        #endif
+    }
+
+    static var privacyOptionsRequired: Bool {
+        #if canImport(UserMessagingPlatform)
+        return ConsentInformation.shared.privacyOptionsRequirementStatus == .required
+        #else
+        return false
+        #endif
+    }
+
+    @MainActor static func presentPrivacyOptions() {
+        #if canImport(UserMessagingPlatform)
+        guard let vc = Ads.topVC() else { return }
+        ConsentForm.presentPrivacyOptionsForm(from: vc) { _ in }
+        #endif
+    }
+
+    /// Once, after the tutorial, while the app is active.
+    @MainActor static func askTrackingOnce() {
+        let key = "attAsked"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else {
+            UserDefaults.standard.set(true, forKey: key); return
+        }
+        guard UIApplication.shared.applicationState == .active else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        Track.log("att_prompt")
+        ATTrackingManager.requestTrackingAuthorization { s in
+            Track.log("att_result", ["status": s == .authorized ? "authorized" : "denied"])
+        }
+    }
+}
 
 enum Boot {
     static func configureFirebase() {

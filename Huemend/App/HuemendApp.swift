@@ -25,7 +25,7 @@ struct HuemendApp: App {
             RootView(store: store)
                 .onAppear {
                     Sound.start()
-                    Ads.shared.start()
+                    Consent.gatherThenStartAds()
                     Purchases.shared.start()
                 }
                 .onChange(of: phase) { p in

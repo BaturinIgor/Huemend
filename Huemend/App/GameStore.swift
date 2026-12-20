@@ -60,6 +60,7 @@ final class GameStore: ObservableObject {
     @Published var heldLocation: String?
 
     func present(_ o: Overlay) {
+        if case .offer(let r) = o { Track.log("offer_shown", ["reason": "\(r)"]) }
         if overlay == nil { overlay = o; return }
         if overlay == o || popupQueue.contains(o) { return }
         popupQueue.append(o)
@@ -222,6 +223,7 @@ final class GameStore: ObservableObject {
         lastAction = Date()
         let cells = game.matchingCells(for: order)
         guard game.deliver(orderId: order.id) else { return }
+        Track.log("order_done", ["stars": order.stars, "level": game.state.level])
         for c in cells { fx.append(BoardFX(cell: c, kind: .poof)) }
         if let c = cells.first {
             flights.append(Flight(sprite: "ic_star", from: c, to: .hud("stars"), count: min(6, order.stars + 2)))
@@ -247,6 +249,7 @@ final class GameStore: ObservableObject {
             return
         }
         waveLocation = loc.id
+        Track.log("restore", ["location": loc.id, "count": game.state.restored.count])
         Sound.play(.fanfare)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { Sound.play(.sparkle) }
         Haptic.success()
@@ -270,6 +273,7 @@ final class GameStore: ObservableObject {
     func adEnergy() {
         Ads.shared.showRewarded { [weak self] ok in
             guard let self, ok else { return }
+            Track.log("ad_reward", ["kind": "energy"])
             self.game.addEnergy(25)
             self.bumpHUD("energy")
             Sound.play(.coin)
@@ -292,6 +296,7 @@ final class GameStore: ObservableObject {
     /// A verified purchase: the core grants it once per transaction, then gems fly to the HUD.
     func grant(_ productId: String, transaction: String) {
         guard game.grantPurchase(productId, transactionId: transaction) else { return }
+        Track.log("purchase_granted", ["product": productId])
         Sound.play(.fanfare)
         Haptic.success()
         flights.append(Flight(sprite: "ic_gem", from: 31, to: .hud("gems"), count: 8))
@@ -348,7 +353,14 @@ final class GameStore: ObservableObject {
 
     private func afterAction() {
         let changed = tutorial.observe(game.events)
-        if changed != nil { plumLine = tutorialLine }
+        if changed != nil {
+            plumLine = tutorialLine
+            Track.log("tutorial_step", ["step": "\(tutorial.step)"])
+            if tutorial.isDone {
+                Track.log("tutorial_complete")
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Consent.askTrackingOnce() }
+            }
+        }
         var avail: Set<FeatureIntro> = [.combo, .visitors, .storage, .pinata]
         if (game.catalog.locations.firstIndex { $0.id == game.currentLocation?.id } ?? 0) >= 1 { avail.insert(.colors) }
         if plumLine == nil || plumLine == tutorialLine,
@@ -450,6 +462,7 @@ final class GameStore: ObservableObject {
             case .colorBonus:
                 floats.append(FloatText(cell: origin, text: "x2", gold: true))
             case .levelUp(let lvl):
+                Track.log("level_up", ["level": lvl])
                 present(.levelUp(lvl))
                 Sound.play(.fanfare)
             case .chainUnlocked(let id):
