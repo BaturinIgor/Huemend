@@ -65,6 +65,8 @@ public struct GameState: Codable, Equatable {
     public var quests: [Quest] = []
     public var questChestClaimed = false
     public var questStreak: Int = 0
+    /// Real time of the last chest: a clock moved forward can't farm the 7-day chest.
+    public var questClaimedAt: Date?
 
     /// Альбом месяца: номер месяца, карточки (id -> сколько), конверты в запасе, звезды дублей.
     public var albumMonth: Int = -1

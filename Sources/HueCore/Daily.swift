@@ -75,6 +75,7 @@ extension Game {
 
     public var canClaimQuestChest: Bool {
         !state.questChestClaimed && state.quests.count == 3
+            && (state.questClaimedAt.map { now().timeIntervalSince($0) >= 18 * 3600 } ?? true)
             && state.quests.allSatisfy { $0.done || ($0.kind == .play && !Game.miniGamesLive) }
     }
 
@@ -85,6 +86,7 @@ extension Game {
         refreshQuests()
         guard canClaimQuestChest else { return false }
         state.questChestClaimed = true
+        state.questClaimedAt = now()
         state.questStreak += 1
         let s = min(7, state.questStreak)
         state.gems += 5 + s * 3
