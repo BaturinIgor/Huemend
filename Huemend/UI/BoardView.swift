@@ -81,7 +81,7 @@ struct BoardView: View {
             if !focus.isEmpty {
                 ForEach(0..<(cols * rows), id: \.self) { i in
                     if !focus.contains(i) {
-                        Color.black.opacity(0.38).frame(width: cell, height: cell).position(center(i))
+                        Color.black.opacity(0.16).frame(width: cell, height: cell).position(center(i))
                             .allowsHitTesting(false)
                     }
                 }

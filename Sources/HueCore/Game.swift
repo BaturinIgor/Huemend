@@ -78,15 +78,16 @@ public final class Game {
             // the open part is not empty either: single goals of higher tiers (no pairs),
             // a gift and an energy chest, spread over the middle rows
             let second = chains.count > 1 ? chains[1] : first
+            // tiers 3+ only: early orders ask for 1–2, so nothing here is "deliverable" before the lesson
             let extras: [(Int, Piece)] = [
                 (fogRows * cols + 1, .item(Item(first, 3))),
                 (fogRows * cols + 5, .item(Item(second, 3))),
                 ((fogRows + 1) * cols + 3, .gift(0)),
-                ((fogRows + 2) * cols + 0, .item(Item(second, 2))),
-                ((fogRows + 2) * cols + 6, .item(Item(first, 2))),
+                ((fogRows + 2) * cols + 0, .item(Item(second, 4))),
+                ((fogRows + 2) * cols + 6, .item(Item(first, 4))),
                 ((fogRows + 3) * cols + 2, .chest(.energy, 0)),
-                ((fogRows + 3) * cols + 4, .item(Item(first, 4))),
-                ((fogRows + 1) * cols + 0, .item(Item(second, 4))),
+                ((fogRows + 3) * cols + 4, .item(Item(first, 5))),
+                ((fogRows + 1) * cols + 0, .item(Item(second, 5))),
             ]
             for (k, p) in extras where cells.indices.contains(k) && cells[k] == nil { cells[k] = p }
         }
