@@ -228,12 +228,14 @@ struct Outlined: View {
     let text: String
     var size: CGFloat = 16
     var color: Color = .white
+    /// Lower shrink floor for long labels in fixed bars: a smaller word beats a cut one ("Quick…").
+    var minScale: CGFloat? = nil
     var body: some View {
         Text(text)
             .font(Theme.font(size))
             .foregroundColor(color)
             .lineLimit(1)
-            .minimumScaleFactor(max(0.5, 11 / size))   // r5: never below 11 pt
+            .minimumScaleFactor(minScale ?? max(0.5, 11 / size))   // r5: never below 11 pt unless asked
             .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
             .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: -1, y: -1)
             .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: -1)

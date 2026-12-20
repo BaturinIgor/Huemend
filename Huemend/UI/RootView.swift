@@ -75,6 +75,10 @@ struct RootView: View {
                                 PlumHelper(store: store, width: UW, compact: true, strip: true)
                                     }
                                 }
+                                // r6 blocker: the tip once stretched over the whole board. It sits over the
+                                // locked top row only, never taller than one row, and taps pass through it.
+                                .frame(maxHeight: min(60, cell * 1.05), alignment: .top)
+                                .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
                                 .padding(.top, 2)
                                 .animation(.easeInOut(duration: 0.2), value: store.orderLine)
                             }
@@ -337,7 +341,7 @@ struct PlumHelper: View {
                     .minimumScaleFactor(compact ? 0.75 : 0.7)
                     .fixedSize(horizontal: false, vertical: !compact)
                     .padding(.horizontal, tight ? 8 : compact ? 12 : 10).padding(.vertical, compact ? 6 : 10)
-                    .frame(maxWidth: compact ? .infinity : min(width - 110, 320), maxHeight: compact ? .infinity : nil, alignment: .leading)
+                    .frame(maxWidth: compact ? .infinity : min(width - 110, 320), maxHeight: compact && !strip ? .infinity : nil, alignment: .leading)
                     .background(Stretch(compact ? "panel_paper" : "panel_tooltip", corner: compact ? 0.25 : 0.3))
                     .padding(.bottom, compact ? 0 : 26)
             }

@@ -111,6 +111,8 @@ public extension Game {
             if state.ladderStep == step { state.ladderStep += 1 }
         }
         if productId == "one_plus" {
+            // a free copy still waiting is paid out first, a second purchase never wipes it (r6 QA)
+            if onePlusFreeReady || onePlusWaiting { for r in Game.onePlusRewards { pay(r, mult: 1) } }
             for r in Game.onePlusRewards { pay(boosted(r, bonus), mult: 1) }
             state.onePlusDay = now().utcDay
             state.onePlusClaimed = false

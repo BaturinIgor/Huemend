@@ -691,15 +691,21 @@ final class GameStore: ObservableObject {
 
     // MARK: - Events -> effects
 
-    private func play(_ events: [GameEvent], origin: Int = 0) {
+    private func play(_ events: [GameEvent], origin: Int = -1) {
         for e in events {
             switch e {
             case .spawned(let cell, let item):
-                flights.append(Flight(sprite: Art.itemName(item), from: origin, to: .cell(cell), count: 1))
-                hidden.insert(cell)
-                Sound.play(.hop, pitch: 2, volume: 0.7)
+                if origin < 0 {
+                    // the breeze (no source cell): the item pops in place with a puff, not from a locked box
+                    fx.append(BoardFX(cell: cell, kind: .ring)); bump(cell)
+                    Sound.play(.hop, pitch: 4, volume: 0.4)
+                } else {
+                    flights.append(Flight(sprite: Art.itemName(item), from: origin, to: .cell(cell), count: 1))
+                    hidden.insert(cell)
+                    Sound.play(.hop, pitch: 2, volume: 0.7)
+                }
             case .giftDropped(let cell, let tier):
-                flights.append(Flight(sprite: "gift_\(tier)", from: origin, to: .cell(cell), count: 1))
+                flights.append(Flight(sprite: "gift_\(tier)", from: origin < 0 ? cell : origin, to: .cell(cell), count: 1))
                 hidden.insert(cell)
                 Sound.play(.sparkle)
             case .merged(let cell, let result):
@@ -735,7 +741,7 @@ final class GameStore: ObservableObject {
                 Haptic.heavy()
             case .discovered(let item):
                 if item.tier >= 2 {
-                    floats.append(FloatText(cell: origin, text: L10n.t("fx.new"), gold: true))
+                    floats.append(FloatText(cell: origin < 0 ? 31 : origin, text: L10n.t("fx.new"), gold: true))
                 }
             case .fogThinned(let cell, _):
                 fx.append(BoardFX(cell: cell, kind: .poof)); bump(cell)
@@ -756,12 +762,12 @@ final class GameStore: ObservableObject {
             case .comboChanged(let v):
                 comboSteps = Int(v * 12)
             case .frenzyStarted:
-                floats.append(FloatText(cell: origin, text: L10n.t("fx.frenzy"), gold: true))
+                floats.append(FloatText(cell: origin < 0 ? 31 : origin, text: L10n.t("fx.frenzy"), gold: true))
                 Sound.play(.win)
                 Sound.playEventMusic(seconds: game.balance.frenzyDuration)
                 Haptic.heavy()
             case .colorBonus:
-                floats.append(FloatText(cell: origin, text: "x2", gold: true))
+                floats.append(FloatText(cell: origin < 0 ? 31 : origin, text: "x2", gold: true))
             case .levelUp(let lvl):
                 Track.log("level_up", ["level": lvl])
                 if lvl >= 3 && tutorial.isDone && !Autoplay.on {

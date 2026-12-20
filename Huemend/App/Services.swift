@@ -126,6 +126,15 @@ enum Notifs {
             let tomorrow = (Double(Date().utcDay + 1) * 86400) - Date().timeIntervalSince1970 + 9 * 3600
             items.append(("oneplus", L10n.t("notif.oneplus"), tomorrow))
         }
+        if game.state.level >= Game.calendarLevel {
+            // the next daily gift: the first 10:00 local time once a new (UTC) gift day has begun
+            let unlock = Date(timeIntervalSince1970: Double(max(Date().utcDay, game.state.calendarDay) + 1) * 86400)
+            var c = Calendar.current.dateComponents([.year, .month, .day], from: unlock); c.hour = 10
+            var at = Calendar.current.date(from: c) ?? unlock
+            if at < unlock { at = at.addingTimeInterval(86400) }
+            let t = at.timeIntervalSinceNow
+            if t > 10 * 60 { items.append(("calendar", L10n.t("notif.calendar"), t)) }
+        }
         if game.isMarathon, game.marathonNext != nil, let end = game.state.marathonEnds {
             let t = end.timeIntervalSinceNow - 3600
             if t > 10 * 60 { items.append(("marathon", L10n.t("notif.marathon"), t)) }

@@ -67,6 +67,21 @@ struct ShopPopup: View {
         let s = store.state
         let col = (width - 32 - 16) / 3
         PopupCard(title: L10n.t("shop.title"), width: width, close: { store.overlay = nil }) {
+            // r6: on SE the shop was taller than the screen (title cut). It scrolls only when it can't fit.
+            if RootView.forcedInsets != nil {
+                rows(s, col)   // ImageRenderer (CI shots) draws ScrollView content blank
+            } else {
+                ViewThatFits(in: .vertical) {
+                    rows(s, col)
+                    ScrollView(.vertical, showsIndicators: false) { rows(s, col) }
+                        .frame(maxHeight: UIScreen.main.bounds.height * 0.72)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func rows(_ s: GameState, _ col: CGFloat) -> some View {
+        VStack(spacing: 10) {
             if !s.purchased.contains("starter"), starterOpen {
                 starterRow
             }
@@ -118,7 +133,7 @@ struct ShopPopup: View {
             Sprite("offer_starter").frame(width: 70, height: 70)
             VStack(alignment: .leading, spacing: 4) {
                 Outlined(text: L10n.t("offer.starter.t"), size: 16)
-                ProductChips(id: "starter", size: 22)
+                ProductChips(id: "starter", size: width < 400 ? 16 : 22)
                 if let first = store.state.offerShownAt["starter_first"] {
                     CountdownPill(ends: first.addingTimeInterval(Shop.starterWindow))
                 }
@@ -130,6 +145,7 @@ struct ShopPopup: View {
                 .layoutPriority(1)
         }
         .padding(8)
+        .frame(maxWidth: width - 36)
         .background(Stretch("panel_paper", corner: 0.25))
         .onAppear { if store.state.offerShownAt["starter_first"] == nil { store.markShown(.starter) } }
     }

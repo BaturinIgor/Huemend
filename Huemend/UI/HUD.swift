@@ -377,12 +377,12 @@ struct ComboBar: View {
                     .animation(.spring(response: 0.35, dampingFraction: 0.7), value: fill)
                 if !frenzy && fill < 0.05 {
                     // empty meter: say what it is
-                    Outlined(text: L10n.t("fx.combo"), size: 12)
+                    Outlined(text: L10n.t("fx.combo"), size: 12, minScale: 0.55)
                         .opacity(0.85)
                         .frame(maxWidth: .infinity)
                 }
                 if frenzy {
-                    Outlined(text: L10n.t("fx.frenzy") + "  \(left)", size: 13)
+                    Outlined(text: L10n.t("fx.frenzy") + "  \(left)", size: 13, minScale: 0.55)
                         .frame(maxWidth: .infinity)
                         .scaleEffect(clock.second % 2 == 0 ? 1.06 : 1)
                         .animation(.easeInOut(duration: 0.5), value: clock.second)

@@ -190,7 +190,8 @@
 "cal.day": "Day %d",
 "fx.nice": "Nice!",
 "fx.great": "Great!",
-"fx.amazing": "Amazing!"
+"fx.amazing": "Amazing!",
+"notif.calendar": "Your daily gift is ready!"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -383,7 +384,8 @@
 "cal.day": "День %d",
 "fx.nice": "Неплохо!",
 "fx.great": "Отлично!",
-"fx.amazing": "Потрясающе!"
+"fx.amazing": "Потрясающе!",
+"notif.calendar": "Подарок дня готов! Заходи забрать."
 },
 "de": {
 "btn.give": "Geben",
@@ -645,7 +647,8 @@
 "cal.day": "Tag %d",
 "fx.nice": "Schön!",
 "fx.great": "Super!",
-"fx.amazing": "Fantastisch!"
+"fx.amazing": "Fantastisch!",
+"notif.calendar": "Dein Tagesgeschenk ist bereit!"
 },
 "fr": {
 "btn.give": "Donner",
@@ -907,7 +910,8 @@
 "cal.day": "Jour %d",
 "fx.nice": "Joli !",
 "fx.great": "Génial !",
-"fx.amazing": "Incroyable !"
+"fx.amazing": "Incroyable !",
+"notif.calendar": "Ton cadeau du jour est prêt !"
 },
 "es": {
 "btn.give": "Dar",
@@ -1169,7 +1173,8 @@
 "cal.day": "Día %d",
 "fx.nice": "¡Bien!",
 "fx.great": "¡Genial!",
-"fx.amazing": "¡Increíble!"
+"fx.amazing": "¡Increíble!",
+"notif.calendar": "¡Tu regalo diario está listo!"
 },
 "it": {
 "btn.give": "Dai",
@@ -1431,7 +1436,8 @@
 "cal.day": "Giorno %d",
 "fx.nice": "Bene!",
 "fx.great": "Grande!",
-"fx.amazing": "Fantastico!"
+"fx.amazing": "Fantastico!",
+"notif.calendar": "Il tuo regalo del giorno è pronto!"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1693,7 +1699,8 @@
 "cal.day": "Dia %d",
 "fx.nice": "Boa!",
 "fx.great": "Ótimo!",
-"fx.amazing": "Incrível!"
+"fx.amazing": "Incrível!",
+"notif.calendar": "Seu presente do dia está pronto!"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1955,7 +1962,8 @@
 "cal.day": "Dag %d",
 "fx.nice": "Mooi!",
 "fx.great": "Super!",
-"fx.amazing": "Geweldig!"
+"fx.amazing": "Geweldig!",
+"notif.calendar": "Je dagcadeau staat klaar!"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2217,7 +2225,8 @@
 "cal.day": "Dag %d",
 "fx.nice": "Snyggt!",
 "fx.great": "Toppen!",
-"fx.amazing": "Fantastiskt!"
+"fx.amazing": "Fantastiskt!",
+"notif.calendar": "Din dagliga gåva väntar!"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2479,7 +2488,8 @@
 "cal.day": "Dzień %d",
 "fx.nice": "Nieźle!",
 "fx.great": "Świetnie!",
-"fx.amazing": "Niesamowite!"
+"fx.amazing": "Niesamowite!",
+"notif.calendar": "Twój prezent dnia czeka!"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2741,7 +2751,8 @@
 "cal.day": "Gün %d",
 "fx.nice": "Güzel!",
 "fx.great": "Harika!",
-"fx.amazing": "Muhteşem!"
+"fx.amazing": "Muhteşem!",
+"notif.calendar": "Günlük hediyen hazır!"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3003,7 +3014,8 @@
 "cal.day": "День %d",
 "fx.nice": "Непогано!",
 "fx.great": "Чудово!",
-"fx.amazing": "Неймовірно!"
+"fx.amazing": "Неймовірно!",
+"notif.calendar": "Подарунок дня готовий! Заходь забрати."
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3265,7 +3277,8 @@
 "cal.day": "اليوم %d",
 "fx.nice": "جميل!",
 "fx.great": "رائع!",
-"fx.amazing": "مذهل!"
+"fx.amazing": "مذهل!",
+"notif.calendar": "هديتك اليومية جاهزة!"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3527,7 +3540,8 @@
 "cal.day": "Hari %d",
 "fx.nice": "Bagus!",
 "fx.great": "Hebat!",
-"fx.amazing": "Luar biasa!"
+"fx.amazing": "Luar biasa!",
+"notif.calendar": "Hadiah harianmu sudah siap!"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3789,7 +3803,8 @@
 "cal.day": "วันที่ %d",
 "fx.nice": "ดีมาก!",
 "fx.great": "เยี่ยม!",
-"fx.amazing": "สุดยอด!"
+"fx.amazing": "สุดยอด!",
+"notif.calendar": "ของขวัญประจำวันพร้อมแล้ว!"
 },
 "vi": {
 "btn.give": "Giao",
@@ -4051,7 +4066,8 @@
 "cal.day": "Ngày %d",
 "fx.nice": "Tốt lắm!",
 "fx.great": "Tuyệt!",
-"fx.amazing": "Quá đỉnh!"
+"fx.amazing": "Quá đỉnh!",
+"notif.calendar": "Quà hôm nay đã sẵn sàng!"
 },
 "ja": {
 "btn.give": "渡す",
@@ -4313,7 +4329,8 @@
 "cal.day": "%d日目",
 "fx.nice": "ナイス！",
 "fx.great": "グレート！",
-"fx.amazing": "すごい！"
+"fx.amazing": "すごい！",
+"notif.calendar": "今日のギフトが届いています！"
 },
 "ko": {
 "btn.give": "전달",
@@ -4575,7 +4592,8 @@
 "cal.day": "%d일째",
 "fx.nice": "좋아요!",
 "fx.great": "멋져요!",
-"fx.amazing": "대단해요!"
+"fx.amazing": "대단해요!",
+"notif.calendar": "오늘의 선물이 준비됐어요!"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4837,7 +4855,8 @@
 "cal.day": "第%d天",
 "fx.nice": "不错！",
 "fx.great": "很棒！",
-"fx.amazing": "太神了！"
+"fx.amazing": "太神了！",
+"notif.calendar": "今日礼物已准备好！"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -5099,7 +5118,8 @@
 "cal.day": "第%d天",
 "fx.nice": "不錯！",
 "fx.great": "很棒！",
-"fx.amazing": "太神了！"
+"fx.amazing": "太神了！",
+"notif.calendar": "今日禮物已準備好！"
 },
 "hi": {
 "btn.give": "दें",
@@ -5361,7 +5381,8 @@
 "cal.day": "दिन %d",
 "fx.nice": "बढ़िया!",
 "fx.great": "शानदार!",
-"fx.amazing": "कमाल!"
+"fx.amazing": "कमाल!",
+"notif.calendar": "आपका आज का उपहार तैयार है!"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5623,6 +5644,7 @@
 "cal.day": "Hari %d",
 "fx.nice": "Bagus!",
 "fx.great": "Hebat!",
-"fx.amazing": "Menakjubkan!"
+"fx.amazing": "Menakjubkan!",
+"notif.calendar": "Hadiah harian anda sudah sedia!"
 }
 }
