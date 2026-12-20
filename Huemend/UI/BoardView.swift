@@ -220,6 +220,7 @@ struct PieceView: View {
 
     @State private var scale: CGFloat = 1
     @State private var tilt: Double = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -241,8 +242,8 @@ struct PieceView: View {
             }
         }
         .onChange(of: beat) { b in
-            // ready generators wiggle every other beat: "tap me"
-            guard case .generator = piece else { return }
+            // ready generators wiggle every other beat: "tap me" (not with Reduce Motion)
+            guard case .generator = piece, !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 0.12)) { tilt = 6 }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { withAnimation(.easeInOut(duration: 0.12)) { tilt = -5 } }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) { withAnimation(.spring(response: 0.3, dampingFraction: 0.4)) { tilt = 0 } }
@@ -251,6 +252,7 @@ struct PieceView: View {
 
     /// Idle life: items "breathe" a little, staggered across the board, on the 4 s beat (no per-frame loop).
     private var breath: CGFloat {
+        if reduceMotion { return 1 }
         switch piece {
         case .item, .gift, .chest, .rainbow: return (beat + index) % 3 == 0 ? 1.035 : 1
         default: return 1
