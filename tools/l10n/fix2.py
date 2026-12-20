@@ -25,4 +25,6 @@ R = {
 "ms": ["Kedai tidak tersedia sekarang. Cuba lagi sebentar.","Pembelian menunggu kelulusan.","Pembelian tidak berjaya. Tiada caj dikenakan.","Pembelian dipulihkan!","Tiada apa untuk dipulihkan.","Data anda digunakan untuk memaparkan iklan yang lebih berkaitan dan memastikan permainan kekal percuma."],
 }
 L = {l: dict(zip(K, v)) for l, v in R.items()}
+ADS = {'en': 'Ad choices', 'ru': 'Настройки рекламы', 'de': 'Werbe-Einstellungen', 'fr': 'Choix publicitaires', 'es': 'Opciones de anuncios', 'it': 'Scelte pubblicitarie', 'pt': 'Opções de anúncios', 'nl': 'Advertentiekeuzes', 'sv': 'Annonsval', 'pl': 'Ustawienia reklam', 'tr': 'Reklam tercihleri', 'uk': 'Налаштування реклами', 'ar': 'خيارات الإعلانات', 'id': 'Pilihan iklan', 'th': 'ตัวเลือกโฆษณา', 'vi': 'Tùy chọn quảng cáo', 'ja': '広告の設定', 'ko': '광고 설정', 'zh-Hans': '广告选项', 'zh-Hant': '廣告選項', 'hi': 'विज्ञापन विकल्प', 'ms': 'Pilihan iklan'}
+for l in L: L[l]["settings.ads"] = ADS[l]
 assert all(len(v) == len(K) for v in R.values())

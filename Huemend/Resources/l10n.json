@@ -74,7 +74,8 @@
 "shop.failed": "The purchase didn't go through. No money was taken.",
 "shop.restored": "Purchases restored!",
 "shop.nothingToRestore": "Nothing to restore.",
-"att": "Your data will be used to show you more relevant ads and keep the game free."
+"att": "Your data will be used to show you more relevant ads and keep the game free.",
+"settings.ads": "Ad choices"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -151,7 +152,8 @@
 "shop.failed": "Покупка не прошла. Деньги не списаны.",
 "shop.restored": "Покупки восстановлены!",
 "shop.nothingToRestore": "Нечего восстанавливать.",
-"att": "Данные помогут показывать более подходящую рекламу, чтобы игра оставалась бесплатной."
+"att": "Данные помогут показывать более подходящую рекламу, чтобы игра оставалась бесплатной.",
+"settings.ads": "Настройки рекламы"
 },
 "de": {
 "btn.give": "Geben",
@@ -297,7 +299,8 @@
 "shop.failed": "Der Kauf hat nicht geklappt. Es wurde nichts abgebucht.",
 "shop.restored": "Käufe wiederhergestellt!",
 "shop.nothingToRestore": "Nichts wiederherzustellen.",
-"att": "Deine Daten werden genutzt, um passendere Werbung zu zeigen und das Spiel kostenlos zu halten."
+"att": "Deine Daten werden genutzt, um passendere Werbung zu zeigen und das Spiel kostenlos zu halten.",
+"settings.ads": "Werbe-Einstellungen"
 },
 "fr": {
 "btn.give": "Donner",
@@ -443,7 +446,8 @@
 "shop.failed": "L'achat n'a pas abouti. Aucun montant n'a été débité.",
 "shop.restored": "Achats restaurés !",
 "shop.nothingToRestore": "Rien à restaurer.",
-"att": "Tes données servent à afficher des pubs plus pertinentes et à garder le jeu gratuit."
+"att": "Tes données servent à afficher des pubs plus pertinentes et à garder le jeu gratuit.",
+"settings.ads": "Choix publicitaires"
 },
 "es": {
 "btn.give": "Dar",
@@ -589,7 +593,8 @@
 "shop.failed": "La compra no se completó. No se cobró nada.",
 "shop.restored": "¡Compras restauradas!",
 "shop.nothingToRestore": "Nada que restaurar.",
-"att": "Tus datos se usarán para mostrarte anuncios más relevantes y mantener el juego gratis."
+"att": "Tus datos se usarán para mostrarte anuncios más relevantes y mantener el juego gratis.",
+"settings.ads": "Opciones de anuncios"
 },
 "it": {
 "btn.give": "Dai",
@@ -735,7 +740,8 @@
 "shop.failed": "L'acquisto non è andato a buon fine. Nessun addebito.",
 "shop.restored": "Acquisti ripristinati!",
 "shop.nothingToRestore": "Niente da ripristinare.",
-"att": "I tuoi dati serviranno a mostrarti annunci più pertinenti e a mantenere il gioco gratuito."
+"att": "I tuoi dati serviranno a mostrarti annunci più pertinenti e a mantenere il gioco gratuito.",
+"settings.ads": "Scelte pubblicitarie"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -881,7 +887,8 @@
 "shop.failed": "A compra não foi concluída. Nada foi cobrado.",
 "shop.restored": "Compras restauradas!",
 "shop.nothingToRestore": "Nada para restaurar.",
-"att": "Seus dados serão usados para mostrar anúncios mais relevantes e manter o jogo gratuito."
+"att": "Seus dados serão usados para mostrar anúncios mais relevantes e manter o jogo gratuito.",
+"settings.ads": "Opções de anúncios"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1027,7 +1034,8 @@
 "shop.failed": "De aankoop is niet gelukt. Er is niets afgeschreven.",
 "shop.restored": "Aankopen hersteld!",
 "shop.nothingToRestore": "Niets om te herstellen.",
-"att": "Je gegevens worden gebruikt om relevantere advertenties te tonen en het spel gratis te houden."
+"att": "Je gegevens worden gebruikt om relevantere advertenties te tonen en het spel gratis te houden.",
+"settings.ads": "Advertentiekeuzes"
 },
 "sv": {
 "btn.give": "Ge",
@@ -1173,7 +1181,8 @@
 "shop.failed": "Köpet gick inte igenom. Inga pengar drogs.",
 "shop.restored": "Köpen återställda!",
 "shop.nothingToRestore": "Inget att återställa.",
-"att": "Dina data används för att visa mer relevanta annonser och hålla spelet gratis."
+"att": "Dina data används för att visa mer relevanta annonser och hålla spelet gratis.",
+"settings.ads": "Annonsval"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -1319,7 +1328,8 @@
 "shop.failed": "Zakup się nie powiódł. Nie pobrano opłaty.",
 "shop.restored": "Zakupy przywrócone!",
 "shop.nothingToRestore": "Nie ma czego przywracać.",
-"att": "Twoje dane posłużą do wyświetlania trafniejszych reklam, dzięki którym gra jest darmowa."
+"att": "Twoje dane posłużą do wyświetlania trafniejszych reklam, dzięki którym gra jest darmowa.",
+"settings.ads": "Ustawienia reklam"
 },
 "tr": {
 "btn.give": "Ver",
@@ -1465,7 +1475,8 @@
 "shop.failed": "Satın alma tamamlanmadı. Ücret alınmadı.",
 "shop.restored": "Satın almalar geri yüklendi!",
 "shop.nothingToRestore": "Geri yüklenecek bir şey yok.",
-"att": "Verilerin, sana daha uygun reklamlar göstermek ve oyunu ücretsiz tutmak için kullanılır."
+"att": "Verilerin, sana daha uygun reklamlar göstermek ve oyunu ücretsiz tutmak için kullanılır.",
+"settings.ads": "Reklam tercihleri"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -1611,7 +1622,8 @@
 "shop.failed": "Покупка не пройшла. Гроші не списано.",
 "shop.restored": "Покупки відновлено!",
 "shop.nothingToRestore": "Нічого відновлювати.",
-"att": "Дані допоможуть показувати доречнішу рекламу, щоб гра лишалася безкоштовною."
+"att": "Дані допоможуть показувати доречнішу рекламу, щоб гра лишалася безкоштовною.",
+"settings.ads": "Налаштування реклами"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -1757,7 +1769,8 @@
 "shop.failed": "لم تكتمل عملية الشراء. لم يُخصم أي مبلغ.",
 "shop.restored": "تمت استعادة المشتريات!",
 "shop.nothingToRestore": "لا شيء لاستعادته.",
-"att": "ستُستخدم بياناتك لعرض إعلانات أنسب لك وإبقاء اللعبة مجانية."
+"att": "ستُستخدم بياناتك لعرض إعلانات أنسب لك وإبقاء اللعبة مجانية.",
+"settings.ads": "خيارات الإعلانات"
 },
 "id": {
 "btn.give": "Berikan",
@@ -1903,7 +1916,8 @@
 "shop.failed": "Pembelian gagal. Tidak ada biaya yang dipotong.",
 "shop.restored": "Pembelian dipulihkan!",
 "shop.nothingToRestore": "Tidak ada yang perlu dipulihkan.",
-"att": "Datamu digunakan untuk menampilkan iklan yang lebih relevan dan menjaga game tetap gratis."
+"att": "Datamu digunakan untuk menampilkan iklan yang lebih relevan dan menjaga game tetap gratis.",
+"settings.ads": "Pilihan iklan"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -2049,7 +2063,8 @@
 "shop.failed": "การซื้อไม่สำเร็จ ไม่มีการตัดเงิน",
 "shop.restored": "กู้คืนการซื้อแล้ว!",
 "shop.nothingToRestore": "ไม่มีรายการให้กู้คืน",
-"att": "ข้อมูลของคุณจะใช้เพื่อแสดงโฆษณาที่ตรงใจขึ้นและทำให้เกมฟรีต่อไป"
+"att": "ข้อมูลของคุณจะใช้เพื่อแสดงโฆษณาที่ตรงใจขึ้นและทำให้เกมฟรีต่อไป",
+"settings.ads": "ตัวเลือกโฆษณา"
 },
 "vi": {
 "btn.give": "Giao",
@@ -2195,7 +2210,8 @@
 "shop.failed": "Giao dịch không thành công. Không bị trừ tiền.",
 "shop.restored": "Đã khôi phục giao dịch!",
 "shop.nothingToRestore": "Không có gì để khôi phục.",
-"att": "Dữ liệu của bạn được dùng để hiển thị quảng cáo phù hợp hơn và giữ trò chơi miễn phí."
+"att": "Dữ liệu của bạn được dùng để hiển thị quảng cáo phù hợp hơn và giữ trò chơi miễn phí.",
+"settings.ads": "Tùy chọn quảng cáo"
 },
 "ja": {
 "btn.give": "渡す",
@@ -2341,7 +2357,8 @@
 "shop.failed": "購入できませんでした。料金は発生していません。",
 "shop.restored": "購入を復元しました！",
 "shop.nothingToRestore": "復元する購入はありません。",
-"att": "データは、より関連性の高い広告を表示し、ゲームを無料で提供し続けるために使用されます。"
+"att": "データは、より関連性の高い広告を表示し、ゲームを無料で提供し続けるために使用されます。",
+"settings.ads": "広告の設定"
 },
 "ko": {
 "btn.give": "전달",
@@ -2487,7 +2504,8 @@
 "shop.failed": "구매가 완료되지 않았어요. 결제되지 않았어요.",
 "shop.restored": "구매를 복원했어요!",
 "shop.nothingToRestore": "복원할 구매가 없어요.",
-"att": "데이터는 더 관련성 높은 광고를 보여 주고 게임을 무료로 유지하는 데 사용됩니다."
+"att": "데이터는 더 관련성 높은 광고를 보여 주고 게임을 무료로 유지하는 데 사용됩니다.",
+"settings.ads": "광고 설정"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -2633,7 +2651,8 @@
 "shop.failed": "购买未成功，未扣款。",
 "shop.restored": "已恢复购买！",
 "shop.nothingToRestore": "没有可恢复的购买。",
-"att": "你的数据将用于展示更相关的广告，让游戏保持免费。"
+"att": "你的数据将用于展示更相关的广告，让游戏保持免费。",
+"settings.ads": "广告选项"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -2779,7 +2798,8 @@
 "shop.failed": "購買未成功，未扣款。",
 "shop.restored": "已回復購買！",
 "shop.nothingToRestore": "沒有可回復的購買。",
-"att": "你的資料將用於顯示更相關的廣告，讓遊戲保持免費。"
+"att": "你的資料將用於顯示更相關的廣告，讓遊戲保持免費。",
+"settings.ads": "廣告選項"
 },
 "hi": {
 "btn.give": "दें",
@@ -2925,7 +2945,8 @@
 "shop.failed": "खरीद पूरी नहीं हुई। कोई पैसा नहीं कटा।",
 "shop.restored": "खरीदारी बहाल हो गई!",
 "shop.nothingToRestore": "बहाल करने को कुछ नहीं है।",
-"att": "आपका डेटा ज़्यादा उपयुक्त विज्ञापन दिखाने और गेम को मुफ़्त रखने के लिए इस्तेमाल होगा।"
+"att": "आपका डेटा ज़्यादा उपयुक्त विज्ञापन दिखाने और गेम को मुफ़्त रखने के लिए इस्तेमाल होगा।",
+"settings.ads": "विज्ञापन विकल्प"
 },
 "ms": {
 "btn.give": "Beri",
@@ -3071,6 +3092,7 @@
 "shop.failed": "Pembelian tidak berjaya. Tiada caj dikenakan.",
 "shop.restored": "Pembelian dipulihkan!",
 "shop.nothingToRestore": "Tiada apa untuk dipulihkan.",
-"att": "Data anda digunakan untuk memaparkan iklan yang lebih berkaitan dan memastikan permainan kekal percuma."
+"att": "Data anda digunakan untuk memaparkan iklan yang lebih berkaitan dan memastikan permainan kekal percuma.",
+"settings.ads": "Pilihan iklan"
 }
 }

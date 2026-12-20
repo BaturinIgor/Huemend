@@ -215,8 +215,12 @@ struct SettingsPopup: View {
             }
             ArtButton(title: L10n.t("btn.resume"), skin: "btn_green", size: 20) { store.overlay = nil }
             HStack(spacing: 10) {
+                if Consent.privacyOptionsRequired {
+                    Button { Consent.presentPrivacyOptions() } label: {
+                        Text(L10n.t("settings.ads")).font(Theme.font(12)).underline().foregroundColor(Theme.ink.opacity(0.75))
+                    }
+                }
                 Button {
-                    if Consent.privacyOptionsRequired { Consent.presentPrivacyOptions(); return }
                     if let url = URL(string: "https://baturinigor.github.io/huemend/privacy.html") { UIApplication.shared.open(url) }
                 } label: {
                     Text(L10n.t("settings.privacy")).font(Theme.font(12)).underline().foregroundColor(Theme.ink.opacity(0.75))
