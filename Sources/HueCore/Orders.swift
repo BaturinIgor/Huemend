@@ -85,6 +85,10 @@ extension Game {
             r.append(.gift(balance.bigOrderGiftTier))
             if state.level >= MiniGames.albumLevel { r.append(.pack(.silver)) }
             r.append(.gems(5))
+        } else if state.ordersTotal + state.orders.count < 4 {
+            // the first orders of the game are generous (Igor: hook the first 10 minutes)
+            r.append(.chest(.energy, 0))
+            r.append(.gems(5))
         } else {
             let roll = random()
             if roll < 0.22 { r.append(.energy(min(20, 4 + value / 2))) }
