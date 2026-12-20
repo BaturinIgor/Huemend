@@ -10,6 +10,8 @@ public final class Game {
     var rng: SplitMix64
     /// События последнего действия для анимаций, звуков и хаптики.
     public internal(set) var events: [GameEvent] = []
+    /// Last breeze drop (not saved: at most one extra drop after a relaunch).
+    var lastBreeze: Date?
 
     public init(state: GameState? = nil,
                 catalog: Catalog = .standard,
@@ -219,6 +221,7 @@ public final class Game {
             }
         }
         placePendingGenerators()
+        breeze(at: t)
         refreshMarathon()
         refreshLadder()
         refreshRace()
@@ -247,6 +250,35 @@ public final class Game {
                 state.nextVisitorAt = t.addingTimeInterval(60)
             }
         }
+    }
+
+    /// Share of the open board (no fog/boxes) that holds something.
+    public var boardFill: Double {
+        var open = 0, used = 0
+        for c in state.cells {
+            if case .fog? = c { continue }
+            open += 1
+            if c != nil { used += 1 }
+        }
+        return open == 0 ? 1 : Double(used) / Double(open)
+    }
+
+    /// r5: "the board empties after a minute" (owner: «пусто, скучно»). When less than 40 % of the
+    /// open board is used, the breeze brings a free first-tier item every 8 s, 40 a day at most.
+    /// Tier 0 is worth half a tap of energy, so a day's cap is ~20 energy: a small gift, no farm.
+    func breeze(at t: Date) {
+        guard state.level >= 2, boardFill < balance.breezeFill else { return }
+        if let last = lastBreeze, t.timeIntervalSince(last) < balance.breezeEvery, t >= last { return }
+        let day = t.utcDay
+        if state.breezeDay != day { state.breezeDay = day; state.breezeCount = 0 }
+        guard state.breezeCount < balance.breezeDaily, let cell = randomEmptyCell() else { return }
+        let chain = state.unlockedChains.randomElement(using: &rng) ?? "paint"
+        let item = Item(chain, 0, randomPrimary())
+        state.cells[cell] = .item(item)
+        state.breezeCount += 1
+        lastBreeze = t
+        events.append(.spawned(cell: cell, item: item))
+        discover(item)
     }
 
     func randomEmptyCell() -> Int? {

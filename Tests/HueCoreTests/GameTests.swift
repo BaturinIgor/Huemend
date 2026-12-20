@@ -11,6 +11,7 @@ func makeGame(_ clock: Clock, balance: Balance = Balance(), clear: Bool = true) 
     // сюрпризы не мешают тестам, если тест их не ждет
     if b.pinataInterval == Balance().pinataInterval { b.pinataInterval = 1_000_000 }
     if b.visitorInterval == Balance().visitorInterval { b.visitorInterval = 1_000_000 }
+    if b.breezeFill == Balance().breezeFill { b.breezeFill = 0 }
     let g = Game(balance: b, seed: 42, now: { clock.t })
     g.testMutate { $0.nextPinataAt = clock.t.addingTimeInterval(b.pinataInterval); $0.nextVisitorAt = clock.t.addingTimeInterval(b.visitorInterval) }
     if clear { g.testClearBoard() }
@@ -102,6 +103,20 @@ final class BoardTests: XCTestCase {
         clock.advance(b.marathonLength + 1)
         g.marathonSpend(1000)
         XCTAssertEqual(g.state.marathonPaid, 2)
+    }
+
+    func testBreezeRefillsAnEmptyBoardWithinADailyCap() {
+        let clock = Clock()
+        var b = Balance(); b.breezeFill = 0.41; b.breezeDaily = 3
+        let g = makeGame(clock, balance: b)
+        g.testMutate { $0.level = 5 }
+        let before = g.state.cells.compactMap { $0?.item }.count
+        g.tick()
+        XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, before + 1)
+        g.tick()   // not again within 8 s
+        XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, before + 1)
+        for _ in 0..<5 { clock.advance(9); g.tick() }
+        XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, before + 3)   // cap
     }
 
     func testLadderAlternatesFreeAndPaidInOrder() {
@@ -455,12 +470,25 @@ final class ShopTests: XCTestCase {
         g.testMutate {
             $0.energy = 0
             $0.energyUpdatedAt = clock.t
+            $0.locationIndex = 1
             $0.orders = [Order(id: 5, villager: "mira", needs: [Item("paint", 1), Item("paint", 2)], coins: 1, stars: 1, xp: 1)]
         }
         g.testSet(0, .item(Item("paint", 1)))
         XCTAssertEqual(g.offers().first?.reason, .rescue)
         g.markOfferShown(.rescue)
         XCTAssertFalse(g.offers().contains { $0.reason == .rescue })
+    }
+
+    func testNoPaidOfferBeforeChapterOneFinale() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate {
+            $0.energy = 0
+            $0.energyUpdatedAt = clock.t
+            $0.orders = [Order(id: 5, villager: "mira", needs: [Item("paint", 1), Item("paint", 2)], coins: 1, stars: 1, xp: 1)]
+        }
+        g.testSet(0, .item(Item("paint", 1)))
+        XCTAssertFalse(g.offers().contains { $0.productId != nil })
     }
 
     func testPassPremiumRetroactive() {

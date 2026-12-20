@@ -237,27 +237,34 @@ struct OrderCard: View {
 
     /// Extra rewards under the items: energy, gems, chests, gifts, album packs, brushes, the ×2 colour.
     @ViewBuilder private var rewardRow: some View {
-        let list = order.rewards
-        if !list.isEmpty || order.bonusColor != nil {
+        let all = order.rewards
+        // r5: never overflow a narrow card (SE, 4 villagers): show what fits, then "+N"
+        let room = max(1, Int((width - 10) / 40) - (order.bonusColor != nil ? 1 : 0))
+        let list = Array(all.prefix(min(3, room)))
+        let hidden = all.count - list.count
+        if !all.isEmpty || order.bonusColor != nil {
             HStack(spacing: 3) {
                 ForEach(Array(list.enumerated()), id: \.offset) { _, r in
                     HStack(spacing: 0) {
                         Sprite(Self.icon(r)).frame(width: 17, height: 17)
                         if let n = Self.amount(r) {
-                            Text("+\(n)").font(Theme.font(11)).foregroundColor(Theme.ink).fixedSize()
+                            Text("+\(n)").font(Theme.font(12)).foregroundColor(Theme.ink).fixedSize()
                         }
                     }
+                }
+                if hidden > 0 {
+                    Text("+\(hidden)").font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7)).fixedSize()
                 }
                 if let c = order.bonusColor {
                     // the colour is a bonus, not a condition: "any colour fits, this one pays ×2"
                     HStack(spacing: 0) {
                         Sprite("ic_potion").frame(width: 15, height: 15).colorMultiply(colorOf(c))
-                        Text("×2").font(Theme.font(11)).foregroundColor(Theme.ink).fixedSize()
+                        Text("×2").font(Theme.font(12)).foregroundColor(Theme.ink).fixedSize()
                     }
                 }
             }
             .lineLimit(1)
-            .minimumScaleFactor(0.7)
+            .minimumScaleFactor(0.9)
             .frame(maxWidth: width - 10)
         }
     }
@@ -296,7 +303,7 @@ struct OrderCard: View {
                 if let c = order.bonusColor {
                     // the colour is a bonus, not a condition: "any colour fits, this one pays ×2"
                     Sprite("ic_potion").frame(width: 14, height: 14).colorMultiply(colorOf(c))
-                    Text("×2").font(Theme.font(11)).foregroundColor(Theme.gold).fixedSize()
+                    Text("×2").font(Theme.font(12)).foregroundColor(Theme.gold).fixedSize()
                         .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
                 }
             }
@@ -356,7 +363,7 @@ struct ComboBar: View {
                 .frame(width: 76, height: 28)
                 .background(Stretch("btn_green", corner: 0.4))
                 .overlay(alignment: .top) {
-                    Outlined(text: L10n.t("fx.lucky"), size: 10).offset(y: -10)
+                    Outlined(text: L10n.t("fx.lucky"), size: 12).offset(y: -10)
                 }
             }
             ZStack(alignment: .leading) {
@@ -367,7 +374,7 @@ struct ComboBar: View {
                     .animation(.spring(response: 0.35, dampingFraction: 0.7), value: fill)
                 if !frenzy && fill < 0.05 {
                     // empty meter: say what it is
-                    Outlined(text: L10n.t("fx.combo"), size: 11)
+                    Outlined(text: L10n.t("fx.combo"), size: 12)
                         .opacity(0.85)
                         .frame(maxWidth: .infinity)
                 }
@@ -413,7 +420,7 @@ struct DailyButton: View {
                     .background(Stretch("btn_round_ring"))
                     .overlay(alignment: .bottom) {
                         if !store.state.questChestClaimed && !q.isEmpty {
-                            Outlined(text: "\(done)/\(q.count)", size: 10).offset(y: 6)
+                            Outlined(text: "\(done)/\(q.count)", size: 12).offset(y: 6)
                         }
                     }
                 if ready {

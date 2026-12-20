@@ -28,7 +28,7 @@ struct RaceButton: View {
                 .frame(width: 36, height: 36)
                 .background(Stretch("btn_round_ring"))
                 .overlay(alignment: .bottom) {
-                    if let next { Outlined(text: "\(Int(next.progress * 100))%", size: 10).offset(y: 6) }
+                    if let next { Outlined(text: "\(Int(next.progress * 100))%", size: 12).offset(y: 6) }
                 }
         }
         .buttonStyle(Squish())
@@ -91,7 +91,7 @@ struct RacePopup: View {
                                 Stretch(done ? "bar_gold" : "bar_green", corner: 0.45)
                                     .frame(width: max(14, (inner - 110) * CGFloat(frac)))
                                     .opacity(frac > 0.01 ? 1 : 0)
-                                Outlined(text: done ? "\(to)" : "\(min(points, to))/\(to)", size: 11)
+                                Outlined(text: done ? "\(to)" : "\(min(points, to))/\(to)", size: 12)
                                     .frame(maxWidth: .infinity)
                             }
                             .frame(width: inner - 110, height: 16)

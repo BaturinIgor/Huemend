@@ -269,6 +269,9 @@ extension Game {
         if passPremiumWaiting >= 3, cooled(.passWaiting, 24 * 3600) {
             result.append(Offer(reason: .passWaiting, productId: "pass", expiresAt: nil))
         }
+        // r5 (business, psychologist): no paid pop-up before the chapter-1 finale. The first
+        // energy-out is met by the free/ad refill, not by two price tags.
+        if state.locationIndex < 1 { result.removeAll { $0.productId != nil } }
         return result
     }
 

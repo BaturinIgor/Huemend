@@ -43,7 +43,7 @@ struct MiniButton: View {
             Sprite("brush_1").frame(width: 26, height: 26)
                 .frame(width: 36, height: 36)
                 .background(Stretch("btn_round_ring"))
-                .overlay(alignment: .bottom) { Outlined(text: "\(store.state.brushes)", size: 10).offset(y: 6) }
+                .overlay(alignment: .bottom) { Outlined(text: "\(store.state.brushes)", size: 12).offset(y: 6) }
                 .overlay(alignment: .topTrailing) {
                     if store.state.brushes > 0 {
                         Sprite("badge_dot").frame(width: 12, height: 12).offset(x: 3, y: -3)
@@ -273,7 +273,7 @@ struct MiniGamePopup: View {
                 Stretch("bar_gold", corner: 0.45)
                     .frame(width: max(14, (inner - 50) * CGFloat(min(1, max(0, frac)))))
                     .opacity(frac > 0.01 ? 1 : 0)
-                Outlined(text: L10n.t("mg.milestone", s.playsTotal, to), size: 11).frame(maxWidth: .infinity)
+                Outlined(text: L10n.t("mg.milestone", s.playsTotal, to), size: 12).frame(maxWidth: .infinity)
             }
             .frame(width: inner - 50, height: 18)
             Sprite("ms_gift").frame(width: 40, height: 40)

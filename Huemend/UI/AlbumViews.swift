@@ -77,7 +77,7 @@ struct AlbumButton: View {
                 .background(Stretch("btn_round_ring"))
                 .overlay(alignment: .topTrailing) {
                     if packs > 0 {
-                        Outlined(text: "\(packs)", size: 10)
+                        Outlined(text: "\(packs)", size: 12)
                             .frame(width: 16, height: 16)
                             .background(Sprite("badge_dot"))
                             .offset(x: 4, y: -4)

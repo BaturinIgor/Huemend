@@ -214,7 +214,7 @@ struct BottomBar: View {
                     Sprite("storage_basket").frame(width: 40, height: 40)
                         .frame(width: 56, height: 56)
                         .background(Stretch("btn_round"))
-                    Outlined(text: "\(store.state.storage.count)/\(store.state.storageSize)", size: 11)
+                    Outlined(text: "\(store.state.storage.count)/\(store.state.storageSize)", size: 12)
                 }
             }
             .buttonStyle(Squish())

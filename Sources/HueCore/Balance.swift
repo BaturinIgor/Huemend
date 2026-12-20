@@ -29,6 +29,10 @@ public struct Balance: Equatable {
     public var frenzyDuration: TimeInterval = 20
 
     // Сюрпризы
+    /// Breeze refill: below this share of the open board in use, free tier-0 drops arrive.
+    public var breezeFill: Double = 0.4
+    public var breezeEvery: TimeInterval = 8
+    public var breezeDaily: Int = 40
     public var pinataInterval: TimeInterval = 12 * 60
     public var pinataHits = 3
     public var pinataDrops = 4

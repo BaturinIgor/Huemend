@@ -112,6 +112,7 @@ final class RaceTests: XCTestCase {
         let g = startedRace(clock)
         g.addRacePoints(780) // silver at 850: 88% of the way from 260
         clock.t = g.state.race!.endsAt.addingTimeInterval(-3600)
+        g.testMutate { $0.locationIndex = 1 }
         XCTAssertTrue(g.offers().contains { $0.reason == .raceAlmost && $0.productId == "race_push" })
     }
 }

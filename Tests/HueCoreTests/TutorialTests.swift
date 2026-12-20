@@ -64,6 +64,7 @@ final class AlmostOfferTests: XCTestCase {
     func testChapterAlmostWhenTwoObjectsLeftAndStarsShort() {
         let clock = Clock()
         let g = makeGame(clock)
+        g.testMutate { $0.locationIndex = 1 }
         let loc = g.currentLocation!
         let done = loc.objects.dropLast(2).map { "\(loc.id)/\($0.id)" }
         g.testMutate { $0.restored = Array(done); $0.stars = 0 }
@@ -87,7 +88,7 @@ final class AlmostOfferTests: XCTestCase {
         let clock = Clock()
         let g = makeGame(clock)
         let need = g.balance.xpToNext(level: g.state.level)
-        g.testMutate { $0.xp = need - 1; $0.energy = 0; $0.energyUpdatedAt = clock.t }
+        g.testMutate { $0.xp = need - 1; $0.energy = 0; $0.energyUpdatedAt = clock.t; $0.locationIndex = 1 }
         XCTAssertTrue(g.offers().contains { $0.reason == .levelAlmost })
         g.testMutate { $0.xp = 0 }
         XCTAssertFalse(g.offers().contains { $0.reason == .levelAlmost })

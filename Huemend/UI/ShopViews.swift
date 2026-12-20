@@ -161,7 +161,7 @@ struct ShopPopup: View {
                 HStack(spacing: 3) {
                     ForEach(Array(Game.onePlusRewards.enumerated()), id: \.offset) { _, r in
                         Sprite(OrderCard.icon(r)).frame(width: 22, height: 22)
-                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 11) }
+                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 12) }
                     }
                 }
                 .environment(\.layoutDirection, .leftToRight)

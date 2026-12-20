@@ -112,6 +112,9 @@ public struct GameState: Codable, Equatable {
     /// Growing reward: paid purchases inside a 24 h window, each adds a bigger bonus.
     public var buyChainStart: Date? = nil
     public var buyChainCount: Int = 0
+    /// Breeze refill (r5 "the board empties"): UTC day and free drops given that day.
+    public var breezeDay: Int = Int.min
+    public var breezeCount: Int = 0
     public var vipUntil: Date?
     public var luckyBoostUntil: Date?
     public var passSeason: Int = 0

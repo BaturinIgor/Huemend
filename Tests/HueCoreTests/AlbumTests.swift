@@ -74,6 +74,7 @@ final class AlbumTests: XCTestCase {
             s.cards[Album.cardId(set: 3, card: 7)] = nil
         }
         XCTAssertEqual(g.setsOneAway, [3])
+        g.testMutate { $0.locationIndex = 1 }
         XCTAssertEqual(g.offers().first { $0.reason == .albumOneAway }?.productId, "joker")
         g.grantPurchase("joker", transactionId: "j")
         XCTAssertEqual(g.state.jokers, 1)

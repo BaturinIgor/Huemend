@@ -359,7 +359,7 @@ struct DailyPopup: View {
                                 Stretch("bar_empty", corner: 0.45)
                                 Stretch(q.done ? "bar_gold" : "bar_green", corner: 0.45)
                                     .frame(width: max(14, (width - 140) * CGFloat(min(q.progress, q.target)) / CGFloat(max(1, q.target))))
-                                Outlined(text: "\(min(q.progress, q.target))/\(q.target)", size: 11)
+                                Outlined(text: "\(min(q.progress, q.target))/\(q.target)", size: 12)
                                     .frame(maxWidth: .infinity)
                             }
                             .frame(width: width - 140, height: 16)

@@ -233,7 +233,7 @@ struct Outlined: View {
             .font(Theme.font(size))
             .foregroundColor(color)
             .lineLimit(1)
-            .minimumScaleFactor(0.5)
+            .minimumScaleFactor(max(0.5, 11 / size))   // r5: never below 11 pt
             .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
             .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: -1, y: -1)
             .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: -1)

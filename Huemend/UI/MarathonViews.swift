@@ -35,7 +35,7 @@ struct MarathonButton: View {
                 .background(Stretch("btn_round_ring"))
                 .overlay(alignment: .bottom) {
                     if let next {
-                        Outlined(text: "\(min(store.state.marathonSpent, next))/\(next)", size: 9).offset(y: 6)
+                        Outlined(text: "\(min(store.state.marathonSpent, next))/\(next)", size: 12).offset(y: 6)
                     }
                 }
         }
@@ -90,7 +90,7 @@ struct MarathonPopup: View {
                             ForEach(Array(Game.marathonRewards(step: i).enumerated()), id: \.offset) { _, r in
                                 HStack(spacing: 0) {
                                     Sprite(OrderCard.icon(r)).frame(width: 26, height: 26)
-                                    if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 11) }
+                                    if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 12) }
                                 }
                             }
                         }
@@ -146,7 +146,7 @@ struct LadderPopup: View {
                 ForEach(Array(Game.ladderRewards(step: i).enumerated()), id: \.offset) { _, r in
                     HStack(spacing: 1) {
                         Sprite(OrderCard.icon(r)).frame(width: 22, height: 22)
-                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 10) }
+                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 12) }
                     }
                 }
             }
