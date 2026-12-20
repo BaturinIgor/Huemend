@@ -161,6 +161,31 @@ def spec():
     for sk in ("chef", "pirate", "princess", "astronaut", "detective", "royal", "painter_diamond", "jackpot", "album"):
         s.append((f"plum_skin_{sk}", [f"plum_skin_{sk}"], 384))
     s.append(("offer_starter", ["offer_starter"], 512))
+    s.append(("race_chests", [f"race_chest_{i}" for i in range(4)], 320))
+    s.append(("race_chests_open", [f"race_chest_{i}_open" for i in range(4)], 320))
+    s.append(("race_ui", ["race_banner", "race_bar", "race_chest_big", "race_plum"], 448))
+    s.append(("wheel", ["wheel_disc", "wheel_hub"], 768))
+    s.append(("wheel_parts", ["wheel_pointer", "wheel_paw", "wheel_stand", "wheel_bulb"], 384))
+    s.append(("ui_milestones", ["ms_stone", "ms_stone_lit", "ms_gift", "ms_path", "ms_flag"], 256))
+    s.append(("ui_quests", ["quest_row", "quest_row_done", "quest_chest", "quest_chest_open", "quest_flame", "quest_streak"], 320))
+    s.append(("golden_hour", ["gh_sun", "gh_corner", "gh_clover"], 320))
+    s.append(("ui_frenzy", ["frenzy_bar_empty", "frenzy_bar_fill", "frenzy_glow", "frenzy_ribbon", "frenzy_corner", "frenzy_burst"], 320))
+    s.append(("ui_tutorial", ["tut_hand", "tut_hand_tap", "tut_arrow", "tut_ring"], 256))
+    s.append(("icons_brushes", ["brush_1", "brush_3", "brush_jar", "brush_chest"], 192))
+    s.append(("album_complete", ["album_complete_book", "album_complete_gold"], 512))
+    s.append(("offer_lucky", ["lucky_clover", "lucky_gems"], 384))
+    s.append(("offer_race_push", ["racepush_flag", "racepush_coins", "racepush_chest"], 384))
+    s.append(("drip_drop", ["drip_red", "drip_blue", "drip_rainbow", "drip_trail", "drip_star", "drip_cup"], 192))
+    s.append(("album_frames", [f"card_frame_{i}" for i in range(5)], 320))
+    s.append(("album_back_joker", ["card_back", "card_joker", "card_dupe", "card_reward"], 320))
+    s.append(("album_packs", [f"pack_{i}" for i in range(4)], 320))
+    s.append(("album_packs_open1", [f"pack_{i}_open1" for i in range(4)], 320))
+    s.append(("album_packs_open2", [f"pack_{i}_open2" for i in range(4)], 320))
+    for i in range(1, 13):
+        s.append((f"album_cover_{i:02d}", [f"album_cover_{i:02d}"], 384))
+    for w in ("offer_brushes", "offer_joker", "offer_piggy", "offer_rescue", "offer_vip", "offer_album_bundle",
+              "pinata_party", "banner_minigames", "album_set_page", "wheel_base", "wheel_jackpot", "gen_golden"):
+        s.append((w, "WHOLE", 640))
     for single in ("gloom_master", "gloom_sad", "gloom_peek", "gloom_rainbow", "pinata", "rainbow_drop", "bubble", "logo", "critter_bird", "critter_butterfly", "critter_cat"):
         s.append((single, None, 512))
     return s
@@ -179,6 +204,13 @@ def main():
         p = os.path.join(raw, sheet + ".png")
         if not os.path.exists(p):
             report[sheet] = "missing"; continue
+        if names == "WHOLE":
+            im = Image.open(p); a, bg, mag = key(im)
+            fg = ndimage.binary_opening(~bg, iterations=1)
+            ys, xs = np.where(fg)
+            rgba = alpha_out(a, fg, mag)[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            fit(Image.fromarray(rgba), size).save(os.path.join(out, sheet + ".png"), optimize=True)
+            report[sheet] = "1/1"; continue
         if sheet.startswith('chain_'):
             ps = grid_pieces(p, 2, 5)
         elif sheet.startswith('gen_'):
