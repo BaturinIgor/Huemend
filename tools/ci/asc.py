@@ -165,7 +165,19 @@ def cmd_iaps():
     for it in cat["iaps"]:
         pid = it["productId"]
         if pid in have:
-            say(f"- {it['ref']}: exists ({have[pid]['attributes'].get('state')})"); continue
+            # keep names/descriptions in step with the catalog
+            fixed = 0
+            try:
+                locs = paged(f"/v2/inAppPurchases/{have[pid]['id']}/inAppPurchaseLocalizations")
+                for l in locs:
+                    want = it["locs"].get(l["attributes"]["locale"])
+                    if want and (want["name"] != l["attributes"].get("name") or want["description"] != l["attributes"].get("description")):
+                        call2("PATCH", f"/v1/inAppPurchaseLocalizations/{l['id']}", {"data": {"type": "inAppPurchaseLocalizations", "id": l["id"],
+                            "attributes": {"name": want["name"], "description": want["description"]}}})
+                        fixed += 1
+            except RuntimeError as e:
+                say(f"- {it['ref']}: loc update failed {e}")
+            say(f"- {it['ref']}: exists ({have[pid]['attributes'].get('state')}), {fixed} texts updated"); continue
         try:
             iap = call2("POST", "/v2/inAppPurchases", {"data": {"type": "inAppPurchases", "attributes": {
                 "name": it["ref"], "productId": pid, "inAppPurchaseType": it["type"], "familySharable": False,

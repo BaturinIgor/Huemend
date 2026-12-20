@@ -105,11 +105,11 @@
    "locs": {
     "en-US": {
      "name": "Pile of gems",
-     "description": "500 gems"
+     "description": "550 gems"
     },
     "ru": {
      "name": "Кучка кристаллов",
-     "description": "500 кристаллов"
+     "description": "550 кристаллов"
     }
    }
   },
@@ -121,11 +121,11 @@
    "locs": {
     "en-US": {
      "name": "Bowl of gems",
-     "description": "1100 gems"
+     "description": "1200 gems"
     },
     "ru": {
      "name": "Чаша кристаллов",
-     "description": "1100 кристаллов"
+     "description": "1200 кристаллов"
     }
    }
   },
@@ -137,11 +137,11 @@
    "locs": {
     "en-US": {
      "name": "Crate of gems",
-     "description": "2400 gems"
+     "description": "2600 gems"
     },
     "ru": {
      "name": "Ящик кристаллов",
-     "description": "2400 кристаллов"
+     "description": "2600 кристаллов"
     }
    }
   },
@@ -153,11 +153,11 @@
    "locs": {
     "en-US": {
      "name": "Chest of gems",
-     "description": "6500 gems"
+     "description": "7000 gems"
     },
     "ru": {
      "name": "Сундук кристаллов",
-     "description": "6500 кристаллов"
+     "description": "7000 кристаллов"
     }
    }
   },
@@ -169,11 +169,11 @@
    "locs": {
     "en-US": {
      "name": "Mountain of gems",
-     "description": "14000 gems"
+     "description": "15500 gems"
     },
     "ru": {
      "name": "Гора кристаллов",
-     "description": "14000 кристаллов"
+     "description": "15500 кристаллов"
     }
    }
   }
