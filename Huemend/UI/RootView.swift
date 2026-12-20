@@ -24,9 +24,10 @@ struct RootView: View {
             let safeTop = Self.forcedInsets?.top ?? geo.safeAreaInsets.top
             let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
             // villagers stand above the board (genre layout); the board takes the rest, edge to edge
-            let orderH: CGFloat = min(W > 700 ? 250 : 190, max(118, H * 0.19))
+            // r7 (Igor): fixed-size cards with the villager on the left: a low strip, a bigger board
+            let orderH: CGFloat = W > 700 ? 132 : (H < 700 ? 88 : 98)
             let bottomH: CGFloat = 68
-            let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 44 - 26
+            let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 26 - 26
             let cell = floor(min((W - 10) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
             let UW = min(W, 7 * cell + 60)
@@ -46,7 +47,7 @@ struct RootView: View {
                             .zIndex(5)
                         // the event/boost row never hides (r5: Plum lines used to replace it); lines float over the board top
                         ComboBar(store: store, clock: store.clock, width: UW)
-                            .frame(height: 44)
+                            .frame(height: 26)
                         Spacer(minLength: 0)
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(4)
@@ -66,6 +67,22 @@ struct RootView: View {
                                         .font(Theme.font(13)).foregroundColor(Theme.ink)
                                         .lineLimit(2).minimumScaleFactor(0.75)
                                         .frame(maxWidth: .infinity, alignment: .leading)
+                                    // the card shows "+N" when rewards don't fit: the tap lists them all here
+                                    if let o = store.state.orders.first(where: { $0.id == line.order }) {
+                                        let all = OrderCard.entries(o)
+                                        if all.count > max(2, Int((OrderStrip.cardWidth(UW) - floor((orderH - 16) * 0.74) - 14) / 40)) {
+                                            HStack(spacing: 2) {
+                                                ForEach(all, id: \.self) { e in
+                                                    HStack(spacing: 0) {
+                                                        Sprite(e.icon).frame(width: 15, height: 15)
+                                                            .colorMultiply(e.tint == nil ? .white : OrderCard.tintColor(e.tint))
+                                                        if let t = e.text { Text(t).font(Theme.font(12)).foregroundColor(Theme.ink).fixedSize() }
+                                                    }
+                                                }
+                                            }
+                                            .fixedSize()
+                                        }
+                                    }
                                 }
                                 .padding(.horizontal, 10).padding(.vertical, 4)
                                 .background(Stretch("panel_paper", corner: 0.25))
