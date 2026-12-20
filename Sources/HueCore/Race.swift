@@ -153,6 +153,6 @@ extension Game {
         case .diamond?: givePack(.diamond)
         case nil: break
         }
-        if let skin = r.skin, !state.purchased.contains("skin_" + skin) { state.purchased.append("skin_" + skin) }
+        if let skin = r.skin, !state.purchased.contains("skin_" + skin) { state.purchased.append("skin_" + skin); state.equippedSkin = skin }
     }
 }

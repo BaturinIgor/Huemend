@@ -52,4 +52,16 @@ enum L10n {
         if n < 1_000_000 { return String(format: "%.1fK", Double(n) / 1000).replacingOccurrences(of: ".0K", with: "K") }
         return String(format: "%.1fM", Double(n) / 1_000_000).replacingOccurrences(of: ".0M", with: "M")
     }
+
+    /// "30h 24m" / "30 ч 24 мин" in the game's language (units the player can't misread).
+    static func duration(_ seconds: TimeInterval, maxUnits: Int = 2) -> String {
+        let f = DateComponentsFormatter()
+        f.unitsStyle = .abbreviated
+        f.maximumUnitCount = maxUnits
+        f.allowedUnits = seconds >= 3600 ? [.day, .hour, .minute] : [.minute, .second]
+        var cal = Calendar(identifier: .gregorian)
+        cal.locale = Locale(identifier: lang)
+        f.calendar = cal
+        return f.string(from: max(0, seconds)) ?? ""
+    }
 }

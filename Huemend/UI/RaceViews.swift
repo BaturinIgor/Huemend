@@ -11,8 +11,7 @@ enum RaceUI {
     static let chestSteps = [2, 5, 8, 11]
 
     static func timeLeft(_ end: Date) -> String {
-        let s = max(0, Int(end.timeIntervalSinceNow))
-        return String(format: "%d:%02d", s / 3600, (s % 3600) / 60)
+        L10n.duration(end.timeIntervalSinceNow)
     }
 }
 

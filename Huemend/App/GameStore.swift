@@ -314,8 +314,11 @@ final class GameStore: ObservableObject {
         play(game.events, origin: cells.first ?? 0)
         afterAction()
         // "almost there": point at the next restoration when the stars already cover it
-        if let next = game.nextObject, game.state.stars >= next.stars, tutorial.isDone || tutorial.step == .watchWave {
+        if let next = game.nextObject, game.state.stars >= next.stars, tutorial.step == .watchWave {
             say("tut.watchWave")
+        } else if let next = game.nextObject, game.state.stars >= next.stars, tutorial.isDone, hintedObject != next.id {
+            hintedObject = next.id  // once per object, not after every delivery
+            say("plum.canRestore")
         } else if game.state.piggyGems >= Shop.piggyMax {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in self?.offerAfterHappyMoment() }
         }
@@ -400,10 +403,15 @@ final class GameStore: ObservableObject {
         Track.log("purchase_granted", ["product": productId])
         Sound.play(.fanfare)
         Haptic.success()
-        flights.append(Flight(sprite: "ic_gem", from: 31, to: .hud("gems"), count: 8))
-        if (Shop.product(productId)?.energy ?? 0) > 0 {
+        let def = Shop.product(productId)
+        if (def?.gems ?? 0) > 0 || def == nil {
+            flights.append(Flight(sprite: "ic_gem", from: 31, to: .hud("gems"), count: 8))
+        }
+        if (def?.energy ?? 0) > 0 {
             flights.append(Flight(sprite: "ic_energy", from: 31, to: .hud("energy"), count: 6))
         }
+        if (def?.brushes ?? 0) > 0 { bumpHUD("mini"); showToast("toast.brushes") }
+        if !(def?.packs.isEmpty ?? true) || (def?.jokers ?? 0) > 0 { bumpHUD("album") }
         play(game.events, origin: 31)
         switch overlay {
         case .shop?, .offer?, .noEnergy?: overlay = nil
@@ -474,6 +482,7 @@ final class GameStore: ObservableObject {
     }
 
     private var pendingMini: [GameEvent] = []
+    private var hintedObject: String?
 
     /// One play of this week's mini-game. The rewards are already in the state; their effects
     /// (sounds, toasts, HUD bumps) wait for `finishMini()` so they land when the animation does.
@@ -494,11 +503,23 @@ final class GameStore: ObservableObject {
         }
     }
 
+    /// Safe to call twice (closing the popup mid-play lands the rewards at once).
     func finishMini() {
+        guard !pendingMini.isEmpty else { return }
         let ev = pendingMini
         pendingMini = []
         Sound.play(.coin)
-        bumpHUD("energy"); bumpHUD("gems"); bumpHUD("coins")
+        let won = ev.compactMap { e -> Prize? in
+            switch e {
+            case .wheelSpun(let i, _): return Wheel.sectors[i].prize
+            case .paintDropped(_, let slot, _): return Drip.slots[slot]
+            case .diceRolled(_, _, _, let cell): return Trail.cells[cell]
+            default: return nil
+            }
+        }
+        if won.isEmpty || won.contains(where: { if case .energy = $0 { return true }; return false }) { bumpHUD("energy") }
+        if won.isEmpty || won.contains(where: { if case .gems = $0 { return true }; return false }) { bumpHUD("gems") }
+        if won.isEmpty || won.contains(where: { if case .coins = $0 { return true }; return false }) { bumpHUD("coins") }
         play(ev)
         rev += 1
     }
@@ -676,6 +697,9 @@ final class GameStore: ObservableObject {
                 flights.append(Flight(sprite: sprite, from: cell, to: .hud(hud), count: 5))
                 floats.append(FloatText(cell: cell, text: "+\(amount)", gold: true))
                 Sound.play(.pack)
+            case .packReceived:
+                bumpHUD("album")
+                if overlay == nil { showToast("toast.pack") }
             case .questDone:
                 showToast("daily.done")
                 Sound.play(.sparkle)

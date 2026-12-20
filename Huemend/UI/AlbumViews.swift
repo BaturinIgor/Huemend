@@ -67,6 +67,7 @@ struct CardView: View {
 /// HUD button: the album book with a dot while a pack waits.
 struct AlbumButton: View {
     @ObservedObject var store: GameStore
+    @State private var bounce: CGFloat = 1
 
     var body: some View {
         let packs = store.state.packs.values.reduce(0, +)
@@ -84,6 +85,12 @@ struct AlbumButton: View {
                 }
         }
         .buttonStyle(Squish())
+        .scaleEffect(bounce)
+        .onChange(of: store.hudBump["album"] ?? 0) { _ in
+            var t = Transaction(); t.disablesAnimations = true
+            withTransaction(t) { bounce = 1.4 }
+            DispatchQueue.main.async { withAnimation(.spring(response: 0.35, dampingFraction: 0.35)) { bounce = 1 } }
+        }
         .hudAnchor("album")
         .accessibilityLabel(L10n.t("album.title"))
     }
@@ -96,6 +103,7 @@ struct AlbumPopup: View {
     @State private var opened: [CardDrop] = []
     @State private var openedKind: PackKind?
     @State private var flipped = 0
+    @State private var showOdds = false
 
     var body: some View {
         let s = store.state
@@ -108,13 +116,55 @@ struct AlbumPopup: View {
                 } else if let set = openSet {
                     setPage(set, inner: inner)
                 } else {
-                    HStack {
+                    HStack(spacing: 6) {
                         Outlined(text: L10n.t("album.sets", done), size: 15)
                         Spacer(minLength: 0)
                         Text(L10n.t("album.days", Album.month(Date()).daysLeft + 1))
                             .font(Theme.font(12)).foregroundColor(Theme.ink)
+                        Button { Sound.play(.click); withAnimation(.easeInOut(duration: 0.2)) { showOdds.toggle() } } label: {
+                            Sprite(showOdds ? "btn_back" : "ic_info").frame(width: 26, height: 26)
+                        }
+                        .buttonStyle(Squish())
+                        .accessibilityLabel(L10n.t("album.odds.t"))
                     }
                     packRow(inner: inner)
+                    if showOdds { oddsList } else { coversGrid(inner: inner, s: s) }
+                }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: Autoplay.playNotice)) { _ in
+            if let k = PackKind.allCases.first(where: { (store.state.packs[$0.rawValue] ?? 0) > 0 }) { open(k) }
+        }
+    }
+
+    /// Honest pack odds (App Store 3.1.1): size, guaranteed card, golden chance and pity.
+    private var oddsList: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Outlined(text: L10n.t("album.odds.t"), size: 15)
+            ForEach(Array(PackKind.allCases.enumerated()), id: \.offset) { i, k in
+                HStack(spacing: 8) {
+                    Sprite("pack_\(i)").frame(width: 40, height: 30)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(L10n.t("album.odds.cards", k.size)).font(Theme.font(12)).foregroundColor(Theme.ink)
+                        if let m = k.guaranteedStars {
+                            Text(L10n.t("album.odds.min", m)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
+                        }
+                        if let p = Album.goldPity(k) {
+                            Text(L10n.t("album.odds.gold", Int((k.goldChance * 100).rounded()), p)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
+            Text(L10n.t("album.odds.new", Album.pity)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .background(Stretch("panel_paper", corner: 0.2))
+    }
+
+    @ViewBuilder
+    private func coversGrid(inner: CGFloat, s: GameState) -> some View {
                     let cw = (inner - 18) / 4
                     LazyVGrid(columns: Array(repeating: GridItem(.fixed(cw), spacing: 6), count: 4), spacing: 6) {
                         ForEach(0..<Album.sets, id: \.self) { i in
@@ -141,12 +191,6 @@ struct AlbumPopup: View {
                             store.buyPackWithDupes(.silver)
                         }
                     }
-                }
-            }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: Autoplay.playNotice)) { _ in
-            if let k = PackKind.allCases.first(where: { (store.state.packs[$0.rawValue] ?? 0) > 0 }) { open(k) }
-        }
     }
 
     private func packRow(inner: CGFloat) -> some View {
@@ -178,6 +222,7 @@ struct AlbumPopup: View {
     }
 
     private func open(_ k: PackKind) {
+        guard openedKind == nil else { return }  // a fast double tap opens one pack, not two
         let drops = store.openPack(k)
         guard !drops.isEmpty else { return }
         opened = drops

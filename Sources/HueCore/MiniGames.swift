@@ -99,7 +99,7 @@ extension Game {
             state.cards[gold.id] = 1
             checkAlbumRewards()
         }
-        if !state.purchased.contains("skin_jackpot") { state.purchased.append("skin_jackpot") }
+        if !state.purchased.contains("skin_jackpot") { state.purchased.append("skin_jackpot"); state.equippedSkin = "jackpot" }
         events.append(.jackpot)
     }
 

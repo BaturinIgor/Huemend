@@ -1,6 +1,6 @@
 //
 //  MiniGameViews.swift
-//  Mini-game of the week (Plume's trail, paint wheel, paint drop): brushes, bets, the game
+//  Mini-game of the week (Plum's trail, paint wheel, paint drop): brushes, bets, the game
 //  board itself, shared milestones and the odds table (shown in the game, App Store 3.1.1).
 //
 
@@ -25,8 +25,10 @@ enum PrizeUI {
     static func amount(_ p: Prize, bet: Int = 1) -> String {
         switch p {
         case .coins(let n), .energy(let n), .gems(let n), .brushes(let n): return "+\(L10n.num(n * bet))"
-        case .jackpot: return "5000"
-        default: return bet > 1 ? "×\(bet)" : ""
+        case .jackpot: return L10n.num(MiniGames.jackpotEnergy * bet)
+        case .chest: return (bet == 2 || bet == 5) ? "×2" : ""
+        case .gift: return bet == 5 ? "×2" : ""
+        case .pack, .luck: return bet > 1 ? "×\(bet)" : ""
         }
     }
 }
@@ -84,7 +86,7 @@ struct MiniGamePopup: View {
         let s = store.state
         let inner = width - 48
         let boardH = min(inner * (kind == .wheel ? 0.92 : 1.25), PopupHost.compact ? 215 : 330)
-        PopupCard(title: L10n.t("mg.\(kind.rawValue)"), width: width, close: busy ? nil : ({ store.overlay = nil } as (() -> Void))) {
+        PopupCard(title: L10n.t("mg.\(kind.rawValue)"), width: width, close: { store.finishMini(); store.overlay = nil }) {
             VStack(spacing: 8) {
                 HStack(spacing: 8) {
                     HStack(spacing: 4) {
@@ -169,9 +171,12 @@ struct MiniGamePopup: View {
                 Sprite("wheel_disc")
                 ForEach(0..<n, id: \.self) { i in
                     let p = Wheel.sectors[i].prize
-                    Sprite(PrizeUI.icon(p))
-                        .frame(width: size * 0.12, height: size * 0.12)
-                        .background(Circle().fill(Theme.cream.opacity(0.85)).frame(width: size * 0.14, height: size * 0.14))
+                    VStack(spacing: 0) {
+                        Sprite(PrizeUI.icon(p))
+                            .frame(width: size * 0.12, height: size * 0.12)
+                        let a = PrizeUI.amount(p)
+                        if !a.isEmpty { Outlined(text: a, size: max(9, size * 0.04)) }
+                    }
                         .rotationEffect(.degrees(-Double(i) * 360 / Double(n)))
                         .offset(y: -size * 0.3)
                         .rotationEffect(.degrees(Double(i) * 360 / Double(n)))
@@ -198,9 +203,15 @@ struct MiniGamePopup: View {
         let bw = min(w, h * 394 / 700), bh = bw * 700 / 394
         return ZStack(alignment: .topLeading) {
             Sprite("drip_board").frame(width: bw, height: bh)
+            // what each cup pays (the gold and crystal cups are drawn as the jackpot and diamond pack)
+            ForEach(1..<(Drip.slots.count - 1), id: \.self) { k in
+                Sprite(PrizeUI.icon(Drip.slots[k]))
+                    .frame(width: bw * 0.065, height: bw * 0.065)
+                    .position(x: Self.cupX(k) * bw, y: bh * 0.9)
+            }
             if dropVisible {
                 Sprite("drip_rainbow")
-                    .frame(width: bw * 0.07, height: bw * 0.07)
+                    .frame(width: bw * 0.1, height: bw * 0.1)
                     .position(x: drop.x * bw, y: drop.y * bh - bw * 0.03)
             }
         }

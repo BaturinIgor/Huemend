@@ -33,8 +33,8 @@ struct ProductChips: View {
         if p.energy > 0 { r.append(("ic_energy", "+\(p.energy)")) }
         if p.stars > 0 { r.append(("ic_star", "+\(p.stars)")) }
         if let t = p.giftTier { r.append(("gift_\(min(3, t))", "+1")) }
-        if p.frenzy { r.append(("hud_bar_rainbow", "20s")) }
-        if p.luckyBoost > 0 { r.append(("ic_hourglass", "\(Int(p.luckyBoost / 3600))h")) }
+        if p.frenzy { r.append(("hud_bar_rainbow", L10n.duration(20))) }
+        if p.luckyBoost > 0 { r.append(("ic_hourglass", L10n.duration(p.luckyBoost))) }
         if let s = p.skin { r.append(("plum_skin_\(s)", "")) }
         if p.brushes > 0 { r.append(("brush_3", "+\(p.brushes)")) }
         for (k, n) in Dictionary(grouping: p.packs, by: { $0 }).sorted(by: { $0.key < $1.key }) {
@@ -189,7 +189,7 @@ struct OfferPopup: View {
             Sprite(OfferPopup.picture(reason, piggy: store.state.piggyGems))
                 .frame(height: 130)
                 .scaleEffect(shown ? 1 : 0.6)
-            Text(L10n.t(OfferPopup.lineKey(reason)))
+            Text(reason == .albumFinal ? L10n.t("offer.album", Album.month(Date()).daysLeft + 1) : L10n.t(OfferPopup.lineKey(reason)))
                 .font(Theme.font(15)).foregroundColor(Theme.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)

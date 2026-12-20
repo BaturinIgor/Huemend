@@ -48,7 +48,8 @@ struct RootView: View {
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(6)
                             .background(Stretch("panel_dark", corner: 0.2).opacity(0.55))
-                            .shadow(color: store.game.isFrenzy ? Color(red: 1, green: 0.6, blue: 0.9).opacity(0.9) : .clear, radius: 14)
+                            .overlay { if store.game.isFrenzy { FrenzyFrame(beat: store.idleBeat, size: cell * 2.2).transition(.opacity) } }
+                            .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
                             .hudAnchor("board")
                         Spacer(minLength: 0)
                         BottomBar(store: store, selected: $selected, width: UW)
@@ -428,5 +429,31 @@ struct ArcMove: AnimatableModifier {
             .opacity(!grow && t > 0.97 ? 0 : 1)
             .position(x: from.x + (to.x - from.x) * t + side * sin(.pi * t),
                       y: from.y + (to.y - from.y) * t + arc * 4 * t * (1 - t))
+    }
+}
+
+/// Rainbow Frenzy: four painted rainbow corners hug the board and breathe on the idle beat
+/// (replaces a full-board shadow that tinted every tile and cost an off-screen pass per frame).
+struct FrenzyFrame: View {
+    let beat: Int
+    let size: CGFloat
+
+    var body: some View {
+        let pulse: CGFloat = beat % 2 == 0 ? 1.06 : 0.97
+        ZStack {
+            corner.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            corner.scaleEffect(x: -1, y: 1).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            corner.scaleEffect(x: 1, y: -1).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+            corner.scaleEffect(x: -1, y: -1).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+        }
+        .padding(-size * 0.18)
+        .scaleEffect(pulse)
+        .animation(.easeInOut(duration: 0.8), value: beat)
+        .allowsHitTesting(false)
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    private var corner: some View {
+        Sprite("frenzy_corner").frame(width: size, height: size)
     }
 }

@@ -237,7 +237,7 @@ extension Game {
             addEnergy(Album.albumEnergy)
             state.gems += Album.albumGems
             let skin = "skin_album_\(state.albumMonth)"
-            if !state.purchased.contains(skin) { state.purchased.append(skin) }
+            if !state.purchased.contains(skin) { state.purchased.append(skin); state.equippedSkin = "album" }
             events.append(.albumCompleted)
         }
     }

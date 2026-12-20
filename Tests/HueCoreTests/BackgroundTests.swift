@@ -93,6 +93,8 @@ final class MiniGameTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(g.state.energy, MiniGames.jackpotEnergy)
         XCTAssertEqual(g.state.cards.filter { Album.stars(of: $0.key) == 5 }.count, 1)
         XCTAssertEqual(g.state.playsSinceJackpot, 0)
+        XCTAssertEqual(g.state.equippedSkin, "jackpot", "a won skin is worn at once")
+        XCTAssertLessThan(g.state.energy, MiniGames.jackpotEnergy * 2, "a pity jackpot pays x1")
     }
 
     func testTrailMovesAndLaps() {
