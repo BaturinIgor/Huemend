@@ -90,7 +90,10 @@
 "notif.energy": "Your energy is full! Plum is waiting to paint.",
 "notif.back": "The valley misses its colours. Come back and paint!",
 "notif.piggy": "Your piggy bank is full of gems!",
-"btn.undo": "Undo"
+"btn.undo": "Undo",
+"btn.close": "Close",
+"notif.back3": "Plum painted a little corner just for you. Come and see!",
+"notif.streak": "Your daily chest is waiting. Don't break the streak!"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -183,7 +186,10 @@
 "notif.energy": "Энергия полная! Плам ждёт, чтобы раскрасить долину.",
 "notif.back": "Долина скучает по краскам. Возвращайся!",
 "notif.piggy": "Копилка полна кристаллов!",
-"btn.undo": "Вернуть"
+"btn.undo": "Вернуть",
+"btn.close": "Закрыть",
+"notif.back3": "Плам раскрасил для тебя уголок долины. Загляни!",
+"notif.streak": "Сундук дня ждёт. Не прерывай серию!"
 },
 "de": {
 "btn.give": "Geben",
@@ -345,7 +351,10 @@
 "notif.energy": "Deine Energie ist voll! Plum wartet aufs Malen.",
 "notif.back": "Das Tal vermisst seine Farben. Komm zurück und male!",
 "notif.piggy": "Dein Sparschwein ist voller Edelsteine!",
-"btn.undo": "Zurück"
+"btn.undo": "Zurück",
+"btn.close": "Schließen",
+"notif.back3": "Plum hat eine kleine Ecke nur für dich gemalt. Schau vorbei!",
+"notif.streak": "Deine Tagestruhe wartet. Halte die Serie!"
 },
 "fr": {
 "btn.give": "Donner",
@@ -507,7 +516,10 @@
 "notif.energy": "Ton énergie est pleine ! Plum t'attend pour peindre.",
 "notif.back": "La vallée regrette ses couleurs. Reviens peindre !",
 "notif.piggy": "Ta tirelire est pleine de gemmes !",
-"btn.undo": "Annuler"
+"btn.undo": "Annuler",
+"btn.close": "Fermer",
+"notif.back3": "Plum a peint un petit coin rien que pour toi. Viens voir !",
+"notif.streak": "Ton coffre du jour t'attend. Ne casse pas ta série !"
 },
 "es": {
 "btn.give": "Dar",
@@ -669,7 +681,10 @@
 "notif.energy": "¡Tu energía está llena! Plum te espera para pintar.",
 "notif.back": "El valle echa de menos sus colores. ¡Vuelve a pintar!",
 "notif.piggy": "¡Tu hucha está llena de gemas!",
-"btn.undo": "Deshacer"
+"btn.undo": "Deshacer",
+"btn.close": "Cerrar",
+"notif.back3": "Plum pintó un rincón solo para ti. ¡Ven a verlo!",
+"notif.streak": "Tu cofre diario te espera. ¡No rompas la racha!"
 },
 "it": {
 "btn.give": "Dai",
@@ -831,7 +846,10 @@
 "notif.energy": "L'energia è piena! Plum ti aspetta per dipingere.",
 "notif.back": "La valle sente la mancanza dei colori. Torna a dipingere!",
 "notif.piggy": "Il tuo salvadanaio è pieno di gemme!",
-"btn.undo": "Annulla"
+"btn.undo": "Annulla",
+"btn.close": "Chiudi",
+"notif.back3": "Plum ha dipinto un angolino solo per te. Vieni a vedere!",
+"notif.streak": "Il forziere del giorno ti aspetta. Non interrompere la serie!"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -993,7 +1011,10 @@
 "notif.energy": "Sua energia está cheia! Plum está esperando para pintar.",
 "notif.back": "O vale sente falta das cores. Volte para pintar!",
 "notif.piggy": "Seu cofrinho está cheio de gemas!",
-"btn.undo": "Desfazer"
+"btn.undo": "Desfazer",
+"btn.close": "Fechar",
+"notif.back3": "Plum pintou um cantinho só para você. Venha ver!",
+"notif.streak": "Seu baú do dia está esperando. Não quebre a sequência!"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1155,7 +1176,10 @@
 "notif.energy": "Je energie is vol! Plum wacht om te schilderen.",
 "notif.back": "De vallei mist haar kleuren. Kom terug en schilder!",
 "notif.piggy": "Je spaarvarken zit vol edelstenen!",
-"btn.undo": "Ongedaan"
+"btn.undo": "Ongedaan",
+"btn.close": "Sluiten",
+"notif.back3": "Plum heeft een hoekje speciaal voor jou geschilderd. Kom kijken!",
+"notif.streak": "Je dagkist wacht. Verbreek je reeks niet!"
 },
 "sv": {
 "btn.give": "Ge",
@@ -1317,7 +1341,10 @@
 "notif.energy": "Din energi är full! Plum väntar på att få måla.",
 "notif.back": "Dalen saknar sina färger. Kom tillbaka och måla!",
 "notif.piggy": "Din spargris är full av ädelstenar!",
-"btn.undo": "Ångra"
+"btn.undo": "Ångra",
+"btn.close": "Stäng",
+"notif.back3": "Plum har målat ett litet hörn bara för dig. Kom och titta!",
+"notif.streak": "Dagens kista väntar. Bryt inte sviten!"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -1479,7 +1506,10 @@
 "notif.energy": "Energia pełna! Plum czeka, żeby malować.",
 "notif.back": "Dolina tęskni za kolorami. Wróć i maluj!",
 "notif.piggy": "Twoja skarbonka jest pełna klejnotów!",
-"btn.undo": "Cofnij"
+"btn.undo": "Cofnij",
+"btn.close": "Zamknij",
+"notif.back3": "Plum pomalował kącik specjalnie dla ciebie. Zajrzyj!",
+"notif.streak": "Skrzynia dnia czeka. Nie przerywaj serii!"
 },
 "tr": {
 "btn.give": "Ver",
@@ -1641,7 +1671,10 @@
 "notif.energy": "Enerjin dolu! Plum boyamak için seni bekliyor.",
 "notif.back": "Vadi renklerini özledi. Geri gel ve boya!",
 "notif.piggy": "Kumbaran mücevherle dolu!",
-"btn.undo": "Geri al"
+"btn.undo": "Geri al",
+"btn.close": "Kapat",
+"notif.back3": "Plum senin için küçük bir köşeyi boyadı. Gel ve gör!",
+"notif.streak": "Günlük sandığın bekliyor. Seriyi bozma!"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -1803,7 +1836,10 @@
 "notif.energy": "Енергія повна! Плам чекає, щоб розфарбувати долину.",
 "notif.back": "Долина сумує за фарбами. Повертайся!",
 "notif.piggy": "Скарбничка повна кристалів!",
-"btn.undo": "Повернути"
+"btn.undo": "Повернути",
+"btn.close": "Закрити",
+"notif.back3": "Плам розфарбував для тебе куточок долини. Зазирни!",
+"notif.streak": "Скриня дня чекає. Не переривай серію!"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -1965,7 +2001,10 @@
 "notif.energy": "طاقتك ممتلئة! بلَم ينتظرك لتلوّن.",
 "notif.back": "الوادي يشتاق إلى ألوانه. عُد ولوّن!",
 "notif.piggy": "حصّالتك ممتلئة بالجواهر!",
-"btn.undo": "تراجع"
+"btn.undo": "تراجع",
+"btn.close": "إغلاق",
+"notif.back3": "لوّن بلَم ركنًا صغيرًا من أجلك. تعال وشاهد!",
+"notif.streak": "صندوق اليوم بانتظارك. لا تقطع سلسلتك!"
 },
 "id": {
 "btn.give": "Berikan",
@@ -2127,7 +2166,10 @@
 "notif.energy": "Energimu penuh! Plum menunggu untuk melukis.",
 "notif.back": "Lembah rindu warnanya. Ayo kembali melukis!",
 "notif.piggy": "Celenganmu penuh permata!",
-"btn.undo": "Batalkan"
+"btn.undo": "Batalkan",
+"btn.close": "Tutup",
+"notif.back3": "Plum mewarnai sudut kecil khusus untukmu. Ayo lihat!",
+"notif.streak": "Peti harianmu menunggu. Jangan putus beruntunmu!"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -2289,7 +2331,10 @@
 "notif.energy": "พลังงานเต็มแล้ว! พลัมรอระบายสีอยู่นะ",
 "notif.back": "หุบเขาคิดถึงสีสัน กลับมาระบายสีกันเถอะ!",
 "notif.piggy": "กระปุกออมสินเต็มไปด้วยอัญมณีแล้ว!",
-"btn.undo": "ย้อนกลับ"
+"btn.undo": "ย้อนกลับ",
+"btn.close": "ปิด",
+"notif.back3": "พลัมระบายสีมุมเล็กๆ ไว้ให้คุณ มาดูกันเถอะ!",
+"notif.streak": "หีบประจำวันรออยู่ อย่าให้สถิติขาดนะ!"
 },
 "vi": {
 "btn.give": "Giao",
@@ -2451,7 +2496,10 @@
 "notif.energy": "Năng lượng đã đầy! Plum đang chờ bạn tô màu.",
 "notif.back": "Thung lũng nhớ sắc màu. Quay lại tô màu nhé!",
 "notif.piggy": "Heo đất của bạn đầy ngọc rồi!",
-"btn.undo": "Hoàn tác"
+"btn.undo": "Hoàn tác",
+"btn.close": "Đóng",
+"notif.back3": "Plum đã tô một góc nhỏ dành riêng cho bạn. Vào xem nhé!",
+"notif.streak": "Rương hằng ngày đang chờ. Đừng để mất chuỗi nhé!"
 },
 "ja": {
 "btn.give": "渡す",
@@ -2613,7 +2661,10 @@
 "notif.energy": "エネルギー満タン！プラムが色塗りを待ってるよ。",
 "notif.back": "谷が色を恋しがっています。塗りに戻ってきて！",
 "notif.piggy": "貯金箱がジェムでいっぱい！",
-"btn.undo": "元に戻す"
+"btn.undo": "元に戻す",
+"btn.close": "閉じる",
+"notif.back3": "プラムがあなたのために小さな一角を塗ったよ。見に来て！",
+"notif.streak": "今日の宝箱が待ってるよ。連続記録を途切れさせないで！"
 },
 "ko": {
 "btn.give": "전달",
@@ -2775,7 +2826,10 @@
 "notif.energy": "에너지가 가득 찼어요! 플럼이 색칠을 기다려요.",
 "notif.back": "골짜기가 색을 그리워해요. 돌아와 색칠해요!",
 "notif.piggy": "저금통이 보석으로 가득 찼어요!",
-"btn.undo": "되돌리기"
+"btn.undo": "되돌리기",
+"btn.close": "닫기",
+"notif.back3": "플럼이 당신을 위해 작은 구석을 색칠했어요. 보러 오세요!",
+"notif.streak": "오늘의 상자가 기다려요. 연속 기록을 지켜요!"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -2937,7 +2991,10 @@
 "notif.energy": "体力已满！梅子在等你一起上色。",
 "notif.back": "山谷想念它的色彩。快回来上色吧！",
 "notif.piggy": "你的存钱罐装满宝石了！",
-"btn.undo": "撤销"
+"btn.undo": "撤销",
+"btn.close": "关闭",
+"notif.back3": "梅子为你涂好了一个小角落，快来看看！",
+"notif.streak": "今日宝箱在等你，别让连续记录中断！"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -3099,7 +3156,10 @@
 "notif.energy": "體力已滿！梅子在等你一起上色。",
 "notif.back": "山谷想念它的色彩。快回來上色吧！",
 "notif.piggy": "你的存錢筒裝滿寶石了！",
-"btn.undo": "復原"
+"btn.undo": "復原",
+"btn.close": "關閉",
+"notif.back3": "梅子為你塗好了一個小角落，快來看看！",
+"notif.streak": "今日寶箱在等你，別讓連續紀錄中斷！"
 },
 "hi": {
 "btn.give": "दें",
@@ -3261,7 +3321,10 @@
 "notif.energy": "आपकी ऊर्जा पूरी है! प्लम रंग भरने का इंतज़ार कर रहा है।",
 "notif.back": "घाटी अपने रंगों को याद कर रही है। लौटकर रंग भरें!",
 "notif.piggy": "आपकी गुल्लक रत्नों से भर गई है!",
-"btn.undo": "वापस लें"
+"btn.undo": "वापस लें",
+"btn.close": "बंद करें",
+"notif.back3": "प्लम ने आपके लिए एक छोटा कोना रंगा है। आकर देखें!",
+"notif.streak": "आज का संदूक इंतज़ार कर रहा है। अपनी लगातार जीत न टूटने दें!"
 },
 "ms": {
 "btn.give": "Beri",
@@ -3423,6 +3486,9 @@
 "notif.energy": "Tenaga anda penuh! Plum sedang menunggu untuk mewarna.",
 "notif.back": "Lembah merindui warnanya. Kembali dan mewarna!",
 "notif.piggy": "Tabung anda penuh dengan permata!",
-"btn.undo": "Buat asal"
+"btn.undo": "Buat asal",
+"btn.close": "Tutup",
+"notif.back3": "Plum mewarnakan satu sudut kecil untuk anda. Datang lihat!",
+"notif.streak": "Peti harian anda menunggu. Jangan putuskan rentetan!"
 }
 }

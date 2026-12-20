@@ -276,14 +276,16 @@ final class GameStore: ObservableObject {
         let cells = game.matchingCells(for: order)
         guard game.deliver(orderId: order.id) else { return }
         focusCells = []
-        if tutorial.isDone { showOrderLine(order, "thanks") }
+        // the card is gone after delivery: the thanks line shows as a toast
+        if tutorial.isDone { showToast("order.\(order.villager).thanks") }
         Track.log("order_done", ["stars": order.stars, "level": game.state.level])
         for c in cells { fx.append(BoardFX(cell: c, kind: .poof)) }
         if let c = cells.first {
             flights.append(Flight(sprite: "ic_star", from: c, to: .hud("stars"), count: min(6, order.stars + 2)))
             flights.append(Flight(sprite: "ic_coin", from: c, to: .hud("coins"), count: 4))
         }
-        Sound.play(.coin)
+        Sound.play(.stamp)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { Sound.play(.coin) }
         Haptic.success()
         play(game.events, origin: cells.first ?? 0)
         afterAction()
@@ -313,7 +315,7 @@ final class GameStore: ObservableObject {
         if Story.clueDue(restored: done, total: total) { present(.chapter(loc.id, finale: false)) }
         afterAction()
         // Rating: ask at a happy moment (second restoration, then Apple throttles it).
-        if game.state.restored.count == 2 || game.state.restored.count == 9 { reviewPending = true; if overlay == nil { popupClosed() } }
+        if game.state.restored.count == 8 || game.state.restored.count == 24 { reviewPending = true; if overlay == nil { popupClosed() } }
     }
 
     func buyEnergy(_ pack: Int) {
@@ -417,7 +419,9 @@ final class GameStore: ObservableObject {
     }
     func undoSell() {
         guard let s = lastSold else { return }
-        if game.unsell(at: s.cell, item: s.item) { bump(s.cell); Sound.play(.hop); bumpHUD("coins"); rev += 1; save() }
+        // the cell may be taken by now: put it back on the nearest empty cell instead
+        let cell = game.state.cells[s.cell] == nil ? s.cell : (game.nearestEmpty(to: s.cell) ?? -1)
+        if cell >= 0, game.unsell(at: cell, item: s.item) { bump(cell); Sound.play(.hop); bumpHUD("coins"); rev += 1; save() }
         else { Sound.play(.fail) }
         lastSold = nil
     }
@@ -562,6 +566,7 @@ final class GameStore: ObservableObject {
             case .frenzyStarted:
                 floats.append(FloatText(cell: origin, text: L10n.t("fx.frenzy"), gold: true))
                 Sound.play(.fanfare)
+                Sound.playEventMusic(seconds: game.balance.frenzyDuration)
                 Haptic.heavy()
             case .colorBonus:
                 floats.append(FloatText(cell: origin, text: "x2", gold: true))
@@ -599,9 +604,16 @@ final class GameStore: ObservableObject {
         fx.append(BoardFX(cell: cell, kind: .burst(big: big)))
         bump(cell)
         // higher tiers ring higher, and the combo lifts it more: the "one more" feel
-        let pitch = Float(min(14, tier - 1 + comboSteps / 2))
+        let pitch = Float(min(9, tier - 1 + comboSteps / 2))
         Sound.play(.pop, pitch: pitch)
-        big ? Haptic.heavy() : Haptic.light()
+        if tier >= 8 {
+            // top of a chain: a second, golden burst, a shine and a hard tap
+            fx.append(BoardFX(cell: cell, kind: .lucky))
+            Sound.play(tier >= 9 ? .win : .sparkle, volume: 0.9)
+            Haptic.rigid()
+        } else {
+            big ? Haptic.heavy() : Haptic.light()
+        }
     }
 
     func bump(_ cell: Int) { pops[cell, default: 0] += 1 }
@@ -615,7 +627,12 @@ final class GameStore: ObservableObject {
             bump(c)
         case .hud(let k):
             bumpHUD(k)
-            Sound.play(.tick, pitch: 4, volume: 0.5)
+            // one tick per coin in the flight, each a step higher
+            for i in 0..<min(6, max(1, flight.count)) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05 * Double(i)) {
+                    Sound.play(.tick, pitch: Float(2 + i), volume: 0.45)
+                }
+            }
         }
     }
 
@@ -660,6 +677,7 @@ final class TickClock: ObservableObject {
 enum Haptic {
     static var on: Bool { !UserDefaults.standard.bool(forKey: "opt.hapticsOff") }
     static func light() { if on { UIImpactFeedbackGenerator(style: .light).impactOccurred() } }
-    static func heavy() { if on { UIImpactFeedbackGenerator(style: .medium).impactOccurred() } }
+    static func heavy() { if on { UIImpactFeedbackGenerator(style: .heavy).impactOccurred() } }
+    static func rigid() { if on { UIImpactFeedbackGenerator(style: .rigid).impactOccurred() } }
     static func success() { if on { UINotificationFeedbackGenerator().notificationOccurred(.success) } }
 }

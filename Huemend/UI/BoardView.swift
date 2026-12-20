@@ -153,14 +153,23 @@ struct BoardView: View {
                 }
                 let from = dragFrom ?? start
                 if let to = cellAt(v.location), to != from {
-                    let before = store.state.cells[from]
-                    store.move(from, to)
-                    if store.state.cells[from] == before {
-                        springBack(0.35)
-                        return
+                    // suck-in: the piece snaps onto the target cell first, then the move lands
+                    let a = center(from), b = center(to)
+                    withAnimation(.easeIn(duration: 0.07)) { dragOffset = CGSize(width: b.x - a.x, height: b.y - a.y) }
+                    settling = true
+                    let gen = dragGen
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.07) {
+                        guard gen == dragGen, settling else { return }
+                        settling = false
+                        let before = store.state.cells[from]
+                        store.move(from, to)
+                        if store.state.cells[from] == before {
+                            springBack(0.35)
+                            return
+                        }
+                        selected = store.state.cells[to] != nil ? to : nil
+                        reset()
                     }
-                    selected = store.state.cells[to] != nil ? to : nil
-                    reset()
                 } else {
                     springBack(0.3)
                 }

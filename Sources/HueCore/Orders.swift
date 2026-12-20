@@ -15,9 +15,11 @@ extension Game {
         let today = now().utcDay
         if state.level >= 3, state.bigOrderDay != today, !state.orders.contains(where: { $0.bigOfDay }) {
             state.bigOrderDay = today
-            state.orders.append(makeOrder(big: true))
+            // first in the strip, so it is never the hidden 5th card
+            state.orders.insert(makeOrder(big: true), at: 0)
         }
-        while state.orders.count < balance.orderSlots {
+        // one card per villager: the square has 3 villagers, so 3 slots there
+        while state.orders.count < min(balance.orderSlots, max(1, activeVillagers.count)) {
             state.orders.append(makeOrder(big: false))
         }
     }
@@ -61,7 +63,8 @@ extension Game {
                           villager: villager,
                           needs: needs.sorted { ($0.chain, $0.tier) < ($1.chain, $1.tier) },
                           coins: value * 4 * mult,
-                          stars: (1 + value / 10) * mult,
+                          // bigger orders pay more stars per energy, not less
+                          stars: max(1, (value + 5) / 6) * mult,
                           xp: (2 + value / 4) * mult,
                           bigOfDay: big)
         state.nextOrderId += 1

@@ -90,7 +90,6 @@ targets:
         UIAppFonts: ["Fonts/Nunito-Black.ttf", "Fonts/YesevaOne-Regular.ttf"]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown]
-        UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
         GADApplicationIdentifier: ${ADMOB_APP_ID}
         NSUserTrackingUsageDescription: Your data will be used to show you more relevant ads and keep the game free.

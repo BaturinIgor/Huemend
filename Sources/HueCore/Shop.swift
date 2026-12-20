@@ -223,10 +223,10 @@ extension Game {
             guard let shown = state.offerShownAt[r.rawValue] else { return true }
             return t.timeIntervalSince(shown) >= cooldown
         }
-        if state.energy < 1, !almostDoneOrders.isEmpty, cooled(.rescue, 30 * 60) {
+        if state.energy < 1, !almostDoneOrders.isEmpty, cooled(.rescue, 3 * 3600) {
             result.append(Offer(reason: .rescue, productId: "rescue", expiresAt: nil))
         }
-        if !state.purchased.contains("starter"), state.level >= 3 || state.energy < 1 {
+        if !state.purchased.contains("starter"), state.locationIndex >= 1 || state.energy < 1 {
             let first = state.offerShownAt["starter_first"] ?? t
             let ends = first.addingTimeInterval(Shop.starterWindow)
             if ends > t, cooled(.starter, 6 * 3600) {

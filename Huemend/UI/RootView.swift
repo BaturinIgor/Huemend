@@ -77,9 +77,15 @@ struct RootView: View {
                         .zIndex(50)
                 }
                 if let t = store.toast {
-                    Text(L10n.t(t))
-                        .font(Theme.font(15)).foregroundColor(Theme.ink)
-                        .multilineTextAlignment(.center)
+                    HStack(spacing: 10) {
+                        // a villager's thanks comes with their happy face
+                        if t.hasPrefix("order."), let v = t.split(separator: ".").dropFirst().first {
+                            Portrait(villager: String(v), mood: "joy").frame(width: 46, height: 46)
+                        }
+                        Text(L10n.t(t))
+                            .font(Theme.font(15)).foregroundColor(Theme.ink)
+                            .multilineTextAlignment(.center)
+                    }
                         .padding(.horizontal, 18).padding(.vertical, 12)
                         .frame(maxWidth: min(W - 48, 380))
                         .background(Stretch("panel_paper"))
@@ -164,7 +170,7 @@ struct BottomBar: View {
             SelectionInfo(store: store, selected: $selected)
                 .frame(maxWidth: .infinity)
 
-            Button { Sound.play(.click); store.overlay = .storage } label: {
+            Button { Sound.play(.click); store.present(.storage) } label: {
                 ZStack(alignment: .topTrailing) {
                     Sprite("storage_basket").frame(width: 40, height: 40)
                         .frame(width: 56, height: 56)
@@ -175,7 +181,7 @@ struct BottomBar: View {
             .buttonStyle(Squish())
             .accessibilityLabel(L10n.t("storage.title"))
 
-            Button { Sound.play(.click); store.overlay = .settings } label: {
+            Button { Sound.play(.click); store.present(.settings) } label: {
                 Sprite("ic_settings").frame(width: 30, height: 30)
                     .frame(width: 44, height: 44)
                     .background(Stretch("btn_round_ring"))
@@ -240,7 +246,7 @@ struct SelectionInfo: View {
                 PlumHelper(store: store, width: 0, compact: true)
             } else {
                 Text(L10n.t("hint.select")).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
-                    .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6)
+                    .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.6)
                     .padding(8)
                     .frame(maxWidth: .infinity)
                     .background(Stretch("panel_paper", corner: 0.25).opacity(0.85))
@@ -282,10 +288,10 @@ struct PlumHelper: View {
                     .font(Theme.font(compact ? 12 : 14))
                     .foregroundColor(Theme.ink)
                     .multilineTextAlignment(.leading)
-                    .lineLimit(compact ? 3 : nil)
-                    .minimumScaleFactor(0.7)
+                    .lineLimit(compact ? 4 : nil)
+                    .minimumScaleFactor(compact ? 0.6 : 0.7)
                     .fixedSize(horizontal: false, vertical: !compact)
-                    .padding(.horizontal, 10).padding(.vertical, compact ? 4 : 10)
+                    .padding(.horizontal, compact ? 12 : 10).padding(.vertical, compact ? 4 : 10)
                     .frame(maxWidth: compact ? .infinity : min(width - 110, 320), maxHeight: compact ? .infinity : nil, alignment: .leading)
                     .background(Stretch(compact ? "panel_paper" : "panel_tooltip", corner: compact ? 0.25 : 0.3))
                     .padding(.bottom, compact ? 0 : 26)

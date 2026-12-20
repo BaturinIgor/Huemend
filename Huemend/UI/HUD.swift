@@ -36,15 +36,15 @@ struct TopBar: View {
             EnergyCounter(store: store, clock: store.clock)
                 .frame(width: pill)
                 .hudAnchor("energy")
-                .onTapGesture { store.overlay = .noEnergy }
+                .onTapGesture { store.present(.noEnergy) }
             Counter(icon: "hud_coin", value: L10n.num(s.coins), sub: nil, bump: store.hudBump["coins"] ?? 0)
                 .frame(width: pill)
                 .hudAnchor("coins")
-                .onTapGesture { Sound.play(.click); store.overlay = .shop }
+                .onTapGesture { Sound.play(.click); store.present(.shop) }
             Counter(icon: "hud_gem", value: L10n.num(s.gems), sub: nil, bump: store.hudBump["gems"] ?? 0)
                 .frame(width: pill)
                 .hudAnchor("gems")
-                .onTapGesture { Sound.play(.click); store.overlay = .shop }
+                .onTapGesture { Sound.play(.click); store.present(.shop) }
         }
         .padding(.horizontal, 16)
     }
@@ -86,6 +86,10 @@ struct LevelBadge: View {
 
 /// A counter pill from the HUD art: icon is part of the art, number on top. Bounces when it changes.
 struct Counter: View {
+    static func aspect(_ icon: String) -> CGFloat {
+        guard let i = Art.ui(icon), i.size.height > 0 else { return 3.4 }
+        return i.size.width / i.size.height
+    }
     let icon: String
     let value: String
     let sub: String?
@@ -101,9 +105,11 @@ struct Counter: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.leading, 26)
-            .padding(.trailing, 6)
+            .padding(.trailing, 10)
         }
-        .frame(height: 34)
+        // the text box is exactly the plaque art: numbers never run past its end cap (iPad, long numbers)
+        .aspectRatio(Self.aspect(icon), contentMode: .fit)
+        .frame(maxHeight: 34)
         .environment(\.layoutDirection, .leftToRight)
         .scaleEffect(scale)
         .onChange(of: bump) { _ in
@@ -292,12 +298,13 @@ struct ComboBar: View {
 /// Daily tasks: progress "2/3" on the button, a pulsing dot once the chest can be opened.
 struct DailyButton: View {
     @ObservedObject var store: GameStore
+    @State private var bounce: CGFloat = 1
 
     var body: some View {
         let q = store.state.quests
         let done = q.filter(\.done).count
         let ready = store.game.canClaimQuestChest
-        Button { Sound.play(.click); store.overlay = .daily } label: {
+        Button { Sound.play(.click); store.present(.daily) } label: {
             ZStack(alignment: .topTrailing) {
                 Sprite("ic_daily").frame(width: 26, height: 26)
                     .frame(width: 36, height: 36)
@@ -316,6 +323,12 @@ struct DailyButton: View {
             }
         }
         .buttonStyle(Squish())
+        .scaleEffect(bounce)
+        .onChange(of: store.hudBump["daily"] ?? 0) { _ in
+            var t = Transaction(); t.disablesAnimations = true
+            withTransaction(t) { bounce = 1.35 }
+            DispatchQueue.main.async { withAnimation(.spring(response: 0.35, dampingFraction: 0.35)) { bounce = 1 } }
+        }
         .hudAnchor("daily")
         .accessibilityLabel(L10n.t("daily.title"))
     }

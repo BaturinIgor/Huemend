@@ -39,7 +39,7 @@ enum Sound {
                 if buf.format == format { buffers[s] = buf }
             }
             guard let format else { return }
-            for _ in 0..<6 {
+            for _ in 0..<10 {
                 let p = AVAudioPlayerNode(), t = AVAudioUnitTimePitch()
                 e.attach(p); e.attach(t)
                 e.connect(p, to: t, format: format)
@@ -91,4 +91,27 @@ enum Sound {
     }
 
     static func stopMusic() { music?.stop(); music = nil }
+
+    private static var event: AVAudioPlayer?
+    /// Rainbow Frenzy: the event track over a quieter main theme for `seconds`, then back.
+    static func playEventMusic(seconds: TimeInterval) {
+        guard musicOn, event == nil else { return }
+        queue.async {
+            guard let url = Bundle.main.url(forResource: "music_event_merge", withExtension: "m4a", subdirectory: "Audio"),
+                  let e = try? AVAudioPlayer(contentsOf: url) else { return }
+            e.numberOfLoops = -1
+            e.volume = 0
+            e.play()
+            e.setVolume(0.45, fadeDuration: 0.6)
+            DispatchQueue.main.async {
+                event = e
+                music?.setVolume(0.08, fadeDuration: 0.6)
+                DispatchQueue.main.asyncAfter(deadline: .now() + seconds) {
+                    event?.setVolume(0, fadeDuration: 0.8)
+                    music?.setVolume(0.35, fadeDuration: 0.8)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { event?.stop(); event = nil }
+                }
+            }
+        }
+    }
 }

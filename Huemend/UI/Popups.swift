@@ -54,7 +54,7 @@ struct PopupCard<Content: View>: View {
                 Button { Sound.play(.click); close() } label: {
                     Sprite("btn_close").frame(width: 40, height: 40)
                 }
-                .accessibilityLabel("Close")
+                .accessibilityLabel(L10n.t("btn.close"))
                 .buttonStyle(Squish())
                 .offset(x: 2, y: -8)
             }

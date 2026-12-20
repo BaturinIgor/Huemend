@@ -40,6 +40,9 @@ extension Game {
 
     // MARK: - Задания дня
 
+    /// Flip when the wheel / plinko screens ship.
+    public static var miniGamesLive = false
+
     static let questTargets: [Quest.Kind: [Int]] = [
         .merge: [30, 50, 80], .order: [5, 8, 12], .spawn: [40, 70, 100],
         .chest: [2, 3, 5], .visitor: [1, 2, 3], .play: [5, 10, 15]
@@ -55,7 +58,8 @@ extension Game {
         }
         state.questDay = today
         state.questChestClaimed = false
-        var kinds = Quest.Kind.allCases.filter { k in k != .play || state.level >= Race.minLevel }
+        // mini-games are not in the app yet: a "play" task could never be finished and would break the streak
+        var kinds = Quest.Kind.allCases.filter { k in k != .play || (Game.miniGamesLive && state.level >= Race.minLevel) }
         kinds.shuffle(using: &rng)
         let level = min(2, state.level / 8)
         state.quests = kinds.prefix(3).map { Quest(kind: $0, target: Game.questTargets[$0]![level]) }
@@ -70,7 +74,8 @@ extension Game {
     }
 
     public var canClaimQuestChest: Bool {
-        !state.questChestClaimed && state.quests.count == 3 && state.quests.allSatisfy(\.done)
+        !state.questChestClaimed && state.quests.count == 3
+            && state.quests.allSatisfy { $0.done || ($0.kind == .play && !Game.miniGamesLive) }
     }
 
     /// Сундук за три задания: растет с серией дней (до 7).

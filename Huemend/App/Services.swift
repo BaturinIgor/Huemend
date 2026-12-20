@@ -109,18 +109,29 @@ enum Notifs {
 
     /// Called when the app goes to the background: replaces all pending reminders.
     @MainActor static func schedule(_ game: Game) {
+        // computed now, while the game state is at hand; the async settings check must not race a suspend
+        var items: [(String, String, TimeInterval)] = []
+        if let next = game.nextEnergyIn {
+            let left = Double(game.balance.energyMax - game.state.energy - 1) * game.regenInterval + next
+            if left > 20 * 60 { items.append(("energy", L10n.t("notif.energy"), left)) }
+        }
+        // daily chest not claimed yet: a nudge at 20:00 local time today
+        if !game.state.questChestClaimed, !game.state.quests.isEmpty,
+           let eight = Calendar.current.date(bySettingHour: 20, minute: 0, second: 0, of: Date()),
+           eight.timeIntervalSinceNow > 30 * 60 {
+            items.append(("streak", L10n.t("notif.streak"), eight.timeIntervalSinceNow))
+        }
+        items.append(("back1", L10n.t("notif.back"), 24 * 3600))
+        items.append(("back3", L10n.t("notif.back3"), 72 * 3600))
+        let app = UIApplication.shared
+        var task: UIBackgroundTaskIdentifier = .invalid
+        task = app.beginBackgroundTask { app.endBackgroundTask(task) }
         let c = UNUserNotificationCenter.current()
-        c.removeAllPendingNotificationRequests()
         c.getNotificationSettings { st in
+            defer { DispatchQueue.main.async { app.endBackgroundTask(task) } }
             guard st.authorizationStatus == .authorized || st.authorizationStatus == .provisional else { return }
-            DispatchQueue.main.async {
-                if let next = game.nextEnergyIn {
-                    let left = Double(game.balance.energyMax - game.state.energy - 1) * game.regenInterval + next
-                    if left > 20 * 60 { add(c, "energy", L10n.t("notif.energy"), after: left) }
-                }
-                add(c, "back1", L10n.t("notif.back"), after: 24 * 3600)
-                add(c, "back3", L10n.t("notif.back"), after: 72 * 3600)
-            }
+            c.removeAllPendingNotificationRequests()
+            for (id, body, after) in items { add(c, id, body, after: after) }
         }
     }
 
