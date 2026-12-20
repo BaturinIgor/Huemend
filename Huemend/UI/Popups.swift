@@ -191,12 +191,20 @@ struct ChapterPopup: View {
         let lines = Story.chapterLines(loc)
         PopupCard(title: L10n.t("loc.\(loc)"), width: width) {
             ZStack {
-                if let img = Art.ui("loc_\(loc)") {
+                // the finale has its own painting: Plum and the villager celebrating the restored place
+                if finale, let img = Art.ui("finale_\(loc)") {
                     Image(uiImage: img).resizable().aspectRatio(contentMode: .fill)
-                        .frame(width: width - 32, height: 150).clipped()
+                        .frame(width: width - 32, height: 230, alignment: .bottom).clipped()
                         .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .accessibilityHidden(true)
+                } else {
+                    if let img = Art.ui("loc_\(loc)") {
+                        Image(uiImage: img).resizable().aspectRatio(contentMode: .fill)
+                            .frame(width: width - 32, height: 150).clipped()
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    Sprite(loc == "lighthouse" ? "gloom_peek" : "plum_thinking").frame(height: 120).offset(x: (width - 32) * 0.28, y: 20)
                 }
-                Sprite(finale ? "plum_cheer" : "plum_thinking").frame(height: 120).offset(x: (width - 32) * 0.28, y: 20)
             }
             Text(L10n.t(finale ? lines.finale : lines.clue))
                 .font(Theme.font(16)).foregroundColor(Theme.ink).multilineTextAlignment(.center)

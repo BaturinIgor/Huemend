@@ -13,6 +13,9 @@ struct RootView: View {
     @ObservedObject var store: GameStore
     @State private var frames: [String: CGRect] = [:]
     @State private var selected: Int?
+    /// The intro comic plays once, before the very first lesson (never in screenshot tests).
+    @State private var showIntro = RootView.forcedInsets == nil && !UserDefaults.standard.bool(forKey: "introSeen")
+        && !GameStore.shared.tutorial.isDone && GameStore.shared.tutorial.step == .intro
 
     var body: some View {
         GeometryReader { geo in
@@ -77,6 +80,11 @@ struct RootView: View {
                         .scaleEffect(W >= 700 ? min(1.35, (H - 120) / 900) : 1)
                         .transition(.scale(scale: 0.85).combined(with: .opacity))
                         .zIndex(50)
+                }
+                if showIntro {
+                    IntroComic(shown: $showIntro)
+                        .transition(.opacity)
+                        .zIndex(100)
                 }
                 if let t = store.toast {
                     HStack(spacing: 10) {

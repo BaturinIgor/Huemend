@@ -145,7 +145,7 @@ def spec():
                               "btn_round", "btn_round_ring", "btn_square", "btn_small"], 400))
     s.append(("ui_panels", ["panel", "panel_ribbon", "panel_dark", "panel_paper", "panel_tooltip", "panel_strip"], 640))
     for v in VILS:
-        sfx = "_v1" if v == "pip" else ""
+        sfx = ""
         for m in ("master", "joy", "sad"):
             s.append((f"vil_{v}_{m}{sfx}", [f"vil_{v}_{m}"], 512))
     for p in ("master", "happy", "cheer", "sad", "pointing", "surprised", "thinking", "wink", "sleep"):
@@ -158,10 +158,10 @@ def spec():
     s.append(("shop_coin_packs", [f"shop_coins_{i}" for i in range(6)], 256))
     s.append(("shop_tags", ["tag_ribbon_gold", "tag_ribbon_teal", "tag_burst", "tag_corner", "tag_timer", "tag_strike"], 320))
     s.append(("piggy", [f"piggy_{i}" for i in range(4)], 320))
-    for sk in ("chef", "pirate", "princess", "astronaut", "detective", "royal"):
+    for sk in ("chef", "pirate", "princess", "astronaut", "detective", "royal", "painter_diamond", "jackpot", "album"):
         s.append((f"plum_skin_{sk}", [f"plum_skin_{sk}"], 384))
     s.append(("offer_starter", ["offer_starter"], 512))
-    for single in ("pinata", "rainbow_drop", "bubble", "logo", "critter_bird", "critter_butterfly", "critter_cat"):
+    for single in ("gloom_master", "gloom_sad", "gloom_peek", "gloom_rainbow", "pinata", "rainbow_drop", "bubble", "logo", "critter_bird", "critter_butterfly", "critter_cat"):
         s.append((single, None, 512))
     return s
 

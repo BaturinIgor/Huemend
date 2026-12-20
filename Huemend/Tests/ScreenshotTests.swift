@@ -69,6 +69,7 @@ final class ScreenshotTests: XCTestCase {
             s.overlay = o
             list.append((n, AnyView(RootView(store: s))))
         }
+        list.append(("intro", AnyView(IntroComic(shown: .constant(true)))))
         return list
     }
 

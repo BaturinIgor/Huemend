@@ -95,7 +95,14 @@
 "notif.back3": "Plum painted a little corner just for you. Come and see!",
 "notif.streak": "Your daily chest is waiting. Don't break the streak!",
 "fx.combo": "Quick merges fill the rainbow",
-"lvl.double": "×2 energy with video"
+"lvl.double": "×2 energy with video",
+"intro.panel1": "The Valley of Hues was the brightest place in the world…",
+"intro.panel2": "…until one night the Gloom came.",
+"intro.panel3": "It drank every last drop of colour.",
+"intro.panel4": "By morning the valley woke up grey.",
+"intro.panel5": "But one drop was left!",
+"intro.skip": "Skip",
+"intro.next": "Next"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -193,7 +200,14 @@
 "notif.back3": "Плам раскрасил для тебя уголок долины. Загляни!",
 "notif.streak": "Сундук дня ждёт. Не прерывай серию!",
 "fx.combo": "Быстрые слияния копят радугу",
-"lvl.double": "×2 энергии за видео"
+"lvl.double": "×2 энергии за видео",
+"intro.panel1": "Долина Красок была самой яркой на свете…",
+"intro.panel2": "…пока однажды ночью не пришла Хмарь.",
+"intro.panel3": "Она выпила все краски до капли.",
+"intro.panel4": "Утром долина проснулась серой.",
+"intro.panel5": "Но одна капля осталась!",
+"intro.skip": "Пропустить",
+"intro.next": "Дальше"
 },
 "de": {
 "btn.give": "Geben",
@@ -360,7 +374,14 @@
 "notif.back3": "Plum hat eine kleine Ecke nur für dich gemalt. Schau vorbei!",
 "notif.streak": "Deine Tagestruhe wartet. Halte die Serie!",
 "fx.combo": "Schnelles Kombinieren füllt den Regenbogen",
-"lvl.double": "×2 Energie mit Video"
+"lvl.double": "×2 Energie mit Video",
+"intro.panel1": "Das Tal der Farben war der bunteste Ort der Welt…",
+"intro.panel2": "…bis eines Nachts Trübsal kam.",
+"intro.panel3": "Sie trank jeden Tropfen Farbe aus.",
+"intro.panel4": "Am Morgen erwachte das Tal ganz grau.",
+"intro.panel5": "Doch ein Tropfen war geblieben!",
+"intro.skip": "Überspringen",
+"intro.next": "Weiter"
 },
 "fr": {
 "btn.give": "Donner",
@@ -527,7 +548,14 @@
 "notif.back3": "Plum a peint un petit coin rien que pour toi. Viens voir !",
 "notif.streak": "Ton coffre du jour t'attend. Ne casse pas ta série !",
 "fx.combo": "Les fusions rapides remplissent l'arc-en-ciel",
-"lvl.double": "×2 énergie avec une vidéo"
+"lvl.double": "×2 énergie avec une vidéo",
+"intro.panel1": "La Vallée des Couleurs était l'endroit le plus vif du monde…",
+"intro.panel2": "…jusqu'au soir où vint la Grisaille.",
+"intro.panel3": "Elle but chaque goutte de couleur.",
+"intro.panel4": "Au matin, la vallée se réveilla toute grise.",
+"intro.panel5": "Mais il restait une goutte !",
+"intro.skip": "Passer",
+"intro.next": "Suivant"
 },
 "es": {
 "btn.give": "Dar",
@@ -694,7 +722,14 @@
 "notif.back3": "Plum pintó un rincón solo para ti. ¡Ven a verlo!",
 "notif.streak": "Tu cofre diario te espera. ¡No rompas la racha!",
 "fx.combo": "Combinar rápido llena el arcoíris",
-"lvl.double": "×2 energía con vídeo"
+"lvl.double": "×2 energía con vídeo",
+"intro.panel1": "El Valle de los Colores era el lugar más vivo del mundo…",
+"intro.panel2": "…hasta que una noche llegó Nubarrón.",
+"intro.panel3": "Se bebió hasta la última gota de color.",
+"intro.panel4": "Por la mañana el valle despertó gris.",
+"intro.panel5": "¡Pero quedó una gota!",
+"intro.skip": "Saltar",
+"intro.next": "Siguiente"
 },
 "it": {
 "btn.give": "Dai",
@@ -861,7 +896,14 @@
 "notif.back3": "Plum ha dipinto un angolino solo per te. Vieni a vedere!",
 "notif.streak": "Il forziere del giorno ti aspetta. Non interrompere la serie!",
 "fx.combo": "Unioni rapide riempiono l'arcobaleno",
-"lvl.double": "×2 energia con video"
+"lvl.double": "×2 energia con video",
+"intro.panel1": "La Valle dei Colori era il posto più vivace del mondo…",
+"intro.panel2": "…finché una notte arrivò Nuvolone.",
+"intro.panel3": "Bevve fino all'ultima goccia di colore.",
+"intro.panel4": "Al mattino la valle si svegliò grigia.",
+"intro.panel5": "Ma una goccia era rimasta!",
+"intro.skip": "Salta",
+"intro.next": "Avanti"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1028,7 +1070,14 @@
 "notif.back3": "Plum pintou um cantinho só para você. Venha ver!",
 "notif.streak": "Seu baú do dia está esperando. Não quebre a sequência!",
 "fx.combo": "Combinações rápidas enchem o arco-íris",
-"lvl.double": "×2 energia com vídeo"
+"lvl.double": "×2 energia com vídeo",
+"intro.panel1": "O Vale das Cores era o lugar mais vivo do mundo…",
+"intro.panel2": "…até que uma noite chegou a Nuvem Cinza.",
+"intro.panel3": "Ela bebeu até a última gota de cor.",
+"intro.panel4": "De manhã, o vale acordou cinza.",
+"intro.panel5": "Mas sobrou uma gota!",
+"intro.skip": "Pular",
+"intro.next": "Próximo"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1195,7 +1244,14 @@
 "notif.back3": "Plum heeft een hoekje speciaal voor jou geschilderd. Kom kijken!",
 "notif.streak": "Je dagkist wacht. Verbreek je reeks niet!",
 "fx.combo": "Snel combineren vult de regenboog",
-"lvl.double": "×2 energie met video"
+"lvl.double": "×2 energie met video",
+"intro.panel1": "Het Kleurendal was de vrolijkste plek ter wereld…",
+"intro.panel2": "…tot op een nacht Somberwolk kwam.",
+"intro.panel3": "Die dronk elke druppel kleur op.",
+"intro.panel4": "'s Ochtends werd het dal grijs wakker.",
+"intro.panel5": "Maar er was één druppel over!",
+"intro.skip": "Overslaan",
+"intro.next": "Verder"
 },
 "sv": {
 "btn.give": "Ge",
@@ -1362,7 +1418,14 @@
 "notif.back3": "Plum har målat ett litet hörn bara för dig. Kom och titta!",
 "notif.streak": "Dagens kista väntar. Bryt inte sviten!",
 "fx.combo": "Snabba sammanslagningar fyller regnbågen",
-"lvl.double": "×2 energi med video"
+"lvl.double": "×2 energi med video",
+"intro.panel1": "Färgdalen var den gladaste platsen i världen…",
+"intro.panel2": "…tills en natt då Gråmolnet kom.",
+"intro.panel3": "Det drack upp varenda droppe färg.",
+"intro.panel4": "På morgonen vaknade dalen grå.",
+"intro.panel5": "Men en droppe fanns kvar!",
+"intro.skip": "Hoppa över",
+"intro.next": "Nästa"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -1529,7 +1592,14 @@
 "notif.back3": "Plum pomalował kącik specjalnie dla ciebie. Zajrzyj!",
 "notif.streak": "Skrzynia dnia czeka. Nie przerywaj serii!",
 "fx.combo": "Szybkie łączenia napełniają tęczę",
-"lvl.double": "×2 energii za film"
+"lvl.double": "×2 energii za film",
+"intro.panel1": "Dolina Barw była najbarwniejszym miejscem na świecie…",
+"intro.panel2": "…aż pewnej nocy przyszła Szaruga.",
+"intro.panel3": "Wypiła każdą kroplę koloru.",
+"intro.panel4": "Rano dolina obudziła się szara.",
+"intro.panel5": "Ale została jedna kropla!",
+"intro.skip": "Pomiń",
+"intro.next": "Dalej"
 },
 "tr": {
 "btn.give": "Ver",
@@ -1696,7 +1766,14 @@
 "notif.back3": "Plum senin için küçük bir köşeyi boyadı. Gel ve gör!",
 "notif.streak": "Günlük sandığın bekliyor. Seriyi bozma!",
 "fx.combo": "Hızlı birleştirmeler gökkuşağını doldurur",
-"lvl.double": "Videoyla ×2 enerji"
+"lvl.double": "Videoyla ×2 enerji",
+"intro.panel1": "Renkler Vadisi dünyanın en canlı yeriydi…",
+"intro.panel2": "…ta ki bir gece Kasvet gelene dek.",
+"intro.panel3": "Rengin son damlasına kadar içti.",
+"intro.panel4": "Sabah vadi gri uyandı.",
+"intro.panel5": "Ama bir damla kalmıştı!",
+"intro.skip": "Geç",
+"intro.next": "İleri"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -1863,7 +1940,14 @@
 "notif.back3": "Плам розфарбував для тебе куточок долини. Зазирни!",
 "notif.streak": "Скриня дня чекає. Не переривай серію!",
 "fx.combo": "Швидкі поєднання наповнюють веселку",
-"lvl.double": "×2 енергії за відео"
+"lvl.double": "×2 енергії за відео",
+"intro.panel1": "Долина Барв була найяскравішим місцем у світі…",
+"intro.panel2": "…аж поки однієї ночі не прийшла Хмара.",
+"intro.panel3": "Вона випила всі фарби до краплі.",
+"intro.panel4": "Вранці долина прокинулася сірою.",
+"intro.panel5": "Але одна крапля лишилася!",
+"intro.skip": "Пропустити",
+"intro.next": "Далі"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -2030,7 +2114,14 @@
 "notif.back3": "لوّن بلَم ركنًا صغيرًا من أجلك. تعال وشاهد!",
 "notif.streak": "صندوق اليوم بانتظارك. لا تقطع سلسلتك!",
 "fx.combo": "الدمج السريع يملأ قوس قزح",
-"lvl.double": "طاقة ×2 مع فيديو"
+"lvl.double": "طاقة ×2 مع فيديو",
+"intro.panel1": "كان وادي الألوان أكثر الأماكن إشراقًا في العالم…",
+"intro.panel2": "…حتى جاءت الغيمة ذات ليلة.",
+"intro.panel3": "شربت كل قطرة من الألوان.",
+"intro.panel4": "في الصباح استيقظ الوادي رماديًا.",
+"intro.panel5": "لكن بقيت قطرة واحدة!",
+"intro.skip": "تخطٍّ",
+"intro.next": "التالي"
 },
 "id": {
 "btn.give": "Berikan",
@@ -2197,7 +2288,14 @@
 "notif.back3": "Plum mewarnai sudut kecil khusus untukmu. Ayo lihat!",
 "notif.streak": "Peti harianmu menunggu. Jangan putus beruntunmu!",
 "fx.combo": "Gabung cepat mengisi pelangi",
-"lvl.double": "×2 energi dengan video"
+"lvl.double": "×2 energi dengan video",
+"intro.panel1": "Lembah Warna adalah tempat paling cerah di dunia…",
+"intro.panel2": "…sampai suatu malam datanglah si Mendung.",
+"intro.panel3": "Ia meminum setiap tetes warna.",
+"intro.panel4": "Paginya lembah terbangun kelabu.",
+"intro.panel5": "Tapi satu tetes masih tersisa!",
+"intro.skip": "Lewati",
+"intro.next": "Lanjut"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -2364,7 +2462,14 @@
 "notif.back3": "พลัมระบายสีมุมเล็กๆ ไว้ให้คุณ มาดูกันเถอะ!",
 "notif.streak": "หีบประจำวันรออยู่ อย่าให้สถิติขาดนะ!",
 "fx.combo": "รวมเร็วๆ เพื่อเติมสายรุ้ง",
-"lvl.double": "พลังงาน ×2 เมื่อดูวิดีโอ"
+"lvl.double": "พลังงาน ×2 เมื่อดูวิดีโอ",
+"intro.panel1": "หุบเขาแห่งสีเคยเป็นที่ที่สดใสที่สุดในโลก…",
+"intro.panel2": "…จนคืนหนึ่งเมฆหม่นก็มาถึง",
+"intro.panel3": "มันดื่มสีไปจนหมดทุกหยด",
+"intro.panel4": "พอเช้า หุบเขาก็ตื่นมาเป็นสีเทา",
+"intro.panel5": "แต่ยังเหลืออยู่หนึ่งหยด!",
+"intro.skip": "ข้าม",
+"intro.next": "ถัดไป"
 },
 "vi": {
 "btn.give": "Giao",
@@ -2531,7 +2636,14 @@
 "notif.back3": "Plum đã tô một góc nhỏ dành riêng cho bạn. Vào xem nhé!",
 "notif.streak": "Rương hằng ngày đang chờ. Đừng để mất chuỗi nhé!",
 "fx.combo": "Ghép nhanh để lấp đầy cầu vồng",
-"lvl.double": "×2 năng lượng khi xem video"
+"lvl.double": "×2 năng lượng khi xem video",
+"intro.panel1": "Thung Lũng Sắc Màu từng là nơi rực rỡ nhất thế giới…",
+"intro.panel2": "…cho đến một đêm Mây Xám kéo đến.",
+"intro.panel3": "Nó uống cạn từng giọt màu.",
+"intro.panel4": "Sáng ra, thung lũng thức dậy xám xịt.",
+"intro.panel5": "Nhưng vẫn còn một giọt!",
+"intro.skip": "Bỏ qua",
+"intro.next": "Tiếp"
 },
 "ja": {
 "btn.give": "渡す",
@@ -2698,7 +2810,14 @@
 "notif.back3": "プラムがあなたのために小さな一角を塗ったよ。見に来て！",
 "notif.streak": "今日の宝箱が待ってるよ。連続記録を途切れさせないで！",
 "fx.combo": "素早く合成で虹がたまる",
-"lvl.double": "動画で エネルギー×2"
+"lvl.double": "動画で エネルギー×2",
+"intro.panel1": "色の谷は 世界でいちばん カラフルな場所でした…",
+"intro.panel2": "…ある夜、ドンヨリが やって来るまでは。",
+"intro.panel3": "ドンヨリは 色を一滴のこらず 飲みほしました。",
+"intro.panel4": "朝、谷は 灰色のまま 目を覚ましました。",
+"intro.panel5": "でも、一滴だけ 残っていたのです！",
+"intro.skip": "スキップ",
+"intro.next": "つぎへ"
 },
 "ko": {
 "btn.give": "전달",
@@ -2865,7 +2984,14 @@
 "notif.back3": "플럼이 당신을 위해 작은 구석을 색칠했어요. 보러 오세요!",
 "notif.streak": "오늘의 상자가 기다려요. 연속 기록을 지켜요!",
 "fx.combo": "빠르게 합치면 무지개가 차올라요",
-"lvl.double": "영상 보고 에너지 ×2"
+"lvl.double": "영상 보고 에너지 ×2",
+"intro.panel1": "색의 골짜기는 세상에서 가장 화사한 곳이었어요…",
+"intro.panel2": "…어느 밤 먹구름이 찾아오기 전까지는요.",
+"intro.panel3": "먹구름은 색을 한 방울도 남김없이 마셨어요.",
+"intro.panel4": "아침이 되자 골짜기는 잿빛으로 깨어났어요.",
+"intro.panel5": "하지만 한 방울이 남아 있었어요!",
+"intro.skip": "건너뛰기",
+"intro.next": "다음"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -3032,7 +3158,14 @@
 "notif.back3": "梅子为你涂好了一个小角落，快来看看！",
 "notif.streak": "今日宝箱在等你，别让连续记录中断！",
 "fx.combo": "快速合成，积满彩虹",
-"lvl.double": "看视频体力×2"
+"lvl.double": "看视频体力×2",
+"intro.panel1": "彩色山谷曾是世上最明亮的地方……",
+"intro.panel2": "……直到某天夜里，阴霾来了。",
+"intro.panel3": "它把颜色喝得一滴不剩。",
+"intro.panel4": "第二天早上，山谷醒来一片灰色。",
+"intro.panel5": "但还剩下一滴！",
+"intro.skip": "跳过",
+"intro.next": "下一页"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -3199,7 +3332,14 @@
 "notif.back3": "梅子為你塗好了一個小角落，快來看看！",
 "notif.streak": "今日寶箱在等你，別讓連續紀錄中斷！",
 "fx.combo": "快速合成，積滿彩虹",
-"lvl.double": "看影片體力×2"
+"lvl.double": "看影片體力×2",
+"intro.panel1": "彩色山谷曾是世上最明亮的地方……",
+"intro.panel2": "……直到某天夜裡，陰霾來了。",
+"intro.panel3": "它把顏色喝得一滴不剩。",
+"intro.panel4": "第二天早上，山谷醒來一片灰色。",
+"intro.panel5": "但還剩下一滴！",
+"intro.skip": "跳過",
+"intro.next": "下一頁"
 },
 "hi": {
 "btn.give": "दें",
@@ -3366,7 +3506,14 @@
 "notif.back3": "प्लम ने आपके लिए एक छोटा कोना रंगा है। आकर देखें!",
 "notif.streak": "आज का संदूक इंतज़ार कर रहा है। अपनी लगातार जीत न टूटने दें!",
 "fx.combo": "जल्दी मिलाएँ, इंद्रधनुष भरें",
-"lvl.double": "वीडियो देखकर ×2 ऊर्जा"
+"lvl.double": "वीडियो देखकर ×2 ऊर्जा",
+"intro.panel1": "रंगों की घाटी दुनिया की सबसे चमकीली जगह थी…",
+"intro.panel2": "…फिर एक रात धूसर बादल आ गया।",
+"intro.panel3": "उसने रंग की हर बूँद पी ली।",
+"intro.panel4": "सुबह घाटी धूसर होकर जागी।",
+"intro.panel5": "पर एक बूँद बच गई थी!",
+"intro.skip": "छोड़ें",
+"intro.next": "आगे"
 },
 "ms": {
 "btn.give": "Beri",
@@ -3533,6 +3680,13 @@
 "notif.back3": "Plum mewarnakan satu sudut kecil untuk anda. Datang lihat!",
 "notif.streak": "Peti harian anda menunggu. Jangan putuskan rentetan!",
 "fx.combo": "Gabung pantas untuk mengisi pelangi",
-"lvl.double": "×2 tenaga dengan video"
+"lvl.double": "×2 tenaga dengan video",
+"intro.panel1": "Lembah Warna ialah tempat paling ceria di dunia…",
+"intro.panel2": "…sehingga pada suatu malam datanglah si Mendung.",
+"intro.panel3": "Ia meminum setiap titis warna.",
+"intro.panel4": "Pagi itu lembah bangun kelabu.",
+"intro.panel5": "Tetapi setitis masih tinggal!",
+"intro.skip": "Langkau",
+"intro.next": "Seterusnya"
 }
 }
