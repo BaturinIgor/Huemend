@@ -103,6 +103,15 @@ public struct GameState: Codable, Equatable {
     public var marathonEnds: Date? = nil
     public var marathonSpent: Int = 0
     public var marathonPaid: Int = 0
+    /// Gift ladder (sandwich offer): window start (UTC day) and the next step to take.
+    public var ladderDay: Int = Int.min
+    public var ladderStep: Int = 0
+    /// «1+1»: UTC day of the purchase; the free copy is claimable from the next day.
+    public var onePlusDay: Int? = nil
+    public var onePlusClaimed: Bool = false
+    /// Growing reward: paid purchases inside a 24 h window, each adds a bigger bonus.
+    public var buyChainStart: Date? = nil
+    public var buyChainCount: Int = 0
     public var vipUntil: Date?
     public var luckyBoostUntil: Date?
     public var passSeason: Int = 0

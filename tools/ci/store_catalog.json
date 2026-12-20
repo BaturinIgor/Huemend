@@ -272,6 +272,70 @@
      "description": "3 конверта, 2 джокера и кристаллы"
     }
    }
+  },
+  {
+   "productId": "com.dawnwell.huemend.ladder_1",
+   "ref": "ladder_1",
+   "type": "CONSUMABLE",
+   "usd": "0.99",
+   "locs": {
+    "en-US": {
+     "name": "Gift path: step 2",
+     "description": "Gems and energy, opens free gifts"
+    },
+    "ru": {
+     "name": "Тропинка подарков: шаг 2",
+     "description": "Кристаллы и энергия, открывает бесплатные подарки"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.ladder_2",
+   "ref": "ladder_2",
+   "type": "CONSUMABLE",
+   "usd": "1.99",
+   "locs": {
+    "en-US": {
+     "name": "Gift path: step 4",
+     "description": "Gems, energy and a gift"
+    },
+    "ru": {
+     "name": "Тропинка подарков: шаг 4",
+     "description": "Кристаллы, энергия и подарок"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.ladder_3",
+   "ref": "ladder_3",
+   "type": "CONSUMABLE",
+   "usd": "4.99",
+   "locs": {
+    "en-US": {
+     "name": "Gift path: step 6",
+     "description": "Gems, energy and a gold pack"
+    },
+    "ru": {
+     "name": "Тропинка подарков: шаг 6",
+     "description": "Кристаллы, энергия и золотой конверт"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.one_plus",
+   "ref": "one_plus",
+   "type": "CONSUMABLE",
+   "usd": "2.99",
+   "locs": {
+    "en-US": {
+     "name": "1+1 pack",
+     "description": "Buy today, get the same pack free tomorrow"
+    },
+    "ru": {
+     "name": "Набор 1+1",
+     "description": "Купи сегодня, завтра такой же бесплатно"
+    }
+   }
   }
  ],
  "subscriptions": [],

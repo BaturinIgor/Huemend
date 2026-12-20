@@ -104,3 +104,67 @@ struct MarathonPopup: View {
         }
     }
 }
+
+/// «Тропинка подарков» (sandwich ladder): 8 steps, free and paid alternate, taken in order.
+struct LadderPopup: View {
+    @ObservedObject var store: GameStore
+    @ObservedObject var clock: TickClock
+    let width: CGFloat
+
+    var body: some View {
+        let s = store.state
+        let left = Int(store.game.ladderSecondsLeft)
+        let col = (width - 32 - 18) / 4
+        PopupCard(title: L10n.t("ladder.title"), width: width, close: { store.overlay = nil }) {
+            Text(L10n.t("ladder.desc"))
+                .font(Theme.font(14)).foregroundColor(Theme.ink)
+                .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
+            HStack(spacing: 4) {
+                Sprite("ic_hourglass").frame(width: 18, height: 18)
+                Outlined(text: String(format: "%d:%02d:%02d", left / 3600, left / 60 % 60, left % 60), size: 15)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            .id(clock.second)
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(col), spacing: 6), count: 4), spacing: 6) {
+                ForEach(0..<Game.ladderSteps, id: \.self) { i in
+                    step(i, current: s.ladderStep, width: col)
+                }
+            }
+            .environment(\.layoutDirection, .leftToRight)
+        }
+    }
+
+    private func step(_ i: Int, current: Int, width: CGFloat) -> some View {
+        let done = i < current
+        let paid = Game.ladderPaid[i]
+        return VStack(spacing: 2) {
+            VStack(spacing: 0) {
+                ForEach(Array(Game.ladderRewards(step: i).enumerated()), id: \.offset) { _, r in
+                    HStack(spacing: 1) {
+                        Sprite(OrderCard.icon(r)).frame(width: 22, height: 22)
+                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 10) }
+                    }
+                }
+            }
+            .frame(height: 70)
+            Group {
+                if done {
+                    Sprite("badge_check").frame(width: 26, height: 26)
+                } else if i == current {
+                    if let id = paid {
+                        PriceButton(id: id, size: 12, skin: "btn_purple")
+                    } else {
+                        ArtButton(title: L10n.t("ladder.free"), skin: "btn_green", size: 12) { store.claimLadder() }
+                    }
+                } else {
+                    Sprite("ic_lock").frame(width: 22, height: 22).opacity(0.6)
+                }
+            }
+            .frame(height: 34)
+        }
+        .frame(width: width)
+        .padding(.vertical, 4)
+        .background(Stretch("panel_paper", corner: 0.25).opacity(done ? 0.55 : 1)
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.gold, lineWidth: i == current ? 3 : 0)))
+    }
+}

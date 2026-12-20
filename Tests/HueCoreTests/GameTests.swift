@@ -104,6 +104,48 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(g.state.marathonPaid, 2)
     }
 
+    func testLadderAlternatesFreeAndPaidInOrder() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.level = 5; $0.gems = 0 }
+        g.tick()
+        XCTAssertTrue(g.claimLadderFree())          // step 0 free
+        XCTAssertFalse(g.claimLadderFree())         // step 1 is paid
+        XCTAssertTrue(g.grantPurchase("ladder_1", transactionId: "t1"))
+        XCTAssertEqual(g.state.ladderStep, 2)
+        XCTAssertEqual(g.state.gems, 60)
+        XCTAssertTrue(g.claimLadderFree())          // step 2 free again
+        // a new period resets the ladder
+        clock.advance(Double(Game.ladderPeriodDays) * 86400)
+        g.tick()
+        XCTAssertEqual(g.state.ladderStep, 0)
+    }
+
+    func testOnePlusOneGivesFreeCopyNextDay() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.gems = 0 }
+        XCTAssertTrue(g.grantPurchase("one_plus", transactionId: "a"))
+        XCTAssertEqual(g.state.gems, 120)
+        XCTAssertFalse(g.claimOnePlusFree())
+        clock.advance(86400)
+        XCTAssertTrue(g.claimOnePlusFree())
+        XCTAssertEqual(g.state.gems, 240)
+        XCTAssertFalse(g.claimOnePlusFree())
+    }
+
+    func testGrowingRewardWithin24h() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testMutate { $0.gems = 0; $0.firstPurchaseDone = true }
+        g.grantPurchase("gems_1", transactionId: "1")   // 80
+        g.grantPurchase("gems_1", transactionId: "2")   // 80 + 10%
+        g.grantPurchase("gems_1", transactionId: "3")   // 80 + 25%
+        XCTAssertEqual(g.state.gems, 80 + 88 + 100)
+        clock.advance(86401)
+        XCTAssertEqual(g.buyChainNextBonus, 0)
+    }
+
     func testSpawnCostsEnergyAndPlacesItem() {
         let clock = Clock()
         let g = makeGame(clock)

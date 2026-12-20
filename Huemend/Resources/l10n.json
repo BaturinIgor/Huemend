@@ -167,7 +167,16 @@
 "mg.pity": "The jackpot is sure within %d plays.",
 "marathon.title": "Energy marathon",
 "marathon.desc": "Spend energy before time runs out: every step pays!",
-"boost.hint": "Boost: each tap costs more energy, the item comes out higher"
+"boost.hint": "Boost: each tap costs more energy, the item comes out higher",
+"ladder.title": "Gift path",
+"ladder.desc": "Take the steps in order: free gifts wait after every paid step!",
+"ladder.step": "Step %d of %d",
+"ladder.open": "Open",
+"ladder.free": "Take",
+"oneplus.title": "1+1 pack",
+"oneplus.free": "Take free",
+"oneplus.tomorrow": "Free copy tomorrow",
+"shop.chain": "Next purchase +%d%% gems"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -337,7 +346,16 @@
 "mg.pity": "Джекпот гарантирован через %d игр.",
 "marathon.title": "Энергомарафон",
 "marathon.desc": "Трать энергию, пока идёт время: каждая ступень даёт награду!",
-"boost.hint": "Буст: тап стоит больше энергии, предмет выходит выше уровнем"
+"boost.hint": "Буст: тап стоит больше энергии, предмет выходит выше уровнем",
+"ladder.title": "Тропинка подарков",
+"ladder.desc": "Шагай по порядку: после каждого платного шага ждут бесплатные подарки!",
+"ladder.step": "Шаг %d из %d",
+"ladder.open": "Открыть",
+"ladder.free": "Забрать",
+"oneplus.title": "Набор 1+1",
+"oneplus.free": "Забрать даром",
+"oneplus.tomorrow": "Копия бесплатно завтра",
+"shop.chain": "Следующая покупка +%d%% кристаллов"
 },
 "de": {
 "btn.give": "Geben",
@@ -576,7 +594,16 @@
 "mg.pity": "Der Jackpot kommt sicher in %d Spielen.",
 "marathon.title": "Energie-Marathon",
 "marathon.desc": "Verbrauche Energie, solange die Zeit läuft: Jede Stufe zahlt sich aus!",
-"boost.hint": "Boost: Jeder Tipp kostet mehr Energie, das Teil kommt eine Stufe höher"
+"boost.hint": "Boost: Jeder Tipp kostet mehr Energie, das Teil kommt eine Stufe höher",
+"ladder.title": "Geschenkpfad",
+"ladder.desc": "Gehe Schritt für Schritt: Nach jedem bezahlten Schritt warten Gratisgeschenke!",
+"ladder.step": "Schritt %d von %d",
+"ladder.open": "Öffnen",
+"ladder.free": "Nehmen",
+"oneplus.title": "1+1-Paket",
+"oneplus.free": "Gratis nehmen",
+"oneplus.tomorrow": "Kopie morgen gratis",
+"shop.chain": "Nächster Kauf +%d%% Edelsteine"
 },
 "fr": {
 "btn.give": "Donner",
@@ -815,7 +842,16 @@
 "mg.pity": "Le jackpot est garanti dans %d parties.",
 "marathon.title": "Marathon d'énergie",
 "marathon.desc": "Dépense ton énergie avant la fin : chaque palier rapporte !",
-"boost.hint": "Boost : chaque tap coûte plus d'énergie, l'objet sort plus haut"
+"boost.hint": "Boost : chaque tap coûte plus d'énergie, l'objet sort plus haut",
+"ladder.title": "Chemin des cadeaux",
+"ladder.desc": "Avance dans l'ordre : des cadeaux gratuits t'attendent après chaque étape payante !",
+"ladder.step": "Étape %d sur %d",
+"ladder.open": "Ouvrir",
+"ladder.free": "Prendre",
+"oneplus.title": "Pack 1+1",
+"oneplus.free": "Prendre gratuit",
+"oneplus.tomorrow": "Copie gratuite demain",
+"shop.chain": "Prochain achat +%d%% de gemmes"
 },
 "es": {
 "btn.give": "Dar",
@@ -1054,7 +1090,16 @@
 "mg.pity": "El premio mayor es seguro en %d jugadas.",
 "marathon.title": "Maratón de energía",
 "marathon.desc": "¡Gasta energía antes de que acabe el tiempo: cada paso da premio!",
-"boost.hint": "Impulso: cada toque cuesta más energía y el objeto sale de nivel más alto"
+"boost.hint": "Impulso: cada toque cuesta más energía y el objeto sale de nivel más alto",
+"ladder.title": "Senda de regalos",
+"ladder.desc": "Avanza en orden: ¡tras cada paso de pago esperan regalos gratis!",
+"ladder.step": "Paso %d de %d",
+"ladder.open": "Abrir",
+"ladder.free": "Tomar",
+"oneplus.title": "Pack 1+1",
+"oneplus.free": "Tomar gratis",
+"oneplus.tomorrow": "Copia gratis mañana",
+"shop.chain": "Próxima compra +%d%% de gemas"
 },
 "it": {
 "btn.give": "Dai",
@@ -1293,7 +1338,16 @@
 "mg.pity": "Il jackpot è garantito entro %d giocate.",
 "marathon.title": "Maratona d'energia",
 "marathon.desc": "Spendi energia finché c'è tempo: ogni gradino ti premia!",
-"boost.hint": "Boost: ogni tocco costa più energia, l'oggetto esce di livello più alto"
+"boost.hint": "Boost: ogni tocco costa più energia, l'oggetto esce di livello più alto",
+"ladder.title": "Sentiero dei regali",
+"ladder.desc": "Procedi in ordine: dopo ogni passo a pagamento ti aspettano regali gratis!",
+"ladder.step": "Passo %d di %d",
+"ladder.open": "Apri",
+"ladder.free": "Prendi",
+"oneplus.title": "Pacchetto 1+1",
+"oneplus.free": "Prendi gratis",
+"oneplus.tomorrow": "Copia gratis domani",
+"shop.chain": "Prossimo acquisto +%d%% gemme"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1532,7 +1586,16 @@
 "mg.pity": "O prêmio máximo é garantido em %d jogadas.",
 "marathon.title": "Maratona de energia",
 "marathon.desc": "Gaste energia antes que o tempo acabe: cada etapa dá prêmio!",
-"boost.hint": "Turbo: cada toque custa mais energia e o item sai de nível mais alto"
+"boost.hint": "Turbo: cada toque custa mais energia e o item sai de nível mais alto",
+"ladder.title": "Trilha de presentes",
+"ladder.desc": "Siga em ordem: depois de cada passo pago há presentes grátis!",
+"ladder.step": "Passo %d de %d",
+"ladder.open": "Abrir",
+"ladder.free": "Pegar",
+"oneplus.title": "Pacote 1+1",
+"oneplus.free": "Pegar grátis",
+"oneplus.tomorrow": "Cópia grátis amanhã",
+"shop.chain": "Próxima compra +%d%% de gemas"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1771,7 +1834,16 @@
 "mg.pity": "De jackpot komt zeker binnen %d beurten.",
 "marathon.title": "Energiemarathon",
 "marathon.desc": "Gebruik energie zolang de tijd loopt: elke stap levert iets op!",
-"boost.hint": "Boost: elke tik kost meer energie, het voorwerp komt hoger uit"
+"boost.hint": "Boost: elke tik kost meer energie, het voorwerp komt hoger uit",
+"ladder.title": "Cadeaupad",
+"ladder.desc": "Ga op volgorde: na elke betaalde stap wachten gratis cadeaus!",
+"ladder.step": "Stap %d van %d",
+"ladder.open": "Openen",
+"ladder.free": "Pakken",
+"oneplus.title": "1+1-pakket",
+"oneplus.free": "Gratis pakken",
+"oneplus.tomorrow": "Kopie morgen gratis",
+"shop.chain": "Volgende aankoop +%d%% edelstenen"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2010,7 +2082,16 @@
 "mg.pity": "Jackpotten kommer säkert inom %d spel.",
 "marathon.title": "Energimaraton",
 "marathon.desc": "Använd energi innan tiden tar slut: varje steg ger belöning!",
-"boost.hint": "Boost: varje tryck kostar mer energi, föremålet blir en nivå högre"
+"boost.hint": "Boost: varje tryck kostar mer energi, föremålet blir en nivå högre",
+"ladder.title": "Gåvostig",
+"ladder.desc": "Ta stegen i ordning: efter varje betalt steg väntar gratis gåvor!",
+"ladder.step": "Steg %d av %d",
+"ladder.open": "Öppna",
+"ladder.free": "Ta",
+"oneplus.title": "1+1-paket",
+"oneplus.free": "Ta gratis",
+"oneplus.tomorrow": "Kopia gratis i morgon",
+"shop.chain": "Nästa köp +%d%% ädelstenar"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2249,7 +2330,16 @@
 "mg.pity": "Jackpot jest pewny w ciągu %d gier.",
 "marathon.title": "Maraton energii",
 "marathon.desc": "Wydawaj energię, póki trwa czas: każdy próg daje nagrodę!",
-"boost.hint": "Wzmocnienie: każde stuknięcie kosztuje więcej energii, przedmiot wychodzi wyższy"
+"boost.hint": "Wzmocnienie: każde stuknięcie kosztuje więcej energii, przedmiot wychodzi wyższy",
+"ladder.title": "Ścieżka prezentów",
+"ladder.desc": "Idź po kolei: po każdym płatnym kroku czekają darmowe prezenty!",
+"ladder.step": "Krok %d z %d",
+"ladder.open": "Otwórz",
+"ladder.free": "Odbierz",
+"oneplus.title": "Pakiet 1+1",
+"oneplus.free": "Odbierz za darmo",
+"oneplus.tomorrow": "Kopia gratis jutro",
+"shop.chain": "Następny zakup +%d%% klejnotów"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2488,7 +2578,16 @@
 "mg.pity": "Büyük ödül %d oyun içinde kesin.",
 "marathon.title": "Enerji maratonu",
 "marathon.desc": "Süre bitmeden enerji harca: her basamak ödül verir!",
-"boost.hint": "Güçlendirme: her dokunuş daha çok enerji harcar, eşya daha yüksek seviyede çıkar"
+"boost.hint": "Güçlendirme: her dokunuş daha çok enerji harcar, eşya daha yüksek seviyede çıkar",
+"ladder.title": "Hediye yolu",
+"ladder.desc": "Sırayla ilerle: her ücretli adımdan sonra bedava hediyeler var!",
+"ladder.step": "Adım %d / %d",
+"ladder.open": "Aç",
+"ladder.free": "Al",
+"oneplus.title": "1+1 paketi",
+"oneplus.free": "Bedava al",
+"oneplus.tomorrow": "Kopyası yarın bedava",
+"shop.chain": "Sonraki alım +%%%d mücevher"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -2727,7 +2826,16 @@
 "mg.pity": "Джекпот гарантовано через %d ігор.",
 "marathon.title": "Енергомарафон",
 "marathon.desc": "Витрачай енергію, поки йде час: кожна сходинка дає нагороду!",
-"boost.hint": "Буст: тап коштує більше енергії, предмет виходить вищого рівня"
+"boost.hint": "Буст: тап коштує більше енергії, предмет виходить вищого рівня",
+"ladder.title": "Стежка подарунків",
+"ladder.desc": "Іди по черзі: після кожного платного кроку чекають безкоштовні подарунки!",
+"ladder.step": "Крок %d з %d",
+"ladder.open": "Відкрити",
+"ladder.free": "Забрати",
+"oneplus.title": "Набір 1+1",
+"oneplus.free": "Забрати даром",
+"oneplus.tomorrow": "Копія безкоштовно завтра",
+"shop.chain": "Наступна покупка +%d%% кристалів"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -2966,7 +3074,16 @@
 "mg.pity": "الجائزة الكبرى مؤكدة خلال %d محاولة.",
 "marathon.title": "ماراثون الطاقة",
 "marathon.desc": "أنفق الطاقة قبل انتهاء الوقت: كل درجة لها جائزة!",
-"boost.hint": "تعزيز: كل نقرة تكلّف طاقة أكثر ويخرج العنصر بمستوى أعلى"
+"boost.hint": "تعزيز: كل نقرة تكلّف طاقة أكثر ويخرج العنصر بمستوى أعلى",
+"ladder.title": "درب الهدايا",
+"ladder.desc": "تقدّم بالترتيب: بعد كل خطوة مدفوعة هدايا مجانية!",
+"ladder.step": "الخطوة %d من %d",
+"ladder.open": "افتح",
+"ladder.free": "خذ",
+"oneplus.title": "حزمة 1+1",
+"oneplus.free": "خذ مجانًا",
+"oneplus.tomorrow": "نسخة مجانية غدًا",
+"shop.chain": "الشراء التالي +%d%% جواهر"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3205,7 +3322,16 @@
 "mg.pity": "Jackpot pasti dalam %d permainan.",
 "marathon.title": "Maraton energi",
 "marathon.desc": "Habiskan energi sebelum waktu habis: setiap tahap ada hadiahnya!",
-"boost.hint": "Boost: tiap ketukan butuh energi lebih, item keluar lebih tinggi"
+"boost.hint": "Boost: tiap ketukan butuh energi lebih, item keluar lebih tinggi",
+"ladder.title": "Jalur hadiah",
+"ladder.desc": "Ambil berurutan: hadiah gratis menunggu setelah tiap langkah berbayar!",
+"ladder.step": "Langkah %d dari %d",
+"ladder.open": "Buka",
+"ladder.free": "Ambil",
+"oneplus.title": "Paket 1+1",
+"oneplus.free": "Ambil gratis",
+"oneplus.tomorrow": "Salinan gratis besok",
+"shop.chain": "Pembelian berikut +%d%% permata"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3444,7 +3570,16 @@
 "mg.pity": "แจ็คพอตได้แน่ภายใน %d ครั้ง",
 "marathon.title": "มาราธอนพลังงาน",
 "marathon.desc": "ใช้พลังงานก่อนหมดเวลา ทุกขั้นมีรางวัล!",
-"boost.hint": "บูสต์: แตะแต่ละครั้งใช้พลังงานมากขึ้น ไอเทมออกมาระดับสูงขึ้น"
+"boost.hint": "บูสต์: แตะแต่ละครั้งใช้พลังงานมากขึ้น ไอเทมออกมาระดับสูงขึ้น",
+"ladder.title": "เส้นทางของขวัญ",
+"ladder.desc": "เดินตามลำดับ: หลังทุกขั้นที่จ่ายเงินมีของขวัญฟรีรออยู่!",
+"ladder.step": "ขั้น %d จาก %d",
+"ladder.open": "เปิด",
+"ladder.free": "รับ",
+"oneplus.title": "แพ็ก 1+1",
+"oneplus.free": "รับฟรี",
+"oneplus.tomorrow": "ได้ฟรีพรุ่งนี้",
+"shop.chain": "ซื้อครั้งต่อไป +%d%% อัญมณี"
 },
 "vi": {
 "btn.give": "Giao",
@@ -3683,7 +3818,16 @@
 "mg.pity": "Chắc chắn trúng giải lớn trong %d lượt.",
 "marathon.title": "Marathon năng lượng",
 "marathon.desc": "Tiêu năng lượng trước khi hết giờ: mỗi bậc đều có thưởng!",
-"boost.hint": "Tăng tốc: mỗi lần chạm tốn thêm năng lượng, vật phẩm ra cấp cao hơn"
+"boost.hint": "Tăng tốc: mỗi lần chạm tốn thêm năng lượng, vật phẩm ra cấp cao hơn",
+"ladder.title": "Lối quà tặng",
+"ladder.desc": "Đi theo thứ tự: sau mỗi bước trả phí là quà miễn phí!",
+"ladder.step": "Bước %d/%d",
+"ladder.open": "Mở",
+"ladder.free": "Nhận",
+"oneplus.title": "Gói 1+1",
+"oneplus.free": "Nhận miễn phí",
+"oneplus.tomorrow": "Bản sao miễn phí ngày mai",
+"shop.chain": "Lần mua tới +%d%% ngọc"
 },
 "ja": {
 "btn.give": "渡す",
@@ -3922,7 +4066,16 @@
 "mg.pity": "%d回以内にジャックポット確定。",
 "marathon.title": "エネルギーマラソン",
 "marathon.desc": "時間内にエネルギーを使おう：段階ごとにごほうび！",
-"boost.hint": "ブースト：タップのエネルギーが増え、アイテムのレベルが上がる"
+"boost.hint": "ブースト：タップのエネルギーが増え、アイテムのレベルが上がる",
+"ladder.title": "ギフトの小道",
+"ladder.desc": "順番に進もう：有料ステップの後には無料ギフト！",
+"ladder.step": "ステップ %d/%d",
+"ladder.open": "開く",
+"ladder.free": "受け取る",
+"oneplus.title": "1+1パック",
+"oneplus.free": "無料で受け取る",
+"oneplus.tomorrow": "明日もう1つ無料",
+"shop.chain": "次の購入で宝石+%d%%"
 },
 "ko": {
 "btn.give": "전달",
@@ -4161,7 +4314,16 @@
 "mg.pity": "%d번 안에 잭팟이 확정돼요.",
 "marathon.title": "에너지 마라톤",
 "marathon.desc": "시간 안에 에너지를 써요: 단계마다 보상이 있어요!",
-"boost.hint": "부스트: 탭마다 에너지를 더 쓰고 더 높은 단계 아이템이 나와요"
+"boost.hint": "부스트: 탭마다 에너지를 더 쓰고 더 높은 단계 아이템이 나와요",
+"ladder.title": "선물 길",
+"ladder.desc": "순서대로 진행해요: 유료 단계 뒤엔 무료 선물이 있어요!",
+"ladder.step": "%d/%d 단계",
+"ladder.open": "열기",
+"ladder.free": "받기",
+"oneplus.title": "1+1 팩",
+"oneplus.free": "무료로 받기",
+"oneplus.tomorrow": "내일 하나 더 무료",
+"shop.chain": "다음 구매 보석 +%d%%"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4400,7 +4562,16 @@
 "mg.pity": "%d次内必出大奖。",
 "marathon.title": "能量马拉松",
 "marathon.desc": "在时间结束前消耗能量：每一阶都有奖励！",
-"boost.hint": "加速：每次点击消耗更多能量，产出更高级的物品"
+"boost.hint": "加速：每次点击消耗更多能量，产出更高级的物品",
+"ladder.title": "礼物小径",
+"ladder.desc": "按顺序前进：每个付费步骤后都有免费礼物！",
+"ladder.step": "第%d步，共%d步",
+"ladder.open": "打开",
+"ladder.free": "领取",
+"oneplus.title": "1+1礼包",
+"oneplus.free": "免费领取",
+"oneplus.tomorrow": "明天再送一份",
+"shop.chain": "下次购买宝石+%d%%"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -4639,7 +4810,16 @@
 "mg.pity": "%d次內必出大獎。",
 "marathon.title": "能量馬拉松",
 "marathon.desc": "在時間結束前消耗能量：每一階都有獎勵！",
-"boost.hint": "加速：每次點擊消耗更多能量，產出更高級的物品"
+"boost.hint": "加速：每次點擊消耗更多能量，產出更高級的物品",
+"ladder.title": "禮物小徑",
+"ladder.desc": "按順序前進：每個付費步驟後都有免費禮物！",
+"ladder.step": "第%d步，共%d步",
+"ladder.open": "打開",
+"ladder.free": "領取",
+"oneplus.title": "1+1禮包",
+"oneplus.free": "免費領取",
+"oneplus.tomorrow": "明天再送一份",
+"shop.chain": "下次購買寶石+%d%%"
 },
 "hi": {
 "btn.give": "दें",
@@ -4878,7 +5058,16 @@
 "mg.pity": "%d खेलों के भीतर जैकपॉट पक्का।",
 "marathon.title": "ऊर्जा मैराथन",
 "marathon.desc": "समय खत्म होने से पहले ऊर्जा खर्च करें: हर कदम पर इनाम!",
-"boost.hint": "बूस्ट: हर टैप में ज़्यादा ऊर्जा, चीज़ ऊँचे स्तर की निकलती है"
+"boost.hint": "बूस्ट: हर टैप में ज़्यादा ऊर्जा, चीज़ ऊँचे स्तर की निकलती है",
+"ladder.title": "उपहार पथ",
+"ladder.desc": "क्रम से चलें: हर भुगतान वाले कदम के बाद मुफ़्त उपहार!",
+"ladder.step": "कदम %d / %d",
+"ladder.open": "खोलें",
+"ladder.free": "लें",
+"oneplus.title": "1+1 पैक",
+"oneplus.free": "मुफ़्त लें",
+"oneplus.tomorrow": "कल मुफ़्त कॉपी",
+"shop.chain": "अगली खरीद +%d%% रत्न"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5117,6 +5306,15 @@
 "mg.pity": "Jackpot pasti dalam %d permainan.",
 "marathon.title": "Maraton tenaga",
 "marathon.desc": "Belanjakan tenaga sebelum masa tamat: setiap tahap ada ganjaran!",
-"boost.hint": "Galakan: setiap ketikan guna lebih tenaga, item keluar lebih tinggi"
+"boost.hint": "Galakan: setiap ketikan guna lebih tenaga, item keluar lebih tinggi",
+"ladder.title": "Laluan hadiah",
+"ladder.desc": "Ikut urutan: hadiah percuma menanti selepas setiap langkah berbayar!",
+"ladder.step": "Langkah %d daripada %d",
+"ladder.open": "Buka",
+"ladder.free": "Ambil",
+"oneplus.title": "Pek 1+1",
+"oneplus.free": "Ambil percuma",
+"oneplus.tomorrow": "Salinan percuma esok",
+"shop.chain": "Pembelian seterusnya +%d%% permata"
 }
 }

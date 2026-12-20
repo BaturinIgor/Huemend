@@ -85,6 +85,10 @@ public enum Shop {
         ProductDef(id: "level_push", gems: 10, energy: 200),
         ProductDef(id: "lucky", gems: 40, luckyBoost: 2 * 3600),
         ProductDef(id: "vip_week", vipDays: 7),
+        ProductDef(id: "ladder_1"),
+        ProductDef(id: "ladder_2"),
+        ProductDef(id: "ladder_3"),
+        ProductDef(id: "one_plus"),
         ProductDef(id: "gems_1", gems: 80, isGemPack: true),
         ProductDef(id: "gems_2", gems: 550, isGemPack: true),
         ProductDef(id: "gems_3", gems: 1200, isGemPack: true),
@@ -124,7 +128,9 @@ extension Game {
             gems *= 2
             state.firstPurchaseDone = true
         }
-        state.gems += gems
+        let bonus = bumpBuyChain()
+        state.gems += gems + gems * bonus / 100
+        grantSpecial(productId)
         if p.energy > 0 { addEnergy(p.energy) }
         state.stars += p.stars
         if let tier = p.giftTier { placeOrPend(.gift(tier)) }

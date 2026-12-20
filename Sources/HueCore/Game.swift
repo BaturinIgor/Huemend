@@ -220,6 +220,7 @@ public final class Game {
         }
         placePendingGenerators()
         refreshMarathon()
+        refreshLadder()
         refreshRace()
         refreshQuests()
         refreshAlbum()

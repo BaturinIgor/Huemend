@@ -50,6 +50,7 @@ enum Overlay: Equatable {
     case miniGame
     case album(Int?)
     case marathon
+    case ladder
 }
 
 @MainActor
@@ -560,6 +561,14 @@ final class GameStore: ObservableObject {
 
     func buyPackWithDupes(_ k: PackKind) {
         if game.buyPackWithDupes(k) { Sound.play(.coin); rev += 1; save() } else { Sound.play(.fail) }
+    }
+
+    func claimLadder() {
+        if game.claimLadderFree() { Sound.play(.fanfare); bumpHUD("gems"); bumpHUD("energy"); rev += 1; save() } else { Sound.play(.fail) }
+    }
+
+    func claimOnePlus() {
+        if game.claimOnePlusFree() { Sound.play(.fanfare); bumpHUD("gems"); bumpHUD("energy"); rev += 1; save() } else { Sound.play(.fail) }
     }
 
     func claimChain(_ id: String) {

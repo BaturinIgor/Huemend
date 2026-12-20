@@ -14,12 +14,12 @@ final class Purchases: ObservableObject {
     static let prefix = "com.dawnwell.huemend."
     static let ids = ["starter", "rescue", "chapter_push", "level_push", "piggy",
                       "gems_1", "gems_2", "gems_3", "gems_4", "gems_5", "gems_6",
-                      "race_push", "brushes_s", "brushes_l", "joker", "pack_diamond", "album_bundle"]
+                      "race_push", "brushes_s", "brushes_l", "joker", "pack_diamond", "album_bundle", "ladder_1", "ladder_2", "ladder_3", "one_plus"]
     /// Shown until the store answers (and in screenshot tests).
     static let fallback: [String: String] = [
         "starter": "$1.99", "rescue": "$0.99", "chapter_push": "$1.99", "level_push": "$0.99", "piggy": "$2.99",
         "gems_1": "$0.99", "gems_2": "$4.99", "gems_3": "$9.99", "gems_4": "$19.99", "gems_5": "$49.99", "gems_6": "$99.99",
-        "race_push": "$1.99", "brushes_s": "$0.99", "brushes_l": "$4.99", "joker": "$1.99", "pack_diamond": "$4.99", "album_bundle": "$9.99"
+        "race_push": "$1.99", "brushes_s": "$0.99", "brushes_l": "$4.99", "joker": "$1.99", "pack_diamond": "$4.99", "album_bundle": "$9.99", "ladder_1": "$0.99", "ladder_2": "$1.99", "ladder_3": "$4.99", "one_plus": "$2.99"
     ]
 
     @Published private(set) var products: [String: Product] = [:]

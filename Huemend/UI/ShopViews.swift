@@ -70,6 +70,16 @@ struct ShopPopup: View {
             if !s.purchased.contains("starter"), starterOpen {
                 starterRow
             }
+            if store.game.buyChainNextBonus > 0 {
+                HStack(spacing: 4) {
+                    Sprite("ic_gem").frame(width: 18, height: 18)
+                    Outlined(text: L10n.t("shop.chain", store.game.buyChainNextBonus), size: 14, color: Theme.gold)
+                }
+            }
+            if store.game.isLadderOpen, s.ladderStep < Game.ladderSteps {
+                ladderRow
+            }
+            onePlusRow
             if s.piggyGems > 0 {
                 piggyRow
             }
@@ -122,6 +132,57 @@ struct ShopPopup: View {
         .padding(8)
         .background(Stretch("panel_paper", corner: 0.25))
         .onAppear { if store.state.offerShownAt["starter_first"] == nil { store.markShown(.starter) } }
+    }
+
+    private var ladderRow: some View {
+        HStack(spacing: 8) {
+            Sprite("gift_2").frame(width: 60, height: 60)
+            VStack(alignment: .leading, spacing: 4) {
+                Outlined(text: L10n.t("ladder.title"), size: 16)
+                Text(L10n.t("ladder.step", store.state.ladderStep + 1, Game.ladderSteps))
+                    .font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
+            }
+            Spacer(minLength: 0)
+            ArtButton(title: L10n.t("ladder.open"), skin: "btn_orange", size: 15) {
+                store.present(.ladder)
+            }
+            .fixedSize()
+        }
+        .padding(8)
+        .background(Stretch("panel_paper", corner: 0.25))
+    }
+
+    private var onePlusRow: some View {
+        let g = store.game
+        return HStack(spacing: 8) {
+            ZStack {
+                Sprite("chest_gems_1").frame(width: 56, height: 56)
+                Outlined(text: "1+1", size: 16, color: Theme.gold).offset(y: 22)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Outlined(text: L10n.t("oneplus.title"), size: 16)
+                HStack(spacing: 3) {
+                    ForEach(Array(Game.onePlusRewards.enumerated()), id: \.offset) { _, r in
+                        Sprite(OrderCard.icon(r)).frame(width: 22, height: 22)
+                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 11) }
+                    }
+                }
+                .environment(\.layoutDirection, .leftToRight)
+            }
+            Spacer(minLength: 0)
+            if g.onePlusFreeReady {
+                ArtButton(title: L10n.t("oneplus.free"), skin: "btn_green", size: 15) { store.claimOnePlus() }
+                    .fixedSize()
+            } else if g.onePlusWaiting {
+                Text(L10n.t("oneplus.tomorrow"))
+                    .font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
+                    .multilineTextAlignment(.trailing).frame(width: 96)
+            } else {
+                PriceButton(id: "one_plus", size: 15, skin: "btn_purple").fixedSize()
+            }
+        }
+        .padding(8)
+        .background(Stretch("panel_paper", corner: 0.25))
     }
 
     private var piggyRow: some View {
