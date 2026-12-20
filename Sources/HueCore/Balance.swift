@@ -10,7 +10,7 @@ public struct Balance: Equatable {
     public var energyRegen: TimeInterval = 120
     /// Первые дни без стены энергии: восстановление в разы быстрее.
     public var graceDuration: TimeInterval = 3 * 24 * 3600
-    public var graceRegen: TimeInterval = 15
+    public var graceRegen: TimeInterval = 45
     public var levelUpEnergy = 50
     public var levelUpGems = 3
 

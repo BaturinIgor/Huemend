@@ -123,7 +123,24 @@ public struct GameState: Codable, Equatable {
     public static func decoded(_ data: Data) throws -> GameState {
         let d = JSONDecoder()
         d.dateDecodingStrategy = .secondsSince1970
-        return try d.decode(GameState.self, from: data)
+        if let s = try? d.decode(GameState.self, from: data) { return s }
+        // Migration: an older save lacks fields added later. Overlay the saved keys on a fresh
+        // state so nothing the player earned is lost and new fields get their defaults.
+        let fresh = try Game.newState(catalog: .standard, balance: Balance(), now: Date()).encoded()
+        guard var base = try JSONSerialization.jsonObject(with: fresh) as? [String: Any],
+              let saved = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return try d.decode(GameState.self, from: data)
+        }
+        for (k, v) in saved where base[k] != nil { base[k] = v }
+        if let s = try? d.decode(GameState.self, from: JSONSerialization.data(withJSONObject: base)) { return s }
+        // A field changed type: keep the keys that still decode one by one.
+        var merged = try JSONSerialization.jsonObject(with: fresh) as! [String: Any]
+        for (k, v) in saved where merged[k] != nil {
+            var trial = merged
+            trial[k] = v
+            if (try? d.decode(GameState.self, from: JSONSerialization.data(withJSONObject: trial))) != nil { merged = trial }
+        }
+        return try d.decode(GameState.self, from: JSONSerialization.data(withJSONObject: merged))
     }
 }
 

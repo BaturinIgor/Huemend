@@ -24,7 +24,7 @@ final class BoardTests: XCTestCase {
         let gens = g.state.cells.compactMap { p -> Generator? in if case .generator(let x)? = p { return x }; return nil }
         XCTAssertEqual(Set(gens.map(\.chain)), ["paint", "flower"])
         XCTAssertTrue(g.state.cells.contains { if case .fog? = $0 { return true }; return false })
-        XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, 4)
+        XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, 2)
         XCTAssertEqual(g.state.orders.count, Balance().orderSlots)
     }
 
@@ -274,9 +274,9 @@ final class ShopTests: XCTestCase {
         let g = makeGame(clock)
         let gems = g.state.gems
         XCTAssertTrue(g.grantPurchase("gems_2", transactionId: "t1"))
-        XCTAssertEqual(g.state.gems, gems + 1000)
+        XCTAssertEqual(g.state.gems, gems + 1100)
         XCTAssertTrue(g.grantPurchase("gems_2", transactionId: "t2"))
-        XCTAssertEqual(g.state.gems, gems + 1500)
+        XCTAssertEqual(g.state.gems, gems + 1650)
     }
 
     func testSameTransactionOnce() {

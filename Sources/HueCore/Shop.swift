@@ -60,9 +60,9 @@ public struct Offer: Equatable {
 }
 
 public enum Shop {
-    public static let piggyPerOrder = 3
-    public static let piggyMax = 300
-    public static let piggyMin = 100
+    public static let piggyPerOrder = 6
+    public static let piggyMax = 600
+    public static let piggyMin = 300
     public static let passTiers = 30
     public static let passPointsPerTier = 10
     public static let energyForGems = [(gems: 20, energy: 100), (gems: 50, energy: 300), (gems: 120, energy: 800)]
@@ -71,7 +71,7 @@ public enum Shop {
 
     public static let products: [ProductDef] = [
         ProductDef(id: "starter", gems: 150, energy: 300, giftTier: 3, luckyBoost: 3600, skin: "chef", oneTime: true),
-        ProductDef(id: "rescue", gems: 20, energy: 150, frenzy: true),
+        ProductDef(id: "rescue", gems: 20, energy: 300, frenzy: true),
         ProductDef(id: "piggy"),
         ProductDef(id: "pass", oneTime: false),
         ProductDef(id: "race_push", gems: 20, energy: 400),
@@ -86,11 +86,11 @@ public enum Shop {
         ProductDef(id: "lucky", gems: 40, luckyBoost: 2 * 3600),
         ProductDef(id: "vip_week", vipDays: 7),
         ProductDef(id: "gems_1", gems: 80, isGemPack: true),
-        ProductDef(id: "gems_2", gems: 500, isGemPack: true),
-        ProductDef(id: "gems_3", gems: 1100, isGemPack: true),
-        ProductDef(id: "gems_4", gems: 2400, isGemPack: true),
-        ProductDef(id: "gems_5", gems: 6500, isGemPack: true),
-        ProductDef(id: "gems_6", gems: 14000, isGemPack: true)
+        ProductDef(id: "gems_2", gems: 550, isGemPack: true),
+        ProductDef(id: "gems_3", gems: 1200, isGemPack: true),
+        ProductDef(id: "gems_4", gems: 2600, isGemPack: true),
+        ProductDef(id: "gems_5", gems: 7000, isGemPack: true),
+        ProductDef(id: "gems_6", gems: 15500, isGemPack: true)
     ]
 
     public static func product(_ id: String) -> ProductDef? { products.first { $0.id == id } }
@@ -120,8 +120,10 @@ extension Game {
         state.grantedTransactions.append(transactionId)
         if !state.purchased.contains(productId) { state.purchased.append(productId) }
         var gems = p.gems
-        if p.isGemPack, !state.firstPurchaseDone { gems *= 2 }
-        state.firstPurchaseDone = true
+        if p.isGemPack, !state.firstPurchaseDone {
+            gems *= 2
+            state.firstPurchaseDone = true
+        }
         state.gems += gems
         if p.energy > 0 { addEnergy(p.energy) }
         state.stars += p.stars

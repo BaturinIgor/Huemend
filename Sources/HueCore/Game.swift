@@ -36,7 +36,7 @@ public final class Game {
     public static func newState(catalog: Catalog, balance: Balance, now: Date) -> GameState {
         let cols = balance.cols, rows = balance.rows
         var cells = [Piece?](repeating: nil, count: balance.cellCount)
-        let fogRows = max(0, rows - 4)
+        let fogRows = max(0, rows - 6)
         for r in 0..<fogRows {
             for c in 0..<cols {
                 // под туманом изредка лежат подарки и предметы: расчищать интересно
@@ -61,10 +61,9 @@ public final class Game {
         }
         if let first = chains.first {
             let row = (rows - 2) * cols
-            cells[row + mid - 2] = .item(Item(first, 0))
-            cells[row + mid - 1] = .item(Item(first, 0))
-            cells[row + mid + 1] = .item(Item(first, 0))
-            cells[row + mid + 2] = .item(Item(first, 0))
+            // lone pieces only: the first pair comes from the player's own taps (tutorial)
+            cells[row + mid - 2] = .item(Item(first, 1))
+            if chains.count > 1 { cells[row + mid + 2] = .item(Item(chains[1], 1)) }
         }
         var state = GameState(cells: cells,
                               installedAt: now,
