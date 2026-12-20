@@ -23,7 +23,10 @@ struct HuemendApp: App {
 
     init() {
         Autoplay.prepare()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { Art.prewarm(Art.eventArt) }
+        // r6 perf: decode what the first board shows right away, off the main thread; event art later
+        let board = GameStore.shared.state.cells.compactMap { $0.flatMap(Art.pieceName) }
+        Art.prewarm(Array(Set(board)) + ["lock_box", "lock_ice", "order_bubble", "reward_chip", "order_check", "ic_energy", "ic_star", "ic_coin", "ic_gem"])
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { Art.prewarm(Art.eventArt) }
     }
 
     var body: some Scene {
