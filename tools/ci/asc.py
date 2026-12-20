@@ -550,6 +550,8 @@ def cmd_meta_push(only=None):
             attrs = {"description": L["description"], "keywords": L["keywords"], "promotionalText": L["promotional_text"],
                      "supportUrl": L.get("support_url") or m["support_url"]}
             if L.get("marketing_url"): attrs["marketingUrl"] = L["marketing_url"]
+            if loc not in have_v:   # a new appInfo localization creates the version one too
+                have_v = {l["attributes"]["locale"]: l["id"] for l in paged(f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations")}
             res.append("version " + _upsert("appStoreVersionLocalizations", "appStoreVersion", "appStoreVersions", v["id"], have_v, loc, attrs))
         except Exception as e:
             errors += 1; res.append(f"version ERROR {e}")
