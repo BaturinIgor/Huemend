@@ -73,6 +73,8 @@ struct RootView: View {
                 if let o = store.overlay {
                     Theme.dim.ignoresSafeArea().onTapGesture { if case .levelUp = o { } else { store.overlay = nil } }
                     PopupHost(store: store, overlay: o, width: min(W - 32, 420), selected: $selected)
+                        // iPad: the same tuned layout, just larger
+                        .scaleEffect(W >= 700 ? min(1.35, (H - 120) / 900) : 1)
                         .transition(.scale(scale: 0.85).combined(with: .opacity))
                         .zIndex(50)
                 }
