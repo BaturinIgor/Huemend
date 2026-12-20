@@ -150,14 +150,15 @@ final class BoardTests: XCTestCase {
         let clock = Clock()
         var b = Balance(); b.luckyChance = 0
         let g = makeGame(clock, balance: b)
-        g.testSet(0, .fog(layers: 2, hidden: .gift(0)))
-        g.testSet(7, .item(Item("paint", 0)))
-        g.testSet(14, .item(Item("paint", 0)))
-        g.move(from: 14, to: 7)
-        XCTAssertEqual(g.piece(at: 0), .fog(layers: 1, hidden: .gift(0)))
-        g.testSet(14, .item(Item("paint", 1)))
-        g.move(from: 14, to: 7)
-        XCTAssertEqual(g.piece(at: 0), .gift(0))
+        // row 4 has no level gate: a 2-layer lock thins by merges next to it
+        g.testSet(28, .fog(layers: 2, hidden: .gift(0)))
+        g.testSet(35, .item(Item("paint", 0)))
+        g.testSet(42, .item(Item("paint", 0)))
+        g.move(from: 42, to: 35)
+        XCTAssertEqual(g.piece(at: 28), .fog(layers: 1, hidden: .gift(0)))
+        g.testSet(42, .item(Item("paint", 1)))
+        g.move(from: 42, to: 35)
+        XCTAssertEqual(g.piece(at: 28), .gift(0))
     }
 
     func testGiftMergesAndOpens() {
