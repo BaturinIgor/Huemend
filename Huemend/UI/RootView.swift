@@ -23,12 +23,13 @@ struct RootView: View {
             let _ = { PopupHost.screenH = H }()
             let safeTop = Self.forcedInsets?.top ?? geo.safeAreaInsets.top
             let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
-            let orderH: CGFloat = min(128, max(104, H * 0.14))
-            let bottomH: CGFloat = 74
-            let avail = H - safeTop - max(safeBottom, 8) - 56 - orderH - bottomH - 30 - 30
-            let cell = floor(min((W - 16) / 7, avail / 9, 86))
+            // villagers stand above the board (genre layout); the board takes the rest, edge to edge
+            let orderH: CGFloat = min(190, max(118, H * 0.19))
+            let bottomH: CGFloat = 64
+            let avail = H - safeTop - max(safeBottom, 6) - 52 - orderH - bottomH - 28 - 26
+            let cell = floor(min((W - 10) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
-            let UW = min(W, 7 * cell + 90)
+            let UW = min(W, 7 * cell + 60)
             let loc = store.game.currentLocation?.id ?? "square"
             ZStack {
                 // the board's backdrop is grey and fills with colour as the location is restored
@@ -38,16 +39,16 @@ struct RootView: View {
                     // the first screen must already look bright (Igor, Dec 20): colour starts at 65 %
                     .opacity(store.screen == .board ? 0.65 + 0.35 * store.game.colorProgress(loc) : 0)
                 if store.screen == .board {
-                    VStack(spacing: 6) {
+                    VStack(spacing: 4) {
                         TopBar(store: store, width: UW)
-                            .frame(height: 56)
+                            .frame(height: 52)
                         OrderStrip(store: store, width: UW, height: orderH)
                             .zIndex(5)
                         ComboBar(store: store, clock: store.clock, width: UW)
                         Spacer(minLength: 0)
                         BoardView(store: store, cell: cell, selected: $selected)
-                            .padding(6)
-                            .background(Stretch("panel_dark", corner: 0.2).opacity(0.55))
+                            .padding(4)
+                            .background(Stretch("panel_dark", corner: 0.2).opacity(0.35))
                             .overlay { if store.game.isFrenzy { FrenzyFrame(beat: store.idleBeat, size: cell * 2.2).transition(.opacity) } }
                             .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
                             .hudAnchor("board")
@@ -57,7 +58,7 @@ struct RootView: View {
                     }
                     .frame(width: UW)
                     .padding(.top, safeTop)
-                    .padding(.bottom, max(safeBottom, 8))
+                    .padding(.bottom, max(safeBottom, 6))
                     .transition(.opacity)
                 } else {
                     ValleyView(store: store, size: geo.size)

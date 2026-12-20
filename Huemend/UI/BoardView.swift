@@ -56,6 +56,13 @@ struct BoardView: View {
                     .animation(.easeInOut(duration: 0.5), value: store.idleBeat)
                     .transition(.opacity)
             }
+            // a small tick on every board item that some order is asking for (genre staple)
+            ForEach(wantedCells(cells), id: \.self) { i in
+                Sprite("order_check").frame(width: cell * 0.36, height: cell * 0.36)
+                    .position(x: center(i).x + cell * 0.3, y: center(i).y + cell * 0.3)
+                    .zIndex(15)
+                    .allowsHitTesting(false)
+            }
             // pieces
             ForEach(0..<(cols * rows), id: \.self) { i in
                 if let p = cells[i], !store.hidden.contains(i) {
@@ -108,13 +115,24 @@ struct BoardView: View {
         // Light, quiet cells (the items are the stars, not the floor): one tile, a soft checker by opacity.
         let dark = (i / cols + i % cols) % 2 == 1
         ZStack {
-            Sprite("tile_light").opacity(dark ? 0.42 : 0.62)
+            // flat, quiet cells like the genre leaders: the items are the picture, the floor is not
+            RoundedRectangle(cornerRadius: cell * 0.14, style: .continuous)
+                .fill(dark ? Color(red: 0.80, green: 0.90, blue: 0.80) : Color(red: 0.90, green: 0.96, blue: 0.88))
             if hoverCell == i, dragging, let from = dragFrom, from != i {
                 Sprite(canDrop(from, i) ? "tile_ok" : "tile_glow").opacity(0.9)
             }
             if selected == i { Sprite("tile_glow") }
         }
         .padding(cell * 0.02)
+    }
+
+    private func wantedCells(_ cells: [Piece?]) -> [Int] {
+        let needs = store.state.orders.flatMap(\.needs)
+        guard !needs.isEmpty else { return [] }
+        return cells.indices.filter { i in
+            guard i != dragFrom, case .item(let it)? = cells[i] else { return false }
+            return needs.contains { $0.sameKind(it) }
+        }
     }
 
     private func canDrop(_ from: Int, _ to: Int) -> Bool {

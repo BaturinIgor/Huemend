@@ -157,37 +157,20 @@ struct OrderCard: View {
         let ready = store.game.canDeliver(order)
         let missing = store.game.missing(for: order)
         let almost = !ready && missing.count == 1 && order.needs.count > 1
-        let icon = min(width * 0.46, height * 0.42)
         let n = CGFloat(max(1, order.needs.count))
-        // items are the point of the card: as big as the card allows
-        let itemIcon = min((width - 10) / n, height * (ready ? 0.42 : 0.56), n == 1 ? width * 0.62 : .infinity)
-        ZStack {
-            Stretch(ready ? "panel_paper" : "panel", corner: 0.28)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(ready ? Color(red: 0.4, green: 0.8, blue: 0.3) : (almost ? Color.orange : .clear), lineWidth: 3)
-                )
-            // villager peeks from the top-left corner, reward chip top-right
-            Portrait(villager: order.villager, mood: ready ? "joy" : "master")
-                .frame(width: icon, height: icon)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .offset(x: -icon * 0.12, y: -icon * 0.14)
-            VStack(spacing: 0) {
-                HStack(spacing: 1) {
-                    Sprite("ic_star").frame(width: 16, height: 16)
-                    Outlined(text: "\(order.stars)", size: 14)
-                    if order.bigOfDay { Sprite("ic_gift").frame(width: 17, height: 17) }
-                    if let c = order.bonusColor {
-                        Sprite("ic_potion").frame(width: 15, height: 15).colorMultiply(colorOf(c))
-                    }
-                }
-                .padding(.horizontal, 5).padding(.vertical, 1)
-                .background(Stretch("counter_plate", corner: 0.45))
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-            .padding(5)
-            VStack(spacing: 2) {
-                Spacer(minLength: icon * 0.55)
+        // Genre layout (Igor's references): the villager stands above the board, the order is a bubble below
+        let bubbleH = height * 0.46
+        let bustH = height - bubbleH * 0.78
+        let figH = bustH / 0.58          // show head and shoulders: the top 58 % of the full-body picture
+        let itemIcon = min((width - 14) / n, bubbleH * (ready ? 0.5 : 0.62))
+        ZStack(alignment: .bottom) {
+            Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
+                .frame(width: figH * 0.85, height: figH)
+                .frame(width: width, height: bustH, alignment: .top)
+                .clipped()
+                .frame(maxHeight: .infinity, alignment: .top)
+                .scaleEffect(pulse ? 1.04 : 1, anchor: .bottom)
+            VStack(spacing: 1) {
                 HStack(spacing: 0) {
                     ForEach(Array(order.needs.enumerated()), id: \.offset) { _, it in
                         ZStack(alignment: .bottomTrailing) {
@@ -206,9 +189,29 @@ struct OrderCard: View {
                     .scaleEffect(pulse ? 1.08 : 0.96)
                     .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatCount(6, autoreverses: true)) { pulse = true } }
                 }
-                Spacer(minLength: 2)
             }
-            .padding(.horizontal, 4)
+            .frame(width: width, height: bubbleH)
+            .background(
+                Stretch(ready ? "panel_paper" : "panel", corner: 0.28)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(ready ? Color(red: 0.4, green: 0.8, blue: 0.3) : (almost ? Color.orange : .clear), lineWidth: 3)
+                    )
+            )
+            // reward chip on the bubble's top edge, like the genre's "+280"
+            .overlay(alignment: .top) {
+                HStack(spacing: 2) {
+                    Sprite("ic_star").frame(width: 15, height: 15)
+                    Outlined(text: "+\(order.stars)", size: 13)
+                    if order.bigOfDay { Sprite("ic_gift").frame(width: 16, height: 16) }
+                    if let c = order.bonusColor {
+                        Sprite("ic_potion").frame(width: 14, height: 14).colorMultiply(colorOf(c))
+                    }
+                }
+                .padding(.horizontal, 6).padding(.vertical, 1)
+                .background(Stretch("counter_plate", corner: 0.45))
+                .offset(y: -11)
+            }
         }
         .frame(width: width, height: height)
         .contentShape(Rectangle())
