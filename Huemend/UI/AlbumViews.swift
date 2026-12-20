@@ -222,7 +222,7 @@ struct AlbumPopup: View {
         let s = store.state
         let r = Album.setReward(set)
         let full = store.game.setProgress(set) == Album.cardsPerSet
-        let cw = min(PopupHost.compact ? 84 : 112, (inner - 16) / 3 / 0.72)
+        let cw = min(PopupHost.compact ? 72 : 112, (inner - 16) / 3 / 0.72)
         return VStack(spacing: 6) {
             HStack {
                 Button { Sound.play(.click); withAnimation(.easeInOut(duration: 0.2)) { openSet = nil } } label: {

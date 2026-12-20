@@ -261,7 +261,7 @@ struct OfferPopup: View {
         case .chapterAlmost: return "plum_pointing"
         case .levelAlmost: return "plum_cheer"
         case .piggyFull: return "offer_piggy"
-        case .raceAlmost: return "offer_race_push"
+        case .raceAlmost: return "racepush_chest"
         case .albumOneAway: return "offer_joker"
         case .albumFinal: return "offer_album_bundle"
         default: return "shop_gems_3"
