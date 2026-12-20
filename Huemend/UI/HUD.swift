@@ -1,0 +1,191 @@
+//
+//  HUD.swift
+//  Top counters (level, energy, coins, gems) and the order strip with villager portraits.
+//
+
+import SwiftUI
+import HueCore
+
+struct HUDFramesKey: PreferenceKey {
+    static var defaultValue: [String: CGRect] = [:]
+    static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
+        value.merge(nextValue()) { $1 }
+    }
+}
+
+extension View {
+    func hudAnchor(_ key: String) -> some View {
+        background(GeometryReader { g in
+            Color.clear.preference(key: HUDFramesKey.self, value: [key: g.frame(in: .named("root"))])
+        })
+    }
+}
+
+struct TopBar: View {
+    @ObservedObject var store: GameStore
+    let width: CGFloat
+
+    var body: some View {
+        let s = store.state
+        let pill = min(118, (width - 32 - 60) / 3)
+        HStack(spacing: 6) {
+            LevelBadge(level: s.level, xp: s.xp, need: store.game.balance.xpToNext(level: s.level))
+                .frame(width: 52, height: 52)
+                .hudAnchor("level")
+            Spacer(minLength: 0)
+            Counter(icon: "hud_energy", value: "\(s.energy)", sub: energyTimer, bump: store.hudBump["energy"] ?? 0)
+                .frame(width: pill)
+                .hudAnchor("energy")
+                .onTapGesture { store.overlay = .noEnergy }
+            Counter(icon: "hud_coin", value: L10n.num(s.coins), sub: nil, bump: store.hudBump["coins"] ?? 0)
+                .frame(width: pill)
+                .hudAnchor("coins")
+            Counter(icon: "hud_gem", value: L10n.num(s.gems), sub: nil, bump: store.hudBump["gems"] ?? 0)
+                .frame(width: pill)
+                .hudAnchor("gems")
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private var energyTimer: String? {
+        guard store.state.energy < store.game.balance.energyMax, let t = store.game.nextEnergyIn else { return nil }
+        let s = Int(t.rounded(.up))
+        return String(format: "%d:%02d", s / 60, s % 60)
+    }
+}
+
+struct LevelBadge: View {
+    let level: Int
+    let xp: Int
+    let need: Int
+    var body: some View {
+        ZStack {
+            Sprite("hud_avatar")
+            Circle().trim(from: 0, to: CGFloat(min(1, Double(xp) / Double(max(1, need)))))
+                .stroke(Color(red: 0.55, green: 0.85, blue: 0.4), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .padding(9)
+            Outlined(text: "\(level)", size: 20)
+        }
+    }
+}
+
+/// A counter pill from the HUD art: icon is part of the art, number on top. Bounces when it changes.
+struct Counter: View {
+    let icon: String
+    let value: String
+    let sub: String?
+    let bump: Int
+    @State private var scale: CGFloat = 1
+
+    var body: some View {
+        ZStack(alignment: .leading) {
+            Sprite(icon)
+            VStack(spacing: -2) {
+                Text(value).font(Theme.font(17)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
+                if let sub { Text(sub).font(Theme.font(10)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.leading, 26)
+            .padding(.trailing, 6)
+        }
+        .frame(height: 34)
+        .scaleEffect(scale)
+        .onChange(of: bump) { _ in
+            var t = Transaction(); t.disablesAnimations = true
+            withTransaction(t) { scale = 1.22 }
+            DispatchQueue.main.async { withAnimation(.spring(response: 0.3, dampingFraction: 0.4)) { scale = 1 } }
+        }
+    }
+}
+
+/// Orders: villager portrait, the items they want (ticked when on the board), "Give" when ready.
+struct OrderStrip: View {
+    @ObservedObject var store: GameStore
+    let width: CGFloat
+    let height: CGFloat
+
+    var body: some View {
+        let orders = Array(store.state.orders.prefix(4))
+        let w = (width - 24 - CGFloat(max(0, orders.count - 1)) * 6) / CGFloat(max(3, orders.count))
+        HStack(spacing: 6) {
+            ForEach(orders) { o in
+                OrderCard(store: store, order: o, width: w, height: height)
+            }
+        }
+        .padding(.horizontal, 12)
+        .frame(width: width, height: height)
+        .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
+struct OrderCard: View {
+    @ObservedObject var store: GameStore
+    let order: Order
+    let width: CGFloat
+    let height: CGFloat
+    @State private var pulse = false
+
+    var body: some View {
+        let ready = store.game.canDeliver(order)
+        let missing = store.game.missing(for: order)
+        let almost = !ready && missing.count == 1 && order.needs.count > 1
+        let icon = min(width * 0.34, height * 0.3)
+        let itemIcon = min((width - 14) / CGFloat(max(2, order.needs.count)), height * 0.34)
+        ZStack {
+            Stretch(ready ? "panel_paper" : "panel", corner: 0.28)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(ready ? Color(red: 0.4, green: 0.8, blue: 0.3) : (almost ? Color.orange : .clear), lineWidth: 3)
+                )
+            VStack(spacing: 2) {
+                HStack(spacing: 2) {
+                    Portrait(villager: order.villager, mood: ready ? "joy" : "master")
+                        .frame(width: icon * 1.05, height: icon * 1.05)
+                    if order.bigOfDay { Sprite("ic_gift").frame(width: icon * 0.5, height: icon * 0.5) }
+                    Spacer(minLength: 0)
+                    VStack(spacing: 0) {
+                        HStack(spacing: 1) {
+                            Sprite("ic_star").frame(width: 13, height: 13)
+                            Text("\(order.stars)").font(Theme.font(12)).foregroundColor(Theme.ink)
+                        }
+                        if let c = order.bonusColor {
+                            Sprite("ic_potion").frame(width: 13, height: 13).colorMultiply(colorOf(c))
+                        }
+                    }
+                }
+                HStack(spacing: 2) {
+                    ForEach(Array(order.needs.enumerated()), id: \.offset) { _, it in
+                        ZStack(alignment: .bottomTrailing) {
+                            Sprite(Art.itemName(it)).frame(width: itemIcon, height: itemIcon)
+                            if !missing.contains(it) { Sprite("order_check").frame(width: itemIcon * 0.45, height: itemIcon * 0.45) }
+                        }
+                    }
+                }
+                if ready {
+                    Button { store.deliver(order) } label: {
+                        Outlined(text: L10n.t("btn.give"), size: 13)
+                            .padding(.horizontal, 10).padding(.vertical, 4)
+                            .background(Stretch("btn_green"))
+                    }
+                    .buttonStyle(Squish())
+                    .scaleEffect(pulse ? 1.08 : 0.96)
+                    .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatCount(6, autoreverses: true)) { pulse = true } }
+                }
+            }
+            .padding(6)
+        }
+        .frame(width: width, height: height)
+    }
+
+    private func colorOf(_ c: PaintColor) -> Color {
+        switch c {
+        case .red: return .red
+        case .yellow: return .yellow
+        case .blue: return .blue
+        case .orange: return .orange
+        case .green: return .green
+        case .purple: return .purple
+        }
+    }
+}

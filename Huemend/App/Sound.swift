@@ -1,0 +1,83 @@
+//
+//  Sound.swift
+//  Licensed sounds (Kenney CC0, OpenGameArt CC BY, see Audio/CREDITS.txt). Played off the main thread,
+//  merge pops rise in pitch with the combo (Balatro-style "rising pitch" lesson from Reelborn).
+//
+
+import AVFoundation
+
+enum Sfx: String, CaseIterable {
+    case click = "sfx_click", coin = "sfx_coin", fanfare = "sfx_fanfare", pop = "sfx_merge_pop", pack = "sfx_pack_open"
+    case sparkle = "sfx_sparkle", stamp = "sfx_stamp", thud = "sfx_thud", tick = "sfx_tick", win = "sfx_win"
+    case fail = "sfx_fail", reveal = "sfx_dig_reveal", crumble = "sfx_dig_crumble", flip = "sfx_card_flip", hop = "sfx_board_hop"
+}
+
+enum Sound {
+    private static let queue = DispatchQueue(label: "sound", qos: .userInitiated)
+    private static var engine: AVAudioEngine?
+    private static var buffers: [Sfx: AVAudioPCMBuffer] = [:]
+    private static var players: [AVAudioPlayerNode] = []
+    private static var pitches: [AVAudioUnitTimePitch] = []
+    private static var next = 0
+    private static var music: AVAudioPlayer?
+    static var sfxOn: Bool { !UserDefaults.standard.bool(forKey: "opt.sfxOff") }
+    static var musicOn: Bool { !UserDefaults.standard.bool(forKey: "opt.musicOff") }
+
+    static func start() {
+        queue.async {
+            try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
+            try? AVAudioSession.sharedInstance().setActive(true)
+            let e = AVAudioEngine()
+            var format: AVAudioFormat?
+            for s in Sfx.allCases {
+                guard let url = Bundle.main.url(forResource: s.rawValue, withExtension: "caf", subdirectory: "Audio"),
+                      let file = try? AVAudioFile(forReading: url),
+                      let buf = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length))
+                else { continue }
+                try? file.read(into: buf)
+                if format == nil { format = file.processingFormat }
+                if buf.format == format { buffers[s] = buf }
+            }
+            guard let format else { return }
+            for _ in 0..<6 {
+                let p = AVAudioPlayerNode(), t = AVAudioUnitTimePitch()
+                e.attach(p); e.attach(t)
+                e.connect(p, to: t, format: format)
+                e.connect(t, to: e.mainMixerNode, format: format)
+                players.append(p); pitches.append(t)
+            }
+            do { try e.start(); engine = e } catch { print("[Sound] engine: \(error)") }
+            DispatchQueue.main.async { playMusic() }
+        }
+    }
+
+    /// pitch in semitones (combo steps raise it).
+    static func play(_ s: Sfx, pitch: Float = 0, volume: Float = 1) {
+        guard sfxOn else { return }
+        queue.async {
+            guard let engine, engine.isRunning, let buf = buffers[s], !players.isEmpty else { return }
+            let i = next % players.count; next += 1
+            let p = players[i]
+            pitches[i].pitch = pitch * 100
+            p.stop()
+            p.volume = volume
+            p.scheduleBuffer(buf, at: nil, options: [], completionHandler: nil)
+            p.play()
+        }
+    }
+
+    static func playMusic() {
+        guard musicOn else { music?.stop(); return }
+        if music?.isPlaying == true { return }
+        queue.async {
+            guard let url = Bundle.main.url(forResource: "music_main", withExtension: "m4a", subdirectory: "Audio"),
+                  let m = try? AVAudioPlayer(contentsOf: url) else { return }
+            m.numberOfLoops = -1
+            m.volume = 0.35
+            m.play()
+            DispatchQueue.main.async { music = m }
+        }
+    }
+
+    static func stopMusic() { music?.stop(); music = nil }
+}

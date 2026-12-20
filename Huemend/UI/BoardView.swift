@@ -1,0 +1,301 @@
+//
+//  BoardView.swift
+//  7x9 merge board. One drag gesture for the whole board: the dragged piece keeps the grab point,
+//  lands where released; tap = generator / gift / chest / select. Pieces never overlap: each sits in
+//  its own cell, the dragged one is lifted above the rest.
+//
+
+import SwiftUI
+import HueCore
+
+struct BoardView: View {
+    @ObservedObject var store: GameStore
+    let cell: CGFloat
+    @Binding var selected: Int?
+
+    @State private var dragFrom: Int?
+    @State private var dragOffset: CGSize = .zero
+    @State private var dragging = false
+    @State private var hoverCell: Int?
+
+    private var cols: Int { store.game.balance.cols }
+    private var rows: Int { store.game.balance.rows }
+
+    func center(_ i: Int) -> CGPoint {
+        CGPoint(x: (CGFloat(i % cols) + 0.5) * cell, y: (CGFloat(i / cols) + 0.5) * cell)
+    }
+
+    func cellAt(_ p: CGPoint) -> Int? {
+        let c = Int(floor(p.x / cell)), r = Int(floor(p.y / cell))
+        guard c >= 0, c < cols, r >= 0, r < rows else { return nil }
+        return r * cols + c
+    }
+
+    var body: some View {
+        let cells = store.state.cells
+        ZStack(alignment: .topLeading) {
+            // tiles
+            ForEach(0..<(cols * rows), id: \.self) { i in
+                tile(i, cells[i])
+                    .frame(width: cell, height: cell)
+                    .position(center(i))
+            }
+            // hint glow under a mergeable pair (idle)
+            ForEach(store.hintPair, id: \.self) { i in
+                Sprite("tile_glow").frame(width: cell, height: cell).position(center(i))
+                    .opacity(store.idleBeat % 2 == 0 ? 0.95 : 0.35)
+                    .animation(.easeInOut(duration: 1.6), value: store.idleBeat)
+            }
+            // pieces
+            ForEach(0..<(cols * rows), id: \.self) { i in
+                if let p = cells[i], !store.hidden.contains(i) {
+                    PieceView(piece: p, size: cell, pop: store.pops[i] ?? 0, beat: store.idleBeat,
+                              hint: store.hintPair.contains(i), lifted: dragFrom == i && dragging,
+                              selected: selected == i)
+                        .frame(width: cell, height: cell)
+                        .position(center(i))
+                        .offset(dragFrom == i ? dragOffset : .zero)
+                        .zIndex(dragFrom == i ? 10 : 1)
+                }
+            }
+            // effects
+            ForEach(store.fx) { f in
+                FXView(fx: f, size: cell) { store.fxDone(f.id) }
+                    .position(center(f.cell))
+                    .zIndex(20)
+                    .allowsHitTesting(false)
+            }
+            ForEach(store.floats) { f in
+                FloatTextView(item: f) { store.floatDone(f.id) }
+                    .position(x: center(f.cell).x, y: center(f.cell).y - cell * 0.4)
+                    .zIndex(21)
+                    .allowsHitTesting(false)
+            }
+        }
+        .frame(width: cell * CGFloat(cols), height: cell * CGFloat(rows))
+        .contentShape(Rectangle())
+        .gesture(drag)
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    @ViewBuilder
+    private func tile(_ i: Int, _ p: Piece?) -> some View {
+        let dark = (i / cols + i % cols) % 2 == 1
+        ZStack {
+            Sprite(dark ? "tile_dark" : "tile_light")
+            if hoverCell == i, dragging, let from = dragFrom, from != i {
+                Sprite(canDrop(from, i) ? "tile_ok" : "tile_glow").opacity(0.9)
+            }
+            if selected == i { Sprite("tile_glow") }
+        }
+        .padding(cell * 0.02)
+    }
+
+    private func canDrop(_ from: Int, _ to: Int) -> Bool {
+        guard let a = store.state.cells[from] else { return false }
+        guard let b = store.state.cells[to] else { return true }
+        switch (a, b) {
+        case (.item(let x), .item(let y)): return x.sameKind(y)
+        case (.item(let x), .visitor(let v)): return x.sameKind(v.wants)
+        case (.generator(let x), .generator(let y)): return x == y
+        case (.gift(let x), .gift(let y)): return x == y
+        case (.chest(let k1, let t1), .chest(let k2, let t2)): return k1 == k2 && t1 == t2
+        case (.rainbow, .item): return true
+        default: return false
+        }
+    }
+
+    private var drag: some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .local)
+            .onChanged { v in
+                if dragFrom == nil, let c = cellAt(v.startLocation), let p = store.state.cells[c], p.isMovable {
+                    dragFrom = c
+                }
+                let dist = hypot(v.translation.width, v.translation.height)
+                if dist > 8, dragFrom != nil {
+                    if !dragging { dragging = true; Haptic.light() }
+                    dragOffset = v.translation
+                    hoverCell = cellAt(v.location)
+                }
+            }
+            .onEnded { v in
+                defer { hoverCell = nil }
+                guard let start = cellAt(v.startLocation) else { reset(); return }
+                if !dragging {
+                    reset()
+                    tapped(start)
+                    return
+                }
+                let from = dragFrom ?? start
+                if let to = cellAt(v.location), to != from {
+                    let before = store.state.cells[from]
+                    store.move(from, to)
+                    if store.state.cells[from] == before {
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { dragOffset = .zero }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { reset() }
+                        return
+                    }
+                    selected = store.state.cells[to] != nil ? to : nil
+                    reset()
+                } else {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { dragOffset = .zero }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { reset() }
+                }
+            }
+    }
+
+    private func reset() {
+        dragFrom = nil
+        dragOffset = .zero
+        dragging = false
+    }
+
+    private func tapped(_ c: Int) {
+        guard let p = store.state.cells[c] else { selected = nil; return }
+        switch p {
+        case .generator, .gift, .chest:
+            selected = c
+            store.tap(c)
+        case .item, .rainbow, .visitor, .pinata, .fog:
+            selected = (selected == c) ? nil : c
+            store.bump(c)
+            Sound.play(.click, volume: 0.5)
+        }
+    }
+}
+
+/// One piece. Squashes and springs on `pop`, generators wobble on the idle beat, hinted pairs breathe.
+struct PieceView: View {
+    let piece: Piece
+    let size: CGFloat
+    let pop: Int
+    let beat: Int
+    let hint: Bool
+    let lifted: Bool
+    let selected: Bool
+
+    @State private var scale: CGFloat = 1
+    @State private var tilt: Double = 0
+
+    var body: some View {
+        ZStack {
+            if lifted {
+                Ellipse().fill(Color.black.opacity(0.18)).frame(width: size * 0.6, height: size * 0.18).offset(y: size * 0.38)
+            }
+            content
+        }
+        .scaleEffect(scale * (lifted ? 1.15 : 1) * (hint && beat % 2 == 0 ? 1.06 : 1))
+        .rotationEffect(.degrees(tilt))
+        .animation(.easeInOut(duration: 1.2), value: hint && beat % 2 == 0)
+        .animation(.spring(response: 0.25, dampingFraction: 0.6), value: lifted)
+        .onChange(of: pop) { _ in
+            var t = Transaction(); t.disablesAnimations = true
+            withTransaction(t) { scale = 1.28 }
+            DispatchQueue.main.async {
+                withAnimation(.spring(response: 0.32, dampingFraction: 0.42)) { scale = 1 }
+            }
+        }
+        .onChange(of: beat) { b in
+            // ready generators wiggle every other beat: "tap me"
+            guard case .generator = piece, b % 3 == 0 else { return }
+            withAnimation(.easeInOut(duration: 0.12)) { tilt = 6 }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { withAnimation(.easeInOut(duration: 0.12)) { tilt = -5 } }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) { withAnimation(.spring(response: 0.3, dampingFraction: 0.4)) { tilt = 0 } }
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch piece {
+        case .fog(let layers, _):
+            Sprite(layers >= 2 ? "fog_2" : "fog_1").frame(width: size * 1.04, height: size * 1.04)
+        case .visitor(let v):
+            ZStack(alignment: .topTrailing) {
+                Sprite("visitor_\(v.kind)").frame(width: size * 0.84, height: size * 0.84)
+                ZStack {
+                    Sprite("bubble")
+                    Sprite(Art.itemName(v.wants)).padding(size * 0.06)
+                }
+                .frame(width: size * 0.5, height: size * 0.5)
+                .offset(x: size * 0.1, y: -size * 0.12)
+            }
+        case .pinata(let hits):
+            ZStack(alignment: .bottomTrailing) {
+                Sprite("pinata").frame(width: size * 0.9, height: size * 0.9)
+                Outlined(text: "\(hits)", size: size * 0.24)
+            }
+        case .item(let it):
+            ZStack {
+                Sprite(Art.itemName(it)).frame(width: size * 0.86, height: size * 0.86)
+                if it.tier >= 7 { Sparkle(size: size, beat: beat) }
+            }
+        default:
+            if let n = Art.pieceName(piece) {
+                Sprite(n).frame(width: size * 0.88, height: size * 0.88)
+            }
+        }
+    }
+}
+
+/// Twinkle on rare items: one star blinks on the idle beat (cheap: no endless animation).
+struct Sparkle: View {
+    let size: CGFloat
+    let beat: Int
+    var body: some View {
+        Sprite("ic_star")
+            .frame(width: size * 0.22, height: size * 0.22)
+            .offset(x: size * 0.3, y: -size * 0.3)
+            .scaleEffect(beat % 2 == 0 ? 1 : 0.3)
+            .opacity(beat % 2 == 0 ? 1 : 0)
+            .animation(.spring(response: 0.4, dampingFraction: 0.5), value: beat)
+    }
+}
+
+/// Burst / poof / lucky ring: a handful of sprites flying out and fading, then removed.
+struct FXView: View {
+    let fx: BoardFX
+    let size: CGFloat
+    let done: () -> Void
+    @State private var t: CGFloat = 0
+
+    var body: some View {
+        ZStack {
+            switch fx.kind {
+            case .burst(let big):
+                ForEach(0..<(big ? 10 : 6), id: \.self) { k in
+                    let n = big ? 10 : 6
+                    let a = Double(k) / Double(n) * 2 * .pi + 0.3
+                    Sprite(k % 3 == 0 ? "ic_star" : (k % 3 == 1 ? "ic_heart" : "ic_coin"))
+                        .frame(width: size * (big ? 0.26 : 0.2), height: size * (big ? 0.26 : 0.2))
+                        .offset(x: cos(a) * size * (big ? 0.95 : 0.7) * t, y: sin(a) * size * (big ? 0.95 : 0.7) * t)
+                        .scaleEffect(1 - t * 0.6)
+                        .opacity(Double(1 - t))
+                }
+            case .poof:
+                Sprite("fog_1").frame(width: size, height: size).scaleEffect(0.6 + t * 0.9).opacity(Double(0.9 - t))
+            case .lucky, .ring:
+                Sprite("tile_glow").frame(width: size, height: size).scaleEffect(1 + t * 1.2).opacity(Double(1 - t))
+            }
+        }
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.6)) { t = 1 }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.65) { done() }
+        }
+    }
+}
+
+struct FloatTextView: View {
+    let item: FloatText
+    let done: () -> Void
+    @State private var t: CGFloat = 0
+    var body: some View {
+        Outlined(text: item.text, size: 22, color: item.gold ? Color(red: 1, green: 0.86, blue: 0.3) : .white)
+            .scaleEffect(0.6 + min(1, t * 3) * 0.5)
+            .offset(y: -40 * t)
+            .opacity(Double(t < 0.7 ? 1 : (1 - t) / 0.3))
+            .onAppear {
+                withAnimation(.easeOut(duration: 1.1)) { t = 1 }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.15) { done() }
+            }
+    }
+}

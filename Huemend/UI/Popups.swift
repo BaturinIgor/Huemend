@@ -1,0 +1,258 @@
+//
+//  Popups.swift
+//  Level up, out of energy ("almost there" rescue: gems or a video), new chain, chapter story,
+//  settings (pause) and storage. Own panels from the art set, no system alerts.
+//
+
+import SwiftUI
+import HueCore
+
+struct PopupHost: View {
+    @ObservedObject var store: GameStore
+    let overlay: Overlay
+    let width: CGFloat
+    @Binding var selected: Int?
+
+    var body: some View {
+        switch overlay {
+        case .levelUp(let lvl): LevelUpPopup(store: store, level: lvl, width: width)
+        case .noEnergy: EnergyPopup(store: store, width: width)
+        case .chain(let id): ChainPopup(store: store, chain: id, width: width)
+        case .chapter(let loc, let finale): ChapterPopup(store: store, loc: loc, finale: finale, width: width)
+        case .settings: SettingsPopup(store: store, width: width)
+        case .storage: StoragePopup(store: store, width: width, selected: $selected)
+        }
+    }
+}
+
+/// Parchment card with a ribbon title and a close button.
+struct PopupCard<Content: View>: View {
+    let title: String
+    let width: CGFloat
+    var close: (() -> Void)?
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Outlined(text: title, size: 24)
+                .padding(.horizontal, 24).padding(.vertical, 6)
+                .frame(maxWidth: width - 60)
+                .background(Stretch("btn_purple", corner: 0.3))
+                .offset(y: -18)
+                .padding(.bottom, -18)
+            content()
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 18)
+        .frame(width: width)
+        .background(Stretch("panel", corner: 0.22))
+        .overlay(alignment: .topTrailing) {
+            if let close {
+                Button { Sound.play(.click); close() } label: {
+                    Outlined(text: "✕", size: 18)
+                        .frame(width: 36, height: 36)
+                        .background(Stretch("btn_red", corner: 0.4))
+                }
+                .buttonStyle(Squish())
+                .offset(x: 8, y: -8)
+            }
+        }
+    }
+}
+
+struct LevelUpPopup: View {
+    @ObservedObject var store: GameStore
+    let level: Int
+    let width: CGFloat
+    @State private var shown = false
+
+    var body: some View {
+        PopupCard(title: L10n.t("lvl.up", level), width: width) {
+            Sprite("plum_cheer").frame(height: 150)
+                .scaleEffect(shown ? 1 : 0.5)
+                .rotationEffect(.degrees(shown ? 0 : -12))
+            HStack(spacing: 18) {
+                reward("ic_energy", "+\(store.game.balance.levelUpEnergy)")
+                reward("ic_gem", "+\(store.game.balance.levelUpGems)")
+                reward("chest_energy_0", "+1")
+            }
+            ArtButton(title: L10n.t("btn.great"), skin: "btn_green", size: 20) {
+                store.overlay = nil
+                store.bumpHUD("energy"); store.bumpHUD("gems")
+            }
+        }
+        .onAppear { withAnimation(.spring(response: 0.5, dampingFraction: 0.45)) { shown = true } }
+    }
+
+    private func reward(_ icon: String, _ text: String) -> some View {
+        VStack(spacing: 2) {
+            Sprite(icon).frame(width: 46, height: 46)
+            Outlined(text: text, size: 18)
+        }
+    }
+}
+
+struct EnergyPopup: View {
+    @ObservedObject var store: GameStore
+    @ObservedObject var ads = Ads.shared
+    let width: CGFloat
+
+    var body: some View {
+        PopupCard(title: L10n.t("energy.title"), width: width, close: { store.overlay = nil }) {
+            HStack(spacing: 8) {
+                Sprite("plum_sad").frame(width: 80, height: 80)
+                Text(store.state.energy > 0 ? L10n.t("energy.more") : L10n.t("energy.empty"))
+                    .font(Theme.font(15)).foregroundColor(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            HStack(spacing: 8) {
+                ForEach(Array(Shop.energyForGems.enumerated()), id: \.offset) { i, p in
+                    Button { store.buyEnergy(i) } label: {
+                        VStack(spacing: 2) {
+                            Sprite(i == 0 ? "ic_energy" : (i == 1 ? "chest_energy_1" : "chest_energy_2")).frame(width: 52, height: 52)
+                            Outlined(text: "+\(p.energy)", size: 17)
+                            HStack(spacing: 2) {
+                                Sprite("ic_gem").frame(width: 16, height: 16)
+                                Outlined(text: "\(p.gems)", size: 15)
+                            }
+                            .padding(.horizontal, 8).padding(.vertical, 3)
+                            .background(Stretch(store.state.gems >= p.gems ? "btn_green" : "btn_grey"))
+                        }
+                        .padding(6)
+                        .frame(maxWidth: .infinity)
+                        .background(Stretch("panel_paper", corner: 0.25))
+                    }
+                    .buttonStyle(Squish())
+                }
+            }
+            if ads.ready {
+                ArtButton(title: L10n.t("energy.ad"), skin: "btn_blue", icon: "ic_ticket", size: 17) { store.adEnergy() }
+            }
+            if let t = store.game.nextEnergyIn, store.state.energy < store.game.balance.energyMax {
+                Text(L10n.t("energy.next", Int(t.rounded(.up)))).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7))
+            }
+        }
+    }
+}
+
+struct ChainPopup: View {
+    @ObservedObject var store: GameStore
+    let chain: String
+    let width: CGFloat
+    var body: some View {
+        PopupCard(title: L10n.t("chain.new"), width: width) {
+            Sprite("gen_\(chain)_0").frame(height: 130)
+            Outlined(text: L10n.t("chain.\(chain)"), size: 22)
+            HStack(spacing: 4) {
+                ForEach(0..<5, id: \.self) { t in Sprite("\(chain)_\(t)").frame(width: 40, height: 40) }
+            }
+            ArtButton(title: L10n.t("btn.great"), skin: "btn_green", size: 20) { store.overlay = nil }
+        }
+    }
+}
+
+struct ChapterPopup: View {
+    @ObservedObject var store: GameStore
+    let loc: String
+    let finale: Bool
+    let width: CGFloat
+    var body: some View {
+        let lines = Story.chapterLines(loc)
+        PopupCard(title: L10n.t("loc.\(loc)"), width: width) {
+            ZStack {
+                if let img = Art.ui("loc_\(loc)") {
+                    Image(uiImage: img).resizable().aspectRatio(contentMode: .fill)
+                        .frame(width: width - 32, height: 150).clipped()
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+                Sprite(finale ? "plum_cheer" : "plum_thinking").frame(height: 120).offset(x: (width - 32) * 0.28, y: 20)
+            }
+            Text(L10n.t(finale ? lines.finale : lines.clue))
+                .font(Theme.font(16)).foregroundColor(Theme.ink).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            ArtButton(title: L10n.t(finale ? "btn.next" : "btn.great"), skin: "btn_green", size: 20) {
+                store.overlay = nil
+                if finale { withAnimation { store.screen = .board } }
+            }
+        }
+    }
+}
+
+struct SettingsPopup: View {
+    @ObservedObject var store: GameStore
+    let width: CGFloat
+    @AppStorage("opt.musicOff") private var musicOff = false
+    @AppStorage("opt.sfxOff") private var sfxOff = false
+
+    var body: some View {
+        PopupCard(title: L10n.t("settings.title"), width: width, close: { store.overlay = nil }) {
+            Sprite("plum_sleep").frame(height: 110)
+            toggle(L10n.t("settings.music"), on: !musicOff) {
+                musicOff.toggle()
+                musicOff ? Sound.stopMusic() : Sound.playMusic()
+            }
+            toggle(L10n.t("settings.sfx"), on: !sfxOff) { sfxOff.toggle() }
+            ArtButton(title: L10n.t("settings.support"), skin: "btn_blue", size: 16) {
+                if let url = URL(string: "mailto:dawnwell.app%2Bhuemend@gmail.com?subject=Huemend") { UIApplication.shared.open(url) }
+            }
+            ArtButton(title: L10n.t("btn.resume"), skin: "btn_green", size: 20) { store.overlay = nil }
+            Text("© 2026 Igor Baturin").font(Theme.font(10)).foregroundColor(Theme.ink.opacity(0.5))
+        }
+    }
+
+    private func toggle(_ title: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button { Sound.play(.click); action() } label: {
+            HStack {
+                Text(title).font(Theme.font(17)).foregroundColor(Theme.ink)
+                Spacer()
+                Outlined(text: on ? L10n.t("on") : L10n.t("off"), size: 15)
+                    .frame(width: 70, height: 32)
+                    .background(Stretch(on ? "btn_green" : "btn_grey"))
+            }
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(Stretch("panel_paper", corner: 0.25))
+        }
+        .buttonStyle(Squish())
+    }
+}
+
+struct StoragePopup: View {
+    @ObservedObject var store: GameStore
+    let width: CGFloat
+    @Binding var selected: Int?
+
+    var body: some View {
+        let s = store.state
+        let n = 4
+        let w = (width - 32 - CGFloat(n - 1) * 8) / CGFloat(n)
+        PopupCard(title: L10n.t("storage.title"), width: width, close: { store.overlay = nil }) {
+            Text(L10n.t("storage.hint")).font(Theme.font(13)).foregroundColor(Theme.ink.opacity(0.8))
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(w), spacing: 8), count: n), spacing: 8) {
+                ForEach(0..<s.storageSize, id: \.self) { i in
+                    Button {
+                        if i < s.storage.count { store.retrieve(i) }
+                    } label: {
+                        ZStack {
+                            Sprite("tile_slot")
+                            if i < s.storage.count, let name = Art.pieceName(s.storage[i]) {
+                                Sprite(name).padding(w * 0.12)
+                            }
+                        }
+                        .frame(width: w, height: w)
+                    }
+                    .buttonStyle(Squish())
+                }
+            }
+            if let c = selected, let p = s.cells[c], p.isMovable, s.storage.count < s.storageSize {
+                ArtButton(title: L10n.t("storage.put"), skin: "btn_blue", size: 17) { store.store(c); selected = nil }
+            }
+            if let price = store.game.storageSlotPrice {
+                ArtButton(title: L10n.t("storage.buy"), skin: s.gems >= price ? "btn_orange" : "btn_grey", icon: "ic_gem", size: 16) {
+                    store.buyStorageSlot()
+                }
+                Outlined(text: "\(price)", size: 14)
+            }
+        }
+    }
+}

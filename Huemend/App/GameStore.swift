@@ -1,0 +1,406 @@
+//
+//  GameStore.swift
+//  Owns the HueCore Game, saves it, ticks it once a second and turns core events into
+//  visual effects (FX) the board and HUD play: pops, bursts, flights, rising-pitch sounds.
+//
+
+import SwiftUI
+import Combine
+import StoreKit
+import HueCore
+
+/// One visual effect on the board, keyed by cell.
+struct BoardFX: Identifiable, Equatable {
+    enum Kind: Equatable { case burst(big: Bool), poof, lucky, ring }
+    let id = UUID()
+    let cell: Int
+    let kind: Kind
+}
+
+/// Something flying across the screen (item from a generator, stars to the HUD).
+struct Flight: Identifiable, Equatable {
+    enum Target: Equatable { case cell(Int), hud(String) }
+    let id = UUID()
+    let sprite: String
+    let from: Int          // board cell
+    let to: Target
+    let count: Int
+}
+
+/// Short floating text ("+12", "Lucky!", "x2").
+struct FloatText: Identifiable, Equatable {
+    let id = UUID()
+    let cell: Int
+    let text: String
+    let gold: Bool
+}
+
+enum Overlay: Equatable {
+    case levelUp(Int)
+    case noEnergy
+    case chain(String)
+    case chapter(String, finale: Bool)
+    case settings
+    case storage
+}
+
+@MainActor
+final class GameStore: ObservableObject {
+    static let shared = GameStore()
+
+    let game: Game
+    @Published private(set) var rev = 0
+    @Published var tutorial: TutorialState
+    @Published var screen: Screen = .board
+    @Published var overlay: Overlay?
+    @Published var fx: [BoardFX] = []
+    @Published var flights: [Flight] = []
+    @Published var floats: [FloatText] = []
+    /// Cells whose piece waits for a flight to land (hidden until then).
+    @Published var hidden: Set<Int> = []
+    /// Cell -> pop counter: a change makes the piece squash and spring.
+    @Published var pops: [Int: Int] = [:]
+    /// Idle beat (every few seconds): generators wobble, a mergeable pair twinkles.
+    @Published var idleBeat = 0
+    @Published var hintPair: [Int] = []
+    /// HUD counters that just changed bounce.
+    @Published var hudBump: [String: Int] = [:]
+    @Published var plumLine: String?
+    @Published var waveLocation: String?
+
+    enum Screen { case board, valley }
+
+    private var timer: AnyCancellable?
+    private var lastAction = Date()
+    private var comboSteps = 0
+    private let saveKey = "huemend.state.v1"
+    private let tutKey = "huemend.tutorial.v1"
+    var isPreview = false
+
+    init(preview: GameState? = nil, tutorial: TutorialState? = nil) {
+        var loaded: GameState? = preview
+        if loaded == nil, let data = UserDefaults.standard.data(forKey: "huemend.state.v1") {
+            loaded = try? GameState.decoded(data)
+        }
+        game = Game(state: loaded)
+        if let tutorial {
+            self.tutorial = tutorial
+        } else if let d = UserDefaults.standard.data(forKey: "huemend.tutorial.v1"),
+                  let t = try? JSONDecoder().decode(TutorialState.self, from: d) {
+            self.tutorial = t
+        } else {
+            var t = TutorialState()
+            t.finishIntro(skipped: true)
+            self.tutorial = t
+        }
+        isPreview = preview != nil
+        if !isPreview { start() }
+        plumLine = tutorialLine
+    }
+
+    var state: GameState { game.state }
+
+    func start() {
+        timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect().sink { [weak self] _ in
+            self?.tick()
+        }
+    }
+
+    private var ticks = 0
+    private func tick() {
+        ticks += 1
+        let ev = game.update()
+        if !ev.isEmpty { play(ev) }
+        if ticks % 4 == 0 {
+            idleBeat += 1
+            if Date().timeIntervalSince(lastAction) > 6 { hintPair = findPair() } else { hintPair = [] }
+        }
+        rev += 1
+    }
+
+    func save() {
+        guard !isPreview else { return }
+        if let d = try? game.state.encoded() { UserDefaults.standard.set(d, forKey: saveKey) }
+        if let d = try? JSONEncoder().encode(tutorial) { UserDefaults.standard.set(d, forKey: tutKey) }
+        Cloud.shared.pushSoon(game.state)
+    }
+
+    // MARK: - Actions
+
+    func tap(_ cell: Int) {
+        lastAction = Date()
+        let piece = game.piece(at: cell)
+        if case .generator? = piece {
+            if game.state.energy < 1 && !game.isFrenzy {
+                Sound.play(.fail)
+                bump(cell)
+                overlay = .noEnergy
+                return
+            }
+            if game.emptyCount == 0 {
+                Sound.play(.thud)
+                say("plum.boardFull")
+                bump(cell)
+                return
+            }
+        }
+        guard game.tap(at: cell) else { bump(cell); return }
+        if case .generator? = piece {
+            tutorial.generatorTapped()
+            bump(cell)
+        }
+        play(game.events, origin: cell)
+        afterAction()
+    }
+
+    func move(_ from: Int, _ to: Int) {
+        lastAction = Date()
+        guard game.move(from: from, to: to) else { Sound.play(.thud, volume: 0.6); return }
+        play(game.events, origin: from)
+        afterAction()
+    }
+
+    func deliver(_ order: Order) {
+        lastAction = Date()
+        let cells = game.matchingCells(for: order)
+        guard game.deliver(orderId: order.id) else { return }
+        for c in cells { fx.append(BoardFX(cell: c, kind: .poof)) }
+        if let c = cells.first {
+            flights.append(Flight(sprite: "ic_star", from: c, to: .hud("stars"), count: min(6, order.stars + 2)))
+            flights.append(Flight(sprite: "ic_coin", from: c, to: .hud("coins"), count: 4))
+        }
+        Sound.play(.coin)
+        Haptic.success()
+        play(game.events, origin: cells.first ?? 0)
+        afterAction()
+        // "almost there": point at the next restoration when the stars already cover it
+        if let next = game.nextObject, game.state.stars >= next.stars, tutorial.isDone || tutorial.step == .watchWave {
+            say("tut.watchWave")
+        }
+    }
+
+    func restore(_ object: String) {
+        lastAction = Date()
+        guard let loc = game.currentLocation, game.restore(object: object) else { Sound.play(.fail); return }
+        waveLocation = loc.id
+        Sound.play(.reveal)
+        Haptic.success()
+        play(game.events, origin: 0)
+        let total = loc.objects.count
+        let done = loc.objects.filter { game.isRestored(location: loc.id, object: $0.id) }.count
+        if Story.clueDue(restored: done, total: total) { overlay = .chapter(loc.id, finale: false) }
+        afterAction()
+        // Rating: ask at a happy moment (second restoration, then Apple throttles it).
+        if game.state.restored.count == 2 || game.state.restored.count == 9 { askReview() }
+    }
+
+    func buyEnergy(_ pack: Int) {
+        if game.buyEnergy(pack: pack) {
+            Sound.play(.coin); bumpHUD("energy"); overlay = nil; rev += 1; save()
+        } else {
+            Sound.play(.fail)
+        }
+    }
+
+    func adEnergy() {
+        Ads.shared.showRewarded { [weak self] ok in
+            guard let self, ok else { return }
+            self.game.addEnergy(25)
+            self.bumpHUD("energy")
+            Sound.play(.coin)
+            self.overlay = nil
+            self.rev += 1
+            self.save()
+        }
+    }
+
+    func store(_ cell: Int) {
+        if game.store(at: cell) { Sound.play(.hop); rev += 1; save() } else { Sound.play(.fail) }
+    }
+
+    func retrieve(_ index: Int) {
+        if let cell = game.retrieve(storageIndex: index) { bump(cell); Sound.play(.hop); rev += 1; save() }
+    }
+
+    func buyStorageSlot() {
+        if game.buyStorageSlot() { Sound.play(.coin); rev += 1; save() } else { Sound.play(.fail) }
+    }
+
+    func claimChain(_ id: String) {
+        if game.claimChainReward(id) { Sound.play(.fanfare); bumpHUD("gems"); rev += 1; save() }
+    }
+
+    func finishTutorialStepIfSoft() {
+        tutorial.skipSoftStep()
+        plumLine = tutorialLine
+        save()
+    }
+
+    private func afterAction() {
+        let changed = tutorial.observe(game.events)
+        if changed != nil { plumLine = tutorialLine }
+        let due = tutorial.featuresToIntroduce(level: game.state.level)
+        if let f = due.first { plumLine = f.line }
+        hintPair = []
+        rev += 1
+        save()
+    }
+
+    var tutorialLine: String? {
+        tutorial.isDone ? nil : tutorial.step.line
+    }
+
+    func say(_ key: String) {
+        plumLine = key
+    }
+
+    // MARK: - Events -> effects
+
+    private func play(_ events: [GameEvent], origin: Int = 0) {
+        for e in events {
+            switch e {
+            case .spawned(let cell, let item):
+                flights.append(Flight(sprite: Art.itemName(item), from: origin, to: .cell(cell), count: 1))
+                hidden.insert(cell)
+                Sound.play(.hop, pitch: 2, volume: 0.7)
+            case .giftDropped(let cell, let tier):
+                flights.append(Flight(sprite: "gift_\(tier)", from: origin, to: .cell(cell), count: 1))
+                hidden.insert(cell)
+                Sound.play(.sparkle)
+            case .merged(let cell, let result):
+                mergeFX(cell, big: result.tier >= 5)
+            case .mergedFive(let cells, _):
+                for c in cells { mergeFX(c, big: true) }
+                floats.append(FloatText(cell: cells[0], text: L10n.t("fx.five"), gold: true))
+            case .lucky(let cell, _):
+                mergeFX(cell, big: true)
+                fx.append(BoardFX(cell: cell, kind: .lucky))
+                floats.append(FloatText(cell: cell, text: L10n.t("fx.lucky"), gold: true))
+                Sound.play(.win, volume: 0.8)
+                Haptic.heavy()
+            case .generatorMerged(let cell, _), .giftMerged(let cell, _), .chestMerged(let cell, _, _):
+                mergeFX(cell, big: true)
+            case .upgraded(let cell):
+                mergeFX(cell, big: true)
+            case .giftOpened(let cell, let items), .pinataBurst(let cell, let items):
+                fx.append(BoardFX(cell: cell, kind: .burst(big: true)))
+                for c in items {
+                    if let p = game.piece(at: c), let n = Art.pieceName(p) {
+                        flights.append(Flight(sprite: n, from: cell, to: .cell(c), count: 1))
+                        hidden.insert(c)
+                    }
+                }
+                Sound.play(.pack)
+                Haptic.heavy()
+            case .discovered(let item):
+                if item.tier >= 2 {
+                    floats.append(FloatText(cell: origin, text: L10n.t("fx.new"), gold: true))
+                }
+            case .fogThinned(let cell, _):
+                fx.append(BoardFX(cell: cell, kind: .poof)); bump(cell)
+                Sound.play(.crumble, volume: 0.7)
+            case .fogCleared(let cell):
+                fx.append(BoardFX(cell: cell, kind: .poof)); bump(cell)
+                Sound.play(.reveal, volume: 0.7)
+            case .pinataHit(let cell, _):
+                bump(cell); Sound.play(.thud)
+            case .pinataArrived(let cell), .visitorArrived(let cell):
+                bump(cell); fx.append(BoardFX(cell: cell, kind: .ring)); Sound.play(.sparkle)
+            case .visitorFed(let cell, let gems, _):
+                fx.append(BoardFX(cell: cell, kind: .burst(big: true)))
+                flights.append(Flight(sprite: "ic_gem", from: cell, to: .hud("gems"), count: min(5, gems)))
+                Sound.play(.coin)
+            case .visitorLeft(let cell):
+                fx.append(BoardFX(cell: cell, kind: .poof))
+            case .comboChanged(let v):
+                comboSteps = Int(v * 12)
+            case .frenzyStarted:
+                floats.append(FloatText(cell: origin, text: L10n.t("fx.frenzy"), gold: true))
+                Sound.play(.fanfare)
+                Haptic.heavy()
+            case .colorBonus:
+                floats.append(FloatText(cell: origin, text: "x2", gold: true))
+            case .levelUp(let lvl):
+                overlay = .levelUp(lvl)
+                Sound.play(.fanfare)
+            case .chainUnlocked(let id):
+                if tutorial.isDone { overlay = .chain(id) }
+            case .chestOpened(let cell, let kind, let amount):
+                fx.append(BoardFX(cell: cell, kind: .burst(big: true)))
+                let (sprite, hud) = kind == .energy ? ("ic_energy", "energy") : kind == .gems ? ("ic_gem", "gems") : ("ic_coin", "coins")
+                flights.append(Flight(sprite: sprite, from: cell, to: .hud(hud), count: 5))
+                floats.append(FloatText(cell: cell, text: "+\(amount)", gold: true))
+                Sound.play(.pack)
+            case .locationCompleted(let id):
+                overlay = .chapter(id, finale: true)
+                Sound.play(.fanfare)
+            default:
+                break
+            }
+        }
+        trimFX()
+    }
+
+    private func mergeFX(_ cell: Int, big: Bool) {
+        fx.append(BoardFX(cell: cell, kind: .burst(big: big)))
+        bump(cell)
+        // rising pitch while the combo grows: the "one more" feel
+        let pitch = Float(min(12, comboSteps))
+        Sound.play(.pop, pitch: pitch)
+        big ? Haptic.heavy() : Haptic.light()
+    }
+
+    func bump(_ cell: Int) { pops[cell, default: 0] += 1 }
+    func bumpHUD(_ key: String) { hudBump[key, default: 0] += 1 }
+
+    func landed(_ flight: Flight) {
+        flights.removeAll { $0.id == flight.id }
+        switch flight.to {
+        case .cell(let c):
+            hidden.remove(c)
+            bump(c)
+        case .hud(let k):
+            bumpHUD(k)
+            Sound.play(.tick, pitch: 4, volume: 0.5)
+        }
+    }
+
+    func fxDone(_ id: UUID) { fx.removeAll { $0.id == id } }
+    func floatDone(_ id: UUID) { floats.removeAll { $0.id == id } }
+
+    private func trimFX() {
+        if fx.count > 24 { fx.removeFirst(fx.count - 24) }
+        if flights.count > 24 {
+            for f in flights.prefix(flights.count - 24) { if case .cell(let c) = f.to { hidden.remove(c) } }
+            flights.removeFirst(flights.count - 24)
+        }
+        if floats.count > 6 { floats.removeFirst(floats.count - 6) }
+    }
+
+    /// A pair of same items the player could merge now (idle hint).
+    func findPair() -> [Int] {
+        var seen: [String: Int] = [:]
+        for (i, p) in game.state.cells.enumerated() {
+            guard case .item(let it)? = p, it.tier < 9 else { continue }
+            let k = it.key
+            if let j = seen[k] { return [j, i] }
+            seen[k] = i
+        }
+        return []
+    }
+
+    private func askReview() {
+        guard !isPreview else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            if let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
+                SKStoreReviewController.requestReview(in: scene)
+            }
+        }
+    }
+}
+
+enum Haptic {
+    static func light() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+    static func heavy() { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+    static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+}

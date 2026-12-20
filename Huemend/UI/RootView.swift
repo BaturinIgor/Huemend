@@ -1,0 +1,364 @@
+//
+//  RootView.swift
+//  Board screen (HUD, orders, board, bottom bar) and the Valley screen, flights between them,
+//  Plum's helper bubble and popups. Everything is sized from the window: no scroll, nothing wider.
+//
+
+import SwiftUI
+import HueCore
+
+struct RootView: View {
+    @ObservedObject var store: GameStore
+    @State private var frames: [String: CGRect] = [:]
+    @State private var selected: Int?
+
+    var body: some View {
+        GeometryReader { geo in
+            let W = geo.size.width, H = geo.size.height
+            let safeTop = geo.safeAreaInsets.top, safeBottom = geo.safeAreaInsets.bottom
+            let orderH: CGFloat = min(128, max(104, H * 0.14))
+            let bottomH: CGFloat = 74
+            let avail = H - safeTop - max(safeBottom, 8) - 56 - orderH - bottomH - 24
+            let cell = floor(min((W - 16) / 7, avail / 9, 86))
+            let loc = store.game.currentLocation?.id ?? "square"
+            ZStack {
+                SceneBackground(name: "loc_\(loc)")
+                    .opacity(store.screen == .board ? 1 : 0)
+                Color.white.opacity(store.screen == .board ? 0.18 : 0).ignoresSafeArea()
+                if store.screen == .board {
+                    VStack(spacing: 6) {
+                        TopBar(store: store, width: W)
+                            .frame(height: 56)
+                        OrderStrip(store: store, width: W, height: orderH)
+                        Spacer(minLength: 0)
+                        BoardView(store: store, cell: cell, selected: $selected)
+                            .padding(6)
+                            .background(Stretch("panel_dark", corner: 0.2).opacity(0.55))
+                            .hudAnchor("board")
+                        Spacer(minLength: 0)
+                        BottomBar(store: store, selected: $selected, width: W)
+                            .frame(height: bottomH)
+                    }
+                    .padding(.top, safeTop)
+                    .padding(.bottom, max(safeBottom, 8))
+                    .transition(.opacity)
+                } else {
+                    ValleyView(store: store, size: geo.size)
+                        .transition(.opacity)
+                    VStack {
+                        TopBar(store: store, width: W).frame(height: 56).padding(.top, safeTop)
+                        Spacer()
+                    }
+                    ValleyNav(store: store, safeTop: safeTop)
+                }
+                PlumHelper(store: store, width: W)
+                    .padding(.bottom, max(safeBottom, 8) + bottomH + 4)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                FlightsLayer(store: store, frames: frames, cell: cell)
+                    .allowsHitTesting(false)
+                if let o = store.overlay {
+                    Theme.dim.ignoresSafeArea().onTapGesture { if case .levelUp = o { } else { store.overlay = nil } }
+                    PopupHost(store: store, overlay: o, width: min(W - 32, 420), selected: $selected)
+                        .transition(.scale(scale: 0.85).combined(with: .opacity))
+                        .zIndex(50)
+                }
+            }
+            .coordinateSpace(name: "root")
+            .onPreferenceChange(HUDFramesKey.self) { frames = $0 }
+            .animation(.spring(response: 0.35, dampingFraction: 0.8), value: store.overlay)
+            .environment(\.layoutDirection, L10n.isRTL ? .rightToLeft : .leftToRight)
+        }
+    }
+}
+
+/// Valley screen: back to the board (top left under the HUD).
+struct ValleyNav: View {
+    @ObservedObject var store: GameStore
+    let safeTop: CGFloat
+    var body: some View {
+        VStack {
+            HStack {
+                Button {
+                    Sound.play(.click)
+                    withAnimation(.easeInOut(duration: 0.35)) { store.screen = .board }
+                } label: {
+                    HStack(spacing: 6) {
+                        Sprite("gen_paint_0").frame(width: 30, height: 30)
+                        Outlined(text: L10n.t("btn.board"), size: 17)
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .background(Stretch("btn_orange"))
+                }
+                .buttonStyle(Squish())
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, safeTop + 62)
+            Spacer()
+        }
+    }
+}
+
+struct BottomBar: View {
+    @ObservedObject var store: GameStore
+    @Binding var selected: Int?
+    let width: CGFloat
+
+    var body: some View {
+        let loc = store.game.currentLocation?.id ?? "square"
+        let canRestore = (store.game.nextObject?.stars ?? Int.max) <= store.state.stars
+        HStack(spacing: 8) {
+            Button {
+                Sound.play(.click)
+                withAnimation(.easeInOut(duration: 0.35)) { store.screen = .valley }
+            } label: {
+                ZStack(alignment: .topTrailing) {
+                    ZStack(alignment: .bottom) {
+                        Sprite("obj_\(loc)_0_fixed").frame(width: 50, height: 46)
+                        HStack(spacing: 2) {
+                            Sprite("ic_star").frame(width: 16, height: 16)
+                            Outlined(text: L10n.num(store.state.stars), size: 14)
+                        }
+                    }
+                    .frame(width: 64, height: 64)
+                    .background(Stretch("btn_round"))
+                    if canRestore {
+                        Circle().fill(Color.red).frame(width: 14, height: 14)
+                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                            .scaleEffect(store.idleBeat % 2 == 0 ? 1.2 : 0.9)
+                            .animation(.spring(response: 0.4, dampingFraction: 0.4), value: store.idleBeat)
+                    }
+                }
+            }
+            .buttonStyle(Squish())
+            .hudAnchor("stars_btn")
+
+            SelectionInfo(store: store, selected: $selected)
+                .frame(maxWidth: .infinity)
+
+            Button { Sound.play(.click); store.overlay = .storage } label: {
+                ZStack(alignment: .topTrailing) {
+                    Sprite("ic_gift").frame(width: 40, height: 40)
+                        .frame(width: 56, height: 56)
+                        .background(Stretch("btn_round"))
+                    Outlined(text: "\(store.state.storage.count)/\(store.state.storageSize)", size: 11)
+                }
+            }
+            .buttonStyle(Squish())
+
+            Button { Sound.play(.click); store.overlay = .settings } label: {
+                Sprite("ic_timer").frame(width: 30, height: 30)
+                    .frame(width: 44, height: 44)
+                    .background(Stretch("btn_round_ring"))
+            }
+            .buttonStyle(Squish())
+        }
+        .padding(.horizontal, 12)
+    }
+}
+
+/// What is selected on the board: name, level and actions (sell, to storage).
+struct SelectionInfo: View {
+    @ObservedObject var store: GameStore
+    @Binding var selected: Int?
+
+    var body: some View {
+        Group {
+            if let c = selected, let p = store.state.cells[c] {
+                VStack(spacing: 3) {
+                    Text(title(p)).font(Theme.font(13)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
+                    HStack(spacing: 6) {
+                        if case .item(let it) = p {
+                            Button { _ = store.game.sell(at: c); selected = nil; Sound.play(.coin); store.bumpHUD("coins"); store.save() } label: {
+                                HStack(spacing: 2) {
+                                    Sprite("ic_coin").frame(width: 14, height: 14)
+                                    Outlined(text: "+\(it.value)", size: 12)
+                                }
+                                .padding(.horizontal, 8).padding(.vertical, 4)
+                                .background(Stretch("btn_yellow"))
+                            }
+                            .buttonStyle(Squish())
+                        }
+                        if p.isMovable {
+                            Button { store.store(c); selected = nil } label: {
+                                Outlined(text: L10n.t("btn.store"), size: 12)
+                                    .padding(.horizontal, 8).padding(.vertical, 4)
+                                    .background(Stretch("btn_blue"))
+                            }
+                            .buttonStyle(Squish())
+                        }
+                    }
+                }
+                .padding(6)
+                .frame(maxWidth: .infinity)
+                .background(Stretch("panel_paper", corner: 0.25))
+            } else {
+                Text(L10n.t("hint.select")).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
+                    .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6)
+                    .padding(8)
+                    .frame(maxWidth: .infinity)
+                    .background(Stretch("panel_paper", corner: 0.25).opacity(0.85))
+            }
+        }
+        .frame(height: 62)
+    }
+
+    private func title(_ p: Piece) -> String {
+        switch p {
+        case .item(let it): return L10n.t("chain.\(it.chain)") + " · " + L10n.t("lvl", it.tier + 1)
+        case .generator(let g): return L10n.t("gen.name") + " · " + L10n.t("lvl", g.tier + 1)
+        case .gift: return L10n.t("piece.gift")
+        case .chest: return L10n.t("piece.chest")
+        case .rainbow: return L10n.t("piece.rainbow")
+        case .visitor: return L10n.t("piece.visitor")
+        case .pinata: return L10n.t("piece.pinata")
+        case .fog: return L10n.t("piece.fog")
+        }
+    }
+}
+
+/// Plum with a speech bubble: tutorial steps, feature intros, "almost there" nudges. Tap closes soft lines.
+struct PlumHelper: View {
+    @ObservedObject var store: GameStore
+    let width: CGFloat
+    @State private var bob: CGFloat = 0
+
+    var body: some View {
+        if let key = store.plumLine {
+            HStack(alignment: .bottom, spacing: -6) {
+                Sprite(store.tutorial.isDone ? "plum_happy" : "plum_pointing")
+                    .frame(width: 78, height: 78)
+                    .offset(y: bob)
+                Text(L10n.t(key))
+                    .font(Theme.font(14))
+                    .foregroundColor(Theme.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .frame(maxWidth: min(width - 110, 320), alignment: .leading)
+                    .background(Stretch("panel_tooltip", corner: 0.3))
+                    .padding(.bottom, 26)
+            }
+            .padding(.leading, 8)
+            .id(key)
+            .transition(.move(edge: .leading).combined(with: .opacity))
+            .onTapGesture {
+                Sound.play(.click, volume: 0.5)
+                if store.tutorial.step.isBlocking { return }
+                withAnimation(.spring()) {
+                    if !store.tutorial.isDone && store.tutorialLine == key { store.finishTutorialStepIfSoft() }
+                    else { store.plumLine = store.tutorialLine }
+                }
+            }
+            .onAppear {
+                withAnimation(.easeInOut(duration: 0.5).repeatCount(3, autoreverses: true)) { bob = -6 }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { withAnimation(.spring()) { bob = 0 } }
+                if store.tutorial.isDone || !store.tutorial.step.isBlocking {
+                    // feature / nudge lines leave by themselves
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 7) {
+                        if store.plumLine == key, store.tutorialLine != key { withAnimation { store.plumLine = store.tutorialLine } }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Items flying from a generator to their cell, rewards flying to the HUD counters.
+struct FlightsLayer: View {
+    @ObservedObject var store: GameStore
+    let frames: [String: CGRect]
+    let cell: CGFloat
+
+    var body: some View {
+        ZStack {
+            ForEach(store.flights) { f in
+                FlightView(flight: f, from: point(f.from), to: target(f.to), size: cell) { store.landed(f) }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func point(_ c: Int) -> CGPoint {
+        guard let b = frames["board"] else { return .zero }
+        let cols = store.game.balance.cols
+        return CGPoint(x: b.minX + 6 + (CGFloat(c % cols) + 0.5) * cell, y: b.minY + 6 + (CGFloat(c / cols) + 0.5) * cell)
+    }
+
+    private func target(_ t: Flight.Target) -> CGPoint {
+        switch t {
+        case .cell(let c): return point(c)
+        case .hud(let k):
+            let key = (k == "stars" && frames["stars"] == nil) ? "stars_btn" : k
+            if let r = frames[key] { return CGPoint(x: r.minX + 18, y: r.midY) }
+            return .zero
+        }
+    }
+}
+
+struct FlightView: View {
+    let flight: Flight
+    let from: CGPoint
+    let to: CGPoint
+    let size: CGFloat
+    let landed: () -> Void
+
+    var body: some View {
+        let isCell: Bool = { if case .cell = flight.to { return true }; return false }()
+        let dur = isCell ? 0.28 : 0.65
+        ZStack {
+            ForEach(0..<flight.count, id: \.self) { k in
+                FlightCopy(sprite: flight.sprite, from: from, to: to,
+                           side: isCell ? 0 : CGFloat(k - flight.count / 2) * 14,
+                           arc: isCell ? -size * 0.7 : -90 - CGFloat(k) * 12,
+                           size: isCell ? size * 0.86 : 30, grow: isCell,
+                           duration: dur, delay: Double(k) * 0.07)
+            }
+        }
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now() + dur + Double(max(0, flight.count - 1)) * 0.07 + 0.02) { landed() }
+        }
+    }
+}
+
+struct FlightCopy: View {
+    let sprite: String
+    let from: CGPoint
+    let to: CGPoint
+    let side: CGFloat
+    let arc: CGFloat
+    let size: CGFloat
+    let grow: Bool
+    let duration: Double
+    let delay: Double
+    @State private var t: CGFloat = 0
+
+    var body: some View {
+        Sprite(sprite)
+            .frame(width: size, height: size)
+            .modifier(ArcMove(t: t, from: from, to: to, side: side, arc: arc, grow: grow))
+            .onAppear { withAnimation(.easeIn(duration: duration).delay(delay)) { t = 1 } }
+    }
+}
+
+/// Position along a parabola: animatable, so the arc is really followed (not a straight line).
+struct ArcMove: AnimatableModifier {
+    var t: CGFloat
+    let from: CGPoint
+    let to: CGPoint
+    let side: CGFloat
+    let arc: CGFloat
+    let grow: Bool
+    var animatableData: CGFloat {
+        get { t }
+        set { t = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(grow ? 0.6 + 0.4 * t : 1.15 - 0.35 * t)
+            .opacity(!grow && t > 0.97 ? 0 : 1)
+            .position(x: from.x + (to.x - from.x) * t + side * sin(.pi * t),
+                      y: from.y + (to.y - from.y) * t + arc * 4 * t * (1 - t))
+    }
+}

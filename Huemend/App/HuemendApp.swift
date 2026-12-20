@@ -1,0 +1,36 @@
+//
+//  HuemendApp.swift
+//  Entry point: Firebase (when the plist is bundled), sounds, rewarded ads, save on background.
+//
+
+import SwiftUI
+import UIKit
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        Boot.configureFirebase()
+        return true
+    }
+}
+
+@main
+struct HuemendApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @Environment(\.scenePhase) private var phase
+    @StateObject private var store = GameStore.shared
+
+    var body: some Scene {
+        WindowGroup {
+            RootView(store: store)
+                .onAppear {
+                    Sound.start()
+                    Ads.shared.start()
+                }
+                .onChange(of: phase) { p in
+                    if p == .background { store.save() }
+                    if p == .active { Sound.playMusic() }
+                }
+        }
+    }
+}
