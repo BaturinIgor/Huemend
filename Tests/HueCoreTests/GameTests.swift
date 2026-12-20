@@ -98,6 +98,17 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(g.piece(at: 1), .generator(Generator("paint", 1)))
     }
 
+    func testLevelFourGivesSecondGenerator() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        g.testSet(0, .generator(Generator("paint", 0)))
+        g.testMutate { $0.level = 3; $0.xp = 0 }
+        g.addXP(Balance().xpToNext(level: 3))
+        XCTAssertEqual(g.state.level, 4)
+        let paints = g.state.cells.filter { $0 == .generator(Generator("paint", 0)) }.count
+        XCTAssertEqual(paints, 2)
+    }
+
     func testFogThinsAndClears() {
         let clock = Clock()
         var b = Balance(); b.luckyChance = 0

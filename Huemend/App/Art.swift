@@ -9,21 +9,35 @@ import UIKit
 import HueCore
 
 enum Art {
-    private static var cache: [String: UIImage] = [:]
+    /// Decoded pictures, evicted by cost (bytes) and on memory warnings.
+    private static let cache: NSCache<NSString, UIImage> = {
+        let c = NSCache<NSString, UIImage>()
+        c.totalCostLimit = 140 * 1024 * 1024
+        return c
+    }()
+    /// File paths found once; a missing name is remembered too, so `has` never touches the disk twice.
+    private static var paths: [String: String?] = [:]
     private static let lock = NSLock()
+
+    private static func path(_ name: String) -> String? {
+        lock.lock(); defer { lock.unlock() }
+        if let p = paths[name] { return p }
+        let p = Bundle.main.path(forResource: name, ofType: "webp", inDirectory: "Sprites")
+            ?? Bundle.main.path(forResource: name, ofType: "jpg", inDirectory: "Scenes")
+        paths[name] = .some(p)
+        return p
+    }
 
     /// Sprite by name (no extension). Nil when the file is missing.
     static func ui(_ name: String) -> UIImage? {
-        lock.lock(); defer { lock.unlock() }
-        if let img = cache[name] { return img }
-        let path = Bundle.main.path(forResource: name, ofType: "webp", inDirectory: "Sprites")
-            ?? Bundle.main.path(forResource: name, ofType: "jpg", inDirectory: "Scenes")
-        guard let path, let img = UIImage(contentsOfFile: path) else { return nil }
-        cache[name] = img
+        if let img = cache.object(forKey: name as NSString) { return img }
+        guard let p = path(name), let img = UIImage(contentsOfFile: p) else { return nil }
+        let px = Int(img.size.width * img.scale * img.size.height * img.scale) * 4
+        cache.setObject(img, forKey: name as NSString, cost: px)
         return img
     }
 
-    static func has(_ name: String) -> Bool { ui(name) != nil }
+    static func has(_ name: String) -> Bool { path(name) != nil }
 
     /// Sprite name of an item: coloured sheet when it exists, natural otherwise.
     static func itemName(_ item: Item) -> String {
