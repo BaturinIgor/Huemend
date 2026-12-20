@@ -93,7 +93,7 @@ final class AlbumTests: XCTestCase {
         XCTAssertTrue((a + b).contains { $0.stars == 5 }, "a diamond pack pity gives a gold within 2 packs")
         XCTAssertTrue((a + b).filter { $0.stars == 5 }.allSatisfy { $0.isNew || g.state.cards.filter { Album.stars(of: $0.key) == 5 }.count >= 10 })
         g.testMutate { s in s.jokers = 2 }
-        clock.now = clock.now.addingTimeInterval(40 * 86400)
+        clock.advance(40 * 86400)
         g.givePack(.copper)
         XCTAssertEqual(g.state.jokers, 2, "paid jokers are kept across months")
     }
