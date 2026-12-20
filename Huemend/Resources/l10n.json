@@ -187,7 +187,10 @@
 "cal.desc": "A gift every day, bigger each day. Day 7 is the best! A missed day never resets it.",
 "cal.claim": "Take it",
 "cal.tomorrow": "Come back tomorrow for the next gift!",
-"cal.day": "Day %d"
+"cal.day": "Day %d",
+"fx.nice": "Nice!",
+"fx.great": "Great!",
+"fx.amazing": "Amazing!"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -377,7 +380,10 @@
 "cal.desc": "Каждый день подарок, и каждый следующий больше. 7-й день самый щедрый! Пропуск дня ничего не сбрасывает.",
 "cal.claim": "Забрать",
 "cal.tomorrow": "Завтра ждёт следующий подарок!",
-"cal.day": "День %d"
+"cal.day": "День %d",
+"fx.nice": "Неплохо!",
+"fx.great": "Отлично!",
+"fx.amazing": "Потрясающе!"
 },
 "de": {
 "btn.give": "Geben",
@@ -636,7 +642,10 @@
 "cal.desc": "Jeden Tag ein Geschenk, jedes größer. Tag 7 ist der beste! Ein verpasster Tag setzt nichts zurück.",
 "cal.claim": "Abholen",
 "cal.tomorrow": "Komm morgen für das nächste Geschenk!",
-"cal.day": "Tag %d"
+"cal.day": "Tag %d",
+"fx.nice": "Schön!",
+"fx.great": "Super!",
+"fx.amazing": "Fantastisch!"
 },
 "fr": {
 "btn.give": "Donner",
@@ -895,7 +904,10 @@
 "cal.desc": "Un cadeau chaque jour, de plus en plus gros. Le jour 7 est le meilleur ! Un jour manqué ne remet rien à zéro.",
 "cal.claim": "Prendre",
 "cal.tomorrow": "Reviens demain pour le prochain cadeau !",
-"cal.day": "Jour %d"
+"cal.day": "Jour %d",
+"fx.nice": "Joli !",
+"fx.great": "Génial !",
+"fx.amazing": "Incroyable !"
 },
 "es": {
 "btn.give": "Dar",
@@ -1154,7 +1166,10 @@
 "cal.desc": "Un regalo cada día, cada vez más grande. ¡El día 7 es el mejor! Saltarte un día no reinicia nada.",
 "cal.claim": "Recoger",
 "cal.tomorrow": "¡Vuelve mañana por el siguiente regalo!",
-"cal.day": "Día %d"
+"cal.day": "Día %d",
+"fx.nice": "¡Bien!",
+"fx.great": "¡Genial!",
+"fx.amazing": "¡Increíble!"
 },
 "it": {
 "btn.give": "Dai",
@@ -1413,7 +1428,10 @@
 "cal.desc": "Un regalo ogni giorno, sempre più grande. Il giorno 7 è il migliore! Saltare un giorno non azzera nulla.",
 "cal.claim": "Prendi",
 "cal.tomorrow": "Torna domani per il prossimo regalo!",
-"cal.day": "Giorno %d"
+"cal.day": "Giorno %d",
+"fx.nice": "Bene!",
+"fx.great": "Grande!",
+"fx.amazing": "Fantastico!"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1672,7 +1690,10 @@
 "cal.desc": "Um presente por dia, cada um maior. O dia 7 é o melhor! Perder um dia não zera nada.",
 "cal.claim": "Pegar",
 "cal.tomorrow": "Volte amanhã para o próximo presente!",
-"cal.day": "Dia %d"
+"cal.day": "Dia %d",
+"fx.nice": "Boa!",
+"fx.great": "Ótimo!",
+"fx.amazing": "Incrível!"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1931,7 +1952,10 @@
 "cal.desc": "Elke dag een cadeau, steeds groter. Dag 7 is de beste! Een gemiste dag zet niets terug.",
 "cal.claim": "Pakken",
 "cal.tomorrow": "Kom morgen terug voor het volgende cadeau!",
-"cal.day": "Dag %d"
+"cal.day": "Dag %d",
+"fx.nice": "Mooi!",
+"fx.great": "Super!",
+"fx.amazing": "Geweldig!"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2190,7 +2214,10 @@
 "cal.desc": "En gåva varje dag, större för varje dag. Dag 7 är bäst! En missad dag nollställer inget.",
 "cal.claim": "Ta",
 "cal.tomorrow": "Kom tillbaka i morgon för nästa gåva!",
-"cal.day": "Dag %d"
+"cal.day": "Dag %d",
+"fx.nice": "Snyggt!",
+"fx.great": "Toppen!",
+"fx.amazing": "Fantastiskt!"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2449,7 +2476,10 @@
 "cal.desc": "Prezent każdego dnia, coraz większy. Dzień 7 jest najlepszy! Opuszczony dzień niczego nie zeruje.",
 "cal.claim": "Odbierz",
 "cal.tomorrow": "Wróć jutro po kolejny prezent!",
-"cal.day": "Dzień %d"
+"cal.day": "Dzień %d",
+"fx.nice": "Nieźle!",
+"fx.great": "Świetnie!",
+"fx.amazing": "Niesamowite!"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2708,7 +2738,10 @@
 "cal.desc": "Her gün bir hediye, her biri daha büyük. 7. gün en iyisi! Kaçırılan gün hiçbir şeyi sıfırlamaz.",
 "cal.claim": "Al",
 "cal.tomorrow": "Sıradaki hediye için yarın gel!",
-"cal.day": "Gün %d"
+"cal.day": "Gün %d",
+"fx.nice": "Güzel!",
+"fx.great": "Harika!",
+"fx.amazing": "Muhteşem!"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -2967,7 +3000,10 @@
 "cal.desc": "Щодня подарунок, і кожен наступний більший. 7-й день найщедріший! Пропуск дня нічого не скидає.",
 "cal.claim": "Забрати",
 "cal.tomorrow": "Завтра чекає наступний подарунок!",
-"cal.day": "День %d"
+"cal.day": "День %d",
+"fx.nice": "Непогано!",
+"fx.great": "Чудово!",
+"fx.amazing": "Неймовірно!"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3226,7 +3262,10 @@
 "cal.desc": "هدية كل يوم، وكل هدية أكبر من سابقتها. اليوم السابع هو الأفضل! تفويت يوم لا يعيد شيئًا للبداية.",
 "cal.claim": "خذها",
 "cal.tomorrow": "عد غدًا للهدية التالية!",
-"cal.day": "اليوم %d"
+"cal.day": "اليوم %d",
+"fx.nice": "جميل!",
+"fx.great": "رائع!",
+"fx.amazing": "مذهل!"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3485,7 +3524,10 @@
 "cal.desc": "Hadiah setiap hari, makin besar tiap hari. Hari ke-7 yang terbaik! Melewatkan hari tidak mengulang apa pun.",
 "cal.claim": "Ambil",
 "cal.tomorrow": "Kembali besok untuk hadiah berikutnya!",
-"cal.day": "Hari %d"
+"cal.day": "Hari %d",
+"fx.nice": "Bagus!",
+"fx.great": "Hebat!",
+"fx.amazing": "Luar biasa!"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3744,7 +3786,10 @@
 "cal.desc": "ของขวัญทุกวัน ใหญ่ขึ้นทุกวัน วันที่ 7 ดีที่สุด! พลาดวันไหนก็ไม่รีเซ็ต",
 "cal.claim": "รับ",
 "cal.tomorrow": "พรุ่งนี้กลับมารับของขวัญชิ้นถัดไปนะ!",
-"cal.day": "วันที่ %d"
+"cal.day": "วันที่ %d",
+"fx.nice": "ดีมาก!",
+"fx.great": "เยี่ยม!",
+"fx.amazing": "สุดยอด!"
 },
 "vi": {
 "btn.give": "Giao",
@@ -4003,7 +4048,10 @@
 "cal.desc": "Mỗi ngày một món quà, ngày sau lớn hơn ngày trước. Ngày 7 là tuyệt nhất! Lỡ một ngày cũng không bị đặt lại.",
 "cal.claim": "Nhận",
 "cal.tomorrow": "Mai quay lại nhận quà tiếp nhé!",
-"cal.day": "Ngày %d"
+"cal.day": "Ngày %d",
+"fx.nice": "Tốt lắm!",
+"fx.great": "Tuyệt!",
+"fx.amazing": "Quá đỉnh!"
 },
 "ja": {
 "btn.give": "渡す",
@@ -4262,7 +4310,10 @@
 "cal.desc": "毎日ギフト、日ごとに豪華に。7日目がいちばん！1日休んでもリセットされません。",
 "cal.claim": "受け取る",
 "cal.tomorrow": "次のギフトはまた明日！",
-"cal.day": "%d日目"
+"cal.day": "%d日目",
+"fx.nice": "ナイス！",
+"fx.great": "グレート！",
+"fx.amazing": "すごい！"
 },
 "ko": {
 "btn.give": "전달",
@@ -4521,7 +4572,10 @@
 "cal.desc": "매일 선물, 날마다 더 커져요. 7일째가 최고! 하루 빠져도 초기화되지 않아요.",
 "cal.claim": "받기",
 "cal.tomorrow": "내일 다음 선물을 받으러 오세요!",
-"cal.day": "%d일째"
+"cal.day": "%d일째",
+"fx.nice": "좋아요!",
+"fx.great": "멋져요!",
+"fx.amazing": "대단해요!"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4780,7 +4834,10 @@
 "cal.desc": "每天一份礼物，一天比一天大。第7天最丰厚！漏掉一天也不会重置。",
 "cal.claim": "领取",
 "cal.tomorrow": "明天再来领下一份礼物！",
-"cal.day": "第%d天"
+"cal.day": "第%d天",
+"fx.nice": "不错！",
+"fx.great": "很棒！",
+"fx.amazing": "太神了！"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -5039,7 +5096,10 @@
 "cal.desc": "每天一份禮物，一天比一天大。第7天最豐厚！漏掉一天也不會重置。",
 "cal.claim": "領取",
 "cal.tomorrow": "明天再來領下一份禮物！",
-"cal.day": "第%d天"
+"cal.day": "第%d天",
+"fx.nice": "不錯！",
+"fx.great": "很棒！",
+"fx.amazing": "太神了！"
 },
 "hi": {
 "btn.give": "दें",
@@ -5298,7 +5358,10 @@
 "cal.desc": "हर दिन एक उपहार, हर दिन बड़ा। 7वां दिन सबसे बढ़िया! एक दिन छूटने पर कुछ रीसेट नहीं होता।",
 "cal.claim": "लें",
 "cal.tomorrow": "अगले उपहार के लिए कल आएं!",
-"cal.day": "दिन %d"
+"cal.day": "दिन %d",
+"fx.nice": "बढ़िया!",
+"fx.great": "शानदार!",
+"fx.amazing": "कमाल!"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5557,6 +5620,9 @@
 "cal.desc": "Hadiah setiap hari, makin besar setiap hari. Hari ke-7 paling hebat! Terlepas sehari tidak menetapkan semula apa-apa.",
 "cal.claim": "Ambil",
 "cal.tomorrow": "Datang esok untuk hadiah seterusnya!",
-"cal.day": "Hari %d"
+"cal.day": "Hari %d",
+"fx.nice": "Bagus!",
+"fx.great": "Hebat!",
+"fx.amazing": "Menakjubkan!"
 }
 }

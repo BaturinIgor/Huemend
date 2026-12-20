@@ -100,8 +100,11 @@ struct Counter: View {
         ZStack(alignment: .leading) {
             Sprite(icon)
             VStack(spacing: -2) {
+                // r5: numbers roll to the new value instead of snapping
                 Text(value).font(Theme.font(20)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
-                if let sub { Text(sub).font(Theme.font(10)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
+                    .contentTransition(.numericText())
+                    .animation(.easeOut(duration: 0.35), value: value)
+                if let sub { Text(sub).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
             }
             .frame(maxWidth: .infinity)
             .padding(.leading, 26)

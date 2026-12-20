@@ -164,6 +164,26 @@ final class GameStore: ObservableObject {
     private var timer: AnyCancellable?
     private var lastAction = Date()
     private var comboSteps = 0
+    /// Merge streak (r5 dopamine: "no escalation"): merges less than 2.5 s apart.
+    private var streak = 0
+    private var lastMergeAt = Date.distantPast
+
+    private func streakStep(_ cell: Int) {
+        let t = Date()
+        streak = t.timeIntervalSince(lastMergeAt) < 2.5 ? streak + 1 : 1
+        lastMergeAt = t
+        let key: String?
+        switch streak {
+        case 3: key = "fx.nice"
+        case 6: key = "fx.great"
+        case 10, 15, 20, 30: key = "fx.amazing"
+        default: key = nil
+        }
+        guard let key else { return }
+        floats.append(FloatText(cell: cell, text: L10n.t(key), gold: streak >= 6))
+        Sound.play(.sparkle, pitch: Float(min(6, streak / 3)), volume: 0.7)
+        if streak >= 10 { fx.append(BoardFX(cell: cell, kind: .lucky)); Haptic.rigid() }
+    }
     private let saveKey = "huemend.state.v1"
     private let tutKey = "huemend.tutorial.v1"
     var isPreview = false
@@ -684,6 +704,7 @@ final class GameStore: ObservableObject {
                 Sound.play(.sparkle)
             case .merged(let cell, let result):
                 mergeFX(cell, big: result.tier >= 5, tier: result.tier, item: result)
+                streakStep(cell)
             case .mergedFive(let cells, let result):
                 // stagger: each landing pops a little later and a little higher
                 for (i, c) in cells.enumerated() {
