@@ -292,19 +292,22 @@ struct PlumHelper: View {
 
     var body: some View {
         if let key = store.plumLine {
+            let tight = compact && PopupHost.compact
             HStack(alignment: compact ? .center : .bottom, spacing: compact ? 0 : -6) {
+                if !tight {
                 Sprite(store.tutorial.isDone ? (store.state.equippedSkin.map { "plum_skin_\($0)" } ?? "plum_happy") : "plum_pointing")
                     .frame(width: compact ? 58 : 78, height: compact ? 58 : 78)
                     .offset(y: bob)
                     .padding(.top, compact ? -14 : 0)
+                }
                 Text(L10n.t(key))
-                    .font(Theme.font(compact ? 12 : 14))
+                    .font(Theme.font(tight ? 11 : compact ? 12 : 14))
                     .foregroundColor(Theme.ink)
                     .multilineTextAlignment(.leading)
                     .lineLimit(compact ? 4 : nil)
                     .minimumScaleFactor(compact ? 0.6 : 0.7)
                     .fixedSize(horizontal: false, vertical: !compact)
-                    .padding(.horizontal, compact ? 12 : 10).padding(.vertical, compact ? 4 : 10)
+                    .padding(.horizontal, tight ? 7 : compact ? 12 : 10).padding(.vertical, compact ? 4 : 10)
                     .frame(maxWidth: compact ? .infinity : min(width - 110, 320), maxHeight: compact ? .infinity : nil, alignment: .leading)
                     .background(Stretch(compact ? "panel_paper" : "panel_tooltip", corner: compact ? 0.25 : 0.3))
                     .padding(.bottom, compact ? 0 : 26)

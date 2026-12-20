@@ -22,6 +22,15 @@ public final class Game {
         self.rng = SplitMix64(seed: seed)
         if let state, state.cells.count == balance.cellCount {
             self.state = state
+            // older saves: empty locked cells get something real inside (genre look, Dec 20)
+            let chains = self.state.unlockedChains.isEmpty ? (catalog.locations.first?.chains ?? ["paint"]) : self.state.unlockedChains
+            for k in self.state.cells.indices {
+                if case .fog(let layers, nil)? = self.state.cells[k] {
+                    let hidden: Piece = k % 9 == 4 ? .chest(.energy, 0) : k % 9 == 0 ? .gift(0)
+                        : .item(Item(chains[k % chains.count], 1 + (k * 7) % 4))
+                    self.state.cells[k] = .fog(layers: layers, hidden: hidden)
+                }
+            }
         } else {
             self.state = Game.newState(catalog: catalog, balance: balance, now: now())
         }
