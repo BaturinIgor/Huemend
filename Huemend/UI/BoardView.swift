@@ -95,7 +95,8 @@ struct BoardView: View {
             ForEach(store.fx) { f in
                 FXView(fx: f, size: cell) { store.fxDone(f.id) }
                     .position(center(f.cell))
-                    .zIndex(20)
+                    // paint splashes go UNDER the pieces so the new item stays visible on top of its colour
+                    .zIndex(f.isPaint ? 0.8 : 20)
                     .allowsHitTesting(false)
             }
             ForEach(store.floats) { f in
@@ -317,7 +318,7 @@ struct PieceView: View {
             ZStack(alignment: .bottom) {
                 Sprite(Art.itemName(it)).frame(width: size * 0.66, height: size * 0.66)
                     .frame(width: size, height: size)
-                Sprite("bubble").frame(width: size * 0.98, height: size * 0.98)
+                Sprite("merge_bubble").frame(width: size * 0.98, height: size * 0.98)
                     .frame(width: size, height: size)
                     .scaleEffect(beat % 2 == 0 ? 1.04 : 0.97)
                     .animation(.easeInOut(duration: 1.2), value: beat)
@@ -332,7 +333,7 @@ struct PieceView: View {
             ZStack(alignment: .topTrailing) {
                 Sprite("visitor_\(v.kind)").frame(width: size * 0.84, height: size * 0.84)
                 ZStack {
-                    Sprite("bubble")
+                    Sprite("merge_bubble")
                     Sprite(Art.itemName(v.wants)).padding(size * 0.06)
                 }
                 .frame(width: size * 0.5, height: size * 0.5)
@@ -404,6 +405,8 @@ struct FXView: View {
                         .scaleEffect(1 - t * 0.6)
                         .opacity(Double(1 - t))
                 }
+            case .paint(let color, let big):
+                PaintBurst(color: color, size: size * (big ? 1.7 : 1.35))
             case .poof:
                 Sprite("lock_ice").frame(width: size, height: size).scaleEffect(0.6 + t * 0.9).opacity(Double(0.9 - t))
             case .lucky, .ring:
@@ -457,5 +460,29 @@ extension PieceView: Equatable {
     static func == (a: PieceView, b: PieceView) -> Bool {
         a.piece == b.piece && a.size == b.size && a.pop == b.pop && a.beat == b.beat &&
         a.hint == b.hint && a.lifted == b.lifted && a.selected == b.selected && a.index == b.index && a.boxLevel == b.boxLevel
+    }
+}
+
+
+/// Paint splash in 4 drawn frames (Gemini sheet, white paint) tinted to the item's colour.
+struct PaintBurst: View {
+    let color: Color
+    let size: CGFloat
+    @State private var frame = 0
+    @State private var grow: CGFloat = 0.6
+
+    var body: some View {
+        Sprite("paint_burst_\(frame)")
+            .colorMultiply(color)
+            .frame(width: size, height: size)
+            .scaleEffect(grow)
+            .opacity(frame == 3 ? 0.7 : 0.95)
+            .allowsHitTesting(false)
+            .onAppear {
+                withAnimation(.easeOut(duration: 0.25)) { grow = 1 }
+                for k in 1...3 {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.07 * Double(k)) { frame = k }
+                }
+            }
     }
 }

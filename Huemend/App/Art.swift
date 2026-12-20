@@ -59,6 +59,31 @@ enum Art {
 
     static func has(_ name: String) -> Bool { path(name) != nil }
 
+    /// Candy colour of a paint splash for an item: its paint colour, else the chain's own hue.
+    static func splash(_ item: Item?) -> Color {
+        if let c = item?.color {
+            switch c {
+            case .red: return Color(red: 0.98, green: 0.33, blue: 0.36)
+            case .yellow: return Color(red: 1.0, green: 0.82, blue: 0.22)
+            case .blue: return Color(red: 0.30, green: 0.60, blue: 1.0)
+            case .orange: return Color(red: 1.0, green: 0.58, blue: 0.20)
+            case .green: return Color(red: 0.36, green: 0.82, blue: 0.40)
+            case .purple: return Color(red: 0.70, green: 0.42, blue: 0.95)
+            }
+        }
+        switch item?.chain ?? "" {
+        case "flower": return Color(red: 1.0, green: 0.48, blue: 0.70)
+        case "bake": return Color(red: 1.0, green: 0.70, blue: 0.35)
+        case "fruit": return Color(red: 0.98, green: 0.38, blue: 0.40)
+        case "tea": return Color(red: 0.45, green: 0.80, blue: 0.45)
+        case "gem": return Color(red: 0.62, green: 0.45, blue: 1.0)
+        case "sea": return Color(red: 0.30, green: 0.75, blue: 0.95)
+        case "star": return Color(red: 1.0, green: 0.85, blue: 0.30)
+        case "wood": return Color(red: 0.85, green: 0.60, blue: 0.35)
+        default: return Color(red: 0.95, green: 0.45, blue: 0.85)
+        }
+    }
+
     /// Sprite name of an item: coloured sheet when it exists, natural otherwise.
     static func itemName(_ item: Item) -> String {
         let tier = max(0, min(9, item.tier))

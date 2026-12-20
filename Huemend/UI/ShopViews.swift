@@ -136,7 +136,7 @@ struct ShopPopup: View {
 
     private var ladderRow: some View {
         HStack(spacing: 8) {
-            Sprite("gift_2").frame(width: 60, height: 60)
+            Sprite("ladder_header").aspectRatio(2.3, contentMode: .fit).frame(width: 76).clipShape(RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 4) {
                 Outlined(text: L10n.t("ladder.title"), size: 16)
                 Text(L10n.t("ladder.step", store.state.ladderStep + 1, Game.ladderSteps))
@@ -155,10 +155,7 @@ struct ShopPopup: View {
     private var onePlusRow: some View {
         let g = store.game
         return HStack(spacing: 8) {
-            ZStack {
-                Sprite("chest_gems_1").frame(width: 56, height: 56)
-                Outlined(text: "1+1", size: 16, color: Theme.gold).offset(y: 22)
-            }
+            Sprite("offer_oneplus").frame(width: 76, height: 40)
             VStack(alignment: .leading, spacing: 4) {
                 Outlined(text: L10n.t("oneplus.title"), size: 16)
                 HStack(spacing: 3) {

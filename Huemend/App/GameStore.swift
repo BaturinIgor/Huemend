@@ -11,10 +11,11 @@ import HueCore
 
 /// One visual effect on the board, keyed by cell.
 struct BoardFX: Identifiable, Equatable {
-    enum Kind: Equatable { case burst(big: Bool), poof, lucky, ring }
+    enum Kind: Equatable { case burst(big: Bool), poof, lucky, ring, paint(Color, big: Bool) }
     let id = UUID()
     let cell: Int
     let kind: Kind
+    var isPaint: Bool { if case .paint = kind { return true }; return false }
 }
 
 /// Something flying across the screen (item from a generator, stars to the HUD).
@@ -651,12 +652,12 @@ final class GameStore: ObservableObject {
                 hidden.insert(cell)
                 Sound.play(.sparkle)
             case .merged(let cell, let result):
-                mergeFX(cell, big: result.tier >= 5, tier: result.tier)
+                mergeFX(cell, big: result.tier >= 5, tier: result.tier, item: result)
             case .mergedFive(let cells, let result):
                 // stagger: each landing pops a little later and a little higher
                 for (i, c) in cells.enumerated() {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.07 * Double(i)) { [weak self] in
-                        self?.mergeFX(c, big: true, tier: result.tier + i)
+                        self?.mergeFX(c, big: true, tier: result.tier + i, item: result)
                     }
                 }
                 floats.append(FloatText(cell: cells[0], text: L10n.t("fx.five"), gold: true))
@@ -784,7 +785,9 @@ final class GameStore: ObservableObject {
         trimFX()
     }
 
-    private func mergeFX(_ cell: Int, big: Bool, tier: Int = 1) {
+    private func mergeFX(_ cell: Int, big: Bool, tier: Int = 1, item: Item? = nil) {
+        // a splash of the item's own paint under the stars: every merge is a burst of colour
+        fx.append(BoardFX(cell: cell, kind: .paint(Art.splash(item), big: big)))
         fx.append(BoardFX(cell: cell, kind: .burst(big: big)))
         bump(cell)
         // higher tiers ring higher, and the combo lifts it more: the "one more" feel

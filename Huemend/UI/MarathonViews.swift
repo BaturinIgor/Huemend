@@ -9,7 +9,7 @@ struct BoostButton: View {
         let b = store.state.spawnBoost
         Button { store.cycleBoost() } label: {
             HStack(spacing: 1) {
-                Sprite("ic_energy").frame(width: 16, height: 16)
+                Sprite("icon_boost").frame(width: 22, height: 24)
                 Outlined(text: "×\(b)", size: 14, color: b > 1 ? Theme.gold : .white)
             }
             .frame(width: 52, height: 30)
@@ -116,6 +116,10 @@ struct LadderPopup: View {
         let left = Int(store.game.ladderSecondsLeft)
         let col = (width - 32 - 18) / 4
         PopupCard(title: L10n.t("ladder.title"), width: width, close: { store.overlay = nil }) {
+            Sprite("ladder_header")
+                .aspectRatio(2.3, contentMode: .fit)
+                .frame(maxWidth: width - 40, maxHeight: 110)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
             Text(L10n.t("ladder.desc"))
                 .font(Theme.font(14)).foregroundColor(Theme.ink)
                 .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
