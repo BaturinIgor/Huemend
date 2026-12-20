@@ -24,7 +24,12 @@ final class BoardTests: XCTestCase {
         let gens = g.state.cells.compactMap { p -> Generator? in if case .generator(let x)? = p { return x }; return nil }
         XCTAssertEqual(Set(gens.map(\.chain)), ["paint", "flower"])
         XCTAssertTrue(g.state.cells.contains { if case .fog? = $0 { return true }; return false })
-        XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, 2)
+        // full from the first second: 2 starter pieces + 6 single goals, and still no ready pair
+        let items = g.state.cells.compactMap { $0?.item }
+        XCTAssertEqual(items.count, 8)
+        XCTAssertEqual(Set(items.map(\.key)).count, items.count)
+        // every locked cell shows something real inside
+        XCTAssertTrue(g.state.cells.allSatisfy { if case .fog(_, nil)? = $0 { return false }; return true })
         XCTAssertEqual(g.state.orders.count, min(Balance().orderSlots, 3)) // one card per villager: 3 in the square
     }
 
