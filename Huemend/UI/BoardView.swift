@@ -48,6 +48,14 @@ struct BoardView: View {
                     .opacity(store.idleBeat % 2 == 0 ? 0.95 : 0.35)
                     .animation(.easeInOut(duration: 1.6), value: store.idleBeat)
             }
+            // cells an order asks for, lit gold after a tap on the order card
+            ForEach(store.focusCells, id: \.self) { i in
+                Sprite("tile_glow").frame(width: cell * 1.15, height: cell * 1.15).position(center(i))
+                    .colorMultiply(Color(red: 1, green: 0.85, blue: 0.3))
+                    .opacity(store.idleBeat % 2 == 0 ? 1 : 0.6)
+                    .animation(.easeInOut(duration: 0.5), value: store.idleBeat)
+                    .transition(.opacity)
+            }
             // pieces
             ForEach(0..<(cols * rows), id: \.self) { i in
                 if let p = cells[i], !store.hidden.contains(i) {

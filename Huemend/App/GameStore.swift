@@ -113,6 +113,39 @@ final class GameStore: ObservableObject {
     /// Idle beat (every few seconds): generators wobble, a mergeable pair twinkles.
     @Published var idleBeat = 0
     @Published var hintPair: [Int] = []
+    /// Cells lit after a tap on an order: what it needs, or the closest items to merge toward it.
+    @Published var focusCells: [Int] = []
+    /// A villager's line under their order card (ask on tap, thanks on delivery).
+    @Published var orderLine: OrderLine?
+    struct OrderLine: Equatable { let order: Int; let key: String; let id = UUID() }
+
+    func focusOrder(_ o: Order) {
+        Sound.play(.click)
+        var cells = Set(game.matchingCells(for: o))
+        let st = game.state
+        for need in game.missing(for: o) {
+            var best: [(Int, Int)] = []
+            for (i, p) in st.cells.enumerated() {
+                if case .item(let x)? = p, x.chain == need.chain, x.tier < need.tier { best.append((i, x.tier)) }
+            }
+            let top = best.map(\.1).max()
+            cells.formUnion(best.filter { $0.1 == top }.prefix(2).map(\.0))
+        }
+        focusCells = Array(cells)
+        showOrderLine(o, "ask")
+        let snapshot = focusCells
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) { [weak self] in
+            if self?.focusCells == snapshot { self?.focusCells = [] }
+        }
+    }
+
+    func showOrderLine(_ o: Order, _ kind: String) {
+        let line = OrderLine(order: o.id, key: "order.\(o.villager).\(kind)")
+        orderLine = line
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) { [weak self] in
+            if self?.orderLine == line { self?.orderLine = nil }
+        }
+    }
     /// HUD counters that just changed bounce.
     @Published var hudBump: [String: Int] = [:]
     @Published var plumLine: String?
@@ -242,6 +275,8 @@ final class GameStore: ObservableObject {
         }
         let cells = game.matchingCells(for: order)
         guard game.deliver(orderId: order.id) else { return }
+        focusCells = []
+        if tutorial.isDone { showOrderLine(order, "thanks") }
         Track.log("order_done", ["stars": order.stars, "level": game.state.level])
         for c in cells { fx.append(BoardFX(cell: c, kind: .poof)) }
         if let c = cells.first {

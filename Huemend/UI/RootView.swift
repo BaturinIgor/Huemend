@@ -38,6 +38,7 @@ struct RootView: View {
                         TopBar(store: store, width: UW)
                             .frame(height: 56)
                         OrderStrip(store: store, width: UW, height: orderH)
+                            .zIndex(5)
                         ComboBar(store: store, clock: store.clock, width: UW)
                         Spacer(minLength: 0)
                         BoardView(store: store, cell: cell, selected: $selected)

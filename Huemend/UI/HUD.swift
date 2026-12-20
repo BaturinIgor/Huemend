@@ -126,6 +126,7 @@ struct OrderStrip: View {
         HStack(spacing: 6) {
             ForEach(orders) { o in
                 OrderCard(store: store, order: o, width: w, height: height)
+                    .zIndex(store.orderLine?.order == o.id ? 1 : 0)
             }
         }
         .padding(.horizontal, 12)
@@ -194,6 +195,23 @@ struct OrderCard: View {
             .padding(6)
         }
         .frame(width: width, height: height)
+        .contentShape(Rectangle())
+        .onTapGesture { store.focusOrder(order) }
+        .overlay(alignment: .bottom) {
+            if let line = store.orderLine, line.order == order.id {
+                Text(L10n.t(line.key))
+                    .font(Theme.font(12)).foregroundColor(Theme.ink)
+                    .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.8)
+                    .padding(.horizontal, 8).padding(.vertical, 5)
+                    .frame(width: max(width * 1.6, 150))
+                    .background(Stretch("panel_paper", corner: 0.3))
+                    .offset(y: 34)
+                    .transition(.scale(scale: 0.6, anchor: .top).combined(with: .opacity))
+                    .zIndex(20)
+            }
+        }
+        .animation(.spring(response: 0.3, dampingFraction: 0.6), value: store.orderLine)
+        .accessibilityAddTraits(.isButton)
     }
 
     private func colorOf(_ c: PaintColor) -> Color {
