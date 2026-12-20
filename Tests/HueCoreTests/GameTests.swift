@@ -193,7 +193,7 @@ final class BoardTests: XCTestCase {
         g.testMutate { $0.energy = 0; $0.energyUpdatedAt = clock.t }
         clock.advance(Balance().graceRegen * 10)
         g.refreshEnergy()
-        XCTAssertEqual(g.state.energy, 1)
+        XCTAssertEqual(g.state.energy, Int(Balance().graceRegen * 10 / Balance().energyRegen))
     }
 
     func testSaveRoundTrip() throws {
