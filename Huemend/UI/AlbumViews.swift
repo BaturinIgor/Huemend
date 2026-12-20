@@ -240,16 +240,23 @@ struct AlbumPopup: View {
                         .lineLimit(2).minimumScaleFactor(0.8)
                 }
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.fixed(cw * 0.72), spacing: 8), count: 3), spacing: 6) {
-                ForEach(0..<Album.cardsPerSet, id: \.self) { c in
-                    let id = Album.cardId(set: set, card: c)
-                    let n = store.game.cardCount(id)
-                    CardView(set: set, card: c, owned: n, size: cw)
-                        .onTapGesture {
-                            if n == 0, s.jokers > 0, store.useJoker(id) { Sound.play(.sparkle) }
+            VStack(spacing: 6) {
+                ForEach(0..<3, id: \.self) { row in
+                    HStack(spacing: 8) {
+                        ForEach(0..<3, id: \.self) { col in
+                            let c = row * 3 + col
+                            let id = Album.cardId(set: set, card: c)
+                            let n = store.game.cardCount(id)
+                            CardView(set: set, card: c, owned: n, size: cw)
+                                .frame(width: cw * 0.72, height: cw)
+                                .onTapGesture {
+                                    if n == 0, s.jokers > 0, store.useJoker(id) { Sound.play(.sparkle) }
+                                }
                         }
+                    }
                 }
             }
+            .padding(.bottom, 4)
             .environment(\.layoutDirection, .leftToRight)
             HStack(spacing: 8) {
                 Text(L10n.t(full ? "album.done" : "album.reward")).font(Theme.font(13)).foregroundColor(Theme.ink)
