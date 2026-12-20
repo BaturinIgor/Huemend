@@ -77,11 +77,22 @@ enum Sound {
         }
     }
 
+    /// Three loops rotate by location so the valley doesn't play one 90 s tune for weeks.
+    private static let tracks = ["music_main", "music_golden", "music_event_board"]
+    static func setLocation(_ index: Int) {
+        let t = tracks[((index % tracks.count) + tracks.count) % tracks.count]
+        guard t != mainTrack else { return }
+        mainTrack = t
+        if music?.isPlaying == true { stopMusic(); playMusic() }
+    }
+    private static var mainTrack = "music_main"
+
     static func playMusic() {
         guard musicOn else { music?.stop(); return }
         if music?.isPlaying == true { return }
+        let track = mainTrack
         queue.async {
-            guard let url = Bundle.main.url(forResource: "music_main", withExtension: "m4a", subdirectory: "Audio"),
+            guard let url = Bundle.main.url(forResource: track, withExtension: "m4a", subdirectory: "Audio"),
                   let m = try? AVAudioPlayer(contentsOf: url) else { return }
             m.numberOfLoops = -1
             m.volume = 0.35

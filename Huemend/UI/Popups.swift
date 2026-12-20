@@ -263,7 +263,7 @@ struct SettingsPopup: View {
                 }
                 Text("© 2026 Igor Baturin").font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.6))
             }
-            Text("Music & sounds: Kenney (CC0), OpenGameArt artists (CC BY)").font(Theme.font(11))
+            Text("Music: YannZ (CC BY 4.0) · Sounds: bart (CC BY 3.0), spuispuin (CC BY 4.0), Kenney, rubberduck (CC0)").font(Theme.font(11))
                 .foregroundColor(Theme.ink.opacity(0.55)).multilineTextAlignment(.center)
         }
     }

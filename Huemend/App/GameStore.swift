@@ -578,7 +578,7 @@ final class GameStore: ObservableObject {
            let f = tutorial.nextFeatureIntro(level: max(game.state.level, avail.contains(.colors) ? 6 : 0), available: avail) {
             plumLine = f.line
         }
-        hintPair = []
+        if !hintPair.isEmpty { hintPair = [] }
         rev += 1
         save()
     }
@@ -734,6 +734,7 @@ final class GameStore: ObservableObject {
                     Haptic.heavy()
                 }
             case .locationCompleted(let id):
+                Sound.setLocation(game.state.locationIndex)
                 heldLocation = id
                 present(.chapter(id, finale: true))
                 Sound.play(.fanfare)

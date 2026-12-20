@@ -31,11 +31,31 @@ enum Art {
     /// Sprite by name (no extension). Nil when the file is missing.
     static func ui(_ name: String) -> UIImage? {
         if let img = cache.object(forKey: name as NSString) { return img }
-        guard let p = path(name), let img = UIImage(contentsOfFile: p) else { return nil }
+        guard let p = path(name), let raw = UIImage(contentsOfFile: p) else { return nil }
+        // decode now (webp is lazy), so the first draw doesn't stall the render
+        let img = raw.preparingForDisplay() ?? raw
         let px = Int(img.size.width * img.scale * img.size.height * img.scale) * 4
         cache.setObject(img, forKey: name as NSString, cost: px)
         return img
     }
+
+    private static let warmQueue = DispatchQueue(label: "huemend.art.warm", qos: .utility)
+
+    /// Decodes a screen's pictures in the background before it opens (first-open spikes were 100–350 ms).
+    static func prewarm(_ names: [String]) {
+        warmQueue.async { for n in names where cache.object(forKey: n as NSString) == nil { _ = ui(n) } }
+    }
+
+    static let eventArt: [String] = {
+        var n = ["wheel_disc", "wheel_paw", "wheel_pointer", "drip_board", "trail_board", "trail_token", "drip_rainbow",
+                 "race_plum", "race_banner", "ms_gift", "card_back", "card_joker", "panel_paper", "panel", "btn_purple",
+                 "tab_on", "tab_off", "ui_album", "brush_1", "brush_3", "ic_info"]
+        n += (0..<4).flatMap { ["race_chest_\($0)", "race_chest_\($0)_open", "pack_\($0)", "pack_\($0)_open1", "pack_\($0)_open2"] }
+        n += (0..<5).map { "card_frame_\($0)" }
+        n += (1...12).map { String(format: "album_cover_%02d", $0) }
+        n += (1...6).map { "dice_\($0)" }
+        return n
+    }()
 
     static func has(_ name: String) -> Bool { path(name) != nil }
 
@@ -95,13 +115,22 @@ struct SceneBackground: View {
 
 /// Panel or button art stretched to any size: corners stay, the middle stretches.
 struct Stretch: View {
+    private static let cache = NSCache<NSString, UIImage>()
+    /// The @3x wrapper is made once per name, not on every redraw.
+    static func image(_ name: String) -> UIImage? {
+        if let i = cache.object(forKey: name as NSString) { return i }
+        guard let src = Art.ui(name), let cg = src.cgImage else { return nil }
+        let img = UIImage(cgImage: cg, scale: 3, orientation: .up)
+        cache.setObject(img, forKey: name as NSString)
+        return img
+    }
+
     let name: String
     var corner: CGFloat = 0.32
     init(_ name: String, corner: CGFloat = 0.32) { self.name = name; self.corner = corner }
 
     var body: some View {
-        if let src = Art.ui(name), let cg = src.cgImage {
-            let img = UIImage(cgImage: cg, scale: 3, orientation: .up)
+        if let img = Stretch.image(name) {
             let w = img.size.width, h = img.size.height
             Image(uiImage: img)
                 .resizable(capInsets: EdgeInsets(top: h * corner, leading: w * corner, bottom: h * corner, trailing: w * corner),
