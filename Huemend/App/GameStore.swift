@@ -603,7 +603,8 @@ final class GameStore: ObservableObject {
                 if !Autoplay.on { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Consent.askTrackingOnce() } }
             }
         }
-        var avail: Set<FeatureIntro> = [.combo, .visitors, .storage, .pinata]
+        var avail: Set<FeatureIntro> = [.ice, .boxes, .combo, .visitors, .storage, .pinata]
+        if game.state.cells.contains(where: { if case .bubble? = $0 { return true }; return false }) { avail.insert(.bubble) }
         if (game.catalog.locations.firstIndex { $0.id == game.currentLocation?.id } ?? 0) >= 1 { avail.insert(.colors) }
         avail.insert(.dailyTasks)
         if Game.miniGamesLive && game.state.level >= MiniGames.minLevel { avail.insert(.miniGame) }

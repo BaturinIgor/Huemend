@@ -179,7 +179,10 @@
 "shop.chain": "Next purchase +%d%% gems",
 "bubble.confirm": "Tap again: %d gems",
 "notif.oneplus": "Your free 1+1 pack is waiting!",
-"notif.marathon": "The energy marathon ends in 1 hour: grab the next reward!"
+"notif.marathon": "The energy marathon ends in 1 hour: grab the next reward!",
+"intro.ice": "A real item is frozen in the ice. Merge next to it or drop a matching one on it to free it!",
+"intro.boxes": "The boxes open as you level up. Levels 5, 8 and 11: those are your goals!",
+"intro.bubble": "A bubble with a copy! Tap twice to keep it for gems before it pops."
 },
 "ru": {
 "btn.give": "Отдать",
@@ -361,7 +364,10 @@
 "shop.chain": "Следующая покупка +%d%% кристаллов",
 "bubble.confirm": "Ещё тап: %d кристаллов",
 "notif.oneplus": "Бесплатная копия набора 1+1 ждёт тебя!",
-"notif.marathon": "Энергомарафон закончится через час: успей забрать награду!"
+"notif.marathon": "Энергомарафон закончится через час: успей забрать награду!",
+"intro.ice": "Во льду замёрз настоящий предмет. Слей рядом или положи на него такой же, и он твой!",
+"intro.boxes": "Коробки откроются на новом уровне. Ур. 5, 8, 11: вот твои цели!",
+"intro.bubble": "Пузырь с копией! Тапни дважды и забери за кристаллы, пока не лопнул."
 },
 "de": {
 "btn.give": "Geben",
@@ -612,7 +618,10 @@
 "shop.chain": "Nächster Kauf +%d%% Edelsteine",
 "bubble.confirm": "Nochmal tippen: %d Edelsteine",
 "notif.oneplus": "Dein gratis 1+1-Paket wartet!",
-"notif.marathon": "Der Energie-Marathon endet in 1 Stunde: hol dir die nächste Belohnung!"
+"notif.marathon": "Der Energie-Marathon endet in 1 Stunde: hol dir die nächste Belohnung!",
+"intro.ice": "Im Eis steckt ein echter Gegenstand. Verschmelze daneben oder leg einen gleichen darauf, um ihn zu befreien!",
+"intro.boxes": "Die Kisten öffnen sich mit neuen Stufen. Stufe 5, 8 und 11: das sind deine Ziele!",
+"intro.bubble": "Eine Blase mit einer Kopie! Tippe zweimal und behalte sie für Edelsteine, bevor sie platzt."
 },
 "fr": {
 "btn.give": "Donner",
@@ -863,7 +872,10 @@
 "shop.chain": "Prochain achat +%d%% de gemmes",
 "bubble.confirm": "Touche encore : %d gemmes",
 "notif.oneplus": "Ton pack 1+1 gratuit t'attend !",
-"notif.marathon": "Le marathon d'énergie finit dans 1 heure : prends la prochaine récompense !"
+"notif.marathon": "Le marathon d'énergie finit dans 1 heure : prends la prochaine récompense !",
+"intro.ice": "Un vrai objet est pris dans la glace. Fusionne à côté ou pose le même dessus pour le libérer !",
+"intro.boxes": "Les boîtes s'ouvrent quand tu montes de niveau. Niveaux 5, 8 et 11 : voilà tes objectifs !",
+"intro.bubble": "Une bulle avec une copie ! Touche deux fois pour la garder contre des gemmes avant qu'elle éclate."
 },
 "es": {
 "btn.give": "Dar",
@@ -1114,7 +1126,10 @@
 "shop.chain": "Próxima compra +%d%% de gemas",
 "bubble.confirm": "Toca otra vez: %d gemas",
 "notif.oneplus": "¡Tu pack 1+1 gratis te espera!",
-"notif.marathon": "El maratón de energía acaba en 1 hora: ¡consigue el siguiente premio!"
+"notif.marathon": "El maratón de energía acaba en 1 hora: ¡consigue el siguiente premio!",
+"intro.ice": "Hay un objeto real congelado en el hielo. ¡Fusiona al lado o pon uno igual encima para liberarlo!",
+"intro.boxes": "Las cajas se abren al subir de nivel. Niveles 5, 8 y 11: ¡esas son tus metas!",
+"intro.bubble": "¡Una burbuja con una copia! Toca dos veces para quedártela por gemas antes de que explote."
 },
 "it": {
 "btn.give": "Dai",
@@ -1365,7 +1380,10 @@
 "shop.chain": "Prossimo acquisto +%d%% gemme",
 "bubble.confirm": "Tocca ancora: %d gemme",
 "notif.oneplus": "Il tuo pacchetto 1+1 gratis ti aspetta!",
-"notif.marathon": "La maratona d'energia finisce tra 1 ora: prendi il prossimo premio!"
+"notif.marathon": "La maratona d'energia finisce tra 1 ora: prendi il prossimo premio!",
+"intro.ice": "Nel ghiaccio c'è un oggetto vero. Unisci accanto o mettici sopra uno uguale per liberarlo!",
+"intro.boxes": "Le scatole si aprono salendo di livello. Livelli 5, 8 e 11: ecco i tuoi obiettivi!",
+"intro.bubble": "Una bolla con una copia! Tocca due volte per tenerla in cambio di gemme prima che scoppi."
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1616,7 +1634,10 @@
 "shop.chain": "Próxima compra +%d%% de gemas",
 "bubble.confirm": "Toque de novo: %d gemas",
 "notif.oneplus": "Seu pacote 1+1 grátis está esperando!",
-"notif.marathon": "A maratona de energia acaba em 1 hora: pegue o próximo prêmio!"
+"notif.marathon": "A maratona de energia acaba em 1 hora: pegue o próximo prêmio!",
+"intro.ice": "Tem um item de verdade congelado no gelo. Junte ao lado ou coloque um igual em cima para soltá-lo!",
+"intro.boxes": "As caixas abrem quando você sobe de nível. Níveis 5, 8 e 11: essas são suas metas!",
+"intro.bubble": "Uma bolha com uma cópia! Toque duas vezes para ficar com ela por gemas antes que estoure."
 },
 "nl": {
 "btn.give": "Geven",
@@ -1867,7 +1888,10 @@
 "shop.chain": "Volgende aankoop +%d%% edelstenen",
 "bubble.confirm": "Tik nog eens: %d edelstenen",
 "notif.oneplus": "Je gratis 1+1-pakket wacht!",
-"notif.marathon": "De energiemarathon eindigt over 1 uur: pak de volgende beloning!"
+"notif.marathon": "De energiemarathon eindigt over 1 uur: pak de volgende beloning!",
+"intro.ice": "Er zit een echt voorwerp in het ijs. Voeg ernaast samen of leg er een gelijke op om het te bevrijden!",
+"intro.boxes": "De dozen gaan open als je een level stijgt. Level 5, 8 en 11: dat zijn je doelen!",
+"intro.bubble": "Een bel met een kopie! Tik twee keer om hem voor edelstenen te houden voordat hij knapt."
 },
 "sv": {
 "btn.give": "Ge",
@@ -2118,7 +2142,10 @@
 "shop.chain": "Nästa köp +%d%% ädelstenar",
 "bubble.confirm": "Tryck igen: %d ädelstenar",
 "notif.oneplus": "Ditt gratis 1+1-paket väntar!",
-"notif.marathon": "Energimaratonet slutar om 1 timme: ta nästa belöning!"
+"notif.marathon": "Energimaratonet slutar om 1 timme: ta nästa belöning!",
+"intro.ice": "Ett riktigt föremål är infruset i isen. Slå ihop bredvid eller lägg ett likadant på det för att frigöra det!",
+"intro.boxes": "Lådorna öppnas när du går upp i nivå. Nivå 5, 8 och 11: det är dina mål!",
+"intro.bubble": "En bubbla med en kopia! Tryck två gånger och behåll den för ädelstenar innan den spricker."
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2369,7 +2396,10 @@
 "shop.chain": "Następny zakup +%d%% klejnotów",
 "bubble.confirm": "Stuknij znowu: %d klejnotów",
 "notif.oneplus": "Twój darmowy pakiet 1+1 czeka!",
-"notif.marathon": "Maraton energii kończy się za godzinę: zgarnij kolejną nagrodę!"
+"notif.marathon": "Maraton energii kończy się za godzinę: zgarnij kolejną nagrodę!",
+"intro.ice": "W lodzie zamarzł prawdziwy przedmiot. Połącz obok albo połóż na nim taki sam, by go uwolnić!",
+"intro.boxes": "Pudła otwierają się z nowym poziomem. Poziomy 5, 8 i 11: to twoje cele!",
+"intro.bubble": "Bańka z kopią! Stuknij dwa razy, by zatrzymać ją za klejnoty, zanim pęknie."
 },
 "tr": {
 "btn.give": "Ver",
@@ -2620,7 +2650,10 @@
 "shop.chain": "Sonraki alım +%%%d mücevher",
 "bubble.confirm": "Tekrar dokun: %d mücevher",
 "notif.oneplus": "Bedava 1+1 paketin seni bekliyor!",
-"notif.marathon": "Enerji maratonu 1 saat sonra bitiyor: sıradaki ödülü kap!"
+"notif.marathon": "Enerji maratonu 1 saat sonra bitiyor: sıradaki ödülü kap!",
+"intro.ice": "Buzun içinde gerçek bir eşya donmuş. Yanında birleştir ya da üstüne aynısını koy, serbest kalsın!",
+"intro.boxes": "Kutular seviye atladıkça açılır. Seviye 5, 8 ve 11: hedeflerin bunlar!",
+"intro.bubble": "Kopyalı bir baloncuk! Patlamadan önce iki kez dokun, mücevherle al."
 },
 "uk": {
 "btn.give": "Віддати",
@@ -2871,7 +2904,10 @@
 "shop.chain": "Наступна покупка +%d%% кристалів",
 "bubble.confirm": "Ще тап: %d кристалів",
 "notif.oneplus": "Безкоштовна копія набору 1+1 чекає!",
-"notif.marathon": "Енергомарафон закінчиться за годину: встигни забрати нагороду!"
+"notif.marathon": "Енергомарафон закінчиться за годину: встигни забрати нагороду!",
+"intro.ice": "У льоду замерз справжній предмет. Злий поруч або поклади на нього такий самий, і він твій!",
+"intro.boxes": "Коробки відкриються на новому рівні. Рів. 5, 8, 11: ось твої цілі!",
+"intro.bubble": "Бульбашка з копією! Торкнись двічі й забери за кристали, поки не лопнула."
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3122,7 +3158,10 @@
 "shop.chain": "الشراء التالي +%d%% جواهر",
 "bubble.confirm": "انقر مجددًا: %d جوهرة",
 "notif.oneplus": "حزمة 1+1 المجانية بانتظارك!",
-"notif.marathon": "ينتهي ماراثون الطاقة بعد ساعة: خذ الجائزة التالية!"
+"notif.marathon": "ينتهي ماراثون الطاقة بعد ساعة: خذ الجائزة التالية!",
+"intro.ice": "هناك غرض حقيقي متجمد في الجليد. ادمج بجانبه أو ضع مثله فوقه لتحريره!",
+"intro.boxes": "تُفتح الصناديق كلما ارتفع مستواك. المستويات 5 و8 و11: هذه أهدافك!",
+"intro.bubble": "فقاعة فيها نسخة! انقر مرتين لتأخذها مقابل الجواهر قبل أن تنفجر."
 },
 "id": {
 "btn.give": "Berikan",
@@ -3373,7 +3412,10 @@
 "shop.chain": "Pembelian berikut +%d%% permata",
 "bubble.confirm": "Ketuk lagi: %d permata",
 "notif.oneplus": "Paket 1+1 gratismu menunggu!",
-"notif.marathon": "Maraton energi berakhir 1 jam lagi: ambil hadiah berikutnya!"
+"notif.marathon": "Maraton energi berakhir 1 jam lagi: ambil hadiah berikutnya!",
+"intro.ice": "Ada barang asli membeku di dalam es. Gabungkan di sebelahnya atau taruh yang sama di atasnya untuk membebaskannya!",
+"intro.boxes": "Kotak terbuka saat kamu naik level. Level 5, 8, dan 11: itulah targetmu!",
+"intro.bubble": "Gelembung berisi salinan! Ketuk dua kali untuk menyimpannya dengan permata sebelum pecah."
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3624,7 +3666,10 @@
 "shop.chain": "ซื้อครั้งต่อไป +%d%% อัญมณี",
 "bubble.confirm": "แตะอีกครั้ง: %d อัญมณี",
 "notif.oneplus": "แพ็ก 1+1 ฟรีของคุณรออยู่!",
-"notif.marathon": "มาราธอนพลังงานจะจบใน 1 ชั่วโมง รีบรับรางวัลถัดไป!"
+"notif.marathon": "มาราธอนพลังงานจะจบใน 1 ชั่วโมง รีบรับรางวัลถัดไป!",
+"intro.ice": "มีของจริงแช่แข็งอยู่ในน้ำแข็ง รวมข้าง ๆ หรือวางชิ้นเดียวกันลงไปเพื่อปลดปล่อย!",
+"intro.boxes": "กล่องจะเปิดเมื่อเลเวลอัป เลเวล 5, 8 และ 11 คือเป้าหมายของคุณ!",
+"intro.bubble": "ฟองที่มีสำเนา! แตะสองครั้งเพื่อเก็บไว้ด้วยเพชรก่อนที่มันจะแตก"
 },
 "vi": {
 "btn.give": "Giao",
@@ -3875,7 +3920,10 @@
 "shop.chain": "Lần mua tới +%d%% ngọc",
 "bubble.confirm": "Chạm lần nữa: %d ngọc",
 "notif.oneplus": "Gói 1+1 miễn phí đang chờ bạn!",
-"notif.marathon": "Marathon năng lượng kết thúc sau 1 giờ: nhận phần thưởng tiếp theo!"
+"notif.marathon": "Marathon năng lượng kết thúc sau 1 giờ: nhận phần thưởng tiếp theo!",
+"intro.ice": "Có một món đồ thật bị đóng băng. Ghép bên cạnh hoặc thả một món giống hệt lên để giải phóng nó!",
+"intro.boxes": "Hộp sẽ mở khi bạn lên cấp. Cấp 5, 8 và 11: đó là mục tiêu của bạn!",
+"intro.bubble": "Bong bóng chứa bản sao! Chạm hai lần để giữ lại bằng đá quý trước khi nó vỡ."
 },
 "ja": {
 "btn.give": "渡す",
@@ -4126,7 +4174,10 @@
 "shop.chain": "次の購入で宝石+%d%%",
 "bubble.confirm": "もう一度タップ：宝石%d個",
 "notif.oneplus": "無料の1+1パックが届いています！",
-"notif.marathon": "エネルギーマラソンはあと1時間！次のごほうびをゲットしよう！"
+"notif.marathon": "エネルギーマラソンはあと1時間！次のごほうびをゲットしよう！",
+"intro.ice": "氷の中に本物のアイテムが！となりで合成するか、同じものを重ねると取り出せるよ！",
+"intro.boxes": "箱はレベルアップで開くよ。レベル5・8・11が目標だ！",
+"intro.bubble": "コピー入りのバブル！割れる前に2回タップすればジェムで手に入るよ。"
 },
 "ko": {
 "btn.give": "전달",
@@ -4377,7 +4428,10 @@
 "shop.chain": "다음 구매 보석 +%d%%",
 "bubble.confirm": "한 번 더 탭: 보석 %d개",
 "notif.oneplus": "무료 1+1 팩이 기다려요!",
-"notif.marathon": "에너지 마라톤이 1시간 후 끝나요: 다음 보상을 받으세요!"
+"notif.marathon": "에너지 마라톤이 1시간 후 끝나요: 다음 보상을 받으세요!",
+"intro.ice": "얼음 속에 진짜 아이템이 얼어 있어요. 옆에서 합치거나 같은 걸 올리면 풀려나요!",
+"intro.boxes": "상자는 레벨이 오르면 열려요. 레벨 5, 8, 11이 목표예요!",
+"intro.bubble": "복사본이 든 거품! 터지기 전에 두 번 탭해서 보석으로 가져가세요."
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4628,7 +4682,10 @@
 "shop.chain": "下次购买宝石+%d%%",
 "bubble.confirm": "再点一次：%d颗宝石",
 "notif.oneplus": "免费的1+1礼包在等你！",
-"notif.marathon": "能量马拉松1小时后结束：快领下一个奖励！"
+"notif.marathon": "能量马拉松1小时后结束：快领下一个奖励！",
+"intro.ice": "冰里冻着一件真物品。在旁边合成，或放一个相同的上去就能解救它！",
+"intro.boxes": "箱子会随着升级打开。5级、8级和11级：这就是你的目标！",
+"intro.bubble": "带复制品的泡泡！在它破掉之前点两下，用宝石留下它。"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -4879,7 +4936,10 @@
 "shop.chain": "下次購買寶石+%d%%",
 "bubble.confirm": "再點一次：%d顆寶石",
 "notif.oneplus": "免費的1+1禮包在等你！",
-"notif.marathon": "能量馬拉松1小時後結束：快領下一個獎勵！"
+"notif.marathon": "能量馬拉松1小時後結束：快領下一個獎勵！",
+"intro.ice": "冰裡凍著一件真物品。在旁邊合成，或放一個相同的上去就能解救它！",
+"intro.boxes": "箱子會隨著升級打開。5級、8級和11級：這就是你的目標！",
+"intro.bubble": "帶複製品的泡泡！在它破掉之前點兩下，用寶石留下它。"
 },
 "hi": {
 "btn.give": "दें",
@@ -5130,7 +5190,10 @@
 "shop.chain": "अगली खरीद +%d%% रत्न",
 "bubble.confirm": "फिर टैप करें: %d रत्न",
 "notif.oneplus": "आपका मुफ़्त 1+1 पैक इंतज़ार कर रहा है!",
-"notif.marathon": "ऊर्जा मैराथन 1 घंटे में खत्म: अगला इनाम ले लें!"
+"notif.marathon": "ऊर्जा मैराथन 1 घंटे में खत्म: अगला इनाम ले लें!",
+"intro.ice": "बर्फ़ में एक असली चीज़ जमी है। बगल में मर्ज करें या उस पर वैसी ही चीज़ रखें, वह आपकी!",
+"intro.boxes": "बक्से लेवल बढ़ने पर खुलते हैं। लेवल 5, 8 और 11: यही आपके लक्ष्य हैं!",
+"intro.bubble": "कॉपी वाला बुलबुला! फूटने से पहले दो बार टैप करें और रत्नों से रख लें।"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5381,6 +5444,9 @@
 "shop.chain": "Pembelian seterusnya +%d%% permata",
 "bubble.confirm": "Ketik lagi: %d permata",
 "notif.oneplus": "Pek 1+1 percuma anda sedang menunggu!",
-"notif.marathon": "Maraton tenaga tamat dalam 1 jam: ambil ganjaran seterusnya!"
+"notif.marathon": "Maraton tenaga tamat dalam 1 jam: ambil ganjaran seterusnya!",
+"intro.ice": "Ada barang sebenar membeku dalam ais. Gabungkan di sebelahnya atau letak yang sama di atasnya untuk membebaskannya!",
+"intro.boxes": "Kotak dibuka apabila anda naik tahap. Tahap 5, 8 dan 11: itulah sasaran anda!",
+"intro.bubble": "Gelembung dengan salinan! Ketik dua kali untuk menyimpannya dengan permata sebelum pecah."
 }
 }

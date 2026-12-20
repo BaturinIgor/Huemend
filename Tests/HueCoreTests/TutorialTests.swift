@@ -35,7 +35,7 @@ final class TutorialTests: XCTestCase {
         t.finishIntro()
         XCTAssertTrue(t.featuresToIntroduce(level: 5).isEmpty, "во время жёсткого обучения фичи молчат")
         t.step = .done
-        XCTAssertEqual(Set(t.featuresToIntroduce(level: 3)), [.combo, .visitors, .storage])
+        XCTAssertEqual(Set(t.featuresToIntroduce(level: 3)), [.ice, .boxes, .combo, .bubble, .visitors, .storage])
         XCTAssertTrue(t.featuresToIntroduce(level: 3).isEmpty)
         XCTAssertTrue(t.featuresToIntroduce(level: 8).contains(.album))
     }

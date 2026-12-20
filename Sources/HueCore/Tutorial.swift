@@ -27,12 +27,15 @@ public enum TutorialStep: String, Codable, CaseIterable {
 
 /// Фича, которая открывается позже, с отдельным коротким представлением от Плюм.
 public enum FeatureIntro: String, Codable, CaseIterable {
-    case combo, visitors, pinata, storage, miniGame, colors, race, album, market, dailyTasks
+    case ice, boxes, combo, bubble, visitors, pinata, storage, miniGame, colors, race, album, market, dailyTasks
 
     /// Уровень игрока, с которого фича появляется (colors открываются со 2-й локации).
     public var level: Int {
         switch self {
+        case .ice: return 1
+        case .boxes: return 2
         case .combo: return 2
+        case .bubble: return 3
         case .visitors: return 3
         case .storage: return 3
         case .pinata: return 4

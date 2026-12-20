@@ -1,0 +1,27 @@
+# Dec 20 r5: first-time tips for ice, boxes and bubbles.
+K = ["intro.ice", "intro.boxes", "intro.bubble"]
+R = {
+"en": ["A real item is frozen in the ice. Merge next to it or drop a matching one on it to free it!", "The boxes open as you level up. Levels 5, 8 and 11: those are your goals!", "A bubble with a copy! Tap twice to keep it for gems before it pops."],
+"ru": ["Во льду замёрз настоящий предмет. Слей рядом или положи на него такой же, и он твой!", "Коробки откроются на новом уровне. Ур. 5, 8, 11: вот твои цели!", "Пузырь с копией! Тапни дважды и забери за кристаллы, пока не лопнул."],
+"de": ["Im Eis steckt ein echter Gegenstand. Verschmelze daneben oder leg einen gleichen darauf, um ihn zu befreien!", "Die Kisten öffnen sich mit neuen Stufen. Stufe 5, 8 und 11: das sind deine Ziele!", "Eine Blase mit einer Kopie! Tippe zweimal und behalte sie für Edelsteine, bevor sie platzt."],
+"fr": ["Un vrai objet est pris dans la glace. Fusionne à côté ou pose le même dessus pour le libérer !", "Les boîtes s'ouvrent quand tu montes de niveau. Niveaux 5, 8 et 11 : voilà tes objectifs !", "Une bulle avec une copie ! Touche deux fois pour la garder contre des gemmes avant qu'elle éclate."],
+"es": ["Hay un objeto real congelado en el hielo. ¡Fusiona al lado o pon uno igual encima para liberarlo!", "Las cajas se abren al subir de nivel. Niveles 5, 8 y 11: ¡esas son tus metas!", "¡Una burbuja con una copia! Toca dos veces para quedártela por gemas antes de que explote."],
+"it": ["Nel ghiaccio c'è un oggetto vero. Unisci accanto o mettici sopra uno uguale per liberarlo!", "Le scatole si aprono salendo di livello. Livelli 5, 8 e 11: ecco i tuoi obiettivi!", "Una bolla con una copia! Tocca due volte per tenerla in cambio di gemme prima che scoppi."],
+"pt": ["Tem um item de verdade congelado no gelo. Junte ao lado ou coloque um igual em cima para soltá-lo!", "As caixas abrem quando você sobe de nível. Níveis 5, 8 e 11: essas são suas metas!", "Uma bolha com uma cópia! Toque duas vezes para ficar com ela por gemas antes que estoure."],
+"nl": ["Er zit een echt voorwerp in het ijs. Voeg ernaast samen of leg er een gelijke op om het te bevrijden!", "De dozen gaan open als je een level stijgt. Level 5, 8 en 11: dat zijn je doelen!", "Een bel met een kopie! Tik twee keer om hem voor edelstenen te houden voordat hij knapt."],
+"sv": ["Ett riktigt föremål är infruset i isen. Slå ihop bredvid eller lägg ett likadant på det för att frigöra det!", "Lådorna öppnas när du går upp i nivå. Nivå 5, 8 och 11: det är dina mål!", "En bubbla med en kopia! Tryck två gånger och behåll den för ädelstenar innan den spricker."],
+"pl": ["W lodzie zamarzł prawdziwy przedmiot. Połącz obok albo połóż na nim taki sam, by go uwolnić!", "Pudła otwierają się z nowym poziomem. Poziomy 5, 8 i 11: to twoje cele!", "Bańka z kopią! Stuknij dwa razy, by zatrzymać ją za klejnoty, zanim pęknie."],
+"tr": ["Buzun içinde gerçek bir eşya donmuş. Yanında birleştir ya da üstüne aynısını koy, serbest kalsın!", "Kutular seviye atladıkça açılır. Seviye 5, 8 ve 11: hedeflerin bunlar!", "Kopyalı bir baloncuk! Patlamadan önce iki kez dokun, mücevherle al."],
+"uk": ["У льоду замерз справжній предмет. Злий поруч або поклади на нього такий самий, і він твій!", "Коробки відкриються на новому рівні. Рів. 5, 8, 11: ось твої цілі!", "Бульбашка з копією! Торкнись двічі й забери за кристали, поки не лопнула."],
+"ar": ["هناك غرض حقيقي متجمد في الجليد. ادمج بجانبه أو ضع مثله فوقه لتحريره!", "تُفتح الصناديق كلما ارتفع مستواك. المستويات 5 و8 و11: هذه أهدافك!", "فقاعة فيها نسخة! انقر مرتين لتأخذها مقابل الجواهر قبل أن تنفجر."],
+"id": ["Ada barang asli membeku di dalam es. Gabungkan di sebelahnya atau taruh yang sama di atasnya untuk membebaskannya!", "Kotak terbuka saat kamu naik level. Level 5, 8, dan 11: itulah targetmu!", "Gelembung berisi salinan! Ketuk dua kali untuk menyimpannya dengan permata sebelum pecah."],
+"th": ["มีของจริงแช่แข็งอยู่ในน้ำแข็ง รวมข้าง ๆ หรือวางชิ้นเดียวกันลงไปเพื่อปลดปล่อย!", "กล่องจะเปิดเมื่อเลเวลอัป เลเวล 5, 8 และ 11 คือเป้าหมายของคุณ!", "ฟองที่มีสำเนา! แตะสองครั้งเพื่อเก็บไว้ด้วยเพชรก่อนที่มันจะแตก"],
+"vi": ["Có một món đồ thật bị đóng băng. Ghép bên cạnh hoặc thả một món giống hệt lên để giải phóng nó!", "Hộp sẽ mở khi bạn lên cấp. Cấp 5, 8 và 11: đó là mục tiêu của bạn!", "Bong bóng chứa bản sao! Chạm hai lần để giữ lại bằng đá quý trước khi nó vỡ."],
+"ja": ["氷の中に本物のアイテムが！となりで合成するか、同じものを重ねると取り出せるよ！", "箱はレベルアップで開くよ。レベル5・8・11が目標だ！", "コピー入りのバブル！割れる前に2回タップすればジェムで手に入るよ。"],
+"ko": ["얼음 속에 진짜 아이템이 얼어 있어요. 옆에서 합치거나 같은 걸 올리면 풀려나요!", "상자는 레벨이 오르면 열려요. 레벨 5, 8, 11이 목표예요!", "복사본이 든 거품! 터지기 전에 두 번 탭해서 보석으로 가져가세요."],
+"zh-Hans": ["冰里冻着一件真物品。在旁边合成，或放一个相同的上去就能解救它！", "箱子会随着升级打开。5级、8级和11级：这就是你的目标！", "带复制品的泡泡！在它破掉之前点两下，用宝石留下它。"],
+"zh-Hant": ["冰裡凍著一件真物品。在旁邊合成，或放一個相同的上去就能解救它！", "箱子會隨著升級打開。5級、8級和11級：這就是你的目標！", "帶複製品的泡泡！在它破掉之前點兩下，用寶石留下它。"],
+"hi": ["बर्फ़ में एक असली चीज़ जमी है। बगल में मर्ज करें या उस पर वैसी ही चीज़ रखें, वह आपकी!", "बक्से लेवल बढ़ने पर खुलते हैं। लेवल 5, 8 और 11: यही आपके लक्ष्य हैं!", "कॉपी वाला बुलबुला! फूटने से पहले दो बार टैप करें और रत्नों से रख लें।"],
+"ms": ["Ada barang sebenar membeku dalam ais. Gabungkan di sebelahnya atau letak yang sama di atasnya untuk membebaskannya!", "Kotak dibuka apabila anda naik tahap. Tahap 5, 8 dan 11: itulah sasaran anda!", "Gelembung dengan salinan! Ketik dua kali untuk menyimpannya dengan permata sebelum pecah."],
+}
+L = {l: dict(zip(K, v)) for l, v in R.items()}
