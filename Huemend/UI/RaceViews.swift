@@ -55,9 +55,9 @@ struct RacePopup: View {
         let given = r?.stepsGiven ?? 0
         let inner = width - 48
         PopupCard(title: L10n.t("race.title"), width: width, close: { store.overlay = nil }) {
-            VStack(spacing: 8) {
+            VStack(spacing: 6) {
                 HStack(spacing: 8) {
-                    Sprite("race_plum").frame(width: 72, height: 72)
+                    Sprite("race_plum").frame(width: 58, height: 58)
                     VStack(alignment: .leading, spacing: 6) {
                         Text(L10n.t("race.desc"))
                             .font(Theme.font(13)).foregroundColor(Theme.ink)
@@ -73,7 +73,7 @@ struct RacePopup: View {
                     }
                     Spacer(minLength: 0)
                 }
-                Outlined(text: L10n.t("race.points", points), size: 20, color: Theme.gold)
+                Outlined(text: L10n.t("race.points", points), size: 18, color: Theme.gold)
                 ForEach(Array(RaceUI.chestSteps.enumerated()), id: \.offset) { i, step in
                     let done = given > step
                     let from = step >= 3 ? Race.thresholds[step - 3] : 0
@@ -82,7 +82,7 @@ struct RacePopup: View {
                     let current = !done && (i == 0 || given > RaceUI.chestSteps[i - 1])
                     HStack(spacing: 8) {
                         Sprite(done ? "race_chest_\(i)_open" : "race_chest_\(i)")
-                            .frame(width: 52, height: 52)
+                            .frame(width: 44, height: 44)
                             .scaleEffect(current && store.idleBeat % 2 == 0 ? 1.08 : 1)
                             .animation(.spring(response: 0.35, dampingFraction: 0.4), value: store.idleBeat)
                         VStack(alignment: .leading, spacing: 4) {
@@ -102,7 +102,7 @@ struct RacePopup: View {
                         Spacer(minLength: 0)
                         if done { Sprite("badge_check").frame(width: 24, height: 24) }
                     }
-                    .padding(6)
+                    .padding(.horizontal, 6).padding(.vertical, 3)
                     .background(Stretch("panel_paper", corner: 0.25))
                     .opacity(done || current ? 1 : 0.75)
                 }
@@ -135,20 +135,20 @@ struct RaceChestPopup: View {
         for c in r.chests { if case .chest(let k, let t) = c { items.append(("chest_\(k.rawValue)_\(t)", "×1")) } else if case .rainbow = c { items.append(("rainbow_drop", "×1")) } }
         if let skin = r.skin { items.append(("plum_skin_\(skin)", "")) }
         return PopupCard(title: L10n.t("race.chest"), width: width, close: { store.overlay = nil }) {
-            VStack(spacing: 10) {
+            VStack(spacing: 8) {
                 Text(L10n.t("race.c\(i)")).font(Theme.font(16)).foregroundColor(Theme.ink)
                 Sprite("race_chest_\(i)_open")
-                    .frame(width: 150, height: 150)
+                    .frame(width: 112, height: 112)
                     .scaleEffect(shown ? 1 : 0.3)
                     .rotationEffect(.degrees(shown ? 0 : -12))
                     .animation(.spring(response: 0.45, dampingFraction: 0.5), value: shown)
-                LazyVGrid(columns: Array(repeating: GridItem(.fixed(72), spacing: 6), count: min(4, max(1, items.count))), spacing: 6) {
+                LazyVGrid(columns: Array(repeating: GridItem(.fixed(64), spacing: 6), count: min(4, max(1, items.count))), spacing: 6) {
                     ForEach(Array(items.enumerated()), id: \.offset) { n, it in
                         VStack(spacing: 2) {
-                            Sprite(it.0).frame(width: 44, height: 44)
+                            Sprite(it.0).frame(width: 36, height: 36)
                             if !it.1.isEmpty { Outlined(text: it.1, size: 13) }
                         }
-                        .frame(width: 72, height: 70)
+                        .frame(width: 64, height: 58)
                         .background(Stretch("panel_paper", corner: 0.25))
                         .scaleEffect(shown ? 1 : 0.2)
                         .opacity(shown ? 1 : 0)

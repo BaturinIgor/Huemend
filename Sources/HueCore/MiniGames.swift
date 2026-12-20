@@ -37,7 +37,11 @@ public enum MiniGames {
     }
 
     /// Мини-игра недели: по кругу тропа, колесо, краскопад (неделя = день UTC / 7).
+    /// Screenshot tests show each game in turn.
+    public static var forced: MiniGame?
+
     public static func game(at date: Date) -> MiniGame {
+        if let forced { return forced }
         let week = date.utcDay / 7
         return MiniGame.allCases[((week % 3) + 3) % 3]
     }

@@ -26,6 +26,7 @@ struct PopupHost: View {
         case .daily: DailyPopup(store: store, width: width)
         case .race: RacePopup(store: store, clock: store.clock, width: width)
         case .raceChest(let step): RaceChestPopup(store: store, step: step, width: width)
+        case .miniGame: MiniGamePopup(store: store, width: width)
         }
     }
 }

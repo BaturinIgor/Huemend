@@ -181,6 +181,8 @@ def spec():
     s.append(("album_packs", [f"pack_{i}" for i in range(4)], 320))
     s.append(("album_packs_open1", [f"pack_{i}_open1" for i in range(4)], 320))
     s.append(("album_packs_open2", [f"pack_{i}_open2" for i in range(4)], 320))
+    s.append(("trail_dice", [f"dice_{i}" for i in range(1, 7)], 160))
+    s.append(("trail_token", ["trail_token"], 256))
     for i in range(1, 13):
         s.append((f"album_cover_{i:02d}", [f"album_cover_{i:02d}"], 384))
     for w in ("offer_brushes", "offer_joker", "offer_piggy", "offer_rescue", "offer_vip", "offer_album_bundle",

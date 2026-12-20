@@ -32,7 +32,9 @@ final class ScreenshotTests: XCTestCase {
             for lang in (langs.isEmpty ? ["en", "ru"] : langs) {
                 L10n.override = lang
                 RootView.forcedInsets = (top, bottom)
+                Game.miniGamesLive = true
                 for (name, view) in screens() where names.isEmpty || names.contains(name) {
+                    MiniGames.forced = name.hasPrefix("mini_") ? MiniGame(rawValue: String(name.dropFirst(5))) : nil
                     let framed = view
                         .frame(width: size.width, height: size.height)
                         .environment(\.locale, Locale(identifier: lang))
@@ -63,7 +65,7 @@ final class ScreenshotTests: XCTestCase {
                                            ("settings", .settings), ("chain", .chain("bake")),
                                            ("chapter", .chapter("meadow", finale: true)), ("shop", .shop),
                                            ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue)),
-                                           ("daily", .daily), ("race", .race), ("race_chest", .raceChest(5))]
+                                           ("daily", .daily), ("race", .race), ("race_chest", .raceChest(5)), ("mini_wheel", .miniGame), ("mini_drip", .miniGame), ("mini_trail", .miniGame)]
         for (n, o) in popups {
             let s = GameStore(preview: Self.midState(), tutorial: Self.doneTutorial())
             s.overlay = o
@@ -110,6 +112,7 @@ final class ScreenshotTests: XCTestCase {
         s.cells = cells
         s.race = RaceState(index: 1, endsAt: Date().addingTimeInterval(30 * 3600 + 1500))
         s.race?.points = 820; s.race?.stepsGiven = 5
+        s.brushes = 12; s.playsTotal = 7; s.playMilestones = 1; s.trailPos = 5
         s.storage = [.item(Item("flower", 4, .red)), .gift(0)]
         var q1 = Quest(kind: .merge, target: 50); q1.progress = 50
         var q2 = Quest(kind: .order, target: 8); q2.progress = 5

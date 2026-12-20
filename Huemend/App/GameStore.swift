@@ -47,6 +47,7 @@ enum Overlay: Equatable {
     case daily
     case race
     case raceChest(Int)
+    case miniGame
 }
 
 @MainActor
@@ -451,6 +452,36 @@ final class GameStore: ObservableObject {
         } else { Sound.play(.fail) }
     }
 
+    private var pendingMini: [GameEvent] = []
+
+    /// One play of this week's mini-game. The rewards are already in the state; their effects
+    /// (sounds, toasts, HUD bumps) wait for `finishMini()` so they land when the animation does.
+    func playMini(bet: Int) -> GameEvent? {
+        let g = game.currentMiniGame
+        let ok: Bool
+        switch g {
+        case .wheel: ok = game.spinWheel(bet: bet) != nil
+        case .drip: ok = game.dropPaint(bet: bet) != nil
+        case .trail: ok = game.rollDice(bet: bet)
+        }
+        guard ok else { Sound.play(.fail); return nil }
+        pendingMini = game.events
+        Track.log("minigame", ["game": g.rawValue, "bet": bet])
+        rev += 1; save()
+        return game.events.first {
+            switch $0 { case .wheelSpun, .paintDropped, .diceRolled: return true; default: return false }
+        }
+    }
+
+    func finishMini() {
+        let ev = pendingMini
+        pendingMini = []
+        Sound.play(.coin)
+        bumpHUD("energy"); bumpHUD("gems"); bumpHUD("coins")
+        play(ev)
+        rev += 1
+    }
+
     func claimChain(_ id: String) {
         if game.claimChainReward(id) { Sound.play(.fanfare); bumpHUD("gems"); rev += 1; save() }
     }
@@ -604,6 +635,15 @@ final class GameStore: ObservableObject {
                 showToast("daily.done")
                 Sound.play(.sparkle)
                 bumpHUD("daily")
+            case .jackpot:
+                showToast("mg.jackpot")
+                Sound.play(.win); Haptic.heavy()
+            case .lapCompleted:
+                showToast("mg.lap")
+                Sound.play(.fanfare)
+            case .playMilestone:
+                Sound.play(.fanfare)
+                bumpHUD("mini")
             case .raceStarted:
                 showToast("race.started")
                 Sound.play(.sparkle)
