@@ -144,6 +144,9 @@ struct AlbumPopup: View {
                 }
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: Autoplay.playNotice)) { _ in
+            if let k = PackKind.allCases.first(where: { (store.state.packs[$0.rawValue] ?? 0) > 0 }) { open(k) }
+        }
     }
 
     private func packRow(inner: CGFloat) -> some View {
@@ -219,7 +222,7 @@ struct AlbumPopup: View {
         let s = store.state
         let r = Album.setReward(set)
         let full = store.game.setProgress(set) == Album.cardsPerSet
-        let cw = min(118, (inner - 16) / 3 / 0.72)
+        let cw = min(PopupHost.compact ? 96 : 112, (inner - 16) / 3 / 0.72)
         return VStack(spacing: 6) {
             HStack {
                 Button { Sound.play(.click); withAnimation(.easeInOut(duration: 0.2)) { openSet = nil } } label: {

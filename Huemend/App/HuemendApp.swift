@@ -21,13 +21,16 @@ struct HuemendApp: App {
     @Environment(\.scenePhase) private var phase
     @StateObject private var store = GameStore.shared
 
+    init() { Autoplay.prepare() }
+
     var body: some Scene {
         WindowGroup {
             RootView(store: store)
                 .onAppear {
                     Sound.start()
-                    Consent.gatherThenStartAds()
+                    if !Autoplay.on { Consent.gatherThenStartAds() }
                     Purchases.shared.start()
+                    Autoplay.start(store)
                 }
                 .onChange(of: phase) { p in
                     if p == .background { store.save(); Notifs.schedule(store.game) }

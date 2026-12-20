@@ -1,6 +1,7 @@
 # iOS build for Huemend. Started by hand (Actions -> iOS build -> Run workflow) or by Claude via the API.
 #   mode=compile    : builds for the simulator, no signing, no secrets needed (checks that the code compiles)
 #   mode=test       : compile + unit tests on a simulator
+#   mode=motion     : the app plays itself (-autoplay) on a simulator; video, frame sheets and MOTION metrics -> branch `motion`
 #   mode=testflight : signed Release archive, uploaded to App Store Connect / TestFlight
 # Secrets (Settings -> Secrets and variables -> Actions): see docs/13-ci-secrets-appstore.md
 name: iOS build
@@ -9,11 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "compile | test | screens | testflight"
+        description: "compile | test | screens | motion | testflight"
         required: true
         default: compile
         type: choice
-        options: [compile, test, screens, testflight]
+        options: [compile, test, screens, motion, testflight]
       marketing_version:
         description: "Version shown in the store (empty = 1.0.0)"
         required: false
@@ -121,6 +122,56 @@ jobs:
             -clonedSourcePackagesDirPath ~/spm -only-testing:HuemendTests/ScreenshotTests \
             CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" 2>&1 | tee "$RUNNER_TEMP/screens.log" | xcbeautify --renderer github-actions
           ls "$RUNNER_TEMP/screens" | wc -l
+
+      - name: Motion run (autoplay, video, frame sheets, metrics)
+        if: inputs.mode == 'motion'
+        working-directory: Huemend
+        run: |
+          set -o pipefail
+          command -v ffmpeg >/dev/null || brew install ffmpeg
+          SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'Pro' not in x['name'] and 'Plus' not in x['name'] and 'Air' not in x['name']]; print(c[0])")
+          xcodebuild build -project Huemend.xcodeproj -scheme Huemend -configuration Debug -destination "id=$SIM" \
+            -clonedSourcePackagesDirPath ~/spm -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" 2>&1 | tee "$RUNNER_TEMP/build.log" | xcbeautify --renderer github-actions
+          APP=$(find "$RUNNER_TEMP/dd/Build/Products" -name "Huemend.app" -maxdepth 3 | head -1)
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl install "$SIM" "$APP"
+          OUT="$RUNNER_TEMP/motion"; mkdir -p "$OUT/sheets"
+          sleep 5
+          xcrun simctl io "$SIM" recordVideo --codec=h264 --force "$OUT/raw.mp4" & REC=$!
+          sleep 2
+          ( xcrun simctl launch --console-pty "$SIM" "$BUNDLE_ID" -autoplay > "$OUT/console.log" 2>&1 & ) 
+          for i in $(seq 1 200); do grep -q MOTION_END "$OUT/console.log" 2>/dev/null && break; sleep 1; done
+          sleep 1; kill -INT $REC; wait $REC || true
+          xcrun simctl terminate "$SIM" "$BUNDLE_ID" || true
+          grep "MOTION {" "$OUT/console.log" | sed 's/.*MOTION //' > "$OUT/metrics.jsonl" || true
+          wc -l "$OUT/metrics.jsonl"
+          # 10 frames a second, 30 frames (3 s) per sheet
+          ffmpeg -loglevel error -i "$OUT/raw.mp4" -vf "fps=10,scale=240:-2,tile=10x3" "$OUT/sheets/sheet_%03d.jpg"
+          ffmpeg -loglevel error -i "$OUT/raw.mp4" -vf "scale=390:-2" -c:v libx264 -crf 30 -an "$OUT/motion.mp4"
+          rm "$OUT/raw.mp4"
+          python3 - "$OUT" <<'PY'
+          import json, sys, collections
+          out = sys.argv[1]; rows = [json.loads(l) for l in open(out + "/metrics.jsonl") if l.strip()]
+          by = collections.defaultdict(list)
+          for r in rows: by[r["scene"]].append(r)
+          with open(out + "/summary.md", "w") as f:
+              f.write("| scene | seconds | fps median | hitches/s | worst ms | cpu % median |\n|---|---|---|---|---|---|\n")
+              for k, v in by.items():
+                  med = lambda xs: sorted(xs)[len(xs) // 2]
+                  f.write(f"| {k} | {len(v)} | {med([r['fps'] for r in v])} | {sum(r['hitches'] for r in v) / len(v):.1f} | {max(r['worst_ms'] for r in v)} | {med([r['cpu'] for r in v])} |\n")
+          print(open(out + "/summary.md").read())
+          PY
+          ls "$OUT/sheets" | wc -l
+
+      - name: Push motion results to branch `motion`
+        if: always() && inputs.mode == 'motion'
+        run: |
+          cd "$RUNNER_TEMP/motion"
+          git init -q -b motion && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "motion run ${{ github.run_number }} (${{ github.sha }})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "motion:motion"
 
       - name: Push screenshots to branch `screens`
         if: always() && inputs.mode == 'screens'

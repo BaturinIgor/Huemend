@@ -75,55 +75,8 @@ final class ScreenshotTests: XCTestCase {
         return list
     }
 
-    static func doneTutorial() -> TutorialState {
-        var t = TutorialState()
-        t.finishIntro(skipped: true)
-        t.generatorTapped(); t.generatorTapped()
-        let steps: [GameEvent] = [.merged(cell: 0, result: Item("paint", 1)), .orderDelivered(id: 1),
-                                  .objectRestored(location: "square", object: "fountain"),
-                                  .giftOpened(cell: 0, items: []), .fogCleared(cell: 0)]
-        for e in steps { t.observe([e]) }
-        for _ in 0..<16 { t.generatorTapped() }
-        return t
-    }
-
-    /// Second location, colours on, a busy board: generators, coloured items, gift, chest, visitor, pinata, fog.
-    static func midState() -> GameState {
-        let now = Date(timeIntervalSince1970: 1_800_000_000)
-        var s = Game(seed: 11, now: { now }).state
-        s.locationIndex = 1
-        s.unlockedChains = ["paint", "flower", "bake"]
-        s.level = 6; s.xp = 120; s.stars = 14; s.coins = 2450; s.gems = 85; s.energy = 64; s.piggyGems = 120
-        s.restored = ["square/fountain", "square/bench", "square/lamp", "square/flower_cart", "square/notice_board",
-                      "square/well", "square/cottage_door", "square/clock_post", "meadow/windmill", "meadow/beehive", "meadow/haystack"]
-        var cells = [Piece?](repeating: nil, count: 63)
-        for i in 0..<14 { cells[i] = .fog(layers: i < 7 ? 2 : 1, hidden: nil) }
-        let colors: [PaintColor?] = [.red, .yellow, .blue, nil, .orange, .green, .purple]
-        let chains = ["paint", "flower", "bake"]
-        for i in 14..<56 where i % 5 != 0 {
-            let chain = chains[i % 3]
-            cells[i] = .item(Item(chain, (i * 7) % 6, colors[i % 7]))
-        }
-        cells[15] = .gift(1); cells[22] = .chest(.gems, 1); cells[30] = .rainbow
-        cells[25] = .visitor(Visitor(kind: "hedgehog", wants: Item("paint", 2), leavesAt: now.addingTimeInterval(100)))
-        cells[40] = .pinata(hits: 2)
-        cells[57] = .generator(Generator("paint", 2)); cells[59] = .generator(Generator("flower", 1)); cells[61] = .generator(Generator("bake", 0))
-        cells[56] = .item(Item("paint", 8, .purple)); cells[62] = .chest(.energy, 0)
-        s.cells = cells
-        s.race = RaceState(index: 1, endsAt: Date().addingTimeInterval(30 * 3600 + 1500))
-        s.race?.points = 820; s.race?.stepsGiven = 5
-        s.packs = ["silver": 2, "gold": 1]; s.jokers = 1; s.dupeStars = 46
-        for c in ["s0c0", "s0c1", "s0c4", "s1c0", "s1c2", "s1c3", "s1c5", "s1c7", "s2c1", "s8c3", "s9c0"] { s.cards[c] = 1 }
-        s.cards["s1c0"] = 3
-        s.albumMonth = Album.month(Date()).index
-        s.brushes = 12; s.playsTotal = 7; s.playMilestones = 1; s.trailPos = 5
-        s.storage = [.item(Item("flower", 4, .red)), .gift(0)]
-        var q1 = Quest(kind: .merge, target: 50); q1.progress = 50
-        var q2 = Quest(kind: .order, target: 8); q2.progress = 5
-        var q3 = Quest(kind: .spawn, target: 70); q3.progress = 22
-        s.quests = [q1, q2, q3]; s.questDay = Int(floor(now.timeIntervalSince1970 / 86400)); s.questStreak = 2
-        return s
-    }
+    static func doneTutorial() -> TutorialState { Autoplay.doneTutorial() }
+    static func midState() -> GameState { Autoplay.midState() }
 }
 
 /// ImageRenderer has no safe area: the notch and home-indicator strips are padded in by hand.

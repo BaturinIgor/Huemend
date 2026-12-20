@@ -36,6 +36,11 @@ struct ProductChips: View {
         if p.frenzy { r.append(("hud_bar_rainbow", "20s")) }
         if p.luckyBoost > 0 { r.append(("ic_hourglass", "\(Int(p.luckyBoost / 3600))h")) }
         if let s = p.skin { r.append(("plum_skin_\(s)", "")) }
+        if p.brushes > 0 { r.append(("brush_3", "+\(p.brushes)")) }
+        for (k, n) in Dictionary(grouping: p.packs, by: { $0 }).sorted(by: { $0.key < $1.key }) {
+            r.append(("pack_\(PackKind.allCases.firstIndex(of: k) ?? 0)", "×\(n.count)"))
+        }
+        if p.jokers > 0 { r.append(("card_joker", "×\(p.jokers)")) }
         return r
     }
 }
@@ -72,8 +77,25 @@ struct ShopPopup: View {
                 ForEach(1...6, id: \.self) { i in
                     gemTile(i, width: col)
                 }
+                if Game.miniGamesLive && s.level >= Race.minLevel {
+                    eventTile("brushes_s", art: "brush_jar", width: col)
+                    eventTile("brushes_l", art: "brush_chest", width: col)
+                    eventTile("album_bundle", art: "pack_3", width: col)
+                }
             }
         }
+    }
+
+    /// Brushes and album packs: every event reward can also be bought.
+    private func eventTile(_ id: String, art: String, width: CGFloat) -> some View {
+        VStack(spacing: 2) {
+            Sprite(art).frame(width: width * 0.55, height: width * 0.5)
+            ProductChips(id: id, size: 18)
+            PriceButton(id: id, size: 13, skin: "btn_green")
+        }
+        .frame(width: width)
+        .padding(.vertical, 6)
+        .background(Stretch("panel_paper", corner: 0.25))
     }
 
     private var starterOpen: Bool {
@@ -197,6 +219,9 @@ struct OfferPopup: View {
         case .chapterAlmost: return "chapter_push"
         case .levelAlmost: return "level_push"
         case .piggyFull: return "piggy"
+        case .raceAlmost: return "race_push"
+        case .albumOneAway: return "joker"
+        case .albumFinal: return "pack_diamond"
         default: return "gems_2"
         }
     }
@@ -208,6 +233,9 @@ struct OfferPopup: View {
         case .chapterAlmost: return "offer.chapter.t"
         case .levelAlmost: return "offer.level.t"
         case .piggyFull: return "shop.piggy"
+        case .raceAlmost: return "offer.race.t"
+        case .albumOneAway: return "offer.joker.t"
+        case .albumFinal: return "offer.album.t"
         default: return "shop.title"
         }
     }
@@ -219,6 +247,9 @@ struct OfferPopup: View {
         case .chapterAlmost: return "offer.chapter"
         case .levelAlmost: return "offer.level"
         case .piggyFull: return "offer.piggy"
+        case .raceAlmost: return "offer.race"
+        case .albumOneAway: return "offer.joker"
+        case .albumFinal: return "offer.album"
         default: return "shop.title"
         }
     }
@@ -226,10 +257,13 @@ struct OfferPopup: View {
     static func picture(_ r: Offer.Reason, piggy: Int) -> String {
         switch r {
         case .starter: return "offer_starter"
-        case .rescue: return "shop_energy_3"
+        case .rescue: return "offer_rescue"
         case .chapterAlmost: return "plum_pointing"
         case .levelAlmost: return "plum_cheer"
-        case .piggyFull: return "piggy_2"
+        case .piggyFull: return "offer_piggy"
+        case .raceAlmost: return "offer_race_push"
+        case .albumOneAway: return "offer_joker"
+        case .albumFinal: return "offer_album_bundle"
         default: return "shop_gems_3"
         }
     }

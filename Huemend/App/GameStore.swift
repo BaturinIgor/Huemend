@@ -407,7 +407,7 @@ final class GameStore: ObservableObject {
 
     /// After a happy moment: show the starter or full piggy once in a while.
     func offerAfterHappyMoment() {
-        guard overlay == nil, !isPreview, let r = currentOffer([.starter, .piggyFull]) else { return }
+        guard overlay == nil, !isPreview, let r = currentOffer([.starter, .piggyFull, .raceAlmost, .albumOneAway, .albumFinal]) else { return }
         overlay = .offer(r)
     }
 
@@ -525,7 +525,7 @@ final class GameStore: ObservableObject {
             Track.log("tutorial_step", ["step": "\(tutorial.step)"])
             if tutorial.isDone {
                 Track.log("tutorial_complete")
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Consent.askTrackingOnce() }
+                if !Autoplay.on { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Consent.askTrackingOnce() } }
             }
         }
         var avail: Set<FeatureIntro> = [.combo, .visitors, .storage, .pinata]
@@ -644,7 +644,7 @@ final class GameStore: ObservableObject {
                 floats.append(FloatText(cell: origin, text: "x2", gold: true))
             case .levelUp(let lvl):
                 Track.log("level_up", ["level": lvl])
-                if lvl >= 3 && tutorial.isDone {
+                if lvl >= 3 && tutorial.isDone && !Autoplay.on {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { Notifs.askOnce() }
                 }
                 present(.levelUp(lvl))
@@ -758,7 +758,7 @@ final class GameStore: ObservableObject {
     }
 
     private func askReview() {
-        guard !isPreview else { return }
+        guard !isPreview, !Autoplay.on else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             if let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
                 SKStoreReviewController.requestReview(in: scene)

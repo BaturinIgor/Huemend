@@ -83,7 +83,7 @@ struct MiniGamePopup: View {
     var body: some View {
         let s = store.state
         let inner = width - 48
-        let boardH = min(inner * (kind == .wheel ? 0.92 : 1.25), PopupHost.compact ? 250 : 330)
+        let boardH = min(inner * (kind == .wheel ? 0.92 : 1.25), PopupHost.compact ? 215 : 330)
         PopupCard(title: L10n.t("mg.\(kind.rawValue)"), width: width, close: busy ? nil : ({ store.overlay = nil } as (() -> Void))) {
             VStack(spacing: 8) {
                 HStack(spacing: 8) {
@@ -149,6 +149,7 @@ struct MiniGamePopup: View {
                 milestone(inner: inner)
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: Autoplay.playNotice)) { _ in play(inner: inner, height: boardH) }
     }
 
     // MARK: boards

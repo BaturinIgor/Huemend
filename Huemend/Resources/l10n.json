@@ -149,7 +149,13 @@
 "album.set8": "Valley Folk",
 "album.set9": "Plum's Adventures",
 "album.set10": "Rainbow Wonders",
-"album.set11": "Golden Legends"
+"album.set11": "Golden Legends",
+"offer.race.t": "Almost there!",
+"offer.race": "The race chest is close. Energy and gems to finish the climb!",
+"offer.joker.t": "One card missing",
+"offer.joker": "A joker fills any card. Complete the set now!",
+"offer.album.t": "Album finale",
+"offer.album": "The month ends soon. A diamond pack brings golden cards!"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -301,7 +307,13 @@
 "album.set8": "Жители долины",
 "album.set9": "Приключения Плама",
 "album.set10": "Радужные чудеса",
-"album.set11": "Золотые легенды"
+"album.set11": "Золотые легенды",
+"offer.race.t": "Почти дошёл!",
+"offer.race": "До сундука гонки рукой подать. Энергия и кристаллы, чтобы дойти!",
+"offer.joker.t": "Не хватает одной карточки",
+"offer.joker": "Джокер заменит любую карточку. Собери набор сейчас!",
+"offer.album.t": "Финал альбома",
+"offer.album": "Месяц скоро кончится. Алмазный конверт приносит золотые карточки!"
 },
 "de": {
 "btn.give": "Geben",
@@ -522,7 +534,13 @@
 "album.set8": "Talbewohner",
 "album.set9": "Plums Abenteuer",
 "album.set10": "Regenbogenwunder",
-"album.set11": "Goldene Legenden"
+"album.set11": "Goldene Legenden",
+"offer.race.t": "Fast geschafft!",
+"offer.race": "Die Renntruhe ist nah. Energie und Kristalle für den Rest!",
+"offer.joker.t": "Eine Karte fehlt",
+"offer.joker": "Ein Joker ersetzt jede Karte. Mach das Set jetzt voll!",
+"offer.album.t": "Album-Finale",
+"offer.album": "Der Monat endet bald. Ein Diamantpäckchen bringt goldene Karten!"
 },
 "fr": {
 "btn.give": "Donner",
@@ -743,7 +761,13 @@
 "album.set8": "Gens du val",
 "album.set9": "Aventures de Plum",
 "album.set10": "Merveilles arc-en-ciel",
-"album.set11": "Légendes dorées"
+"album.set11": "Légendes dorées",
+"offer.race.t": "Presque !",
+"offer.race": "Le coffre de la course est tout près. Énergie et gemmes pour y arriver !",
+"offer.joker.t": "Il manque une carte",
+"offer.joker": "Un joker remplace n'importe quelle carte. Termine la série !",
+"offer.album.t": "Finale de l'album",
+"offer.album": "Le mois se termine bientôt. Un paquet diamant donne des cartes dorées !"
 },
 "es": {
 "btn.give": "Dar",
@@ -964,7 +988,13 @@
 "album.set8": "Gente del valle",
 "album.set9": "Aventuras de Plum",
 "album.set10": "Maravillas arcoíris",
-"album.set11": "Leyendas doradas"
+"album.set11": "Leyendas doradas",
+"offer.race.t": "¡Casi!",
+"offer.race": "El cofre de la carrera está cerca. ¡Energía y gemas para llegar!",
+"offer.joker.t": "Falta una carta",
+"offer.joker": "Un comodín sustituye cualquier carta. ¡Completa el set ya!",
+"offer.album.t": "Final del álbum",
+"offer.album": "El mes acaba pronto. ¡Un sobre de diamante trae cartas doradas!"
 },
 "it": {
 "btn.give": "Dai",
@@ -1185,7 +1215,13 @@
 "album.set8": "Gente della valle",
 "album.set9": "Avventure di Plum",
 "album.set10": "Meraviglie arcobaleno",
-"album.set11": "Leggende d'oro"
+"album.set11": "Leggende d'oro",
+"offer.race.t": "Quasi!",
+"offer.race": "Il forziere della corsa è vicino. Energia e gemme per arrivarci!",
+"offer.joker.t": "Manca una carta",
+"offer.joker": "Un jolly sostituisce qualsiasi carta. Completa il set ora!",
+"offer.album.t": "Finale dell'album",
+"offer.album": "Il mese finisce presto. Una busta di diamante porta carte d'oro!"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1406,7 +1442,13 @@
 "album.set8": "Gente do vale",
 "album.set9": "Aventuras do Plum",
 "album.set10": "Maravilhas do arco-íris",
-"album.set11": "Lendas douradas"
+"album.set11": "Lendas douradas",
+"offer.race.t": "Quase lá!",
+"offer.race": "O baú da corrida está perto. Energia e gemas para chegar!",
+"offer.joker.t": "Falta uma carta",
+"offer.joker": "Um curinga vale qualquer carta. Complete a coleção agora!",
+"offer.album.t": "Final do álbum",
+"offer.album": "O mês está acabando. Um pacote de diamante traz cartas douradas!"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1627,7 +1669,13 @@
 "album.set8": "Dalbewoners",
 "album.set9": "Plums avonturen",
 "album.set10": "Regenboogwonderen",
-"album.set11": "Gouden legendes"
+"album.set11": "Gouden legendes",
+"offer.race.t": "Bijna!",
+"offer.race": "De racekist is dichtbij. Energie en edelstenen om er te komen!",
+"offer.joker.t": "Eén kaart ontbreekt",
+"offer.joker": "Een joker vervangt elke kaart. Maak de set nu af!",
+"offer.album.t": "Albumfinale",
+"offer.album": "De maand is bijna om. Een diamanten pakje geeft gouden kaarten!"
 },
 "sv": {
 "btn.give": "Ge",
@@ -1848,7 +1896,13 @@
 "album.set8": "Dalens folk",
 "album.set9": "Plums äventyr",
 "album.set10": "Regnbågsunder",
-"album.set11": "Gyllene legender"
+"album.set11": "Gyllene legender",
+"offer.race.t": "Nästan!",
+"offer.race": "Racekistan är nära. Energi och ädelstenar för att nå fram!",
+"offer.joker.t": "Ett kort saknas",
+"offer.joker": "En joker ersätter vilket kort som helst. Fyll setet nu!",
+"offer.album.t": "Albumfinal",
+"offer.album": "Månaden tar snart slut. Ett diamantpaket ger guldkort!"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2069,7 +2123,13 @@
 "album.set8": "Mieszkańcy doliny",
 "album.set9": "Przygody Pluma",
 "album.set10": "Tęczowe cuda",
-"album.set11": "Złote legendy"
+"album.set11": "Złote legendy",
+"offer.race.t": "Prawie!",
+"offer.race": "Skrzynia wyścigu jest blisko. Energia i klejnoty, by dojść!",
+"offer.joker.t": "Brakuje jednej karty",
+"offer.joker": "Joker zastąpi każdą kartę. Skończ zestaw teraz!",
+"offer.album.t": "Finał albumu",
+"offer.album": "Miesiąc się kończy. Diamentowa paczka daje złote karty!"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2290,7 +2350,13 @@
 "album.set8": "Vadi halkı",
 "album.set9": "Plum'un maceraları",
 "album.set10": "Gökkuşağı harikaları",
-"album.set11": "Altın efsaneler"
+"album.set11": "Altın efsaneler",
+"offer.race.t": "Az kaldı!",
+"offer.race": "Yarış sandığı çok yakın. Ulaşmak için enerji ve taş!",
+"offer.joker.t": "Bir kart eksik",
+"offer.joker": "Joker her kartın yerini tutar. Seti şimdi tamamla!",
+"offer.album.t": "Albüm finali",
+"offer.album": "Ay bitmek üzere. Elmas paket altın kartlar getirir!"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -2511,7 +2577,13 @@
 "album.set8": "Мешканці долини",
 "album.set9": "Пригоди Плама",
 "album.set10": "Райдужні дива",
-"album.set11": "Золоті легенди"
+"album.set11": "Золоті легенди",
+"offer.race.t": "Майже!",
+"offer.race": "Скриня перегонів зовсім поруч. Енергія й кристали, щоб дійти!",
+"offer.joker.t": "Бракує однієї картки",
+"offer.joker": "Джокер замінить будь-яку картку. Збери набір зараз!",
+"offer.album.t": "Фінал альбому",
+"offer.album": "Місяць скоро скінчиться. Діамантовий конверт дає золоті картки!"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -2732,7 +2804,13 @@
 "album.set8": "أهل الوادي",
 "album.set9": "مغامرات بلَم",
 "album.set10": "عجائب قوس قزح",
-"album.set11": "الأساطير الذهبية"
+"album.set11": "الأساطير الذهبية",
+"offer.race.t": "اقتربت!",
+"offer.race": "صندوق السباق قريب جدًا. طاقة وجواهر لتصل إليه!",
+"offer.joker.t": "تنقص بطاقة واحدة",
+"offer.joker": "الجوكر يحل محل أي بطاقة. أكمل المجموعة الآن!",
+"offer.album.t": "ختام الألبوم",
+"offer.album": "الشهر يوشك أن ينتهي. الظرف الماسي يجلب بطاقات ذهبية!"
 },
 "id": {
 "btn.give": "Berikan",
@@ -2953,7 +3031,13 @@
 "album.set8": "Warga Lembah",
 "album.set9": "Petualangan Plum",
 "album.set10": "Keajaiban Pelangi",
-"album.set11": "Legenda Emas"
+"album.set11": "Legenda Emas",
+"offer.race.t": "Hampir!",
+"offer.race": "Peti balapan sudah dekat. Energi dan permata untuk sampai!",
+"offer.joker.t": "Kurang satu kartu",
+"offer.joker": "Joker menggantikan kartu apa pun. Lengkapi set sekarang!",
+"offer.album.t": "Final album",
+"offer.album": "Bulan segera berakhir. Paket berlian membawa kartu emas!"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3174,7 +3258,13 @@
 "album.set8": "ชาวหุบเขา",
 "album.set9": "การผจญภัยของพลัม",
 "album.set10": "มหัศจรรย์สายรุ้ง",
-"album.set11": "ตำนานทองคำ"
+"album.set11": "ตำนานทองคำ",
+"offer.race.t": "อีกนิดเดียว!",
+"offer.race": "หีบแข่งใกล้แล้ว รับพลังงานและอัญมณีไปให้ถึง!",
+"offer.joker.t": "ขาดการ์ดอีกใบ",
+"offer.joker": "โจ๊กเกอร์แทนการ์ดใบไหนก็ได้ ครบชุดเลย!",
+"offer.album.t": "ตอนจบอัลบั้ม",
+"offer.album": "เดือนนี้ใกล้หมดแล้ว ซองเพชรมีการ์ดทองบ่อย!"
 },
 "vi": {
 "btn.give": "Giao",
@@ -3395,7 +3485,13 @@
 "album.set8": "Dân thung lũng",
 "album.set9": "Phiêu lưu của Plum",
 "album.set10": "Kỳ quan cầu vồng",
-"album.set11": "Huyền thoại vàng"
+"album.set11": "Huyền thoại vàng",
+"offer.race.t": "Sắp tới rồi!",
+"offer.race": "Rương đua ở ngay trước mắt. Năng lượng và đá quý để về đích!",
+"offer.joker.t": "Thiếu một thẻ",
+"offer.joker": "Joker thay được mọi thẻ. Hoàn thành bộ ngay!",
+"offer.album.t": "Chung kết album",
+"offer.album": "Tháng sắp hết. Gói kim cương hay ra thẻ vàng!"
 },
 "ja": {
 "btn.give": "渡す",
@@ -3616,7 +3712,13 @@
 "album.set8": "谷のなかま",
 "album.set9": "プラムの冒険",
 "album.set10": "虹のふしぎ",
-"album.set11": "金色の伝説"
+"album.set11": "金色の伝説",
+"offer.race.t": "あと少し！",
+"offer.race": "レースの宝箱はすぐそこ。エネルギーと宝石でゴールへ！",
+"offer.joker.t": "カードがあと1枚",
+"offer.joker": "ジョーカーはどのカードにもなれます。今すぐセット完成！",
+"offer.album.t": "アルバムのフィナーレ",
+"offer.album": "今月もあとわずか。ダイヤのパックは金のカードが出やすい！"
 },
 "ko": {
 "btn.give": "전달",
@@ -3837,7 +3939,13 @@
 "album.set8": "골짜기 주민",
 "album.set9": "플럼의 모험",
 "album.set10": "무지개 경이",
-"album.set11": "황금 전설"
+"album.set11": "황금 전설",
+"offer.race.t": "거의 다 왔어요!",
+"offer.race": "레이스 상자가 코앞이에요. 에너지와 보석으로 도착해요!",
+"offer.joker.t": "카드 한 장이 모자라요",
+"offer.joker": "조커는 어떤 카드든 대신해요. 지금 세트를 완성해요!",
+"offer.album.t": "앨범 피날레",
+"offer.album": "이번 달이 곧 끝나요. 다이아몬드 팩에서 황금 카드가 잘 나와요!"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4058,7 +4166,13 @@
 "album.set8": "山谷居民",
 "album.set9": "梅子的冒险",
 "album.set10": "彩虹奇观",
-"album.set11": "黄金传说"
+"album.set11": "黄金传说",
+"offer.race.t": "就差一点！",
+"offer.race": "竞赛宝箱近在眼前。用能量和宝石冲过去！",
+"offer.joker.t": "还差一张卡",
+"offer.joker": "百搭卡可替代任意卡牌。现在就集齐套组！",
+"offer.album.t": "卡册终章",
+"offer.album": "本月即将结束。钻石卡包更容易出金卡！"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -4279,7 +4393,13 @@
 "album.set8": "山谷居民",
 "album.set9": "梅子的冒險",
 "album.set10": "彩虹奇觀",
-"album.set11": "黃金傳說"
+"album.set11": "黃金傳說",
+"offer.race.t": "就差一點！",
+"offer.race": "競賽寶箱近在眼前。用能量和寶石衝過去！",
+"offer.joker.t": "還差一張卡",
+"offer.joker": "百搭卡可替代任意卡牌。現在就集齊套組！",
+"offer.album.t": "卡冊終章",
+"offer.album": "本月即將結束。鑽石卡包更容易出金卡！"
 },
 "hi": {
 "btn.give": "दें",
@@ -4500,7 +4620,13 @@
 "album.set8": "घाटी के लोग",
 "album.set9": "प्लम के कारनामे",
 "album.set10": "इंद्रधनुषी अजूबे",
-"album.set11": "सुनहरी कथाएँ"
+"album.set11": "सुनहरी कथाएँ",
+"offer.race.t": "बस थोड़ा और!",
+"offer.race": "दौड़ का संदूक पास है। पहुँचने के लिए ऊर्जा और रत्न!",
+"offer.joker.t": "एक कार्ड कम है",
+"offer.joker": "जोकर किसी भी कार्ड की जगह ले लेता है। सेट अभी पूरा करो!",
+"offer.album.t": "एल्बम का फ़िनाले",
+"offer.album": "महीना ख़त्म होने वाला है। हीरे के पैक में सुनहरे कार्ड मिलते हैं!"
 },
 "ms": {
 "btn.give": "Beri",
@@ -4721,6 +4847,12 @@
 "album.set8": "Penduduk Lembah",
 "album.set9": "Pengembaraan Plum",
 "album.set10": "Keajaiban Pelangi",
-"album.set11": "Legenda Emas"
+"album.set11": "Legenda Emas",
+"offer.race.t": "Hampir!",
+"offer.race": "Peti perlumbaan sudah dekat. Tenaga dan permata untuk sampai!",
+"offer.joker.t": "Kurang satu kad",
+"offer.joker": "Joker menggantikan mana-mana kad. Lengkapkan set sekarang!",
+"offer.album.t": "Final album",
+"offer.album": "Bulan hampir tamat. Pek berlian membawa kad emas!"
 }
 }

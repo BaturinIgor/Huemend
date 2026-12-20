@@ -176,6 +176,102 @@
      "description": "15500 кристаллов"
     }
    }
+  },
+  {
+   "productId": "com.dawnwell.huemend.race_push",
+   "ref": "race_push",
+   "type": "CONSUMABLE",
+   "usd": "1.99",
+   "locs": {
+    "en-US": {
+     "name": "Race boost",
+     "description": "Energy and gems for the race"
+    },
+    "ru": {
+     "name": "Рывок в гонке",
+     "description": "Энергия и кристаллы для гонки"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.brushes_s",
+   "ref": "brushes_s",
+   "type": "CONSUMABLE",
+   "usd": "0.99",
+   "locs": {
+    "en-US": {
+     "name": "Handful of brushes",
+     "description": "30 brushes for the mini-game of the week"
+    },
+    "ru": {
+     "name": "Горсть кистей",
+     "description": "30 кистей для мини-игры недели"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.brushes_l",
+   "ref": "brushes_l",
+   "type": "CONSUMABLE",
+   "usd": "4.99",
+   "locs": {
+    "en-US": {
+     "name": "Box of brushes",
+     "description": "120 brushes and 50 gems"
+    },
+    "ru": {
+     "name": "Ящик кистей",
+     "description": "120 кистей и 50 кристаллов"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.joker",
+   "ref": "joker",
+   "type": "CONSUMABLE",
+   "usd": "1.99",
+   "locs": {
+    "en-US": {
+     "name": "Album joker",
+     "description": "A joker card and a silver pack"
+    },
+    "ru": {
+     "name": "Джокер альбома",
+     "description": "Карточка-джокер и серебряный конверт"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.pack_diamond",
+   "ref": "pack_diamond",
+   "type": "CONSUMABLE",
+   "usd": "4.99",
+   "locs": {
+    "en-US": {
+     "name": "Diamond pack",
+     "description": "Six album cards, golden ones likely"
+    },
+    "ru": {
+     "name": "Алмазный конверт",
+     "description": "Шесть карточек альбома, часто золотые"
+    }
+   }
+  },
+  {
+   "productId": "com.dawnwell.huemend.album_bundle",
+   "ref": "album_bundle",
+   "type": "CONSUMABLE",
+   "usd": "9.99",
+   "locs": {
+    "en-US": {
+     "name": "Album bundle",
+     "description": "3 packs, 2 jokers and gems"
+    },
+    "ru": {
+     "name": "Набор альбома",
+     "description": "3 конверта, 2 джокера и кристаллы"
+    }
+   }
   }
  ],
  "subscriptions": [],
