@@ -119,6 +119,25 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(g.state.cells.compactMap { $0?.item }.count, before + 3)   // cap
     }
 
+    func testCalendarOneGiftADayAndNoResetOnAMissedDay() {
+        let clock = Clock()
+        let g = makeGame(clock)
+        XCTAssertFalse(g.calendarReady)              // level 1: not yet
+        g.testMutate { $0.level = 2 }
+        XCTAssertTrue(g.calendarReady)
+        let e = g.state.energy
+        XCTAssertTrue(g.claimCalendar())
+        XCTAssertEqual(g.state.energy, e + 30)
+        XCTAssertFalse(g.claimCalendar())            // once a day
+        clock.advance(3 * 86400)                     // missed two days
+        XCTAssertTrue(g.claimCalendar())
+        XCTAssertEqual(g.calendarIndex, 2)           // went on to day 2, no reset
+        g.testMutate { $0.calendarStep = 6 }
+        clock.advance(86400)
+        XCTAssertTrue(g.claimCalendar())             // the big day 7
+        XCTAssertEqual(g.calendarIndex, 0)           // a new week starts
+    }
+
     func testLadderAlternatesFreeAndPaidInOrder() {
         let clock = Clock()
         let g = makeGame(clock)

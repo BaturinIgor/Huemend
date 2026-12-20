@@ -52,6 +52,7 @@ enum Overlay: Equatable {
     case album(Int?)
     case marathon
     case ladder
+    case calendar
 }
 
 @MainActor
@@ -219,6 +220,12 @@ final class GameStore: ObservableObject {
         clock.second += 1
         let ev = game.update()
         if !ev.isEmpty { play(ev) }
+        // the daily gift greets the player once a day, never over another popup or the tutorial
+        if ticks % 5 == 2, overlay == nil, !isPreview, tutorial.isDone, game.calendarReady,
+           calendarPromptDay != Date().utcDay {
+            calendarPromptDay = Date().utcDay
+            present(.calendar)
+        }
         if ticks % 4 == 0 {
             idleBeat += 1
             let pair = Date().timeIntervalSince(lastAction) > 6 ? findPair() : []
@@ -229,6 +236,16 @@ final class GameStore: ObservableObject {
             lastFrenzy = game.isFrenzy
             rev += 1
         }
+    }
+
+    private var calendarPromptDay = Int.min
+
+    func claimCalendar() {
+        if game.claimCalendar() {
+            Sound.play(.win); Haptic.success(); bumpHUD("gems"); bumpHUD("energy")
+            Track.log("calendar_claim", ["step": game.state.calendarStep])
+            rev += 1; save()
+        } else { Sound.play(.fail) }
     }
 
     private var saveGen = 0

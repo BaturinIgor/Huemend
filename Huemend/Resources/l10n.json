@@ -182,7 +182,12 @@
 "notif.marathon": "The energy marathon ends in 1 hour: grab the next reward!",
 "intro.ice": "A real item is frozen in the ice. Merge next to it or drop a matching one on it to free it!",
 "intro.boxes": "The boxes open as you level up. Levels 5, 8 and 11: those are your goals!",
-"intro.bubble": "A bubble with a copy! Tap twice to keep it for gems before it pops."
+"intro.bubble": "A bubble with a copy! Tap twice to keep it for gems before it pops.",
+"cal.title": "Daily gifts",
+"cal.desc": "A gift every day, bigger each day. Day 7 is the best! A missed day never resets it.",
+"cal.claim": "Take it",
+"cal.tomorrow": "Come back tomorrow for the next gift!",
+"cal.day": "Day %d"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -367,7 +372,12 @@
 "notif.marathon": "Энергомарафон закончится через час: успей забрать награду!",
 "intro.ice": "Во льду замёрз настоящий предмет. Слей рядом или положи на него такой же, и он твой!",
 "intro.boxes": "Коробки откроются на новом уровне. Ур. 5, 8, 11: вот твои цели!",
-"intro.bubble": "Пузырь с копией! Тапни дважды и забери за кристаллы, пока не лопнул."
+"intro.bubble": "Пузырь с копией! Тапни дважды и забери за кристаллы, пока не лопнул.",
+"cal.title": "Подарки каждый день",
+"cal.desc": "Каждый день подарок, и каждый следующий больше. 7-й день самый щедрый! Пропуск дня ничего не сбрасывает.",
+"cal.claim": "Забрать",
+"cal.tomorrow": "Завтра ждёт следующий подарок!",
+"cal.day": "День %d"
 },
 "de": {
 "btn.give": "Geben",
@@ -621,7 +631,12 @@
 "notif.marathon": "Der Energie-Marathon endet in 1 Stunde: hol dir die nächste Belohnung!",
 "intro.ice": "Im Eis steckt ein echter Gegenstand. Verschmelze daneben oder leg einen gleichen darauf, um ihn zu befreien!",
 "intro.boxes": "Die Kisten öffnen sich mit neuen Stufen. Stufe 5, 8 und 11: das sind deine Ziele!",
-"intro.bubble": "Eine Blase mit einer Kopie! Tippe zweimal und behalte sie für Edelsteine, bevor sie platzt."
+"intro.bubble": "Eine Blase mit einer Kopie! Tippe zweimal und behalte sie für Edelsteine, bevor sie platzt.",
+"cal.title": "Tägliche Geschenke",
+"cal.desc": "Jeden Tag ein Geschenk, jedes größer. Tag 7 ist der beste! Ein verpasster Tag setzt nichts zurück.",
+"cal.claim": "Abholen",
+"cal.tomorrow": "Komm morgen für das nächste Geschenk!",
+"cal.day": "Tag %d"
 },
 "fr": {
 "btn.give": "Donner",
@@ -875,7 +890,12 @@
 "notif.marathon": "Le marathon d'énergie finit dans 1 heure : prends la prochaine récompense !",
 "intro.ice": "Un vrai objet est pris dans la glace. Fusionne à côté ou pose le même dessus pour le libérer !",
 "intro.boxes": "Les boîtes s'ouvrent quand tu montes de niveau. Niveaux 5, 8 et 11 : voilà tes objectifs !",
-"intro.bubble": "Une bulle avec une copie ! Touche deux fois pour la garder contre des gemmes avant qu'elle éclate."
+"intro.bubble": "Une bulle avec une copie ! Touche deux fois pour la garder contre des gemmes avant qu'elle éclate.",
+"cal.title": "Cadeaux du jour",
+"cal.desc": "Un cadeau chaque jour, de plus en plus gros. Le jour 7 est le meilleur ! Un jour manqué ne remet rien à zéro.",
+"cal.claim": "Prendre",
+"cal.tomorrow": "Reviens demain pour le prochain cadeau !",
+"cal.day": "Jour %d"
 },
 "es": {
 "btn.give": "Dar",
@@ -1129,7 +1149,12 @@
 "notif.marathon": "El maratón de energía acaba en 1 hora: ¡consigue el siguiente premio!",
 "intro.ice": "Hay un objeto real congelado en el hielo. ¡Fusiona al lado o pon uno igual encima para liberarlo!",
 "intro.boxes": "Las cajas se abren al subir de nivel. Niveles 5, 8 y 11: ¡esas son tus metas!",
-"intro.bubble": "¡Una burbuja con una copia! Toca dos veces para quedártela por gemas antes de que explote."
+"intro.bubble": "¡Una burbuja con una copia! Toca dos veces para quedártela por gemas antes de que explote.",
+"cal.title": "Regalos diarios",
+"cal.desc": "Un regalo cada día, cada vez más grande. ¡El día 7 es el mejor! Saltarte un día no reinicia nada.",
+"cal.claim": "Recoger",
+"cal.tomorrow": "¡Vuelve mañana por el siguiente regalo!",
+"cal.day": "Día %d"
 },
 "it": {
 "btn.give": "Dai",
@@ -1383,7 +1408,12 @@
 "notif.marathon": "La maratona d'energia finisce tra 1 ora: prendi il prossimo premio!",
 "intro.ice": "Nel ghiaccio c'è un oggetto vero. Unisci accanto o mettici sopra uno uguale per liberarlo!",
 "intro.boxes": "Le scatole si aprono salendo di livello. Livelli 5, 8 e 11: ecco i tuoi obiettivi!",
-"intro.bubble": "Una bolla con una copia! Tocca due volte per tenerla in cambio di gemme prima che scoppi."
+"intro.bubble": "Una bolla con una copia! Tocca due volte per tenerla in cambio di gemme prima che scoppi.",
+"cal.title": "Regali del giorno",
+"cal.desc": "Un regalo ogni giorno, sempre più grande. Il giorno 7 è il migliore! Saltare un giorno non azzera nulla.",
+"cal.claim": "Prendi",
+"cal.tomorrow": "Torna domani per il prossimo regalo!",
+"cal.day": "Giorno %d"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1637,7 +1667,12 @@
 "notif.marathon": "A maratona de energia acaba em 1 hora: pegue o próximo prêmio!",
 "intro.ice": "Tem um item de verdade congelado no gelo. Junte ao lado ou coloque um igual em cima para soltá-lo!",
 "intro.boxes": "As caixas abrem quando você sobe de nível. Níveis 5, 8 e 11: essas são suas metas!",
-"intro.bubble": "Uma bolha com uma cópia! Toque duas vezes para ficar com ela por gemas antes que estoure."
+"intro.bubble": "Uma bolha com uma cópia! Toque duas vezes para ficar com ela por gemas antes que estoure.",
+"cal.title": "Presentes diários",
+"cal.desc": "Um presente por dia, cada um maior. O dia 7 é o melhor! Perder um dia não zera nada.",
+"cal.claim": "Pegar",
+"cal.tomorrow": "Volte amanhã para o próximo presente!",
+"cal.day": "Dia %d"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1891,7 +1926,12 @@
 "notif.marathon": "De energiemarathon eindigt over 1 uur: pak de volgende beloning!",
 "intro.ice": "Er zit een echt voorwerp in het ijs. Voeg ernaast samen of leg er een gelijke op om het te bevrijden!",
 "intro.boxes": "De dozen gaan open als je een level stijgt. Level 5, 8 en 11: dat zijn je doelen!",
-"intro.bubble": "Een bel met een kopie! Tik twee keer om hem voor edelstenen te houden voordat hij knapt."
+"intro.bubble": "Een bel met een kopie! Tik twee keer om hem voor edelstenen te houden voordat hij knapt.",
+"cal.title": "Dagelijkse cadeaus",
+"cal.desc": "Elke dag een cadeau, steeds groter. Dag 7 is de beste! Een gemiste dag zet niets terug.",
+"cal.claim": "Pakken",
+"cal.tomorrow": "Kom morgen terug voor het volgende cadeau!",
+"cal.day": "Dag %d"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2145,7 +2185,12 @@
 "notif.marathon": "Energimaratonet slutar om 1 timme: ta nästa belöning!",
 "intro.ice": "Ett riktigt föremål är infruset i isen. Slå ihop bredvid eller lägg ett likadant på det för att frigöra det!",
 "intro.boxes": "Lådorna öppnas när du går upp i nivå. Nivå 5, 8 och 11: det är dina mål!",
-"intro.bubble": "En bubbla med en kopia! Tryck två gånger och behåll den för ädelstenar innan den spricker."
+"intro.bubble": "En bubbla med en kopia! Tryck två gånger och behåll den för ädelstenar innan den spricker.",
+"cal.title": "Dagliga gåvor",
+"cal.desc": "En gåva varje dag, större för varje dag. Dag 7 är bäst! En missad dag nollställer inget.",
+"cal.claim": "Ta",
+"cal.tomorrow": "Kom tillbaka i morgon för nästa gåva!",
+"cal.day": "Dag %d"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2399,7 +2444,12 @@
 "notif.marathon": "Maraton energii kończy się za godzinę: zgarnij kolejną nagrodę!",
 "intro.ice": "W lodzie zamarzł prawdziwy przedmiot. Połącz obok albo połóż na nim taki sam, by go uwolnić!",
 "intro.boxes": "Pudła otwierają się z nowym poziomem. Poziomy 5, 8 i 11: to twoje cele!",
-"intro.bubble": "Bańka z kopią! Stuknij dwa razy, by zatrzymać ją za klejnoty, zanim pęknie."
+"intro.bubble": "Bańka z kopią! Stuknij dwa razy, by zatrzymać ją za klejnoty, zanim pęknie.",
+"cal.title": "Codzienne prezenty",
+"cal.desc": "Prezent każdego dnia, coraz większy. Dzień 7 jest najlepszy! Opuszczony dzień niczego nie zeruje.",
+"cal.claim": "Odbierz",
+"cal.tomorrow": "Wróć jutro po kolejny prezent!",
+"cal.day": "Dzień %d"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2653,7 +2703,12 @@
 "notif.marathon": "Enerji maratonu 1 saat sonra bitiyor: sıradaki ödülü kap!",
 "intro.ice": "Buzun içinde gerçek bir eşya donmuş. Yanında birleştir ya da üstüne aynısını koy, serbest kalsın!",
 "intro.boxes": "Kutular seviye atladıkça açılır. Seviye 5, 8 ve 11: hedeflerin bunlar!",
-"intro.bubble": "Kopyalı bir baloncuk! Patlamadan önce iki kez dokun, mücevherle al."
+"intro.bubble": "Kopyalı bir baloncuk! Patlamadan önce iki kez dokun, mücevherle al.",
+"cal.title": "Günlük hediyeler",
+"cal.desc": "Her gün bir hediye, her biri daha büyük. 7. gün en iyisi! Kaçırılan gün hiçbir şeyi sıfırlamaz.",
+"cal.claim": "Al",
+"cal.tomorrow": "Sıradaki hediye için yarın gel!",
+"cal.day": "Gün %d"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -2907,7 +2962,12 @@
 "notif.marathon": "Енергомарафон закінчиться за годину: встигни забрати нагороду!",
 "intro.ice": "У льоду замерз справжній предмет. Злий поруч або поклади на нього такий самий, і він твій!",
 "intro.boxes": "Коробки відкриються на новому рівні. Рів. 5, 8, 11: ось твої цілі!",
-"intro.bubble": "Бульбашка з копією! Торкнись двічі й забери за кристали, поки не лопнула."
+"intro.bubble": "Бульбашка з копією! Торкнись двічі й забери за кристали, поки не лопнула.",
+"cal.title": "Подарунки щодня",
+"cal.desc": "Щодня подарунок, і кожен наступний більший. 7-й день найщедріший! Пропуск дня нічого не скидає.",
+"cal.claim": "Забрати",
+"cal.tomorrow": "Завтра чекає наступний подарунок!",
+"cal.day": "День %d"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3161,7 +3221,12 @@
 "notif.marathon": "ينتهي ماراثون الطاقة بعد ساعة: خذ الجائزة التالية!",
 "intro.ice": "هناك غرض حقيقي متجمد في الجليد. ادمج بجانبه أو ضع مثله فوقه لتحريره!",
 "intro.boxes": "تُفتح الصناديق كلما ارتفع مستواك. المستويات 5 و8 و11: هذه أهدافك!",
-"intro.bubble": "فقاعة فيها نسخة! انقر مرتين لتأخذها مقابل الجواهر قبل أن تنفجر."
+"intro.bubble": "فقاعة فيها نسخة! انقر مرتين لتأخذها مقابل الجواهر قبل أن تنفجر.",
+"cal.title": "هدايا يومية",
+"cal.desc": "هدية كل يوم، وكل هدية أكبر من سابقتها. اليوم السابع هو الأفضل! تفويت يوم لا يعيد شيئًا للبداية.",
+"cal.claim": "خذها",
+"cal.tomorrow": "عد غدًا للهدية التالية!",
+"cal.day": "اليوم %d"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3415,7 +3480,12 @@
 "notif.marathon": "Maraton energi berakhir 1 jam lagi: ambil hadiah berikutnya!",
 "intro.ice": "Ada barang asli membeku di dalam es. Gabungkan di sebelahnya atau taruh yang sama di atasnya untuk membebaskannya!",
 "intro.boxes": "Kotak terbuka saat kamu naik level. Level 5, 8, dan 11: itulah targetmu!",
-"intro.bubble": "Gelembung berisi salinan! Ketuk dua kali untuk menyimpannya dengan permata sebelum pecah."
+"intro.bubble": "Gelembung berisi salinan! Ketuk dua kali untuk menyimpannya dengan permata sebelum pecah.",
+"cal.title": "Hadiah harian",
+"cal.desc": "Hadiah setiap hari, makin besar tiap hari. Hari ke-7 yang terbaik! Melewatkan hari tidak mengulang apa pun.",
+"cal.claim": "Ambil",
+"cal.tomorrow": "Kembali besok untuk hadiah berikutnya!",
+"cal.day": "Hari %d"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3669,7 +3739,12 @@
 "notif.marathon": "มาราธอนพลังงานจะจบใน 1 ชั่วโมง รีบรับรางวัลถัดไป!",
 "intro.ice": "มีของจริงแช่แข็งอยู่ในน้ำแข็ง รวมข้าง ๆ หรือวางชิ้นเดียวกันลงไปเพื่อปลดปล่อย!",
 "intro.boxes": "กล่องจะเปิดเมื่อเลเวลอัป เลเวล 5, 8 และ 11 คือเป้าหมายของคุณ!",
-"intro.bubble": "ฟองที่มีสำเนา! แตะสองครั้งเพื่อเก็บไว้ด้วยเพชรก่อนที่มันจะแตก"
+"intro.bubble": "ฟองที่มีสำเนา! แตะสองครั้งเพื่อเก็บไว้ด้วยเพชรก่อนที่มันจะแตก",
+"cal.title": "ของขวัญรายวัน",
+"cal.desc": "ของขวัญทุกวัน ใหญ่ขึ้นทุกวัน วันที่ 7 ดีที่สุด! พลาดวันไหนก็ไม่รีเซ็ต",
+"cal.claim": "รับ",
+"cal.tomorrow": "พรุ่งนี้กลับมารับของขวัญชิ้นถัดไปนะ!",
+"cal.day": "วันที่ %d"
 },
 "vi": {
 "btn.give": "Giao",
@@ -3923,7 +3998,12 @@
 "notif.marathon": "Marathon năng lượng kết thúc sau 1 giờ: nhận phần thưởng tiếp theo!",
 "intro.ice": "Có một món đồ thật bị đóng băng. Ghép bên cạnh hoặc thả một món giống hệt lên để giải phóng nó!",
 "intro.boxes": "Hộp sẽ mở khi bạn lên cấp. Cấp 5, 8 và 11: đó là mục tiêu của bạn!",
-"intro.bubble": "Bong bóng chứa bản sao! Chạm hai lần để giữ lại bằng đá quý trước khi nó vỡ."
+"intro.bubble": "Bong bóng chứa bản sao! Chạm hai lần để giữ lại bằng đá quý trước khi nó vỡ.",
+"cal.title": "Quà mỗi ngày",
+"cal.desc": "Mỗi ngày một món quà, ngày sau lớn hơn ngày trước. Ngày 7 là tuyệt nhất! Lỡ một ngày cũng không bị đặt lại.",
+"cal.claim": "Nhận",
+"cal.tomorrow": "Mai quay lại nhận quà tiếp nhé!",
+"cal.day": "Ngày %d"
 },
 "ja": {
 "btn.give": "渡す",
@@ -4177,7 +4257,12 @@
 "notif.marathon": "エネルギーマラソンはあと1時間！次のごほうびをゲットしよう！",
 "intro.ice": "氷の中に本物のアイテムが！となりで合成するか、同じものを重ねると取り出せるよ！",
 "intro.boxes": "箱はレベルアップで開くよ。レベル5・8・11が目標だ！",
-"intro.bubble": "コピー入りのバブル！割れる前に2回タップすればジェムで手に入るよ。"
+"intro.bubble": "コピー入りのバブル！割れる前に2回タップすればジェムで手に入るよ。",
+"cal.title": "デイリーギフト",
+"cal.desc": "毎日ギフト、日ごとに豪華に。7日目がいちばん！1日休んでもリセットされません。",
+"cal.claim": "受け取る",
+"cal.tomorrow": "次のギフトはまた明日！",
+"cal.day": "%d日目"
 },
 "ko": {
 "btn.give": "전달",
@@ -4431,7 +4516,12 @@
 "notif.marathon": "에너지 마라톤이 1시간 후 끝나요: 다음 보상을 받으세요!",
 "intro.ice": "얼음 속에 진짜 아이템이 얼어 있어요. 옆에서 합치거나 같은 걸 올리면 풀려나요!",
 "intro.boxes": "상자는 레벨이 오르면 열려요. 레벨 5, 8, 11이 목표예요!",
-"intro.bubble": "복사본이 든 거품! 터지기 전에 두 번 탭해서 보석으로 가져가세요."
+"intro.bubble": "복사본이 든 거품! 터지기 전에 두 번 탭해서 보석으로 가져가세요.",
+"cal.title": "매일 선물",
+"cal.desc": "매일 선물, 날마다 더 커져요. 7일째가 최고! 하루 빠져도 초기화되지 않아요.",
+"cal.claim": "받기",
+"cal.tomorrow": "내일 다음 선물을 받으러 오세요!",
+"cal.day": "%d일째"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4685,7 +4775,12 @@
 "notif.marathon": "能量马拉松1小时后结束：快领下一个奖励！",
 "intro.ice": "冰里冻着一件真物品。在旁边合成，或放一个相同的上去就能解救它！",
 "intro.boxes": "箱子会随着升级打开。5级、8级和11级：这就是你的目标！",
-"intro.bubble": "带复制品的泡泡！在它破掉之前点两下，用宝石留下它。"
+"intro.bubble": "带复制品的泡泡！在它破掉之前点两下，用宝石留下它。",
+"cal.title": "每日礼物",
+"cal.desc": "每天一份礼物，一天比一天大。第7天最丰厚！漏掉一天也不会重置。",
+"cal.claim": "领取",
+"cal.tomorrow": "明天再来领下一份礼物！",
+"cal.day": "第%d天"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -4939,7 +5034,12 @@
 "notif.marathon": "能量馬拉松1小時後結束：快領下一個獎勵！",
 "intro.ice": "冰裡凍著一件真物品。在旁邊合成，或放一個相同的上去就能解救它！",
 "intro.boxes": "箱子會隨著升級打開。5級、8級和11級：這就是你的目標！",
-"intro.bubble": "帶複製品的泡泡！在它破掉之前點兩下，用寶石留下它。"
+"intro.bubble": "帶複製品的泡泡！在它破掉之前點兩下，用寶石留下它。",
+"cal.title": "每日禮物",
+"cal.desc": "每天一份禮物，一天比一天大。第7天最豐厚！漏掉一天也不會重置。",
+"cal.claim": "領取",
+"cal.tomorrow": "明天再來領下一份禮物！",
+"cal.day": "第%d天"
 },
 "hi": {
 "btn.give": "दें",
@@ -5193,7 +5293,12 @@
 "notif.marathon": "ऊर्जा मैराथन 1 घंटे में खत्म: अगला इनाम ले लें!",
 "intro.ice": "बर्फ़ में एक असली चीज़ जमी है। बगल में मर्ज करें या उस पर वैसी ही चीज़ रखें, वह आपकी!",
 "intro.boxes": "बक्से लेवल बढ़ने पर खुलते हैं। लेवल 5, 8 और 11: यही आपके लक्ष्य हैं!",
-"intro.bubble": "कॉपी वाला बुलबुला! फूटने से पहले दो बार टैप करें और रत्नों से रख लें।"
+"intro.bubble": "कॉपी वाला बुलबुला! फूटने से पहले दो बार टैप करें और रत्नों से रख लें।",
+"cal.title": "रोज़ के उपहार",
+"cal.desc": "हर दिन एक उपहार, हर दिन बड़ा। 7वां दिन सबसे बढ़िया! एक दिन छूटने पर कुछ रीसेट नहीं होता।",
+"cal.claim": "लें",
+"cal.tomorrow": "अगले उपहार के लिए कल आएं!",
+"cal.day": "दिन %d"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5447,6 +5552,11 @@
 "notif.marathon": "Maraton tenaga tamat dalam 1 jam: ambil ganjaran seterusnya!",
 "intro.ice": "Ada barang sebenar membeku dalam ais. Gabungkan di sebelahnya atau letak yang sama di atasnya untuk membebaskannya!",
 "intro.boxes": "Kotak dibuka apabila anda naik tahap. Tahap 5, 8 dan 11: itulah sasaran anda!",
-"intro.bubble": "Gelembung dengan salinan! Ketik dua kali untuk menyimpannya dengan permata sebelum pecah."
+"intro.bubble": "Gelembung dengan salinan! Ketik dua kali untuk menyimpannya dengan permata sebelum pecah.",
+"cal.title": "Hadiah harian",
+"cal.desc": "Hadiah setiap hari, makin besar setiap hari. Hari ke-7 paling hebat! Terlepas sehari tidak menetapkan semula apa-apa.",
+"cal.claim": "Ambil",
+"cal.tomorrow": "Datang esok untuk hadiah seterusnya!",
+"cal.day": "Hari %d"
 }
 }

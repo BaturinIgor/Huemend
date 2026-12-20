@@ -172,3 +172,62 @@ struct LadderPopup: View {
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.gold, lineWidth: i == current ? 3 : 0)))
     }
 }
+
+/// Daily gift calendar: 7 days in a row, the 7th is the big one; a missed day never resets it.
+struct CalendarPopup: View {
+    @ObservedObject var store: GameStore
+    let width: CGFloat
+
+    var body: some View {
+        let ready = store.game.calendarReady
+        let current = store.game.calendarIndex
+        let col = (width - 32 - 18) / 4
+        PopupCard(title: L10n.t("cal.title"), width: width, close: { store.overlay = nil }) {
+            Text(L10n.t("cal.desc"))
+                .font(Theme.font(14)).foregroundColor(Theme.ink)
+                .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.75)
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(col), spacing: 6), count: 4), spacing: 6) {
+                ForEach(0..<Game.calendarDays, id: \.self) { i in
+                    day(i, current: current, ready: ready, width: col)
+                }
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            if ready {
+                ArtButton(title: L10n.t("cal.claim"), skin: "btn_green", size: 18) {
+                    store.claimCalendar()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { store.overlay = nil }
+                }
+            } else {
+                Text(L10n.t("cal.tomorrow"))
+                    .font(Theme.font(14)).foregroundColor(Theme.ink.opacity(0.75))
+                    .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8)
+            }
+        }
+    }
+
+    private func day(_ i: Int, current: Int, ready: Bool, width: CGFloat) -> some View {
+        let done = i < current
+        let today = i == current && ready
+        let big = i == Game.calendarDays - 1
+        return VStack(spacing: 2) {
+            Outlined(text: L10n.t("cal.day", i + 1), size: 12, color: big ? Theme.gold : .white)
+            VStack(spacing: 0) {
+                ForEach(Array(Game.calendarRewards(day: i).enumerated()), id: \.offset) { _, r in
+                    HStack(spacing: 1) {
+                        Sprite(OrderCard.icon(r)).frame(width: big ? 26 : 22, height: big ? 26 : 22)
+                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 12) }
+                    }
+                }
+            }
+            .frame(height: 76)
+            .overlay(alignment: .topTrailing) {
+                if done { Sprite("badge_check").frame(width: 24, height: 24) }
+            }
+        }
+        .frame(width: width)
+        .padding(.vertical, 4)
+        .background(Stretch(big ? "panel" : "panel_paper", corner: 0.25).opacity(done ? 0.5 : 1)
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.gold, lineWidth: today ? 3 : 0)))
+        .scaleEffect(today ? 1.04 : 1)
+    }
+}
