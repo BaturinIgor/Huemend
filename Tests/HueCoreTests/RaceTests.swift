@@ -102,14 +102,15 @@ final class RaceTests: XCTestCase {
     func testDiamondNeedsMoreThanFreeEnergy() {
         // бесплатная энергия за 3 дня после стартовых дней: восстановление + запас
         let free = Int(3 * 86400 / Balance().energyRegen) + Balance().energyMax
-        XCTAssertGreaterThan(Race.thresholds.last!, free * 2)
+        XCTAssertGreaterThan(Race.thresholds.last!, free)  // diamond needs extra energy from chests, mini-games or gems
+        XCTAssertLessThan(Race.thresholds.last!, free * 2)
         XCTAssertLessThan(Race.thresholds[5], free)
     }
 
     func testRaceAlmostOffer() {
         let clock = Clock()
         let g = startedRace(clock)
-        g.addRacePoints(900) // до серебра 1000: 85% пути от 300
+        g.addRacePoints(780) // silver at 850: 88% of the way from 260
         clock.t = g.state.race!.endsAt.addingTimeInterval(-3600)
         XCTAssertTrue(g.offers().contains { $0.reason == .raceAlmost && $0.productId == "race_push" })
     }

@@ -46,11 +46,12 @@ public struct CardDrop: Equatable {
 
 /// Альбом месяца: 12 наборов по 9 карточек. Наборы становятся тяжелее: в первых нет золотых,
 /// в последнем 4 золотые (5★). Награды растут вместе со сложностью.
-/// Золотые выпадают только из золотых и алмазных конвертов, джокер их не берет.
+/// Golden cards drop from gold/diamond packs (with a pity) and a joker can take them. Jokers survive the month.
 public enum Album {
     public static let sets = 12
     public static let cardsPerSet = 9
     /// Звездность карточек каждого набора (по 9 штук).
+    /// One golden card per set from set 4 on, two in the last set (10 golds in all).
     public static let starsBySet: [[Int]] = [
         [1, 1, 1, 1, 2, 2, 2, 3, 3],
         [1, 1, 1, 2, 2, 2, 3, 3, 4],
@@ -58,13 +59,21 @@ public enum Album {
         [1, 1, 2, 2, 2, 3, 3, 4, 5],
         [1, 1, 2, 2, 3, 3, 4, 4, 5],
         [1, 2, 2, 2, 3, 3, 4, 4, 5],
-        [1, 1, 2, 3, 3, 4, 4, 5, 5],
-        [1, 2, 2, 3, 3, 4, 4, 5, 5],
-        [2, 2, 3, 3, 4, 4, 4, 5, 5],
-        [2, 2, 3, 3, 4, 4, 5, 5, 5],
-        [2, 3, 3, 4, 4, 4, 5, 5, 5],
-        [3, 3, 4, 4, 4, 5, 5, 5, 5]
+        [1, 1, 2, 3, 3, 4, 4, 4, 5],
+        [1, 2, 2, 3, 3, 4, 4, 4, 5],
+        [2, 2, 3, 3, 4, 4, 4, 4, 5],
+        [2, 2, 3, 3, 4, 4, 4, 4, 5],
+        [2, 3, 3, 4, 4, 4, 4, 4, 5],
+        [3, 3, 4, 4, 4, 4, 4, 5, 5]
     ]
+    /// A gold pack guarantees a golden card after this many gold/diamond packs without one; a diamond pack after 2.
+    public static func goldPity(_ kind: PackKind) -> Int? {
+        switch kind {
+        case .gold: return 5
+        case .diamond: return 2
+        default: return nil
+        }
+    }
     /// Веса выпадения по звездам 1...5 (для обычных слотов, 5★ только в гарантированном).
     public static let weights: [Double] = [50, 28, 14, 7, 0]
     /// Через сколько конвертов без новой карточки следующий гарантированно приносит новую.
@@ -127,7 +136,7 @@ extension Game {
     public var setsOneAway: [Int] {
         (0..<Album.sets).filter { s in
             let missing = (0..<Album.cardsPerSet).filter { cardCount(Album.cardId(set: s, card: $0)) == 0 }
-            return missing.count == 1 && Album.stars(set: s, card: missing[0]) < 5
+            return missing.count == 1
         }
     }
 
@@ -141,7 +150,6 @@ extension Game {
         state.albumMonth = m
         state.cards = [:]
         state.dupeStars = 0
-        state.jokers = 0
         state.setsClaimed = []
         state.albumClaimed = false
         state.packsSinceNew = 0
@@ -168,7 +176,8 @@ extension Game {
             if slot == 0, state.packsSinceNew + 1 >= Album.pity, let forced = missingCards(maxStars: 4).randomElement(using: &rng) {
                 id = forced
             } else if slot == 0, let minStars = kind.guaranteedStars {
-                let stars = random() < kind.goldChance ? 5 : Int.random(in: minStars...4, using: &rng)
+                let pityGold = Album.goldPity(kind).map { state.packsSinceGold + 1 >= $0 } ?? false
+                let stars = (pityGold || random() < kind.goldChance) ? 5 : Int.random(in: minStars...4, using: &rng)
                 id = randomCard(stars: stars)
             } else {
                 id = randomCard(stars: rollStars())
@@ -180,6 +189,9 @@ extension Game {
             drops.append(CardDrop(id: id, stars: stars, isNew: isNew))
         }
         state.packsSinceNew = anyNew ? 0 : state.packsSinceNew + 1
+        if kind >= .gold {
+            state.packsSinceGold = drops.contains { $0.stars == 5 } ? 0 : state.packsSinceGold + 1
+        }
         events.append(.packOpened(kind, drops.map(\.id)))
         checkAlbumRewards()
         progressQuest(.chest, 1)
@@ -196,7 +208,11 @@ extension Game {
         return 1
     }
 
+    /// Golden cards come from the missing ones first, so a lucky gold is never wasted.
     func randomCard(stars: Int) -> String {
+        if stars == 5, let miss = missingCards(maxStars: 5).filter({ Album.stars(of: $0) == 5 }).randomElement(using: &rng) {
+            return miss
+        }
         let pool = Album.allCards.filter { $0.stars == stars }
         return pool.randomElement(using: &rng)!.id
     }
@@ -226,13 +242,13 @@ extension Game {
         }
     }
 
-    /// Джокер: любая недостающая не золотая карточка.
+    /// Joker: any missing card, golden ones too (players pay for it).
     @discardableResult
     public func useJoker(card id: String) -> Bool {
         events = []
         refreshAlbum()
         guard state.jokers > 0, cardCount(id) == 0,
-              let card = Album.allCards.first(where: { $0.id == id }), card.stars < 5 else { return false }
+              Album.allCards.contains(where: { $0.id == id }) else { return false }
         state.jokers -= 1
         state.cards[id] = 1
         state.packsSinceNew = 0

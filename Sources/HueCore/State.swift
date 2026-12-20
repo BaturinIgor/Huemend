@@ -77,6 +77,8 @@ public struct GameState: Codable, Equatable {
     public var setsClaimed: [Int] = []
     public var albumClaimed = false
     public var packsSinceNew: Int = 0
+    /// Gold or diamond packs opened since the last golden (5★) card: drives the gold pity.
+    public var packsSinceGold: Int = 0
 
     /// Лавка: слоты, когда обновится сама, день бесплатного обновления; энергия за монеты; декор.
     public var market: [MarketSlot] = []

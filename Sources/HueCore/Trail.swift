@@ -3,10 +3,10 @@ import Foundation
 /// Тропа Плюм: бросок двух кубиков двигает Плюм по кругу из 24 клеток.
 public enum Trail {
     public static let cells: [Prize] = [
-        .energy(10), .coins(50), .energy(10), .chest(.coins, 0), .gems(2), .energy(15),
-        .gift(0), .coins(80), .brushes(2), .energy(20), .chest(.energy, 0), .luck,
-        .coins(120), .gems(3), .energy(25), .chest(.gems, 0), .pack(.copper), .coins(150),
-        .gift(1), .energy(30), .gems(5), .chest(.energy, 1), .pack(.silver), .gems(15)
+        .energy(5), .coins(50), .energy(5), .chest(.coins, 0), .gems(2), .energy(8),
+        .gift(0), .coins(80), .brushes(2), .energy(10), .chest(.energy, 0), .luck,
+        .coins(120), .gems(3), .energy(12), .chest(.gems, 0), .pack(.copper), .coins(150),
+        .gift(1), .energy(15), .gems(5), .chest(.energy, 1), .pack(.silver), .gems(15)
     ]
     /// Бонус за пройденный круг.
     public static let lapEnergy = 50

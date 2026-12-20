@@ -10,16 +10,16 @@ public struct WheelSector: Equatable {
 public enum Wheel {
     public static let sectors: [WheelSector] = [
         WheelSector(prize: .coins(100), weight: 220),
-        WheelSector(prize: .energy(20), weight: 200),
+        WheelSector(prize: .energy(10), weight: 200),
         WheelSector(prize: .coins(300), weight: 120),
-        WheelSector(prize: .energy(50), weight: 110),
+        WheelSector(prize: .energy(25), weight: 110),
         WheelSector(prize: .gems(5), weight: 90),
         WheelSector(prize: .chest(.energy, 1), weight: 70),
         WheelSector(prize: .pack(.copper), weight: 60),
         WheelSector(prize: .gems(15), weight: 40),
         WheelSector(prize: .pack(.silver), weight: 35),
         WheelSector(prize: .chest(.gems, 1), weight: 25),
-        WheelSector(prize: .energy(200), weight: 15),
+        WheelSector(prize: .energy(100), weight: 15),
         WheelSector(prize: .pack(.gold), weight: 14),
         WheelSector(prize: .jackpot, weight: 1)
     ]
@@ -38,11 +38,12 @@ extension Game {
         events = []
         tick()
         guard payForPlay(.wheel, bet: bet) else { return nil }
-        state.playsSinceJackpot += bet
+        state.playsSinceJackpot += 1
+        let pity = state.playsSinceJackpot >= MiniGames.jackpotPity
         let jp = Wheel.sectors.firstIndex { $0.prize == .jackpot }!
-        let index = state.playsSinceJackpot >= MiniGames.jackpotPity ? jp : rollSector()
+        let index = pity ? jp : rollSector()
         events.append(.wheelSpun(sector: index, bet: bet))
-        grantPrize(Wheel.sectors[index].prize, bet: bet)
+        grantPrize(Wheel.sectors[index].prize, bet: pity ? 1 : bet)
         recordPlay(bet: bet)
         return index
     }

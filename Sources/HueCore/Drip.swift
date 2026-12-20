@@ -7,8 +7,8 @@ public enum Drip {
     public static let rows = 10
     /// Лунки слева направо: левый край - джекпот, правый - алмазный конверт.
     public static let slots: [Prize] = [
-        .jackpot, .pack(.gold), .energy(150), .gems(10), .energy(40), .coins(120),
-        .energy(40), .gems(10), .chest(.energy, 2), .pack(.silver), .pack(.diamond)
+        .jackpot, .pack(.gold), .energy(60), .gems(10), .energy(20), .coins(120),
+        .energy(20), .gems(10), .chest(.energy, 2), .pack(.silver), .pack(.diamond)
     ]
 
     static func binomial(_ n: Int, _ k: Int) -> Int {
@@ -31,16 +31,17 @@ extension Game {
         events = []
         tick()
         guard payForPlay(.drip, bet: bet) else { return nil }
-        state.playsSinceJackpot += bet
+        state.playsSinceJackpot += 1
+        let pity = state.playsSinceJackpot >= MiniGames.jackpotPity
         let path: [Bool]
-        if state.playsSinceJackpot >= MiniGames.jackpotPity {
+        if pity {
             path = [Bool](repeating: false, count: Drip.rows)
         } else {
             path = (0..<Drip.rows).map { _ in Bool.random(using: &rng) }
         }
         let slot = path.filter { $0 }.count
         events.append(.paintDropped(path: path, slot: slot, bet: bet))
-        grantPrize(Drip.slots[slot], bet: bet)
+        grantPrize(Drip.slots[slot], bet: pity ? 1 : bet)
         recordPlay(bet: bet)
         return (path, slot)
     }

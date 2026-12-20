@@ -11,7 +11,8 @@ final class AlbumTests: XCTestCase {
     func testStructure() {
         XCTAssertEqual(Album.allCards.count, 108)
         XCTAssertEqual(Album.allCards.filter { $0.stars == 5 }.count, 19)
-        XCTAssertEqual(Album.starsBySet.last!.filter { $0 == 5 }.count, 4)
+        XCTAssertEqual(Album.starsBySet.last!.filter { $0 == 5 }.count, 2)
+        XCTAssertEqual(Album.starsBySet.joined().filter { $0 == 5 }.count, 10)
         XCTAssertTrue(Album.starsBySet.allSatisfy { $0.count == Album.cardsPerSet })
         XCTAssertTrue(Album.starsBySet[0...2].allSatisfy { !$0.contains(5) })
     }
@@ -66,8 +67,8 @@ final class AlbumTests: XCTestCase {
         let clock = Clock()
         let g = freshGame(clock)
         g.testMutate { s in for c in 0..<8 { s.cards[Album.cardId(set: 3, card: c)] = 1 } }
-        // не хватает золотой - джокер не поможет
-        XCTAssertTrue(g.setsOneAway.isEmpty)
+        // a missing golden card can be filled by a joker too
+        XCTAssertEqual(g.setsOneAway, [3])
         g.testMutate { s in
             s.cards[Album.cardId(set: 3, card: 8)] = 1
             s.cards[Album.cardId(set: 3, card: 7)] = nil
@@ -76,12 +77,25 @@ final class AlbumTests: XCTestCase {
         XCTAssertEqual(g.offers().first { $0.reason == .albumOneAway }?.productId, "joker")
         g.grantPurchase("joker", transactionId: "j")
         XCTAssertEqual(g.state.jokers, 1)
-        XCTAssertFalse(g.useJoker(card: Album.cardId(set: 11, card: 8)), "золотую джокером нельзя")
         let energy = g.state.energy
         XCTAssertTrue(g.useJoker(card: Album.cardId(set: 3, card: 7)))
         XCTAssertTrue(g.state.setsClaimed.contains(3))
         XCTAssertGreaterThanOrEqual(g.state.energy, energy + Album.setReward(3).energy)
         XCTAssertEqual(g.state.packs["silver"], 2, "сереб. из джокер-набора + награда набора")
+    }
+
+    func testGoldPityAndJokersSurviveMonth() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        _ = g.openPack(.copper)  // sets the album month
+        g.givePack(.diamond, count: 2)
+        let a = g.openPack(.diamond), b = g.openPack(.diamond)
+        XCTAssertTrue((a + b).contains { $0.stars == 5 }, "a diamond pack pity gives a gold within 2 packs")
+        XCTAssertTrue((a + b).filter { $0.stars == 5 }.allSatisfy { $0.isNew || g.state.cards.filter { Album.stars(of: $0.key) == 5 }.count >= 10 })
+        g.testMutate { s in s.jokers = 2 }
+        clock.now = clock.now.addingTimeInterval(40 * 86400)
+        g.givePack(.copper)
+        XCTAssertEqual(g.state.jokers, 2, "paid jokers are kept across months")
     }
 
     func testFullAlbumReward() {

@@ -37,7 +37,7 @@ public enum Race {
     /// С какого уровня игрок участвует (первые дни он учится и так получает много).
     public static let minLevel = 4
     /// Пороги очков 12 ступеней. Сундуки на ступенях 3, 6, 9, 12.
-    public static let thresholds = [40, 120, 300, 450, 700, 1000, 1300, 1700, 2200, 2900, 3800, 5000]
+    public static let thresholds = [40, 110, 260, 400, 600, 850, 1100, 1400, 1800, 2300, 2900, 3500]
 
     public static func chest(atStep step: Int) -> RaceChest? {
         switch step {
@@ -100,7 +100,7 @@ extension Game {
         let t = now()
         if let r = state.race, r.endsAt <= t { state.race = nil }
         guard state.race == nil, state.level >= Race.minLevel, let w = raceWindow(at: t) else { return }
-        if state.lastRaceIndex == w.index { return }
+        if let last = state.lastRaceIndex, w.index <= last { return }  // a clock moved back never restarts a race
         state.lastRaceIndex = w.index
         state.race = RaceState(index: w.index, endsAt: w.endsAt)
         events.append(.raceStarted(endsAt: w.endsAt))
