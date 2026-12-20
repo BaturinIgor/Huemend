@@ -223,8 +223,10 @@ struct ComboBar: View {
         let tease = !frenzy && store.state.combo >= 0.75 && store.state.gems >= Shop.frenzyGems && store.tutorial.isDone
         let luckyLeft = max(0, Int((store.state.luckyBoostUntil ?? .distantPast).timeIntervalSinceNow))
         let lucky = luckyLeft > 0
-        let barW = width - 32 - (tease ? 92 : 0) - (lucky ? 84 : 0)
+        let daily = store.tutorial.isDone
+        let barW = width - 32 - (tease ? 92 : 0) - (lucky ? 84 : 0) - (daily ? 44 : 0)
         HStack(spacing: 8) {
+            if daily { DailyButton(store: store) }
             if lucky {
                 // lucky hour bought in the starter pack: visible, with time left
                 HStack(spacing: 3) {
@@ -266,5 +268,37 @@ struct ComboBar: View {
         }
         .frame(width: width, height: 30)
         .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
+/// Daily tasks: progress "2/3" on the button, a pulsing dot once the chest can be opened.
+struct DailyButton: View {
+    @ObservedObject var store: GameStore
+
+    var body: some View {
+        let q = store.state.quests
+        let done = q.filter(\.done).count
+        let ready = store.game.canClaimQuestChest
+        Button { Sound.play(.click); store.overlay = .daily } label: {
+            ZStack(alignment: .topTrailing) {
+                Sprite("ic_daily").frame(width: 26, height: 26)
+                    .frame(width: 36, height: 36)
+                    .background(Stretch("btn_round_ring"))
+                    .overlay(alignment: .bottom) {
+                        if !store.state.questChestClaimed && !q.isEmpty {
+                            Outlined(text: "\(done)/\(q.count)", size: 10).offset(y: 6)
+                        }
+                    }
+                if ready {
+                    Sprite("badge_dot").frame(width: 14, height: 14)
+                        .scaleEffect(store.idleBeat % 2 == 0 ? 1.25 : 0.9)
+                        .animation(.spring(response: 0.4, dampingFraction: 0.4), value: store.idleBeat)
+                        .offset(x: 3, y: -3)
+                }
+            }
+        }
+        .buttonStyle(Squish())
+        .hudAnchor("daily")
+        .accessibilityLabel(L10n.t("daily.title"))
     }
 }

@@ -23,6 +23,7 @@ struct PopupHost: View {
         case .storage: StoragePopup(store: store, width: width, selected: $selected)
         case .shop: ShopPopup(store: store, width: width)
         case .offer(let r): OfferPopup(store: store, reason: r, width: width)
+        case .daily: DailyPopup(store: store, width: width)
         }
     }
 }
@@ -298,6 +299,77 @@ struct StoragePopup: View {
                 ArtButton(title: L10n.t("storage.buy") + "  \(price)", skin: s.gems >= price ? "btn_orange" : "btn_grey", icon: "ic_gem", size: 16) {
                     store.buyStorageSlot()
                 }
+            }
+        }
+    }
+}
+
+/// Three tasks of the day and a chest that grows with the streak (7 days).
+struct DailyPopup: View {
+    @ObservedObject var store: GameStore
+    let width: CGFloat
+
+    static func icon(_ k: Quest.Kind) -> String {
+        switch k {
+        case .merge: return "ic_star"
+        case .order: return "ic_heart"
+        case .spawn: return "ic_energy"
+        case .chest: return "chest_coins_0"
+        case .visitor: return "ic_friends"
+        case .play: return "ic_ticket"
+        }
+    }
+
+    var body: some View {
+        let s = store.state
+        let ready = store.game.canClaimQuestChest
+        let streak = s.questChestClaimed ? s.questStreak : s.questStreak + 1
+        PopupCard(title: L10n.t("daily.title"), width: width, close: { store.overlay = nil }) {
+            VStack(spacing: 8) {
+                ForEach(Array(s.quests.enumerated()), id: \.offset) { _, q in
+                    HStack(spacing: 10) {
+                        Sprite(Self.icon(q.kind)).frame(width: 34, height: 34)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(L10n.t("quest.\(q.kind.rawValue)", q.target))
+                                .font(Theme.font(14)).foregroundColor(Theme.ink)
+                                .lineLimit(2).minimumScaleFactor(0.7)
+                            ZStack(alignment: .leading) {
+                                Stretch("bar_empty", corner: 0.45)
+                                Stretch(q.done ? "bar_gold" : "bar_green", corner: 0.45)
+                                    .frame(width: max(14, (width - 140) * CGFloat(min(q.progress, q.target)) / CGFloat(max(1, q.target))))
+                                Outlined(text: "\(min(q.progress, q.target))/\(q.target)", size: 11)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .frame(width: width - 140, height: 16)
+                        }
+                        Spacer(minLength: 0)
+                        if q.done { Sprite("badge_check").frame(width: 26, height: 26).transition(.scale) }
+                    }
+                    .padding(8)
+                    .background(Stretch("panel_paper", corner: 0.25))
+                }
+            }
+            HStack(spacing: 4) {
+                ForEach(1...7, id: \.self) { d in
+                    Sprite(d <= s.questStreak ? "badge_check" : "badge_ring").frame(width: 20, height: 20)
+                }
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            Text(L10n.t("daily.streak", min(7, streak)))
+                .font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
+            Sprite(s.questChestClaimed ? "rchest_\(min(3, streak / 2))_open" : "rchest_\(min(3, streak / 2))")
+                .frame(width: 86, height: 86)
+                .scaleEffect(ready && store.idleBeat % 2 == 0 ? 1.08 : 1)
+                .rotationEffect(.degrees(ready && store.idleBeat % 2 == 0 ? -4 : 0))
+                .animation(.spring(response: 0.35, dampingFraction: 0.35), value: store.idleBeat)
+            if s.questChestClaimed {
+                Text(L10n.t("daily.tomorrow")).font(Theme.font(13)).foregroundColor(Theme.ink)
+                    .multilineTextAlignment(.center)
+            } else {
+                ArtButton(title: L10n.t("daily.open"), skin: ready ? "btn_green" : "btn_grey", size: 18) {
+                    store.claimDaily()
+                }
+                .disabled(!ready)
             }
         }
     }

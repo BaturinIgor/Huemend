@@ -5,6 +5,7 @@
 
 import SwiftUI
 import UIKit
+import UserNotifications
 
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
@@ -29,8 +30,11 @@ struct HuemendApp: App {
                     Purchases.shared.start()
                 }
                 .onChange(of: phase) { p in
-                    if p == .background { store.save() }
-                    if p == .active { Sound.playMusic() }
+                    if p == .background { store.save(); Notifs.schedule(store.game) }
+                    if p == .active {
+                        Sound.playMusic()
+                        UNUserNotificationCenter.current().setBadgeCount(0)
+                    }
                 }
         }
     }

@@ -1,3 +1,4 @@
+import UserNotifications
 //
 //  Services.swift
 //  Firebase (anonymous auth + Firestore save copy) and AdMob rewarded video.
@@ -91,6 +92,46 @@ enum Consent {
         ATTrackingManager.requestTrackingAuthorization { s in
             Track.log("att_result", ["status": s == .authorized ? "authorized" : "denied"])
         }
+    }
+}
+
+/// Local reminders: energy full, and "the valley misses you" after 1 and 3 days away.
+/// Permission is asked once, at level 3 (a happy moment), never on first launch.
+enum Notifs {
+    static func askOnce() {
+        let key = "notifAsked"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { ok, _ in
+            Track.log("notif_result", ["granted": ok ? 1 : 0])
+        }
+    }
+
+    /// Called when the app goes to the background: replaces all pending reminders.
+    @MainActor static func schedule(_ game: Game) {
+        let c = UNUserNotificationCenter.current()
+        c.removeAllPendingNotificationRequests()
+        c.getNotificationSettings { st in
+            guard st.authorizationStatus == .authorized || st.authorizationStatus == .provisional else { return }
+            DispatchQueue.main.async {
+                if let next = game.nextEnergyIn {
+                    let left = Double(game.balance.energyMax - game.state.energy - 1) * game.regenInterval + next
+                    if left > 20 * 60 { add(c, "energy", L10n.t("notif.energy"), after: left) }
+                }
+                add(c, "back1", L10n.t("notif.back"), after: 24 * 3600)
+                add(c, "back3", L10n.t("notif.back"), after: 72 * 3600)
+            }
+        }
+    }
+
+    private static func add(_ c: UNUserNotificationCenter, _ id: String, _ body: String, after: TimeInterval) {
+        let n = UNMutableNotificationContent()
+        n.title = "Huemend"
+        n.body = body
+        n.sound = .default
+        let req = UNNotificationRequest(identifier: id, content: n,
+                                        trigger: UNTimeIntervalNotificationTrigger(timeInterval: max(60, after), repeats: false))
+        c.add(req)
     }
 }
 

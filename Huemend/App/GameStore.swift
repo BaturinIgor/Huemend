@@ -44,6 +44,7 @@ enum Overlay: Equatable {
     case storage
     case shop
     case offer(Offer.Reason)
+    case daily
 }
 
 @MainActor
@@ -367,6 +368,16 @@ final class GameStore: ObservableObject {
         if game.buyStorageSlot() { Sound.play(.coin); rev += 1; save() } else { Sound.play(.fail) }
     }
 
+    func claimDaily() {
+        if game.claimQuestChest() {
+            Sound.play(.fanfare); Haptic.success()
+            bumpHUD("gems"); bumpHUD("energy")
+            Track.log("daily_chest", ["streak": game.state.questStreak])
+            play(game.events)
+            rev += 1; save()
+        } else { Sound.play(.fail) }
+    }
+
     func claimChain(_ id: String) {
         if game.claimChainReward(id) { Sound.play(.fanfare); bumpHUD("gems"); rev += 1; save() }
     }
@@ -502,6 +513,9 @@ final class GameStore: ObservableObject {
                 floats.append(FloatText(cell: origin, text: "x2", gold: true))
             case .levelUp(let lvl):
                 Track.log("level_up", ["level": lvl])
+                if lvl >= 3 && tutorial.isDone {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { Notifs.askOnce() }
+                }
                 present(.levelUp(lvl))
                 Sound.play(.fanfare)
             case .chainUnlocked(let id):
@@ -512,6 +526,10 @@ final class GameStore: ObservableObject {
                 flights.append(Flight(sprite: sprite, from: cell, to: .hud(hud), count: 5))
                 floats.append(FloatText(cell: cell, text: "+\(amount)", gold: true))
                 Sound.play(.pack)
+            case .questDone:
+                showToast("daily.done")
+                Sound.play(.sparkle)
+                bumpHUD("daily")
             case .locationCompleted(let id):
                 heldLocation = id
                 present(.chapter(id, finale: true))
