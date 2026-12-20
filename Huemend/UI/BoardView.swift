@@ -116,8 +116,7 @@ struct BoardView: View {
         let dark = (i / cols + i % cols) % 2 == 1
         ZStack {
             // flat, quiet cells like the genre leaders: the items are the picture, the floor is not
-            RoundedRectangle(cornerRadius: cell * 0.14, style: .continuous)
-                .fill(dark ? Color(red: 0.80, green: 0.90, blue: 0.80) : Color(red: 0.90, green: 0.96, blue: 0.88))
+            Sprite(dark ? "cell_dark" : "cell_light")
             if hoverCell == i, dragging, let from = dragFrom, from != i {
                 Sprite(canDrop(from, i) ? "tile_ok" : "tile_glow").opacity(0.9)
             }
@@ -141,7 +140,7 @@ struct BoardView: View {
         switch (a, b) {
         case (.item(let x), .item(let y)): return x.sameKind(y)
         case (.item(let x), .visitor(let v)): return x.sameKind(v.wants)
-        case (.item(let x), .fog(_, .item(let y)?)): return x.sameKind(y)
+        case (.item(let x), .fog(1, .item(let y)?)): return x.sameKind(y)
         case (.generator(let x), .generator(let y)): return x == y
         case (.gift(let x), .gift(let y)): return x == y
         case (.chest(let k1, let t1), .chest(let k2, let t2)): return k1 == k2 && t1 == t2
@@ -284,18 +283,17 @@ struct PieceView: View {
     private var content: some View {
         switch piece {
         case .fog(let layers, let hidden):
-            if let h = hidden, let n = Art.pieceName(h) {
-                // Locked: the real piece shows through a bubble, so the player wants it
+            if layers >= 2 {
+                // far cells: a closed gift box, what is inside stays a surprise
+                Sprite("lock_box").frame(width: size * 0.9, height: size * 0.9)
+            } else if let h = hidden, let n = Art.pieceName(h) {
+                // near cells: the real piece frozen in ice, so the player wants it
                 ZStack {
-                    // the bubble's milky fill sits behind; the real piece shows on top, slightly faded
-                    Sprite("bubble").frame(width: size * 0.98, height: size * 0.98).opacity(0.9)
-                    Sprite(n).frame(width: size * 0.72, height: size * 0.72)
-                        .saturation(layers >= 2 ? 0.45 : 0.8)
-                        .opacity(layers >= 2 ? 0.75 : 0.92)
-                    if layers >= 2 { Sprite("fog_2").frame(width: size * 0.9, height: size * 0.9).opacity(0.35) }
+                    Sprite(n).frame(width: size * 0.74, height: size * 0.74).saturation(0.85)
+                    Sprite("lock_ice").frame(width: size * 0.98, height: size * 0.98)
                 }
             } else {
-                Sprite(layers >= 2 ? "fog_2" : "fog_1").frame(width: size * 0.98, height: size * 0.98)
+                Sprite("lock_ice").frame(width: size * 0.98, height: size * 0.98)
             }
         case .visitor(let v):
             ZStack(alignment: .topTrailing) {
@@ -362,7 +360,7 @@ struct FXView: View {
                         .opacity(Double(1 - t))
                 }
             case .poof:
-                Sprite("fog_1").frame(width: size, height: size).scaleEffect(0.6 + t * 0.9).opacity(Double(0.9 - t))
+                Sprite("lock_ice").frame(width: size, height: size).scaleEffect(0.6 + t * 0.9).opacity(Double(0.9 - t))
             case .lucky, .ring:
                 Sprite("tile_glow").frame(width: size, height: size).scaleEffect(1 + t * 1.2).opacity(Double(1 - t))
             }

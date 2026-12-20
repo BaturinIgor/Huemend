@@ -192,7 +192,7 @@ struct OrderCard: View {
             }
             .frame(width: width, height: bubbleH)
             .background(
-                Stretch(ready ? "panel_paper" : "panel", corner: 0.28)
+                Stretch("order_bubble", corner: 0.3)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
                             .stroke(ready ? Color(red: 0.4, green: 0.8, blue: 0.3) : (almost ? Color.orange : .clear), lineWidth: 3)
@@ -210,8 +210,8 @@ struct OrderCard: View {
                         Outlined(text: "×2", size: 11, color: Theme.gold)
                     }
                 }
-                .padding(.horizontal, 6).padding(.vertical, 1)
-                .background(Stretch("counter_plate", corner: 0.45))
+                .padding(.horizontal, 8).padding(.vertical, 2)
+                .background(Stretch("reward_chip", corner: 0.45))
                 .offset(y: -11)
             }
         }

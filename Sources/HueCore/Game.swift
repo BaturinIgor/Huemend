@@ -61,8 +61,8 @@ public final class Game {
                     let chain = chains.isEmpty ? "paint" : chains[(k + r) % chains.count]
                     hidden = .item(Item(chain, 1 + (k * 7 + r) % 4))
                 }
-                cells[k] = .fog(layers: r < fogRows / 2 ? balance.startFogLayers + 1 : balance.startFogLayers,
-                                hidden: hidden)
+                // far rows: closed gift boxes (2 hits), near rows: ice with the piece visible (1 hit)
+                cells[k] = .fog(layers: r < fogRows / 2 ? 2 : 1, hidden: hidden)
             }
         }
         let bottom = (rows - 1) * cols
@@ -364,7 +364,7 @@ public final class Game {
         case (.item(let x), .item(let y)?) where x.sameKind(y) && x.tier < (catalog.chain(x.chain)?.maxTier ?? 9):
             mergeItems(from: from, to: to, item: x, onto: y)
             return true
-        case (.item(let x), .fog(_, .item(let y)?)?) where x.sameKind(y) && x.tier < (catalog.chain(x.chain)?.maxTier ?? 9):
+        case (.item(let x), .fog(1, .item(let y)?)?) where x.sameKind(y) && x.tier < (catalog.chain(x.chain)?.maxTier ?? 9):
             // a matching item frees the locked one and merges with it
             state.cells[to] = .item(y)
             events.append(.fogCleared(cell: to))
