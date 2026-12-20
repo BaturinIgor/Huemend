@@ -38,7 +38,7 @@ struct PopupCard<Content: View>: View {
         VStack(spacing: 10) {
             Outlined(text: title, size: 24)
                 .padding(.horizontal, 24).padding(.vertical, 6)
-                .frame(maxWidth: width - 60)
+                .frame(maxWidth: width - 96)
                 .background(Stretch("btn_purple", corner: 0.3))
                 .offset(y: -18)
                 .padding(.bottom, -18)
@@ -135,7 +135,7 @@ struct EnergyPopup: View {
             if ads.ready {
                 ArtButton(title: L10n.t("energy.ad"), skin: "btn_blue", icon: "ic_ticket", size: 17) { store.adEnergy() }
             }
-            if let t = store.game.nextEnergyIn, store.state.energy < store.game.balance.energyMax {
+            if let t = store.game.nextEnergyIn, t <= 3600, store.state.energy < store.game.balance.energyMax {
                 Text(L10n.t("energy.next", Int(t.rounded(.up)))).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7))
             }
         }
@@ -258,10 +258,9 @@ struct StoragePopup: View {
                 ArtButton(title: L10n.t("storage.put"), skin: "btn_blue", size: 17) { store.store(c); selected = nil }
             }
             if let price = store.game.storageSlotPrice {
-                ArtButton(title: L10n.t("storage.buy"), skin: s.gems >= price ? "btn_orange" : "btn_grey", icon: "ic_gem", size: 16) {
+                ArtButton(title: L10n.t("storage.buy") + "  \(price)", skin: s.gems >= price ? "btn_orange" : "btn_grey", icon: "ic_gem", size: 16) {
                     store.buyStorageSlot()
                 }
-                Outlined(text: "\(price)", size: 14)
             }
         }
     }

@@ -50,7 +50,7 @@ struct TopBar: View {
     }
 
     private var energyTimer: String? {
-        guard store.state.energy < store.game.balance.energyMax, let t = store.game.nextEnergyIn else { return nil }
+        guard store.state.energy < store.game.balance.energyMax, let t = store.game.nextEnergyIn, t <= 3600 else { return nil }
         let s = Int(t.rounded(.up))
         return String(format: "%d:%02d", s / 60, s % 60)
     }
@@ -132,8 +132,8 @@ struct OrderCard: View {
         let ready = store.game.canDeliver(order)
         let missing = store.game.missing(for: order)
         let almost = !ready && missing.count == 1 && order.needs.count > 1
-        let icon = min(width * 0.34, height * 0.3)
-        let itemIcon = min((width - 14) / CGFloat(max(2, order.needs.count)), height * 0.34)
+        let icon = min(width * 0.5, height * 0.38)
+        let itemIcon = min((width - 12) / max(1.5, CGFloat(order.needs.count)), height * (ready ? 0.3 : 0.4))
         ZStack {
             Stretch(ready ? "panel_paper" : "panel", corner: 0.28)
                 .overlay(
@@ -144,18 +144,20 @@ struct OrderCard: View {
                 HStack(spacing: 2) {
                     Portrait(villager: order.villager, mood: ready ? "joy" : "master")
                         .frame(width: icon * 1.05, height: icon * 1.05)
-                    if order.bigOfDay { Sprite("ic_gift").frame(width: icon * 0.5, height: icon * 0.5) }
                     Spacer(minLength: 0)
-                    VStack(spacing: 0) {
+                    VStack(spacing: 1) {
                         HStack(spacing: 1) {
-                            Sprite("ic_star").frame(width: 13, height: 13)
-                            Text("\(order.stars)").font(Theme.font(12)).foregroundColor(Theme.ink)
+                            Sprite("ic_star").frame(width: 15, height: 15)
+                            Outlined(text: "\(order.stars)", size: 13)
                         }
+                        if order.bigOfDay { Sprite("ic_gift").frame(width: 18, height: 18) }
                         if let c = order.bonusColor {
-                            Sprite("ic_potion").frame(width: 13, height: 13).colorMultiply(colorOf(c))
+                            Sprite("ic_potion").frame(width: 15, height: 15).colorMultiply(colorOf(c))
                         }
                     }
+                    .padding(.trailing, 2)
                 }
+                Spacer(minLength: 0)
                 HStack(spacing: 2) {
                     ForEach(Array(order.needs.enumerated()), id: \.offset) { _, it in
                         ZStack(alignment: .bottomTrailing) {
@@ -164,6 +166,7 @@ struct OrderCard: View {
                         }
                     }
                 }
+                Spacer(minLength: 0)
                 if ready {
                     Button { store.deliver(order) } label: {
                         Outlined(text: L10n.t("btn.give"), size: 13)

@@ -31,11 +31,12 @@ final class ScreenshotTests: XCTestCase {
             guard let (size, top, bottom) = Self.devices[dev] else { continue }
             for lang in (langs.isEmpty ? ["en", "ru"] : langs) {
                 L10n.override = lang
+                RootView.forcedInsets = (top, bottom)
                 for (name, view) in screens() where names.isEmpty || names.contains(name) {
                     let framed = view
-                        .frame(width: size.width, height: size.height - top - bottom)
+                        .frame(width: size.width, height: size.height)
                         .environment(\.locale, Locale(identifier: lang))
-                    let r = ImageRenderer(content: Inset(top: top, bottom: bottom) { framed }.frame(width: size.width, height: size.height))
+                    let r = ImageRenderer(content: framed)
                     r.scale = dev == "store" ? 3 : 2
                     if let img = r.uiImage, let data = img.jpegData(compressionQuality: 0.8) {
                         try data.write(to: URL(fileURLWithPath: "\(dir)/\(dev)_\(lang)_\(name).jpg"))
@@ -44,6 +45,7 @@ final class ScreenshotTests: XCTestCase {
             }
         }
         L10n.override = nil
+        RootView.forcedInsets = nil
     }
 
     private func screens() -> [(String, AnyView)] {

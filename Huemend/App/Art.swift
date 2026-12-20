@@ -102,15 +102,27 @@ struct Stretch: View {
 struct Portrait: View {
     let villager: String
     var mood: String = "master"
+
+    /// Head centre in each full-body picture, as fractions of the picture height (measured on the art).
+    private static let head: [String: (x: CGFloat, y: CGFloat)] = [
+        "brick": (0.31, 0.23), "bun": (0.28, 0.25), "gus": (0.42, 0.21), "mira": (0.34, 0.22),
+        "pip": (0.35, 0.33), "plume": (0.39, 0.21), "toby": (0.37, 0.21), "willow": (0.40, 0.25)
+    ]
+
     var body: some View {
         GeometryReader { geo in
             let s = geo.size.width
             if let img = Art.ui("vil_\(villager)_\(mood)") ?? Art.ui("vil_\(villager)_master") {
-                Image(uiImage: img).resizable().aspectRatio(contentMode: .fit)
-                    .frame(width: s * 1.9)
-                    .offset(x: -s * 0.45, y: s * 0.62)
-                    .frame(width: s, height: s, alignment: .top)
+                let d = s / 0.40
+                let w = d * img.size.width / max(1, img.size.height)
+                let h = Self.head[villager] ?? (0.5 * img.size.width / max(1, img.size.height), 0.22)
+                Image(uiImage: img).resizable()
+                    .frame(width: w, height: d)
+                    .position(x: s / 2 - h.x * d + w / 2, y: s / 2 - h.y * d + d / 2)
+                    .frame(width: s, height: s)
+                    .background(Circle().fill(Color(red: 1, green: 0.93, blue: 0.78)))
                     .clipShape(Circle())
+                    .overlay(Circle().stroke(Color(red: 0.62, green: 0.42, blue: 0.24), lineWidth: max(1.5, s * 0.05)))
             }
         }
         .aspectRatio(1, contentMode: .fit)

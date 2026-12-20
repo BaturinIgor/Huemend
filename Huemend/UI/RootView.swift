@@ -8,6 +8,8 @@ import SwiftUI
 import HueCore
 
 struct RootView: View {
+    /// Screenshot tests have no real safe area: they set the device's insets here.
+    static var forcedInsets: (top: CGFloat, bottom: CGFloat)?
     @ObservedObject var store: GameStore
     @State private var frames: [String: CGRect] = [:]
     @State private var selected: Int?
@@ -15,7 +17,8 @@ struct RootView: View {
     var body: some View {
         GeometryReader { geo in
             let W = geo.size.width, H = geo.size.height
-            let safeTop = geo.safeAreaInsets.top, safeBottom = geo.safeAreaInsets.bottom
+            let safeTop = Self.forcedInsets?.top ?? geo.safeAreaInsets.top
+            let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
             let orderH: CGFloat = min(128, max(104, H * 0.14))
             let bottomH: CGFloat = 74
             let avail = H - safeTop - max(safeBottom, 8) - 56 - orderH - bottomH - 24
@@ -51,9 +54,11 @@ struct RootView: View {
                     }
                     ValleyNav(store: store, safeTop: safeTop)
                 }
-                PlumHelper(store: store, width: W)
-                    .padding(.bottom, max(safeBottom, 8) + bottomH + 4)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                if store.screen == .valley {
+                    PlumHelper(store: store, width: W)
+                        .padding(.top, safeTop + 118)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                }
                 FlightsLayer(store: store, frames: frames, cell: cell)
                     .allowsHitTesting(false)
                 if let o = store.overlay {
@@ -192,6 +197,8 @@ struct SelectionInfo: View {
                 .padding(6)
                 .frame(maxWidth: .infinity)
                 .background(Stretch("panel_paper", corner: 0.25))
+            } else if store.plumLine != nil {
+                PlumHelper(store: store, width: 0, compact: true)
             } else {
                 Text(L10n.t("hint.select")).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
                     .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6)
@@ -221,25 +228,30 @@ struct SelectionInfo: View {
 struct PlumHelper: View {
     @ObservedObject var store: GameStore
     let width: CGFloat
+    /// Inside the bottom bar (board screen): never covers the board.
+    var compact = false
     @State private var bob: CGFloat = 0
 
     var body: some View {
         if let key = store.plumLine {
-            HStack(alignment: .bottom, spacing: -6) {
+            HStack(alignment: compact ? .center : .bottom, spacing: compact ? 0 : -6) {
                 Sprite(store.tutorial.isDone ? "plum_happy" : "plum_pointing")
-                    .frame(width: 78, height: 78)
+                    .frame(width: compact ? 58 : 78, height: compact ? 58 : 78)
                     .offset(y: bob)
+                    .padding(.top, compact ? -14 : 0)
                 Text(L10n.t(key))
-                    .font(Theme.font(14))
+                    .font(Theme.font(compact ? 13 : 14))
                     .foregroundColor(Theme.ink)
                     .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 12).padding(.vertical, 8)
-                    .frame(maxWidth: min(width - 110, 320), alignment: .leading)
+                    .lineLimit(compact ? 3 : nil)
+                    .minimumScaleFactor(0.7)
+                    .fixedSize(horizontal: false, vertical: !compact)
+                    .padding(.horizontal, 10).padding(.vertical, compact ? 4 : 10)
+                    .frame(maxWidth: compact ? .infinity : min(width - 110, 320), maxHeight: compact ? .infinity : nil, alignment: .leading)
                     .background(Stretch("panel_tooltip", corner: 0.3))
-                    .padding(.bottom, 26)
+                    .padding(.bottom, compact ? 0 : 26)
             }
-            .padding(.leading, 8)
+            .padding(.leading, compact ? 0 : 8)
             .id(key)
             .transition(.move(edge: .leading).combined(with: .opacity))
             .onTapGesture {
