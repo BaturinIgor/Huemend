@@ -240,7 +240,7 @@ struct PlumHelper: View {
                     .offset(y: bob)
                     .padding(.top, compact ? -14 : 0)
                 Text(L10n.t(key))
-                    .font(Theme.font(compact ? 13 : 14))
+                    .font(Theme.font(compact ? 12 : 14))
                     .foregroundColor(Theme.ink)
                     .multilineTextAlignment(.leading)
                     .lineLimit(compact ? 3 : nil)
@@ -248,7 +248,7 @@ struct PlumHelper: View {
                     .fixedSize(horizontal: false, vertical: !compact)
                     .padding(.horizontal, 10).padding(.vertical, compact ? 4 : 10)
                     .frame(maxWidth: compact ? .infinity : min(width - 110, 320), maxHeight: compact ? .infinity : nil, alignment: .leading)
-                    .background(Stretch("panel_tooltip", corner: 0.3))
+                    .background(Stretch(compact ? "panel_paper" : "panel_tooltip", corner: compact ? 0.25 : 0.3))
                     .padding(.bottom, compact ? 0 : 26)
             }
             .padding(.leading, compact ? 0 : 8)

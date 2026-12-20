@@ -80,10 +80,13 @@ struct ShopPopup: View {
             Sprite("offer_starter").frame(width: 70, height: 70)
             VStack(alignment: .leading, spacing: 4) {
                 Outlined(text: L10n.t("offer.starter.t"), size: 16)
-                ProductChips(id: "starter", size: 26)
+                ProductChips(id: "starter", size: 22)
             }
+            .layoutPriority(0)
             Spacer(minLength: 0)
             PriceButton(id: "starter", size: 15, skin: "btn_orange")
+                .fixedSize()
+                .layoutPriority(1)
         }
         .padding(8)
         .background(Stretch("panel_paper", corner: 0.25))
@@ -122,7 +125,7 @@ struct ShopPopup: View {
         return VStack(spacing: 2) {
             Sprite("shop_gems_\(i - 1)").frame(width: width * 0.72, height: width * 0.6)
             Outlined(text: L10n.num(double ? p.gems * 2 : p.gems), size: 17)
-            PriceButton(id: id, size: 13)
+            PriceButton(id: id, size: 14)
         }
         .padding(.vertical, 6)
         .frame(width: width)
