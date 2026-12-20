@@ -45,8 +45,10 @@ extension Game {
             let best = state.bestTier[chain] ?? 0
             let cap = (catalog.chain(chain)?.maxTier ?? 9) - 1
             // заказ чуть выше лучшего собранного: тянет вверх по цепочке, но остается достижимым
-            let hi = min(cap, max(1, best + (big ? 2 : 1)))
-            let lo = max(1, hi - 2)
+            // level 1: never tier 1, so the first order needs the player's own first merge
+            let floor = state.level <= 1 ? 2 : 1
+            let hi = min(cap, max(floor, best + (big ? 2 : 1)))
+            let lo = min(hi, max(floor, hi - 2))
             needs.append(Item(chain, Int.random(in: lo...hi, using: &rng)))
         }
         return needs

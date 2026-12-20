@@ -68,7 +68,13 @@
 "tut.tapGenerator": "Tap the paint fountain to get your first item.",
 "settings.haptics": "Vibration",
 "settings.restore": "Restore",
-"settings.privacy": "Privacy"
+"settings.privacy": "Privacy",
+"shop.unavailable": "The store isn't available right now. Try again in a moment.",
+"shop.pending": "Purchase is waiting for approval.",
+"shop.failed": "The purchase didn't go through. No money was taken.",
+"shop.restored": "Purchases restored!",
+"shop.nothingToRestore": "Nothing to restore.",
+"att": "Your data will be used to show you more relevant ads and keep the game free."
 },
 "ru": {
 "btn.give": "Отдать",
@@ -139,7 +145,13 @@
 "tut.tapGenerator": "Нажми на фонтан красок, чтобы получить первый предмет.",
 "settings.haptics": "Вибрация",
 "settings.restore": "Восстановить",
-"settings.privacy": "Конфиденциальность"
+"settings.privacy": "Конфиденциальность",
+"shop.unavailable": "Магазин сейчас недоступен. Попробуй чуть позже.",
+"shop.pending": "Покупка ждёт подтверждения.",
+"shop.failed": "Покупка не прошла. Деньги не списаны.",
+"shop.restored": "Покупки восстановлены!",
+"shop.nothingToRestore": "Нечего восстанавливать.",
+"att": "Данные помогут показывать более подходящую рекламу, чтобы игра оставалась бесплатной."
 },
 "de": {
 "btn.give": "Geben",
@@ -279,7 +291,13 @@
 "order.plume.thanks": "Entzückend! Einfach entzückend!",
 "order.gus.ask": "Matrose! Das brauche ich vor dem Auslaufen!",
 "order.gus.thanks": "Volle Fahrt voraus! Prächtig!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "Der Shop ist gerade nicht verfügbar. Versuch es gleich noch mal.",
+"shop.pending": "Der Kauf wartet auf Freigabe.",
+"shop.failed": "Der Kauf hat nicht geklappt. Es wurde nichts abgebucht.",
+"shop.restored": "Käufe wiederhergestellt!",
+"shop.nothingToRestore": "Nichts wiederherzustellen.",
+"att": "Deine Daten werden genutzt, um passendere Werbung zu zeigen und das Spiel kostenlos zu halten."
 },
 "fr": {
 "btn.give": "Donner",
@@ -419,7 +437,13 @@
 "order.plume.thanks": "Délicieux ! Tout simplement délicieux !",
 "order.gus.ask": "Moussaillon ! Il me faut ça avant d'appareiller !",
 "order.gus.thanks": "En avant toute ! Splendide !",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "La boutique est indisponible pour le moment. Réessaie dans un instant.",
+"shop.pending": "L'achat attend une approbation.",
+"shop.failed": "L'achat n'a pas abouti. Aucun montant n'a été débité.",
+"shop.restored": "Achats restaurés !",
+"shop.nothingToRestore": "Rien à restaurer.",
+"att": "Tes données servent à afficher des pubs plus pertinentes et à garder le jeu gratuit."
 },
 "es": {
 "btn.give": "Dar",
@@ -559,7 +583,13 @@
 "order.plume.thanks": "¡Encantador! ¡Sencillamente encantador!",
 "order.gus.ask": "¡Grumete! ¡Necesito esto antes de zarpar!",
 "order.gus.thanks": "¡A toda vela! ¡Espléndido!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "La tienda no está disponible ahora. Inténtalo en un momento.",
+"shop.pending": "La compra está pendiente de aprobación.",
+"shop.failed": "La compra no se completó. No se cobró nada.",
+"shop.restored": "¡Compras restauradas!",
+"shop.nothingToRestore": "Nada que restaurar.",
+"att": "Tus datos se usarán para mostrarte anuncios más relevantes y mantener el juego gratis."
 },
 "it": {
 "btn.give": "Dai",
@@ -699,7 +729,13 @@
 "order.plume.thanks": "Delizioso! Semplicemente delizioso!",
 "order.gus.ask": "Mozzo! Mi serve prima di salpare!",
 "order.gus.thanks": "Avanti tutta! Splendido!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "Il negozio non è disponibile ora. Riprova tra poco.",
+"shop.pending": "L'acquisto è in attesa di approvazione.",
+"shop.failed": "L'acquisto non è andato a buon fine. Nessun addebito.",
+"shop.restored": "Acquisti ripristinati!",
+"shop.nothingToRestore": "Niente da ripristinare.",
+"att": "I tuoi dati serviranno a mostrarti annunci più pertinenti e a mantenere il gioco gratuito."
 },
 "pt": {
 "btn.give": "Entregar",
@@ -839,7 +875,13 @@
 "order.plume.thanks": "Encantador! Simplesmente encantador!",
 "order.gus.ask": "Marujo! Preciso disto antes de zarpar!",
 "order.gus.thanks": "A todo vapor! Esplêndido!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "A loja não está disponível agora. Tente de novo em instantes.",
+"shop.pending": "A compra está aguardando aprovação.",
+"shop.failed": "A compra não foi concluída. Nada foi cobrado.",
+"shop.restored": "Compras restauradas!",
+"shop.nothingToRestore": "Nada para restaurar.",
+"att": "Seus dados serão usados para mostrar anúncios mais relevantes e manter o jogo gratuito."
 },
 "nl": {
 "btn.give": "Geven",
@@ -979,7 +1021,13 @@
 "order.plume.thanks": "Verrukkelijk! Gewoonweg verrukkelijk!",
 "order.gus.ask": "Matroos! Dit heb ik nodig voor we uitvaren!",
 "order.gus.thanks": "Volle kracht vooruit! Prachtig!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "De winkel is nu niet beschikbaar. Probeer het zo opnieuw.",
+"shop.pending": "De aankoop wacht op goedkeuring.",
+"shop.failed": "De aankoop is niet gelukt. Er is niets afgeschreven.",
+"shop.restored": "Aankopen hersteld!",
+"shop.nothingToRestore": "Niets om te herstellen.",
+"att": "Je gegevens worden gebruikt om relevantere advertenties te tonen en het spel gratis te houden."
 },
 "sv": {
 "btn.give": "Ge",
@@ -1119,7 +1167,13 @@
 "order.plume.thanks": "Förtjusande! Helt enkelt förtjusande!",
 "order.gus.ask": "Jungman! Jag behöver det här innan vi lägger ut!",
 "order.gus.thanks": "Full fart framåt! Utmärkt!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "Butiken är inte tillgänglig just nu. Försök igen om en stund.",
+"shop.pending": "Köpet väntar på godkännande.",
+"shop.failed": "Köpet gick inte igenom. Inga pengar drogs.",
+"shop.restored": "Köpen återställda!",
+"shop.nothingToRestore": "Inget att återställa.",
+"att": "Dina data används för att visa mer relevanta annonser och hålla spelet gratis."
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -1259,7 +1313,13 @@
 "order.plume.thanks": "Zachwycające! Po prostu zachwycające!",
 "order.gus.ask": "Majtku! Potrzebuję tego przed wypłynięciem!",
 "order.gus.thanks": "Cała naprzód! Wspaniale!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "Sklep jest teraz niedostępny. Spróbuj za chwilę.",
+"shop.pending": "Zakup czeka na zatwierdzenie.",
+"shop.failed": "Zakup się nie powiódł. Nie pobrano opłaty.",
+"shop.restored": "Zakupy przywrócone!",
+"shop.nothingToRestore": "Nie ma czego przywracać.",
+"att": "Twoje dane posłużą do wyświetlania trafniejszych reklam, dzięki którym gra jest darmowa."
 },
 "tr": {
 "btn.give": "Ver",
@@ -1399,7 +1459,13 @@
 "order.plume.thanks": "Enfes! Kesinlikle enfes!",
 "order.gus.ask": "Tayfa! Denize açılmadan bu lazım!",
 "order.gus.thanks": "Tam yol ileri! Harika!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "Mağaza şu an kullanılamıyor. Birazdan tekrar dene.",
+"shop.pending": "Satın alma onay bekliyor.",
+"shop.failed": "Satın alma tamamlanmadı. Ücret alınmadı.",
+"shop.restored": "Satın almalar geri yüklendi!",
+"shop.nothingToRestore": "Geri yüklenecek bir şey yok.",
+"att": "Verilerin, sana daha uygun reklamlar göstermek ve oyunu ücretsiz tutmak için kullanılır."
 },
 "uk": {
 "btn.give": "Віддати",
@@ -1539,7 +1605,13 @@
 "order.plume.thanks": "Чарівно! Просто чарівно!",
 "order.gus.ask": "Юнго! Мені це треба до відплиття!",
 "order.gus.thanks": "Повний вперед! Чудово!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "Магазин зараз недоступний. Спробуй трохи згодом.",
+"shop.pending": "Покупка чекає на підтвердження.",
+"shop.failed": "Покупка не пройшла. Гроші не списано.",
+"shop.restored": "Покупки відновлено!",
+"shop.nothingToRestore": "Нічого відновлювати.",
+"att": "Дані допоможуть показувати доречнішу рекламу, щоб гра лишалася безкоштовною."
 },
 "ar": {
 "btn.give": "سلّم",
@@ -1679,7 +1751,13 @@
 "order.plume.thanks": "رائع! رائع ببساطة!",
 "order.gus.ask": "يا بحّار! أحتاج هذا قبل الإبحار!",
 "order.gus.thanks": "بأقصى سرعة! ممتاز!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "المتجر غير متاح الآن. حاول بعد قليل.",
+"shop.pending": "عملية الشراء بانتظار الموافقة.",
+"shop.failed": "لم تكتمل عملية الشراء. لم يُخصم أي مبلغ.",
+"shop.restored": "تمت استعادة المشتريات!",
+"shop.nothingToRestore": "لا شيء لاستعادته.",
+"att": "ستُستخدم بياناتك لعرض إعلانات أنسب لك وإبقاء اللعبة مجانية."
 },
 "id": {
 "btn.give": "Berikan",
@@ -1819,7 +1897,13 @@
 "order.plume.thanks": "Menawan! Sungguh menawan!",
 "order.gus.ask": "Awak! Aku butuh ini sebelum berlayar!",
 "order.gus.thanks": "Maju terus! Hebat!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "Toko sedang tidak tersedia. Coba lagi sebentar lagi.",
+"shop.pending": "Pembelian menunggu persetujuan.",
+"shop.failed": "Pembelian gagal. Tidak ada biaya yang dipotong.",
+"shop.restored": "Pembelian dipulihkan!",
+"shop.nothingToRestore": "Tidak ada yang perlu dipulihkan.",
+"att": "Datamu digunakan untuk menampilkan iklan yang lebih relevan dan menjaga game tetap gratis."
 },
 "th": {
 "btn.give": "ส่ง",
@@ -1959,7 +2043,13 @@
 "order.plume.thanks": "น่ารักมาก! น่ารักจริงๆ!",
 "order.gus.ask": "ลูกเรือ! ต้องได้ก่อนออกเรือ!",
 "order.gus.thanks": "เดินหน้าเต็มกำลัง! ยอดเยี่ยม!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "ร้านค้ายังไม่พร้อมใช้งาน ลองใหม่อีกครั้งในอีกสักครู่",
+"shop.pending": "การซื้อกำลังรอการอนุมัติ",
+"shop.failed": "การซื้อไม่สำเร็จ ไม่มีการตัดเงิน",
+"shop.restored": "กู้คืนการซื้อแล้ว!",
+"shop.nothingToRestore": "ไม่มีรายการให้กู้คืน",
+"att": "ข้อมูลของคุณจะใช้เพื่อแสดงโฆษณาที่ตรงใจขึ้นและทำให้เกมฟรีต่อไป"
 },
 "vi": {
 "btn.give": "Giao",
@@ -2099,7 +2189,13 @@
 "order.plume.thanks": "Tuyệt vời! Thật là tuyệt vời!",
 "order.gus.ask": "Thủy thủ! Ta cần cái này trước khi ra khơi!",
 "order.gus.thanks": "Tiến hết tốc lực! Xuất sắc!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "Cửa hàng hiện chưa sẵn sàng. Thử lại sau giây lát.",
+"shop.pending": "Giao dịch đang chờ phê duyệt.",
+"shop.failed": "Giao dịch không thành công. Không bị trừ tiền.",
+"shop.restored": "Đã khôi phục giao dịch!",
+"shop.nothingToRestore": "Không có gì để khôi phục.",
+"att": "Dữ liệu của bạn được dùng để hiển thị quảng cáo phù hợp hơn và giữ trò chơi miễn phí."
 },
 "ja": {
 "btn.give": "渡す",
@@ -2239,7 +2335,13 @@
 "order.plume.thanks": "すてき！本当にすてき！",
 "order.gus.ask": "水夫！出航前にこれがいる！",
 "order.gus.thanks": "全速前進！見事だ！",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "ショップは現在ご利用いただけません。少し後でもう一度お試しください。",
+"shop.pending": "購入は承認待ちです。",
+"shop.failed": "購入できませんでした。料金は発生していません。",
+"shop.restored": "購入を復元しました！",
+"shop.nothingToRestore": "復元する購入はありません。",
+"att": "データは、より関連性の高い広告を表示し、ゲームを無料で提供し続けるために使用されます。"
 },
 "ko": {
 "btn.give": "전달",
@@ -2379,7 +2481,13 @@
 "order.plume.thanks": "훌륭해! 정말 훌륭해!",
 "order.gus.ask": "선원! 출항 전에 이게 필요해!",
 "order.gus.thanks": "전속력으로! 멋져!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "지금은 상점을 이용할 수 없어요. 잠시 후 다시 시도해 주세요.",
+"shop.pending": "구매가 승인을 기다리고 있어요.",
+"shop.failed": "구매가 완료되지 않았어요. 결제되지 않았어요.",
+"shop.restored": "구매를 복원했어요!",
+"shop.nothingToRestore": "복원할 구매가 없어요.",
+"att": "데이터는 더 관련성 높은 광고를 보여 주고 게임을 무료로 유지하는 데 사용됩니다."
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -2519,7 +2627,13 @@
 "order.plume.thanks": "妙极了！简直妙极了！",
 "order.gus.ask": "水手！起航前我需要这个！",
 "order.gus.thanks": "全速前进！太棒了！",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "商店暂时无法使用，请稍后再试。",
+"shop.pending": "购买正在等待批准。",
+"shop.failed": "购买未成功，未扣款。",
+"shop.restored": "已恢复购买！",
+"shop.nothingToRestore": "没有可恢复的购买。",
+"att": "你的数据将用于展示更相关的广告，让游戏保持免费。"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -2659,7 +2773,13 @@
 "order.plume.thanks": "妙極了！簡直妙極了！",
 "order.gus.ask": "水手！啟航前我需要這個！",
 "order.gus.thanks": "全速前進！太棒了！",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "商店暫時無法使用，請稍後再試。",
+"shop.pending": "購買正在等待核准。",
+"shop.failed": "購買未成功，未扣款。",
+"shop.restored": "已回復購買！",
+"shop.nothingToRestore": "沒有可回復的購買。",
+"att": "你的資料將用於顯示更相關的廣告，讓遊戲保持免費。"
 },
 "hi": {
 "btn.give": "दें",
@@ -2799,7 +2919,13 @@
 "order.plume.thanks": "लाजवाब! बस लाजवाब!",
 "order.gus.ask": "नाविक! रवाना होने से पहले यह चाहिए!",
 "order.gus.thanks": "पूरी रफ़्तार से आगे! शानदार!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "दुकान अभी उपलब्ध नहीं है। थोड़ी देर में फिर कोशिश करें।",
+"shop.pending": "खरीद मंज़ूरी का इंतज़ार कर रही है।",
+"shop.failed": "खरीद पूरी नहीं हुई। कोई पैसा नहीं कटा।",
+"shop.restored": "खरीदारी बहाल हो गई!",
+"shop.nothingToRestore": "बहाल करने को कुछ नहीं है।",
+"att": "आपका डेटा ज़्यादा उपयुक्त विज्ञापन दिखाने और गेम को मुफ़्त रखने के लिए इस्तेमाल होगा।"
 },
 "ms": {
 "btn.give": "Beri",
@@ -2939,6 +3065,12 @@
 "order.plume.thanks": "Menawan! Sungguh menawan!",
 "order.gus.ask": "Kelasi! Saya perlukan ini sebelum belayar!",
 "order.gus.thanks": "Maju sepenuh kuasa! Hebat!",
-"ch.cave.enter": "…"
+"ch.cave.enter": "…",
+"shop.unavailable": "Kedai tidak tersedia sekarang. Cuba lagi sebentar.",
+"shop.pending": "Pembelian menunggu kelulusan.",
+"shop.failed": "Pembelian tidak berjaya. Tiada caj dikenakan.",
+"shop.restored": "Pembelian dipulihkan!",
+"shop.nothingToRestore": "Tiada apa untuk dipulihkan.",
+"att": "Data anda digunakan untuk memaparkan iklan yang lebih berkaitan dan memastikan permainan kekal percuma."
 }
 }

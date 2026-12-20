@@ -56,7 +56,7 @@ struct PopupCard<Content: View>: View {
                         .background(Stretch("btn_red", corner: 0.4))
                 }
                 .buttonStyle(Squish())
-                .offset(x: 8, y: -8)
+                .offset(x: 2, y: -8)
             }
         }
     }

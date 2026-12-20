@@ -140,10 +140,22 @@ final class GameStore: ObservableObject {
         } else {
             var t = TutorialState()
             t.finishIntro(skipped: true)
+            if game.state.level >= 3 || !game.state.restored.isEmpty { t.markDone() }
             self.tutorial = t
         }
         isPreview = preview != nil
         if !isPreview { start() }
+        if !isPreview, UserDefaults.standard.data(forKey: "huemend.state.v1") == nil {
+            Cloud.shared.pullIfFresh { [weak self] cloud in
+                guard let self, cloud.level > self.game.state.level || cloud.restored.count > self.game.state.restored.count else { return }
+                guard self.game.adopt(cloud) else { return }
+                var t = TutorialState(); t.finishIntro(skipped: true); t.markDone()
+                self.tutorial = t
+                self.plumLine = nil
+                self.rev += 1
+                self.save()
+            }
+        }
         plumLine = tutorialLine
     }
 
@@ -223,6 +235,10 @@ final class GameStore: ObservableObject {
 
     func deliver(_ order: Order) {
         lastAction = Date()
+        // blocking tutorial steps before "give": keep the lesson order
+        if !tutorial.isDone, [.intro, .tapGenerator, .tapAgain, .mergeTwo].contains(tutorial.step) {
+            Sound.play(.fail, volume: 0.5); return
+        }
         let cells = game.matchingCells(for: order)
         guard game.deliver(orderId: order.id) else { return }
         Track.log("order_done", ["stars": order.stars, "level": game.state.level])
@@ -391,6 +407,14 @@ final class GameStore: ObservableObject {
 
     var tutorialLine: String? {
         tutorial.isDone ? nil : tutorial.step.line
+    }
+
+    @Published var toast: String?
+    func showToast(_ key: String) {
+        toast = key
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) { [weak self] in
+            if self?.toast == key { self?.toast = nil }
+        }
     }
 
     func say(_ key: String) {

@@ -26,8 +26,8 @@ struct RootView: View {
             let loc = store.game.currentLocation?.id ?? "square"
             ZStack {
                 // the board's backdrop is grey and fills with colour as the location is restored
+                // always under everything: no bare edge behind the valley either
                 SceneBackground(name: "loc_\(loc)_grey")
-                    .opacity(store.screen == .board ? 1 : 0)
                 SceneBackground(name: "loc_\(loc)")
                     .opacity(store.screen == .board ? 0.3 + 0.7 * store.game.colorProgress(loc) : 0)
                 Color.white.opacity(store.screen == .board ? 0.18 : 0).ignoresSafeArea()
@@ -72,7 +72,22 @@ struct RootView: View {
                         .transition(.scale(scale: 0.85).combined(with: .opacity))
                         .zIndex(50)
                 }
+                if let t = store.toast {
+                    Text(L10n.t(t))
+                        .font(Theme.font(15)).foregroundColor(Theme.ink)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 18).padding(.vertical, 12)
+                        .frame(maxWidth: min(W - 48, 380))
+                        .background(Stretch("panel_paper"))
+                        .shadow(radius: 6)
+                        .padding(.top, safeTop + 64)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .zIndex(60)
+                        .allowsHitTesting(false)
+                }
             }
+            .animation(.spring(response: 0.35, dampingFraction: 0.8), value: store.toast)
             .coordinateSpace(name: "root")
             .onPreferenceChange(HUDFramesKey.self) { frames = $0 }
             .animation(.spring(response: 0.35, dampingFraction: 0.8), value: store.overlay)
@@ -240,7 +255,7 @@ struct PlumHelper: View {
     var body: some View {
         if let key = store.plumLine {
             HStack(alignment: compact ? .center : .bottom, spacing: compact ? 0 : -6) {
-                Sprite(store.tutorial.isDone ? "plum_happy" : "plum_pointing")
+                Sprite(store.tutorial.isDone ? (store.state.equippedSkin.map { "plum_skin_\($0)" } ?? "plum_happy") : "plum_pointing")
                     .frame(width: compact ? 58 : 78, height: compact ? 58 : 78)
                     .offset(y: bob)
                     .padding(.top, compact ? -14 : 0)
@@ -297,7 +312,7 @@ struct FlightsLayer: View {
     }
 
     private func point(_ c: Int) -> CGPoint {
-        guard let b = frames["board"] else { return .zero }
+        guard let b = frames["board"] else { return CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY) }
         let cols = store.game.balance.cols
         return CGPoint(x: b.minX + 6 + (CGFloat(c % cols) + 0.5) * cell, y: b.minY + 6 + (CGFloat(c / cols) + 0.5) * cell)
     }

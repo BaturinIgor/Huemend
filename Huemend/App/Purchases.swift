@@ -48,6 +48,7 @@ final class Purchases: ObservableObject {
         guard busy == nil else { return }
         guard let p = products[id] else {
             Sound.play(.fail)
+            GameStore.shared.showToast("shop.unavailable")
             Task { await load() }
             return
         }
@@ -55,9 +56,14 @@ final class Purchases: ObservableObject {
         Task {
             defer { busy = nil }
             do {
-                if case .success(let v) = try await p.purchase() { await handle(v) }
+                switch try await p.purchase() {
+                case .success(let v): await handle(v)
+                case .pending: GameStore.shared.showToast("shop.pending")
+                default: break   // the player cancelled: no message
+                }
             } catch {
                 Sound.play(.fail)
+                GameStore.shared.showToast("shop.failed")
             }
         }
     }
@@ -66,7 +72,10 @@ final class Purchases: ObservableObject {
     func restore() {
         Task {
             try? await AppStore.sync()
-            for await r in Transaction.currentEntitlements { await handle(r) }
+            var any = false
+            for await r in Transaction.currentEntitlements { any = true; await handle(r) }
+            for await r in Transaction.unfinished { any = true; await handle(r) }
+            GameStore.shared.showToast(any ? "shop.restored" : "shop.nothingToRestore")
         }
     }
 

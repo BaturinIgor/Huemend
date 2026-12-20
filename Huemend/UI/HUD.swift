@@ -221,8 +221,22 @@ struct ComboBar: View {
         let left = max(0, Int((store.state.frenzyUntil ?? .distantPast).timeIntervalSinceNow.rounded(.up)))
         let fill = frenzy ? Double(left) / 20.0 : store.state.combo
         let tease = !frenzy && store.state.combo >= 0.75 && store.state.gems >= Shop.frenzyGems && store.tutorial.isDone
-        let barW = width - 32 - (tease ? 92 : 0)
+        let luckyLeft = max(0, Int((store.state.luckyBoostUntil ?? .distantPast).timeIntervalSinceNow))
+        let lucky = luckyLeft > 0
+        let barW = width - 32 - (tease ? 92 : 0) - (lucky ? 84 : 0)
         HStack(spacing: 8) {
+            if lucky {
+                // lucky hour bought in the starter pack: visible, with time left
+                HStack(spacing: 3) {
+                    Sprite("ic_hourglass").frame(width: 18, height: 18)
+                    Outlined(text: luckyLeft >= 3600 ? "\(luckyLeft / 3600)h" : "\(luckyLeft / 60 + 1)m", size: 13)
+                }
+                .frame(width: 76, height: 28)
+                .background(Stretch("btn_green", corner: 0.4))
+                .overlay(alignment: .top) {
+                    Outlined(text: L10n.t("fx.lucky"), size: 10).offset(y: -10)
+                }
+            }
             ZStack(alignment: .leading) {
                 Stretch("hud_bar", corner: 0.45)
                 Stretch("hud_bar_rainbow", corner: 0.45)

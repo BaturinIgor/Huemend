@@ -51,7 +51,7 @@ public struct Catalog: Equatable {
             ids.enumerated().map { ObjectDef(id: $0.element, stars: base + $0.offset * step) }
         }
         let locations = [
-            LocationDef(id: "square", chains: ["paint", "flower"], villagers: ["willow", "mira"],
+            LocationDef(id: "square", chains: ["paint", "flower"], villagers: ["willow", "mira", "toby"],
                         objects: objs(["fountain", "bench", "lamp", "flower_cart", "notice_board", "well", "cottage_door", "clock_post"], base: 1, step: 1)),
             LocationDef(id: "meadow", chains: ["bake"], villagers: ["bun", "willow", "mira"],
                         objects: objs(["windmill", "beehive", "haystack", "fence", "wheelbarrow", "scarecrow", "flour_sacks", "gate"], base: 3, step: 1)),

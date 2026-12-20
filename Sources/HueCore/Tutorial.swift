@@ -57,7 +57,23 @@ public struct TutorialState: Codable, Equatable {
 
     public init() {}
 
+    enum CodingKeys: String, CodingKey { case step, seenFeatures, taps, skippedIntro }
+
+    /// Lenient: unknown steps or missing fields never restart the tutorial for veterans.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let raw = (try? c.decodeIfPresent(String.self, forKey: .step)) ?? nil
+        step = raw.flatMap(TutorialStep.init(rawValue:)) ?? (raw == nil ? .intro : .done)
+        seenFeatures = ((try? c.decodeIfPresent([String].self, forKey: .seenFeatures)) ?? nil)?
+            .compactMap(FeatureIntro.init(rawValue:)) ?? []
+        taps = ((try? c.decodeIfPresent(Int.self, forKey: .taps)) ?? nil) ?? 0
+        skippedIntro = ((try? c.decodeIfPresent(Bool.self, forKey: .skippedIntro)) ?? nil) ?? false
+    }
+
     public var isDone: Bool { step == .done }
+
+    /// A save that is clearly past the tutorial (lost tutorial file).
+    public mutating func markDone() { step = .done }
 
     /// Комикс закончился или пропущен.
     public mutating func finishIntro(skipped: Bool = false) {

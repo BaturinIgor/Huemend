@@ -136,6 +136,10 @@ extension Game {
             let from = max(now(), state.vipUntil ?? .distantPast)
             state.vipUntil = from.addingTimeInterval(Double(p.vipDays) * 86400)
         }
+        if let skin = p.skin {
+            if !state.purchased.contains("skin_" + skin) { state.purchased.append("skin_" + skin) }
+            state.equippedSkin = skin
+        }
         if p.frenzy { startFrenzy() }
         if p.brushes > 0 { addBrushes(p.brushes, capped: false) }
         for k in p.packs { givePack(k) }

@@ -2,11 +2,11 @@
 import sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from en_ru import EN, RU
-import eu1, eu2, as1, as2, shop, fix1, story1, story2
+import eu1, eu2, as1, as2, shop, fix1, story1, story2, fix2
 out = {"en": dict(EN), "ru": dict(RU)}
 for m in (eu1, eu2, as1, as2):
     out.update({k: dict(v) for k, v in m.L.items()})
-for m in (shop, fix1, story1, story2):
+for m in (shop, fix1, story1, story2, fix2):
     for l, d in m.L.items():
         out[l].update(d)
 # zh-Hant: Simplified characters that slipped through the converter
@@ -17,3 +17,12 @@ for k, v in out["zh-Hant"].items():
     out["zh-Hant"][k] = v
 json.dump(out, open("Huemend/Resources/l10n.json", "w"), ensure_ascii=False, indent=0)
 print(len(out), "languages")
+
+# ATT prompt text per language (InfoPlist.strings, picked up by the Resources folder)
+import fix2 as _f2
+lp = {"zh-Hans": "zh-Hans", "zh-Hant": "zh-Hant", "pt": "pt-BR"}
+for l, d in _f2.L.items():
+    for folder in [lp.get(l, l)]:
+        os.makedirs(f"Huemend/Resources/Loc/{folder}.lproj", exist_ok=True)
+        open(f"Huemend/Resources/Loc/{folder}.lproj/InfoPlist.strings", "w").write(
+            '"NSUserTrackingUsageDescription" = "%s";\n' % d["att"].replace('"', '\\"'))

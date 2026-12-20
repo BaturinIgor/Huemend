@@ -121,6 +121,21 @@ final class Cloud {
     private var pending: GameState?
     private var scheduled = false
 
+    /// Fresh install (no local save): bring back the cloud copy if it is further along.
+    /// The anonymous uid lives in the keychain, so it survives a reinstall on the same device.
+    func pullIfFresh(_ done: @escaping @MainActor (GameState) -> Void) {
+        #if canImport(FirebaseAuth) && canImport(FirebaseFirestore)
+        guard Boot.firebaseOn, let uid = Auth.auth().currentUser?.uid else { return }
+        Task { @MainActor in
+            guard let snap = try? await Firestore.firestore().collection("players").document(uid).getDocument(),
+                  let blob = snap.data()?["save"] as? String,
+                  let data = Data(base64Encoded: blob),
+                  let state = try? GameState.decoded(data) else { return }
+            done(state)
+        }
+        #endif
+    }
+
     func pushSoon(_ state: GameState) {
         guard Boot.firebaseOn else { return }
         pending = state

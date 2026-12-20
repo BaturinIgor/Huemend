@@ -87,6 +87,8 @@ public struct GameState: Codable, Equatable {
 
     /// Магазин и донат.
     public var purchased: [String] = []
+    /// Plum's outfit shown in the helper ("chef", "royal"…), nil = default fox.
+    public var equippedSkin: String?
     public var grantedTransactions: [String] = []
     public var firstPurchaseDone = false
     public var piggyGems: Int = 0

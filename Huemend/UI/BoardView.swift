@@ -16,6 +16,8 @@ struct BoardView: View {
     @State private var dragFrom: Int?
     @State private var dragOffset: CGSize = .zero
     @State private var dragging = false
+    @State private var settling = false   // a rejected drop is springing back
+    @State private var dragGen = 0
     @State private var hoverCell: Int?
 
     private var cols: Int { store.game.balance.cols }
@@ -122,6 +124,7 @@ struct BoardView: View {
     private var drag: some Gesture {
         DragGesture(minimumDistance: 0, coordinateSpace: .local)
             .onChanged { v in
+                if settling { settling = false; dragGen += 1; reset() }  // a new drag cuts the spring-back
                 if dragFrom == nil, let c = cellAt(v.startLocation), let p = store.state.cells[c], p.isMovable {
                     dragFrom = c
                 }
@@ -145,17 +148,26 @@ struct BoardView: View {
                     let before = store.state.cells[from]
                     store.move(from, to)
                     if store.state.cells[from] == before {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { dragOffset = .zero }
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { reset() }
+                        springBack(0.35)
                         return
                     }
                     selected = store.state.cells[to] != nil ? to : nil
                     reset()
                 } else {
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { dragOffset = .zero }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { reset() }
+                    springBack(0.3)
                 }
             }
+    }
+
+    private func springBack(_ t: Double) {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { dragOffset = .zero }
+        settling = true
+        let gen = dragGen
+        DispatchQueue.main.asyncAfter(deadline: .now() + t) {
+            guard gen == dragGen, settling else { return }
+            settling = false
+            reset()
+        }
     }
 
     private func reset() {

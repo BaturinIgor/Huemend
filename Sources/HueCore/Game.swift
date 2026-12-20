@@ -124,7 +124,12 @@ public final class Game {
     }
 
     public var isVIP: Bool { (state.vipUntil ?? .distantPast) > now() }
-    public var isFrenzy: Bool { (state.frenzyUntil ?? .distantPast) > now() }
+    /// A clock moved back can't stretch the 20 s frenzy into hours.
+    public var isFrenzy: Bool {
+        guard let u = state.frenzyUntil else { return false }
+        let left = u.timeIntervalSince(now())
+        return left > 0 && left <= balance.frenzyDuration + 1
+    }
     public var isLuckyBoost: Bool { (state.luckyBoostUntil ?? .distantPast) > now() }
 
     /// Сколько секунд до следующей единицы энергии (nil - энергия полная).
@@ -627,4 +632,13 @@ public final class Game {
     func testSet(_ index: Int, _ piece: Piece?) { state.cells[index] = piece }
     func testClearBoard() { state.cells = [Piece?](repeating: nil, count: balance.cellCount) }
     func testMutate(_ f: (inout GameState) -> Void) { f(&state) }
+
+    /// Cloud restore on a fresh install: adopt a saved state (same board size only).
+    @discardableResult
+    public func adopt(_ saved: GameState) -> Bool {
+        guard saved.cells.count == balance.cellCount else { return false }
+        state = saved
+        refreshEnergy()
+        return true
+    }
 }
