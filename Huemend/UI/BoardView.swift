@@ -222,7 +222,7 @@ struct BoardView: View {
     private func tapped(_ c: Int) {
         guard let p = store.state.cells[c] else { selected = nil; return }
         switch p {
-        case .generator, .gift, .chest:
+        case .generator, .gift, .chest, .bubble:
             selected = c
             store.tap(c)
         case .item, .rainbow, .visitor, .pinata, .fog:
