@@ -40,6 +40,7 @@ public enum Workshops {
 public struct WorkshopState: Codable, Equatable {
     public var level = 0
     public var since: Date?
+    public init(level: Int = 0, since: Date? = nil) { self.level = level; self.since = since }
 }
 
 /// A courier crate: which goods it wants and what it pays.
@@ -49,6 +50,9 @@ public struct Delivery: Codable, Equatable, Identifiable {
     public let rewards: [OrderReward]
     /// A done crate waits empty until this moment.
     public var readyAt: Date?
+    public init(id: Int, needs: [String: Int], rewards: [OrderReward], readyAt: Date? = nil) {
+        self.id = id; self.needs = needs; self.rewards = rewards; self.readyAt = readyAt
+    }
 }
 
 public extension Game {
