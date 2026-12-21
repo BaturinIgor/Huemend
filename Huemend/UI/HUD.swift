@@ -437,13 +437,13 @@ struct OrderCard: View {
     /// Every reward as a small list right of the villager: two columns, fixed slots, "+N" if more.
     private func rewardList(_ w: CGFloat, _ h: CGFloat) -> some View {
         let all = Self.entries(order)
-        let rows = max(1, Int((h - 2) / 18))
+        let rows = max(1, Int((h - 6) / 15))
         let cap = rows * 2
         let shown = all.count > cap ? Array(all.prefix(cap - 1)) : all
         let hidden = all.count - shown.count
         let colW = (w - 4) / 2
         let cells: [Entry?] = shown.map { $0 } + (hidden > 0 ? [nil] : [])
-        return VStack(alignment: .leading, spacing: 2) {
+        return VStack(alignment: .leading, spacing: 0) {
             ForEach(0..<rows, id: \.self) { r in
                 HStack(spacing: 4) {
                     ForEach(0..<2, id: \.self) { c in
@@ -452,7 +452,7 @@ struct OrderCard: View {
                             if k < cells.count {
                                 if let e = cells[k] {
                                     HStack(spacing: 1) {
-                                        Sprite(e.icon).frame(width: 15, height: 15)
+                                        Sprite(e.icon).frame(width: 14, height: 14)
                                             .colorMultiply(e.tint == nil ? .white : Self.tintColor(e.tint))
                                         if let t = e.text {
                                             Text(t).font(Theme.font(12)).foregroundColor(Theme.ink)
@@ -464,7 +464,7 @@ struct OrderCard: View {
                                 }
                             }
                         }
-                        .frame(width: colW, height: 16, alignment: .leading)
+                        .frame(width: colW, height: 15, alignment: .leading)
                     }
                 }
             }
