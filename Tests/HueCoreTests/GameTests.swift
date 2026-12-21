@@ -469,6 +469,10 @@ final class ShopTests: XCTestCase {
         let clock = Clock()
         let g = makeGame(clock)
         XCTAssertTrue(g.grantPurchase("starter", transactionId: "a"))
+        let gems = g.state.gems
+        // a second buy of a one-time offer pays gems instead of the offer again (never lose the money)
+        XCTAssertTrue(g.grantPurchase("starter", transactionId: "b"))
+        XCTAssertGreaterThanOrEqual(g.state.gems, gems + 150)
         XCTAssertFalse(g.grantPurchase("starter", transactionId: "b"))
         XCTAssertTrue(g.state.cells.contains { $0 == .gift(3) })
     }
