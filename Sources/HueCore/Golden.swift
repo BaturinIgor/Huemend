@@ -9,8 +9,14 @@ import Foundation
 /// Bots (round 11, 45 days): before this a strong free player had nothing to restore from day 11 and
 /// piled a million coins by day 45; an everyday player finished on day 25.
 public enum Golden {
-    /// Small rewards, one per gilded object, in turn.
-    public static let objectRewards: [[OrderReward]] = [[.chest(.energy, 1)], [.pack(.silver)], [.gems(10)], [.gift(3)]]
+    /// Small rewards, one per gilded object, in turn. Every object gives energy back: bots v6 showed that
+    /// the lap took a strong free player's coins from the workshops and the energy wall met him in 42 % of
+    /// sessions (20 % before the lap), so gilding feeds the next session a little (about 4 % of the energy
+    /// an object costs to earn).
+    public static let objectEnergy = 50
+    public static let objectRewards: [[OrderReward]] = [
+        [.energy(objectEnergy), .chest(.energy, 1)], [.energy(objectEnergy), .pack(.silver)],
+        [.energy(objectEnergy), .gems(5)], [.energy(objectEnergy), .gift(3)]]
     public static func objectReward(number n: Int) -> [OrderReward] { objectRewards[max(0, n) % objectRewards.count] }
     /// A whole location in gold.
     public static let locationRewards: [OrderReward] = [.pack(.gold), .gems(40)]
