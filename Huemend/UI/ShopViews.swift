@@ -15,11 +15,11 @@ struct ProductChips: View {
     var firstDouble = false
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: min(10, size * 0.3)) {
             ForEach(Array(chips.enumerated()), id: \.offset) { _, c in
                 VStack(spacing: 0) {
                     Sprite(c.0).frame(width: size, height: size)
-                    Outlined(text: c.1, size: max(12, size * 0.4))
+                    Outlined(text: c.1, size: max(size < 14 ? 9 : 12, size * 0.4))
                         .fixedSize()
                 }
             }
