@@ -109,10 +109,10 @@ struct Counter: View {
             Sprite(icon)
             VStack(spacing: -2) {
                 // r5: numbers roll to the new value instead of snapping
-                Text(value).font(Theme.font(20)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.45)
+                Text(value).font(Theme.num(17)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.5)
                     .contentTransition(.numericText())
                     .animation(.easeOut(duration: 0.35), value: value)
-                if let sub { Text(sub).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
+                if let sub { Text(sub).font(Theme.num(10)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
             }
             .frame(maxWidth: .infinity)
             .padding(.leading, narrow ? 27 : 33)
@@ -352,7 +352,7 @@ struct OptionalAnchor: ViewModifier {
 struct PillLabel: View {
     let text: String
     var body: some View {
-        Text(text).font(Theme.font(12)).foregroundColor(.white)
+        Text(text).font(Theme.num(12)).foregroundColor(.white)
             .lineLimit(1).minimumScaleFactor(0.7)
             .padding(.horizontal, 5)
             .frame(minWidth: 30, maxWidth: 52)
@@ -667,7 +667,7 @@ struct OrderCard: View {
                     Sprite(e.icon).frame(width: e.text == nil ? 16 : 13, height: e.text == nil ? 16 : 13)
                         .colorMultiply(e.tint == nil ? .white : Self.tintColor(e.tint))
                     if let t = e.text {
-                        Text(t).font(Theme.font(12)).foregroundColor(.white)
+                        Text(t).font(Theme.num(12)).foregroundColor(.white)
                             .lineLimit(1).minimumScaleFactor(0.7)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }

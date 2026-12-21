@@ -214,6 +214,9 @@ enum Theme {
 
     /// Nunito has Latin, Cyrillic and Vietnamese. Scripts it lacks (Arabic, Devanagari, Thai, CJK) use the
     /// system rounded heavy face, so a line never mixes two fonts; Arabic and Hindi are a touch smaller (taller glyphs).
+    /// Numbers (counters, rewards, labels): the genre's narrow round display face, same in every language.
+    static func num(_ size: CGFloat) -> Font { .custom("LilitaOne", size: size) }
+
     static func font(_ size: CGFloat) -> Font {
         switch L10n.lang {
         case "ar", "hi": return .system(size: size * 0.9, weight: .heavy, design: .rounded)

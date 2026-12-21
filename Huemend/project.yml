@@ -87,7 +87,7 @@ targets:
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIRequiresFullScreen: true
-        UIAppFonts: ["Fonts/Nunito-Black.ttf", "Fonts/YesevaOne-Regular.ttf"]
+        UIAppFonts: ["Fonts/Nunito-Black.ttf", "Fonts/YesevaOne-Regular.ttf", "Fonts/LilitaOne-Regular.ttf"]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown]
         ITSAppUsesNonExemptEncryption: false
