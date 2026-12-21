@@ -117,7 +117,7 @@ final class AlbumTests: XCTestCase {
         let e = g.state.energy
         XCTAssertTrue(g.exchangeDupesForEnergy(1))
         XCTAssertEqual(g.state.dupeStars, 10)
-        XCTAssertEqual(g.state.energy, e + 130)
+        XCTAssertEqual(g.state.energy, e + Album.dupeEnergy[1].energy)
         XCTAssertFalse(g.exchangeDupesForEnergy(0))
     }
 
@@ -185,7 +185,7 @@ final class AlbumTests: XCTestCase {
         g.testSet(0, .item(Item("paint", 1)))
         XCTAssertTrue(g.deliver(orderId: 79))
         XCTAssertEqual(g.state.stars, 0)
-        XCTAssertGreaterThanOrEqual(g.state.coins, 60)
+        XCTAssertGreaterThanOrEqual(g.state.coins, 3 * g.balance.finishedStarCoins)
     }
 
     func testMonthMath() {

@@ -98,7 +98,7 @@ final class BoardTests: XCTestCase {
         XCTAssertTrue(g.isMarathon)
         g.marathonSpend(260)
         XCTAssertEqual(g.state.marathonPaid, 2)
-        XCTAssertEqual(g.state.gems, 10)
+        XCTAssertEqual(g.state.gems, 5)
         // the window closes: spending no longer counts
         clock.advance(b.marathonLength + 1)
         g.marathonSpend(1000)
@@ -219,6 +219,49 @@ final class BoardTests: XCTestCase {
         g.move(from: 0, to: 1)
         XCTAssertEqual(g.piece(at: 1)?.item, Item("paint", 2))
         XCTAssertTrue(g.events.contains(.lucky(cell: 1, result: Item("paint", 2))))
+    }
+
+    func testLuckyMergeIsForSmallPiecesOnly() {
+        let clock = Clock()
+        var b = Balance(); b.luckyChance = 1
+        let g = makeGame(clock, balance: b)
+        // the ordinary result (tier 5) is above the cap: no jump, however lucky
+        let t = b.luckyMaxTier
+        g.testSet(0, .item(Item("paint", t)))
+        g.testSet(1, .item(Item("paint", t)))
+        g.move(from: 0, to: 1)
+        XCTAssertEqual(g.piece(at: 1)?.item, Item("paint", t + 1))
+        // one tier lower the jump still happens
+        g.testSet(2, .item(Item("paint", t - 1)))
+        g.testSet(3, .item(Item("paint", t - 1)))
+        g.move(from: 2, to: 3)
+        XCTAssertEqual(g.piece(at: 3)?.item, Item("paint", t + 1))
+    }
+
+    func testEveryNextRushOfTheDayTakesLonger() {
+        let clock = Clock()
+        var b = Balance(); b.luckyChance = 0; b.comboPerMerge = 0.7; b.comboChainBonus = 0; b.frenzyFatigue = 1; b.frenzyDuration = 5
+        let g = makeGame(clock, balance: b)
+        func mergesToRush() -> Int {
+            var n = 0
+            while !g.isFrenzy, n < 50 {
+                g.testSet(20, .item(Item("paint", 0)))
+                g.testSet(21, .item(Item("paint", 0)))
+                g.move(from: 20, to: 21)
+                g.testSet(21, nil)
+                clock.advance(1)
+                n += 1
+            }
+            clock.advance(b.frenzyDuration + 1)
+            return n
+        }
+        // 0.7 a merge, then 0.35, then 0.233
+        XCTAssertEqual(mergesToRush(), 2)
+        XCTAssertEqual(mergesToRush(), 3)
+        XCTAssertEqual(mergesToRush(), 5)
+        // a new day starts fresh
+        clock.advance(86400)
+        XCTAssertEqual(mergesToRush(), 2)
     }
 
     func testMergeFiveGivesThree() {
