@@ -354,13 +354,15 @@ struct StudioScreen: View {
                         VStack(spacing: 2) {
                             Button { Sound.play(.click); withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { color = c } } label: {
                                 ZStack(alignment: .bottomTrailing) {
-                                    if color == c { HaloGlow(color: PaintColors.all[c], size: slot * 1.2) }
                                     Sprite("paint_jar_\(c)").frame(width: slot * 0.95, height: slot * 0.95)
                                         .opacity(need == 0 ? 0.4 : 1)
                                     Outlined(text: "\(store.game.paintFills(c))", size: 12)
                                         .padding(.horizontal, 5)
                                         .background(Capsule().fill(Theme.ink.opacity(0.7)))
                                 }
+                                // fixed box: the halo of the picked jar must not push its buy button down
+                                .frame(width: slot, height: slot * 0.95)
+                                .background { if color == c { HaloGlow(color: PaintColors.all[c], size: slot * 1.2) } }
                                 .offset(y: color == c ? -10 : 0)
                             }
                             .buttonStyle(Squish())

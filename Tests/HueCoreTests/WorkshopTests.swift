@@ -69,8 +69,16 @@ final class WorkshopTests: XCTestCase {
         XCTAssertEqual(g.state.wearing["willow"], 0)
         XCTAssertFalse(g.buyOutfit("willow", 0))
         XCTAssertEqual(g.wardrobeBonus, 0)
+        XCTAssertFalse(g.claimWardrobeGift(0))
+        _ = g.buyOutfit("willow", 1); _ = g.buyOutfit("toby", 0)
+        XCTAssertEqual(g.wardrobeBonus, 1)
+        let gems = g.state.gems
+        XCTAssertTrue(g.claimWardrobeGift(0))
+        XCTAssertEqual(g.state.gems, gems + 20)
+        XCTAssertFalse(g.claimWardrobeGift(0))
         for v in Workshops.order { for k in 0..<2 { _ = g.buyOutfit(v, k) } }
         XCTAssertEqual(g.wardrobeBonus, Wardrobe.fullSetBonus)
+        XCTAssertTrue(g.wardrobeGiftReady(3))
         g.wear("willow", nil)
         XCTAssertNil(g.state.wearing["willow"])
     }

@@ -252,7 +252,14 @@
 "lottery.left": "Tickets left today: %d",
 "lottery.draw": "Draw",
 "lottery.luck": "Luck %d/%d: the 10th draw is the jackpot",
-"lottery.jackpot": "Jackpot!"
+"lottery.jackpot": "Jackpot!",
+"wardrobe.wear": "Wear",
+"wardrobe.worn": "Worn",
+"wardrobe.base": "Everyday",
+"wardrobe.coll": "Collection",
+"wardrobe.step": "Outfits: %d",
+"wardrobe.pct": "+%d%% coins",
+"wardrobe.claim": "Claim"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -507,7 +514,14 @@
 "lottery.left": "Билетов на сегодня: %d",
 "lottery.draw": "Тянуть",
 "lottery.luck": "Удача %d/%d: 10-й билет — джекпот",
-"lottery.jackpot": "Джекпот!"
+"lottery.jackpot": "Джекпот!",
+"wardrobe.wear": "Надеть",
+"wardrobe.worn": "Надет",
+"wardrobe.base": "Обычный",
+"wardrobe.coll": "Коллекция",
+"wardrobe.step": "Нарядов: %d",
+"wardrobe.pct": "+%d%% монет",
+"wardrobe.claim": "Забрать"
 },
 "de": {
 "btn.give": "Geben",
@@ -831,7 +845,14 @@
 "lottery.left": "Lose heute übrig: %d",
 "lottery.draw": "Ziehen",
 "lottery.luck": "Glück %d/%d: das 10. Los ist der Jackpot",
-"lottery.jackpot": "Jackpot!"
+"lottery.jackpot": "Jackpot!",
+"wardrobe.wear": "Anziehen",
+"wardrobe.worn": "Getragen",
+"wardrobe.base": "Alltag",
+"wardrobe.coll": "Sammlung",
+"wardrobe.step": "Outfits: %d",
+"wardrobe.pct": "+%d%% Münzen",
+"wardrobe.claim": "Abholen"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1155,7 +1176,14 @@
 "lottery.left": "Tickets restants aujourd'hui : %d",
 "lottery.draw": "Tirer",
 "lottery.luck": "Chance %d/%d : le 10e tirage est le jackpot",
-"lottery.jackpot": "Jackpot !"
+"lottery.jackpot": "Jackpot !",
+"wardrobe.wear": "Porter",
+"wardrobe.worn": "Porté",
+"wardrobe.base": "Habituel",
+"wardrobe.coll": "Collection",
+"wardrobe.step": "Tenues : %d",
+"wardrobe.pct": "+%d%% pièces",
+"wardrobe.claim": "Prendre"
 },
 "es": {
 "btn.give": "Dar",
@@ -1479,7 +1507,14 @@
 "lottery.left": "Boletos hoy: %d",
 "lottery.draw": "Sacar",
 "lottery.luck": "Suerte %d/%d: el 10.º boleto es el premio gordo",
-"lottery.jackpot": "¡Premio gordo!"
+"lottery.jackpot": "¡Premio gordo!",
+"wardrobe.wear": "Poner",
+"wardrobe.worn": "Puesto",
+"wardrobe.base": "Diario",
+"wardrobe.coll": "Colección",
+"wardrobe.step": "Trajes: %d",
+"wardrobe.pct": "+%d%% monedas",
+"wardrobe.claim": "Recoger"
 },
 "it": {
 "btn.give": "Dai",
@@ -1803,7 +1838,14 @@
 "lottery.left": "Biglietti rimasti oggi: %d",
 "lottery.draw": "Pesca",
 "lottery.luck": "Fortuna %d/%d: la 10ª pesca è il jackpot",
-"lottery.jackpot": "Jackpot!"
+"lottery.jackpot": "Jackpot!",
+"wardrobe.wear": "Indossa",
+"wardrobe.worn": "Indossato",
+"wardrobe.base": "Solito",
+"wardrobe.coll": "Collezione",
+"wardrobe.step": "Abiti: %d",
+"wardrobe.pct": "+%d%% monete",
+"wardrobe.claim": "Ritira"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2127,7 +2169,14 @@
 "lottery.left": "Bilhetes hoje: %d",
 "lottery.draw": "Sortear",
 "lottery.luck": "Sorte %d/%d: o 10º sorteio é o prêmio máximo",
-"lottery.jackpot": "Prêmio máximo!"
+"lottery.jackpot": "Prêmio máximo!",
+"wardrobe.wear": "Vestir",
+"wardrobe.worn": "Vestido",
+"wardrobe.base": "Do dia",
+"wardrobe.coll": "Coleção",
+"wardrobe.step": "Roupas: %d",
+"wardrobe.pct": "+%d%% moedas",
+"wardrobe.claim": "Pegar"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2451,7 +2500,14 @@
 "lottery.left": "Loten over vandaag: %d",
 "lottery.draw": "Trekken",
 "lottery.luck": "Geluk %d/%d: de 10e trekking is de jackpot",
-"lottery.jackpot": "Jackpot!"
+"lottery.jackpot": "Jackpot!",
+"wardrobe.wear": "Aantrekken",
+"wardrobe.worn": "Aan",
+"wardrobe.base": "Gewoon",
+"wardrobe.coll": "Collectie",
+"wardrobe.step": "Outfits: %d",
+"wardrobe.pct": "+%d%% munten",
+"wardrobe.claim": "Ophalen"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2775,7 +2831,14 @@
 "lottery.left": "Lotter kvar i dag: %d",
 "lottery.draw": "Dra",
 "lottery.luck": "Tur %d/%d: tionde dragningen är jackpotten",
-"lottery.jackpot": "Jackpott!"
+"lottery.jackpot": "Jackpott!",
+"wardrobe.wear": "Ta på",
+"wardrobe.worn": "På",
+"wardrobe.base": "Vardag",
+"wardrobe.coll": "Samling",
+"wardrobe.step": "Kläder: %d",
+"wardrobe.pct": "+%d%% mynt",
+"wardrobe.claim": "Hämta"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -3099,7 +3162,14 @@
 "lottery.left": "Losy na dziś: %d",
 "lottery.draw": "Losuj",
 "lottery.luck": "Szczęście %d/%d: 10. los to główna nagroda",
-"lottery.jackpot": "Główna nagroda!"
+"lottery.jackpot": "Główna nagroda!",
+"wardrobe.wear": "Załóż",
+"wardrobe.worn": "Założony",
+"wardrobe.base": "Codzienny",
+"wardrobe.coll": "Kolekcja",
+"wardrobe.step": "Stroje: %d",
+"wardrobe.pct": "+%d%% monet",
+"wardrobe.claim": "Odbierz"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3423,7 +3493,14 @@
 "lottery.left": "Bugün kalan bilet: %d",
 "lottery.draw": "Çek",
 "lottery.luck": "Şans %d/%d: 10. çekiliş büyük ödül",
-"lottery.jackpot": "Büyük ödül!"
+"lottery.jackpot": "Büyük ödül!",
+"wardrobe.wear": "Giy",
+"wardrobe.worn": "Giyildi",
+"wardrobe.base": "Günlük",
+"wardrobe.coll": "Koleksiyon",
+"wardrobe.step": "Kıyafet: %d",
+"wardrobe.pct": "+%%%d altın",
+"wardrobe.claim": "Al"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3747,7 +3824,14 @@
 "lottery.left": "Квитків на сьогодні: %d",
 "lottery.draw": "Тягнути",
 "lottery.luck": "Удача %d/%d: 10-й квиток — джекпот",
-"lottery.jackpot": "Джекпот!"
+"lottery.jackpot": "Джекпот!",
+"wardrobe.wear": "Вдягти",
+"wardrobe.worn": "Вдягнено",
+"wardrobe.base": "Звичайний",
+"wardrobe.coll": "Колекція",
+"wardrobe.step": "Вбрань: %d",
+"wardrobe.pct": "+%d%% монет",
+"wardrobe.claim": "Забрати"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -4071,7 +4155,14 @@
 "lottery.left": "التذاكر المتبقية اليوم: %d",
 "lottery.draw": "اسحب",
 "lottery.luck": "الحظ %d/%d: السحبة العاشرة هي الجائزة الكبرى",
-"lottery.jackpot": "الجائزة الكبرى!"
+"lottery.jackpot": "الجائزة الكبرى!",
+"wardrobe.wear": "ارتداء",
+"wardrobe.worn": "مُرتدى",
+"wardrobe.base": "يومي",
+"wardrobe.coll": "المجموعة",
+"wardrobe.step": "الأزياء: %d",
+"wardrobe.pct": "+%d%% عملات",
+"wardrobe.claim": "استلام"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4395,7 +4486,14 @@
 "lottery.left": "Tiket tersisa hari ini: %d",
 "lottery.draw": "Ambil",
 "lottery.luck": "Untung %d/%d: tarikan ke-10 pasti jackpot",
-"lottery.jackpot": "Jackpot!"
+"lottery.jackpot": "Jackpot!",
+"wardrobe.wear": "Pakai",
+"wardrobe.worn": "Dipakai",
+"wardrobe.base": "Harian",
+"wardrobe.coll": "Koleksi",
+"wardrobe.step": "Pakaian: %d",
+"wardrobe.pct": "+%d%% koin",
+"wardrobe.claim": "Ambil"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -4719,7 +4817,14 @@
 "lottery.left": "ตั๋ววันนี้เหลือ: %d",
 "lottery.draw": "จับ",
 "lottery.luck": "โชค %d/%d: ครั้งที่ 10 ได้แจ็กพอต",
-"lottery.jackpot": "แจ็กพอต!"
+"lottery.jackpot": "แจ็กพอต!",
+"wardrobe.wear": "สวม",
+"wardrobe.worn": "สวมอยู่",
+"wardrobe.base": "ปกติ",
+"wardrobe.coll": "คอลเลกชัน",
+"wardrobe.step": "ชุด: %d",
+"wardrobe.pct": "+%d%% เหรียญ",
+"wardrobe.claim": "รับ"
 },
 "vi": {
 "btn.give": "Giao",
@@ -5043,7 +5148,14 @@
 "lottery.left": "Vé còn hôm nay: %d",
 "lottery.draw": "Bốc",
 "lottery.luck": "May mắn %d/%d: lượt thứ 10 là giải lớn",
-"lottery.jackpot": "Giải lớn!"
+"lottery.jackpot": "Giải lớn!",
+"wardrobe.wear": "Mặc",
+"wardrobe.worn": "Đang mặc",
+"wardrobe.base": "Thường ngày",
+"wardrobe.coll": "Bộ sưu tập",
+"wardrobe.step": "Trang phục: %d",
+"wardrobe.pct": "+%d%% xu",
+"wardrobe.claim": "Nhận"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5367,7 +5479,14 @@
 "lottery.left": "今日の残りチケット：%d",
 "lottery.draw": "引く",
 "lottery.luck": "運 %d/%d：10回目は大当たり",
-"lottery.jackpot": "大当たり！"
+"lottery.jackpot": "大当たり！",
+"wardrobe.wear": "着る",
+"wardrobe.worn": "着用中",
+"wardrobe.base": "ふだん着",
+"wardrobe.coll": "コレクション",
+"wardrobe.step": "衣装：%d",
+"wardrobe.pct": "コイン+%d%%",
+"wardrobe.claim": "受け取る"
 },
 "ko": {
 "btn.give": "전달",
@@ -5691,7 +5810,14 @@
 "lottery.left": "오늘 남은 티켓: %d",
 "lottery.draw": "뽑기",
 "lottery.luck": "행운 %d/%d: 10번째 뽑기는 대박",
-"lottery.jackpot": "대박!"
+"lottery.jackpot": "대박!",
+"wardrobe.wear": "입기",
+"wardrobe.worn": "착용 중",
+"wardrobe.base": "평상복",
+"wardrobe.coll": "컬렉션",
+"wardrobe.step": "의상: %d",
+"wardrobe.pct": "코인 +%d%%",
+"wardrobe.claim": "받기"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -6015,7 +6141,14 @@
 "lottery.left": "今日剩余抽奖券：%d",
 "lottery.draw": "抽取",
 "lottery.luck": "幸运 %d/%d：第10次必中大奖",
-"lottery.jackpot": "大奖！"
+"lottery.jackpot": "大奖！",
+"wardrobe.wear": "穿上",
+"wardrobe.worn": "已穿",
+"wardrobe.base": "日常",
+"wardrobe.coll": "收藏",
+"wardrobe.step": "服装：%d",
+"wardrobe.pct": "金币+%d%%",
+"wardrobe.claim": "领取"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6339,7 +6472,14 @@
 "lottery.left": "今日剩餘抽獎券：%d",
 "lottery.draw": "抽取",
 "lottery.luck": "幸運 %d/%d：第10次必中大獎",
-"lottery.jackpot": "大獎！"
+"lottery.jackpot": "大獎！",
+"wardrobe.wear": "穿上",
+"wardrobe.worn": "已穿",
+"wardrobe.base": "日常",
+"wardrobe.coll": "收藏",
+"wardrobe.step": "服裝：%d",
+"wardrobe.pct": "金幣+%d%%",
+"wardrobe.claim": "領取"
 },
 "hi": {
 "btn.give": "दें",
@@ -6663,7 +6803,14 @@
 "lottery.left": "आज बचे टिकट: %d",
 "lottery.draw": "निकालें",
 "lottery.luck": "किस्मत %1$d/%2$d: 10वां टिकट जैकपॉट",
-"lottery.jackpot": "जैकपॉट!"
+"lottery.jackpot": "जैकपॉट!",
+"wardrobe.wear": "पहनें",
+"wardrobe.worn": "पहना",
+"wardrobe.base": "रोज़ का",
+"wardrobe.coll": "संग्रह",
+"wardrobe.step": "पोशाकें: %d",
+"wardrobe.pct": "+%d%% सिक्के",
+"wardrobe.claim": "लें"
 },
 "ms": {
 "btn.give": "Beri",
@@ -6987,6 +7134,13 @@
 "lottery.left": "Tiket berbaki hari ini: %d",
 "lottery.draw": "Cabut",
 "lottery.luck": "Tuah %d/%d: cabutan ke-10 ialah jackpot",
-"lottery.jackpot": "Jackpot!"
+"lottery.jackpot": "Jackpot!",
+"wardrobe.wear": "Pakai",
+"wardrobe.worn": "Dipakai",
+"wardrobe.base": "Harian",
+"wardrobe.coll": "Koleksi",
+"wardrobe.step": "Pakaian: %d",
+"wardrobe.pct": "+%d%% syiling",
+"wardrobe.claim": "Ambil"
 }
 }

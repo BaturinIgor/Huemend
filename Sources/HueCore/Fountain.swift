@@ -33,6 +33,15 @@ public enum Wardrobe {
     public static let minLevel = 8
     public static let prices = [2500, 6000]
     public static let fullSetBonus = 5
+    /// Collection steps (Igor Dec 21): owning N outfits gives a lasting coin bonus on orders
+    /// (the bonus of the highest step reached, not a sum) and a one-time gift to claim.
+    public struct Step: Equatable { public let count: Int; public let bonus: Int; public let gift: [OrderReward] }
+    public static let steps: [Step] = [
+        Step(count: 3, bonus: 1, gift: [.gems(20)]),
+        Step(count: 6, bonus: 2, gift: [.chest(.energy, 1)]),
+        Step(count: 10, bonus: 3, gift: [.gems(50), .pack(.silver)]),
+        Step(count: 16, bonus: fullSetBonus, gift: [.pack(.gold), .treasurePack]),
+    ]
     public static func id(_ v: String, _ k: Int) -> String { "\(v)#\(k)" }
 }
 
@@ -88,9 +97,24 @@ public extension Game {
         if let k { guard ownsOutfit(v, k) else { return }; state.wearing[v] = k } else { state.wearing[v] = nil }
     }
 
+    var outfitCount: Int { state.outfits.count }
+    /// Index of the highest collection step reached, nil before the first.
+    var wardrobeStep: Int? { Wardrobe.steps.lastIndex { outfitCount >= $0.count } }
+    func wardrobeGiftReady(_ i: Int) -> Bool {
+        Wardrobe.steps.indices.contains(i) && outfitCount >= Wardrobe.steps[i].count && !state.wardrobeGifts.contains(i)
+    }
+    @discardableResult
+    func claimWardrobeGift(_ i: Int) -> Bool {
+        events = []
+        guard wardrobeGiftReady(i) else { return false }
+        state.wardrobeGifts.append(i)
+        for r in Wardrobe.steps[i].gift { pay(r, mult: 1) }
+        return true
+    }
+
     var wardrobeComplete: Bool {
         Workshops.order.allSatisfy { v in Wardrobe.prices.indices.allSatisfy { ownsOutfit(v, $0) } }
     }
     /// Percent added to order coins.
-    var wardrobeBonus: Int { wardrobeComplete ? Wardrobe.fullSetBonus : 0 }
+    var wardrobeBonus: Int { wardrobeStep.map { Wardrobe.steps[$0].bonus } ?? 0 }
 }

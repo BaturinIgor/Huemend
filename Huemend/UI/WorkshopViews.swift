@@ -91,7 +91,7 @@ struct WorkshopsScreen: View {
                 Image(uiImage: img).resizable().frame(width: mw, height: full)
             }
             ForEach(Array(Workshops.order.enumerated()), id: \.offset) { i, v in
-                plot(v, at: CGPoint(x: Self.plots[i].x * mw, y: Self.plots[i].y * full), size: min(mw * 0.3, 150))
+                plot(v, at: CGPoint(x: Self.plots[i].x * mw, y: Self.plots[i].y * full), size: min(mw * 0.22, 112))
             }
             if store.game.courierActive {
                 Sprite("courier").frame(width: mw * 0.15, height: mw * 0.15)
@@ -390,41 +390,89 @@ struct WardrobePopup: View {
     /// The outfit on the big stage: villager + outfit index (nil = their everyday look).
     @State private var pickV: String?
     @State private var pickK: Int?
+    /// The collection page (steps 3/6/10/16 with lasting bonus + gift).
+    @State private var coll = false
 
     var body: some View {
         let g = store.game, s = store.state
         let list = Workshops.order.filter { g.workshopAvailable($0) && Art.has("outfit_\($0)_0") }
-        let all = Workshops.order.filter { Art.has("outfit_\($0)_0") }.count * Wardrobe.prices.count
-        let owned = s.outfits.count
         PopupCard(title: L10n.t("wardrobe.title"), width: width, close: { store.overlay = nil }) {
+            collBar
+            if coll { collection } else {
+                if let v = pickV ?? list.first { stage(v, pickV == nil ? s.wearing[v] : pickK) }
+                // CI renders can't scroll: show the first two shelves there so the card fits the screen
+                let rows = VStack(spacing: 6) { ForEach(RootView.forcedInsets != nil ? Array(list.prefix(2)) : list, id: \.self) { v in row(v) } }
+                if RootView.forcedInsets != nil { rows } else {
+                    ScrollView(.vertical, showsIndicators: false) { rows }.frame(maxHeight: PopupHost.compact ? 220 : 320)
+                }
+            }
+        }
+    }
+
+    /// Collection progress to the next step; tap opens the collection page. A dot when a gift waits.
+    private var collBar: some View {
+        let g = store.game
+        let next = Wardrobe.steps.first { g.outfitCount < $0.count } ?? Wardrobe.steps.last!
+        let ready = Wardrobe.steps.indices.contains { g.wardrobeGiftReady($0) }
+        let barW = width - 150
+        return Button { Sound.play(.click); withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { coll.toggle() } } label: {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(L10n.t("wardrobe.desc", Wardrobe.fullSetBonus)).font(Theme.font(12)).foregroundColor(Theme.ink)
-                        .lineLimit(2).minimumScaleFactor(0.7)
+                    Text(L10n.t("wardrobe.coll")).font(Theme.font(13)).foregroundColor(Theme.ink)
                     ZStack(alignment: .leading) {
                         Stretch("bar_empty", corner: 0.45)
                         Stretch("bar_gold", corner: 0.45)
-                            .frame(width: max(14, (width - 130) * CGFloat(min(1, Double(owned) / Double(max(1, all))))))
-                        Outlined(text: "\(owned)/\(all)", size: 12).frame(maxWidth: .infinity)
+                            .frame(width: max(14, barW * CGFloat(min(1, Double(g.outfitCount) / Double(next.count)))))
+                        Outlined(text: "\(g.outfitCount)/\(next.count)", size: 12).frame(maxWidth: .infinity)
                     }
-                    .frame(width: width - 130, height: 18)
+                    .frame(width: barW, height: 18)
                 }
                 ZStack {
-                    if g.wardrobeComplete { HaloGlow(size: 74) }
-                    Sprite("tag_burst").frame(width: 56, height: 56)
-                        .saturation(g.wardrobeComplete ? 1 : 0.35)
-                    Outlined(text: "+\(Wardrobe.fullSetBonus)%", size: 15)
+                    if ready { HaloGlow(size: 74) }
+                    Sprite("tag_burst").frame(width: 56, height: 56).saturation(g.wardrobeBonus > 0 ? 1 : 0.35)
+                    Outlined(text: "+\(g.wardrobeBonus)%", size: 15)
                 }
                 .frame(width: 60, height: 60)
-            }
-            .environment(\.layoutDirection, .leftToRight)
-            if let v = pickV ?? list.first { stage(v, pickV == nil ? s.wearing[v] : pickK) }
-            // CI renders can't scroll: show the first two shelves there so the card fits the screen
-            let rows = VStack(spacing: 6) { ForEach(RootView.forcedInsets != nil ? Array(list.prefix(2)) : list, id: \.self) { v in row(v) } }
-            if RootView.forcedInsets != nil { rows } else {
-                ScrollView(.vertical, showsIndicators: false) { rows }.frame(maxHeight: PopupHost.compact ? 200 : 300)
+                .overlay(alignment: .topTrailing) { if ready { Circle().fill(Color.red).frame(width: 14, height: 14) } }
+                Image(systemName: coll ? "chevron.up" : "chevron.down").font(.system(size: 14, weight: .black)).foregroundColor(Theme.ink)
             }
         }
+        .buttonStyle(Squish())
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    /// Collection page: each step = outfits needed, lasting coin bonus, one-time gift, claim / done / locked.
+    private var collection: some View {
+        let g = store.game, s = store.state
+        return VStack(spacing: 6) {
+            ForEach(Array(Wardrobe.steps.enumerated()), id: \.offset) { i, st in
+                let reached = g.outfitCount >= st.count
+                let claimed = s.wardrobeGifts.contains(i)
+                HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L10n.t("wardrobe.step", st.count)).font(Theme.font(14)).foregroundColor(Theme.ink)
+                        Text(L10n.t("wardrobe.pct", st.bonus)).font(Theme.font(12))
+                            .foregroundColor(reached ? Color(red: 0.2, green: 0.55, blue: 0.25) : Theme.ink.opacity(0.6))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    ForEach(Array(st.gift.enumerated()), id: \.offset) { _, r in
+                        RewardTile(reward: r, size: 44, look: claimed ? .done : (reached ? .next : .plain), countOne: true)
+                    }
+                    Group {
+                        if claimed { Sprite("badge_check").frame(width: 30, height: 30) }
+                        else if reached {
+                            ArtButton(title: L10n.t("wardrobe.claim"), skin: "btn_green", size: 14) {
+                                if store.game.claimWardrobeGift(i) { Sound.play(.fanfare); Haptic.success(); store.save() }
+                            }
+                        } else { Sprite("ic_lock").frame(width: 26, height: 26).opacity(0.7) }
+                    }
+                    .frame(width: 92)
+                }
+                .padding(.horizontal, 8).padding(.vertical, 6)
+                .background(Stretch("panel_paper", corner: 0.25).overlay { if reached && !claimed { RoundedRectangle(cornerRadius: 12).stroke(Theme.gold, lineWidth: 3) } })
+            }
+        }
+        .environment(\.layoutDirection, .leftToRight)
     }
 
     /// The big preview: the villager in the picked outfit on the village square, breathing and
@@ -432,19 +480,17 @@ struct WardrobePopup: View {
     @ViewBuilder private func stage(_ v: String, _ k: Int?) -> some View {
         let g = store.game, s = store.state
         let w = width - 32
-        let h: CGFloat = PopupHost.compact ? 200 : 250
+        let h: CGFloat = PopupHost.compact ? 190 : 240
         SceneStage(scene: "loc_square", width: w, height: h, focusY: 0.7) {
             ZStack {
                 HaloGlow(size: h * 0.95)
                 Twinkles(size: h * 0.9, count: 6)
-                Group {
-                    if let k { Sprite("outfit_\(v)_\(k)") } else { Sprite("vil_\(v)_master") }
-                }
-                .frame(width: h * 0.72, height: h * 0.82)
-                .modifier(Idle(seed: v.count))
-                .shadow(color: Theme.ink.opacity(0.35), radius: 6, y: 4)
-                .id("\(v)\(k ?? -1)")
-                .transition(.scale(scale: 0.8).combined(with: .opacity))
+                look(v, k)
+                    .frame(width: h * 0.72, height: h * 0.82)
+                    .modifier(Idle(seed: v.count))
+                    .shadow(color: Theme.ink.opacity(0.35), radius: 6, y: 4)
+                    .id("\(v)\(k ?? -1)")
+                    .transition(.scale(scale: 0.8).combined(with: .opacity))
             }
             .offset(y: -h * 0.04)
             VStack {
@@ -454,9 +500,9 @@ struct WardrobePopup: View {
                     if let k, !g.ownsOutfit(v, k) {
                         CoinCostButton(price: Wardrobe.prices[k], have: s.coins, size: 15) { store.buyOutfit(v, k) }
                     } else if s.wearing[v] == k {
-                        Sprite("badge_check").frame(width: 30, height: 30)
+                        label(L10n.t("wardrobe.worn"), on: true)
                     } else {
-                        ArtButton(title: "✓", skin: "btn_green", size: 15, enabled: true) { store.wear(v, k) }
+                        ArtButton(title: L10n.t("wardrobe.wear"), skin: "btn_green", size: 15) { store.wear(v, k) }
                     }
                 }
                 .padding(10)
@@ -464,54 +510,73 @@ struct WardrobePopup: View {
         }
     }
 
+    @ViewBuilder private func look(_ v: String, _ k: Int?) -> some View {
+        if let k { Sprite("outfit_\(v)_\(k)") } else { Sprite("vil_\(v)_master") }
+    }
+
+    private func label(_ t: String, on: Bool) -> some View {
+        HStack(spacing: 3) {
+            if on { Sprite("badge_check").frame(width: 18, height: 18) }
+            Outlined(text: t, size: 13)
+        }
+        .padding(.horizontal, 8).frame(height: 26)
+        .background(Capsule().fill(on ? Color(red: 0.25, green: 0.6, blue: 0.3) : Theme.ink.opacity(0.55)))
+    }
+
+    /// One villager: three equal rounded tiles (everyday + 2 outfits), the whole figure in each,
+    /// feet on one line; under each its state: worn / wear / price. More outfits later scroll sideways.
     private func row(_ v: String) -> some View {
         let g = store.game, s = store.state
         let wearing = s.wearing[v]
-        let stand: CGFloat = PopupHost.compact ? 76 : 88
-        return HStack(spacing: 6) {
-            Button { Sound.play(.click); pickV = v; pickK = nil; store.wear(v, nil) } label: {
-                VStack(spacing: 2) {
-                    ZStack {
-                        Sprite("order_slot").frame(width: 60, height: 60)
-                        Portrait(villager: v, mood: "master").frame(width: 50, height: 50).clipShape(Circle())
-                    }
-                }
-            }
-            .buttonStyle(Squish())
-            ForEach(Wardrobe.prices.indices, id: \.self) { k in
-                let own = g.ownsOutfit(v, k)
-                VStack(spacing: 2) {
+        let looks: [Int?] = [nil] + Wardrobe.prices.indices.map { Optional($0) }
+        let tile = min(PopupHost.compact ? 84 : 100, (width - 48) / 3)
+        let tiles = HStack(spacing: 8) {
+            ForEach(Array(looks.enumerated()), id: \.offset) { _, k in
+                let own = k.map { g.ownsOutfit(v, $0) } ?? true
+                let worn = wearing == k
+                VStack(spacing: 4) {
                     Button {
                         Sound.play(.click)
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { pickV = v; pickK = k }
-                        if own { store.wear(v, k) }
                     } label: {
-                        ZStack {
-                            Sprite(wearing == k ? "tile_glow" : "tile_slot").frame(width: stand, height: stand)
-                            if wearing == k { HaloGlow(size: stand * 0.9) }
-                            // same height for every outfit, feet on one line: wide and narrow art no longer jump
-                            Sprite("outfit_\(v)_\(k)").frame(width: stand * 0.86, height: stand * 0.9)
-                                .frame(width: stand, height: stand, alignment: .bottom).padding(.bottom, stand * 0.1)
-                                .saturation(own ? 1 : 0.75)
-                            if pickV == v && pickK == k {
-                                RoundedRectangle(cornerRadius: 12).stroke(Theme.gold, lineWidth: 3).frame(width: stand, height: stand)
-                            }
-                            if wearing == k {
-                                Sprite("badge_check").frame(width: 22, height: 22).offset(x: stand * 0.36, y: -stand * 0.36)
-                            }
+                        ZStack(alignment: .bottom) {
+                            RoundedRectangle(cornerRadius: 16).fill(Color.white.opacity(0.55))
+                            Sprite(worn ? "tile_glow" : "tile_slot").frame(width: tile, height: tile).opacity(0.9)
+                            if worn { HaloGlow(size: tile * 0.9) }
+                            look(v, k)
+                                .frame(width: tile * 0.8, height: tile * 0.88)
+                                .padding(.bottom, tile * 0.05)
+                                .saturation(own ? 1 : 0.7)
+                        }
+                        .frame(width: tile, height: tile)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(pickV == v && pickK == k ? Theme.gold : Theme.ink.opacity(0.25), lineWidth: pickV == v && pickK == k ? 3 : 1.5)
                         }
                     }
                     .buttonStyle(Squish())
-                    if !own {
-                        CoinCostButton(price: Wardrobe.prices[k], have: s.coins, size: 12) { store.buyOutfit(v, k) }
-                    } else {
-                        Color.clear.frame(height: 24)
+                    Group {
+                        if !own, let k {
+                            CoinCostButton(price: Wardrobe.prices[k], have: s.coins, size: 12) { store.buyOutfit(v, k) }
+                        } else if worn {
+                            label(L10n.t("wardrobe.worn"), on: true)
+                        } else {
+                            Button { Sound.play(.click); store.wear(v, k) } label: { label(L10n.t("wardrobe.wear"), on: false) }
+                                .buttonStyle(Squish())
+                        }
                     }
+                    .frame(height: 28)
                 }
-                .frame(maxWidth: .infinity)
             }
         }
+        return Group {
+            if looks.count > 3 && RootView.forcedInsets == nil {
+                ScrollView(.horizontal, showsIndicators: false) { tiles }
+            } else { tiles }
+        }
         .padding(6)
+        .frame(maxWidth: .infinity)
         .background(Stretch("panel_paper", corner: 0.25))
         .environment(\.layoutDirection, .leftToRight)
     }

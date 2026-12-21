@@ -113,6 +113,8 @@ public struct GameState: Codable, Equatable {
     /// Wardrobe: owned outfits ("willow#0") and what each villager wears.
     public var outfits: [String] = []
     public var wearing: [String: Int] = [:]
+    /// Wardrobe collection gifts already claimed (indices into Wardrobe.steps).
+    public var wardrobeGifts: [Int] = []
     /// Paint studio: current painting, its filled areas, paint fills per colour, finished paintings, frames.
     public var paintIndex: Int = 0
     public var paintFilled: [Int] = []
