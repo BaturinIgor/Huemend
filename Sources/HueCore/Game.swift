@@ -426,7 +426,8 @@ public final class Game {
     public static func chestAmount(_ kind: ChestKind, tier: Int) -> Int {
         let t = max(0, min(2, tier))
         switch kind {
-        case .energy: return [25, 75, 200][t]
+        // round 11: two small ones merged gave +50 %; now +20-25 %, still worth the patience
+        case .energy: return [25, 60, 150][t]
         case .gems: return [3, 10, 25][t]
         case .coins: return [100, 300, 800][t]
         }

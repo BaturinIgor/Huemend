@@ -29,7 +29,7 @@ final class ChestTests: XCTestCase {
         let g = makeGame(clock)
         g.testSet(0, .chest(.energy, 2))
         g.tap(at: 0)
-        XCTAssertEqual(g.state.energy, Balance().energyMax + 200)
+        XCTAssertEqual(g.state.energy, Balance().energyMax + Game.chestAmount(.energy, tier: 2))
     }
 }
 

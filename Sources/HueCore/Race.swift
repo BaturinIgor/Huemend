@@ -37,10 +37,10 @@ public enum Race {
     /// С какого уровня игрок участвует (первые дни он учится и так получает много).
     public static let minLevel = 7
     /// Пороги очков 12 ступеней. Сундуки на ступенях 3, 6, 9, 12.
-    /// round 11 bots: an everyday player makes ~1600 points a day, so the old top (3500) fell on day 2
+    /// round 11 bots: an everyday player makes ~2400 points a day, so the old top (3500) fell on day 2
     /// for everybody. Copper is for a 10-minutes-a-day player, silver for a casual one, gold for an
     /// everyday one, diamond needs about twice the free energy (strong players, energy bought or saved).
-    public static let thresholds = [60, 180, 450, 750, 1100, 1600, 2200, 2900, 3800, 5000, 6400, 8000]
+    public static let thresholds = [80, 250, 600, 1000, 1500, 2200, 3000, 4000, 5200, 7000, 9000, 11500]
 
     public static func chest(atStep step: Int) -> RaceChest? {
         switch step {
