@@ -185,6 +185,7 @@ struct OrderStrip: View {
 }
 
 /// Every feature button the player has unlocked, most urgent first (a gift waiting beats a timer).
+@MainActor
 enum FeatureList {
     enum Tile: Hashable { case boost, daily, calendar, marathon, ladder, race, mini, album, lucky }
 
