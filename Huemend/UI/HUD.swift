@@ -40,6 +40,7 @@ struct TopBar: View {
             Spacer(minLength: 0)
             EnergyCounter(store: store, clock: store.clock)
                 .frame(width: pill)
+                .overlay(alignment: .trailing) { PlusBadge() }
                 .hudAnchor("energy")
                 .onTapGesture { store.present(.noEnergy) }
             Counter(icon: "hud_coin", value: L10n.num(s.coins), sub: nil, bump: store.hudBump["coins"] ?? 0)
@@ -64,7 +65,7 @@ struct PlusBadge: View {
         Outlined(text: "+", size: 15)
             .frame(width: 20, height: 20)
             .background(Stretch("btn_green", corner: 0.45))
-            .offset(x: 4)
+            .offset(x: 1)
             .allowsHitTesting(false)
     }
 }
@@ -378,7 +379,7 @@ struct OrderCard: View {
         let missing = store.game.missing(for: order)
         let almost = !ready && missing.count == 1 && order.needs.count > 1
         let inner = height - 8
-        let bustW = floor(inner * 0.74)
+        let bustW = floor(inner * 0.64)
         let rest = width - bustW - 14
         // three fixed item slots: a card never changes size, whatever it asks for
         let itemIcon = floor(min(inner * 0.5, (rest - 4) / 3))
@@ -434,8 +435,15 @@ struct OrderCard: View {
     /// All rewards in one row of fixed slots; what does not fit becomes "+N" (the tap shows them all).
     private func rewardRow(_ w: CGFloat) -> some View {
         let all = Self.entries(order)
-        let room = max(2, Int(w / 40))
-        let shown = all.count > room ? Array(all.prefix(room - 1)) : all
+        // r7: fit by real width (icon 15 + ~7 pt a character), the rest becomes "+N"
+        func wid(_ e: Entry) -> CGFloat { 17 + CGFloat(e.text?.count ?? 0) * 7.5 }
+        var shown: [Entry] = []
+        var used: CGFloat = 0
+        for (k, e) in all.enumerated() {
+            let reserve: CGFloat = k < all.count - 1 ? 24 : 0
+            if used + wid(e) + reserve > w { break }
+            shown.append(e); used += wid(e)
+        }
         let hidden = all.count - shown.count
         return HStack(spacing: 2) {
             ForEach(shown, id: \.self) { e in
@@ -495,6 +503,8 @@ struct ComboBar: View {
         HStack(spacing: 8) {
             ZStack(alignment: .leading) {
                 Stretch("hud_bar", corner: 0.45)
+                    // r7: an empty rail looked broken: it shows once there is something to fill
+                    .opacity(frenzy || fill > 0.01 || store.state.level < 4 ? 1 : 0)
                 Stretch("hud_bar_rainbow", corner: 0.45)
                     .frame(width: max(18, barW * CGFloat(min(1, max(0, fill)))))
                     .opacity(fill > 0.01 ? 1 : 0)

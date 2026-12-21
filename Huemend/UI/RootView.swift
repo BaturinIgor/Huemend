@@ -27,7 +27,7 @@ struct RootView: View {
             // r7 (Igor): fixed-size cards with the villager on the left: a low strip, a bigger board
             let orderH: CGFloat = W > 700 ? 132 : (H < 700 ? 88 : 98)
             let bottomH: CGFloat = 68
-            let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 26 - 26
+            let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 40 - 26
             let cell = floor(min((W - 10) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
             let UW = min(W, 7 * cell + 60)
@@ -46,8 +46,22 @@ struct RootView: View {
                         OrderStrip(store: store, width: UW, height: orderH)
                             .zIndex(5)
                         // the event/boost row never hides (r5: Plum lines used to replace it); lines float over the board top
-                        ComboBar(store: store, clock: store.clock, width: UW)
-                            .frame(height: 26)
+                        // r7 (both review rounds): Plum's tips and the villagers' lines live in their own row
+                        // above the board and never cover cells; the combo meter shows here otherwise
+                        ZStack {
+                            if let line = store.orderLine {
+                                OrderLineView(store: store, line: line, width: UW, orderH: orderH)
+                                    .transition(.opacity)
+                            } else if store.plumLine != nil {
+                                PlumHelper(store: store, width: UW, compact: true, strip: true)
+                            } else {
+                                ComboBar(store: store, clock: store.clock, width: UW)
+                            }
+                        }
+                        .frame(width: UW, height: 40)
+                        .zIndex(4)
+                        .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
+                        .animation(.easeInOut(duration: 0.2), value: store.orderLine)
                         Spacer(minLength: 0)
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(4)
@@ -56,50 +70,6 @@ struct RootView: View {
                             .overlay { if store.game.isFrenzy { FrenzyFrame(beat: store.idleBeat, size: cell * 2.2).transition(.opacity) } }
                             .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
                             .hudAnchor("board")
-                            .overlay(alignment: .top) {
-                                Group {
-                            if let line = store.orderLine {
-                                // the villager's line about its order (the scrolling strip would clip a popup)
-                                HStack(spacing: 6) {
-                                    if let o = store.state.orders.first(where: { $0.id == line.order }) {
-                                        Sprite("vil_\(o.villager)_master").frame(width: 40, height: 40).clipShape(Circle())
-                                    }
-                                    Text(L10n.t(line.key))
-                                        .font(Theme.font(13)).foregroundColor(Theme.ink)
-                                        .lineLimit(2).minimumScaleFactor(0.75)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                    // the card shows "+N" when rewards don't fit: the tap lists them all here
-                                    if let o = store.state.orders.first(where: { $0.id == line.order }) {
-                                        let all = OrderCard.entries(o)
-                                        if all.count > max(2, Int((OrderStrip.cardWidth(UW) - floor((orderH - 16) * 0.74) - 14) / 40)) {
-                                            HStack(spacing: 2) {
-                                                ForEach(all, id: \.self) { e in
-                                                    HStack(spacing: 0) {
-                                                        Sprite(e.icon).frame(width: 15, height: 15)
-                                                            .colorMultiply(e.tint == nil ? .white : OrderCard.tintColor(e.tint))
-                                                        if let t = e.text { Text(t).font(Theme.font(12)).foregroundColor(Theme.ink).fixedSize() }
-                                                    }
-                                                }
-                                            }
-                                            .fixedSize()
-                                        }
-                                    }
-                                }
-                                .padding(.horizontal, 10).padding(.vertical, 4)
-                                .background(Stretch("panel_paper", corner: 0.25))
-                                .padding(.horizontal, 8)
-                                .transition(.opacity)
-                            } else if store.plumLine != nil {
-                                PlumHelper(store: store, width: UW, compact: true, strip: true)
-                                    }
-                                }
-                                // r6 blocker: the tip once stretched over the whole board. It sits over the
-                                // locked top row only, never taller than one row, and taps pass through it.
-                                .frame(maxHeight: min(60, cell * 1.05), alignment: .top)
-                                .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
-                                .padding(.top, 2)
-                                .animation(.easeInOut(duration: 0.2), value: store.orderLine)
-                            }
                         Spacer(minLength: 0)
                         BottomBar(store: store, selected: $selected, width: UW)
                             .frame(height: bottomH)
@@ -527,5 +497,45 @@ struct FrenzyFrame: View {
 
     private var corner: some View {
         Sprite("frenzy_corner").frame(width: size, height: size)
+    }
+}
+
+/// A villager's line about its order (and every reward, when the card shows "+N").
+struct OrderLineView: View {
+    @ObservedObject var store: GameStore
+    let line: GameStore.OrderLine
+    let width: CGFloat
+    let orderH: CGFloat
+
+    var body: some View {
+        let UW = width
+        HStack(spacing: 6) {
+                                    if let o = store.state.orders.first(where: { $0.id == line.order }) {
+                                        Sprite("vil_\(o.villager)_master").frame(width: 40, height: 40).clipShape(Circle())
+                                    }
+                                    Text(L10n.t(line.key))
+                                        .font(Theme.font(13)).foregroundColor(Theme.ink)
+                                        .lineLimit(2).minimumScaleFactor(0.75)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                    // the card shows "+N" when rewards don't fit: the tap lists them all here
+                                    if let o = store.state.orders.first(where: { $0.id == line.order }) {
+                                        let all = OrderCard.entries(o)
+                                        if all.count > 2 || UW < 0 {
+                                            HStack(spacing: 2) {
+                                                ForEach(all, id: \.self) { e in
+                                                    HStack(spacing: 0) {
+                                                        Sprite(e.icon).frame(width: 15, height: 15)
+                                                            .colorMultiply(e.tint == nil ? .white : OrderCard.tintColor(e.tint))
+                                                        if let t = e.text { Text(t).font(Theme.font(12)).foregroundColor(Theme.ink).fixedSize() }
+                                                    }
+                                                }
+                                            }
+                                            .fixedSize()
+                                        }
+                                    }
+                                }
+                                .padding(.horizontal, 10).padding(.vertical, 4)
+                                .background(Stretch("panel_paper", corner: 0.25))
+                                .padding(.horizontal, 8)
     }
 }
