@@ -70,7 +70,15 @@ struct ShopPopup: View {
         PopupCard(title: L10n.t("shop.title"), width: width, close: { store.overlay = nil }) {
             // r6: on SE the shop was taller than the screen (title cut). It scrolls only when it can't fit.
             if RootView.forcedInsets != nil {
-                rows(s, col)   // ImageRenderer (CI shots) draws ScrollView content blank
+                // ImageRenderer (CI shots) draws ScrollView content blank: the same window the player
+                // sees before scrolling (r11: the flat list was taller than the screen and cut the title)
+                rows(s, col)
+                    .frame(maxHeight: PopupHost.screenH * 0.72, alignment: .top)
+                    .clipped()
+                    .mask(VStack(spacing: 0) {
+                        Color.black
+                        LinearGradient(colors: [.black, .black.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: 26)
+                    })
             } else {
                 ViewThatFits(in: .vertical) {
                     rows(s, col)
@@ -98,6 +106,22 @@ struct ShopPopup: View {
             onePlusRow
             if s.piggyGems > 0 {
                 piggyRow
+            }
+            if !s.firstPurchaseDone {
+                // r11: one banner says it once (six ×2 stamps read as a permanent sale)
+                HStack(spacing: 6) {
+                    ZStack {
+                        Sprite("tag_burst")
+                        Outlined(text: "×2", size: 14)
+                    }
+                    .frame(width: 36, height: 36)
+                    .rotationEffect(.degrees(-10))
+                    Outlined(text: L10n.t("shop.first"), size: 15, color: Theme.gold, minScale: 0.6)
+                    Sprite("ic_gems").frame(width: 26, height: 26)
+                }
+                .padding(.horizontal, 14).padding(.vertical, 2)
+                .frame(maxWidth: width - 40)
+                .background(Stretch("panel_tooltip", corner: 0.4))
             }
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(col), spacing: 8), count: 3), spacing: 8) {
                 ForEach(1...6, id: \.self) { i in
@@ -243,25 +267,16 @@ struct ShopPopup: View {
             Sprite("shop_gems_\(i - 1)").frame(width: width * 0.72, height: width * 0.6)
             Outlined(text: L10n.num(double ? p.gems * 2 : p.gems), size: 17)
             if double {
-                Text(L10n.t("shop.first")).font(Theme.font(10)).foregroundColor(Theme.ink.opacity(0.75))
-                    .lineLimit(1).minimumScaleFactor(0.6)
+                // the usual amount, struck through: the doubling is a first-purchase gift, not the price
+                Text(L10n.num(p.gems)).font(Theme.num(11)).foregroundColor(Theme.ink.opacity(0.6))
+                    .strikethrough(true, color: Theme.ink.opacity(0.6))
+                    .lineLimit(1)
             }
             PriceButton(id: id, size: 14)
         }
         .padding(.vertical, 6)
         .frame(width: width)
         .background(Stretch("panel_paper", corner: 0.25))
-        .overlay(alignment: .topTrailing) {
-            if double {
-                ZStack {
-                    Sprite("tag_burst")
-                    Outlined(text: "×2", size: 14)
-                }
-                .frame(width: 38, height: 38)
-                .rotationEffect(.degrees(12))
-                .offset(x: 6, y: -8)
-            }
-        }
     }
 }
 
@@ -380,6 +395,7 @@ struct OfferBanner: View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 3) {
                 Outlined(text: L10n.t(OfferPopup.titleKey(reason)), size: 15)
+                    .padding(.leading, 20)   // room for the corner tag (it covered the first letters in Arabic)
                 ProductChips(id: id, size: 26)
             }
             Spacer(minLength: 0)

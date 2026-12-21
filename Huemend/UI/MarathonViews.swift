@@ -76,29 +76,22 @@ struct MarathonPopup: View {
                     HStack(spacing: 8) {
                         HStack(spacing: 2) {
                             Sprite("ic_energy").frame(width: 18, height: 18)
-                            Outlined(text: "\(need)", size: 14)
+                            Outlined(text: L10n.num(need, shortFrom: 10_000), size: 14)
                         }
-                        .frame(width: 70, alignment: .leading)
-                        ZStack(alignment: .leading) {
-                            Stretch("bar_empty", corner: 0.45)
-                            Stretch(paid ? "bar_gold" : "bar_green", corner: 0.45)
-                                .frame(width: max(12, 80 * CGFloat(min(1, Double(s.marathonSpent) / Double(need)))))
-                        }
-                        .frame(width: 80, height: 14)
+                        .environment(\.layoutDirection, .leftToRight)
+                        .frame(width: 62, alignment: .leading)
+                        FillBar(id: "marathon.\(i)", value: Double(s.marathonSpent) / Double(max(1, need)), width: 72, height: 14,
+                                skin: paid ? "bar_gold" : "bar_green")
                         Spacer(minLength: 0)
                         HStack(spacing: 3) {
                             ForEach(Array(Game.marathonRewards(step: i).enumerated()), id: \.offset) { _, r in
-                                HStack(spacing: 0) {
-                                    Sprite(OrderCard.icon(r)).frame(width: 26, height: 26)
-                                    if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 12) }
-                                }
+                                RewardTile(reward: r, size: 34, look: paid ? .done : .plain, countOne: true)
                             }
                         }
-                        if paid { Sprite("badge_check").frame(width: 22, height: 22) }
+                        .environment(\.layoutDirection, .leftToRight)
                     }
-                    .padding(.horizontal, 8).padding(.vertical, 5)
+                    .padding(.horizontal, 8).padding(.vertical, 4)
                     .background(Stretch("panel_paper", corner: 0.25).opacity(paid ? 0.6 : 1))
-                    .environment(\.layoutDirection, .leftToRight)
                 }
             }
         }
@@ -142,15 +135,19 @@ struct LadderPopup: View {
         let done = i < current
         let paid = Game.ladderPaid[i]
         return VStack(spacing: 2) {
-            VStack(spacing: 0) {
-                ForEach(Array(Game.ladderRewards(step: i).enumerated()), id: \.offset) { _, r in
-                    HStack(spacing: 1) {
-                        Sprite(OrderCard.icon(r)).frame(width: 22, height: 22)
-                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 12) }
+            let rs = Game.ladderRewards(step: i)
+            let tile = floor(min(36, (width - 8 - 2) / 2))
+            // up to 4 prizes: a 2 × 2 block of wooden slots
+            VStack(spacing: 2) {
+                ForEach(0..<(rs.count + 1) / 2, id: \.self) { row in
+                    HStack(spacing: 2) {
+                        ForEach(rs[(row * 2)..<min(rs.count, row * 2 + 2)], id: \.self) { r in
+                            RewardTile(reward: r, size: tile, look: done ? .done : .plain, countOne: true)
+                        }
                     }
                 }
             }
-            .frame(height: 70)
+            .frame(height: tile * 2 + 2)
             Group {
                 if done {
                     Sprite("badge_check").frame(width: 26, height: 26)
@@ -160,11 +157,19 @@ struct LadderPopup: View {
                     } else {
                         ArtButton(title: L10n.t("ladder.free"), skin: "btn_green", size: 12) { store.claimLadder() }
                     }
+                } else if let id = paid {
+                    // r11: a locked paid step says what it will cost
+                    HStack(spacing: 2) {
+                        Sprite("ic_lock").frame(width: 14, height: 14).opacity(0.6)
+                        Text(Purchases.shared.price(id)).font(Theme.num(12)).foregroundColor(Theme.ink.opacity(0.75))
+                            .lineLimit(1).minimumScaleFactor(0.6)
+                    }
+                    .environment(\.layoutDirection, .leftToRight)
                 } else {
                     Sprite("ic_lock").frame(width: 22, height: 22).opacity(0.6)
                 }
             }
-            .frame(height: 34)
+            .frame(width: width - 6, height: 34)
         }
         .frame(width: width)
         .padding(.vertical, 4)
@@ -186,12 +191,17 @@ struct CalendarPopup: View {
             Text(L10n.t("cal.desc"))
                 .font(Theme.font(14)).foregroundColor(Theme.ink)
                 .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.75)
-            LazyVGrid(columns: Array(repeating: GridItem(.fixed(col), spacing: 6), count: 4), spacing: 6) {
-                ForEach(0..<Game.calendarDays, id: \.self) { i in
-                    day(i, current: current, ready: ready, width: col)
+            // r11: every gift on a wooden slot; day 7 is a double card so its 4 prizes sit in one row
+            // (they used to be stacked in a column and ran out of the card)
+            VStack(spacing: 6) {
+                HStack(spacing: 6) {
+                    ForEach(0..<4, id: \.self) { i in day(i, current: current, ready: ready, width: col) }
+                }
+                HStack(spacing: 6) {
+                    ForEach(4..<Game.calendarDays - 1, id: \.self) { i in day(i, current: current, ready: ready, width: col) }
+                    day(Game.calendarDays - 1, current: current, ready: ready, width: col * 2 + 6)
                 }
             }
-            .environment(\.layoutDirection, .leftToRight)
             if ready {
                 ArtButton(title: L10n.t("cal.claim"), skin: "btn_green", size: 18) {
                     store.claimCalendar()
@@ -209,26 +219,22 @@ struct CalendarPopup: View {
         let done = i < current
         let today = i == current && ready
         let big = i == Game.calendarDays - 1
-        return VStack(spacing: 2) {
-            Outlined(text: L10n.t("cal.day", i + 1), size: 12, color: big ? Theme.gold : .white)
-            let rs = Game.calendarRewards(day: i)
-            // icons shrink with the count so day 7 (3 prizes) stays inside its card
-            let ic = min(big ? 26 : 22, 70 / CGFloat(max(1, rs.count)))
-            VStack(spacing: 0) {
+        let rs = Game.calendarRewards(day: i)
+        // tiles shrink with the count so every prize stays inside its card
+        let tile = min(big ? 44 : 46, floor((width - 10 - CGFloat(rs.count - 1) * 3) / CGFloat(max(1, rs.count))))
+        return VStack(spacing: 3) {
+            Outlined(text: L10n.t("cal.day", i + 1), size: 12, color: big ? Theme.gold : .white, minScale: 0.7)
+                .frame(maxWidth: width - 8)
+            HStack(spacing: 3) {
                 ForEach(Array(rs.enumerated()), id: \.offset) { _, r in
-                    HStack(spacing: 1) {
-                        Sprite(OrderCard.icon(r)).frame(width: ic, height: ic)
-                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 12) }
-                    }
+                    RewardTile(reward: r, size: tile, look: done ? .done : (today ? .next : .plain), beat: store.idleBeat, countOne: true)
                 }
             }
-            .frame(height: 76)
-            .overlay(alignment: .topTrailing) {
-                if done { Sprite("badge_check").frame(width: 24, height: 24) }
-            }
+            .frame(height: 48)
+            .environment(\.layoutDirection, .leftToRight)
         }
         .frame(width: width)
-        .padding(.vertical, 4)
+        .padding(.vertical, 6)
         .background(Stretch(big ? "panel" : "panel_paper", corner: 0.25).opacity(done ? 0.5 : 1)
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.gold, lineWidth: today ? 3 : 0)))
         .scaleEffect(today ? 1.04 : 1)

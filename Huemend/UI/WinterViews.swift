@@ -65,14 +65,17 @@ struct WinterPopup: View {
                 VStack(spacing: 3) {
                     Text(L10n.t("winter.pass.desc", Winter.passBonusLights))
                         .font(Theme.font(12)).foregroundColor(Theme.ink)
-                        .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
+                        .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 10)
                     HStack(spacing: 6) {
                         Sprite("ev_winter_flag").frame(width: 30, height: 30)
                         Outlined(text: L10n.t("winter.pass"), size: 14)
                         PriceButton(id: Winter.passProduct, size: 14, skin: "btn_purple")
                     }
                 }
-                .padding(6)
+                .padding(.vertical, 8).padding(.horizontal, 6)
+                .frame(maxWidth: width - 40)
                 .background(Stretch("panel_paper", corner: 0.25))
             } else {
                 HStack(spacing: 4) {
@@ -91,30 +94,27 @@ private struct WinterStepRow: View {
     let paid: Bool
 
     var body: some View {
+        // r11: mirrored in Arabic (the row follows the reading direction, numbers stay LTR),
+        // rewards on wooden slots like every other reward list
         HStack(spacing: 6) {
             Outlined(text: "\(i + 1)", size: 13).frame(width: 18)
-            ZStack(alignment: .leading) {
-                Stretch("bar_empty", corner: 0.45)
-                Stretch(paid ? "bar_gold" : "bar_green", corner: 0.45)
-                    .frame(width: max(10, 64 * CGFloat(min(1, Double(lights) / Double(need)))))
-            }
-            .frame(width: 64, height: 12)
+            FillBar(id: "winter.\(i)", value: Double(lights) / Double(max(1, need)), width: 64, height: 12,
+                    skin: paid ? "bar_gold" : "bar_green")
             Outlined(text: L10n.num(need, shortFrom: 10_000), size: 11).frame(width: 40, alignment: .leading)
+                .environment(\.layoutDirection, .leftToRight)
             Spacer(minLength: 0)
             HStack(spacing: 2) {
-                if Winter.stoveUpgradeSteps.contains(i) { Sprite("gen_cocoa_\(i == 3 ? 1 : 2)").frame(width: 24, height: 24) }
-                ForEach(Array(Winter.rewards(step: i).enumerated()), id: \.offset) { _, r in
-                    HStack(spacing: 0) {
-                        Sprite(OrderCard.icon(r)).frame(width: 24, height: 24)
-                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 11) }
-                    }
+                if Winter.stoveUpgradeSteps.contains(i) {
+                    RewardTile(icon: "gen_cocoa_\(i == 3 ? 1 : 2)", text: nil, size: 30, look: paid ? .done : .plain)
                 }
-                if i == Winter.steps.count - 1 { Sprite("plum_skin_winter").frame(width: 28, height: 28) }
+                ForEach(Array(Winter.rewards(step: i).enumerated()), id: \.offset) { _, r in
+                    RewardTile(reward: r, size: 30, look: paid ? .done : .plain, countOne: true)
+                }
+                if i == Winter.steps.count - 1 { RewardTile(icon: "plum_skin_winter", text: nil, size: 30, look: paid ? .done : .plain) }
             }
-            if paid { Sprite("badge_check").frame(width: 20, height: 20) }
+            .environment(\.layoutDirection, .leftToRight)
         }
-        .padding(.horizontal, 8).padding(.vertical, 4)
+        .padding(.horizontal, 8).padding(.vertical, 3)
         .background(Stretch("panel_paper", corner: 0.25).opacity(paid ? 0.6 : 1))
-        .environment(\.layoutDirection, .leftToRight)
     }
 }

@@ -98,7 +98,8 @@ final class ScreenshotTests: XCTestCase {
                          Delivery(id: 3, needs: ["willow": 2], rewards: [.energy(8)], readyAt: now.addingTimeInterval(1200))]
         cs.fountainMonth = Fountain.month(of: now); cs.fountainCoins = 6200; cs.fountainPaid = 4
         cs.outfits = ["willow#0", "bun#1"]; cs.wearing = ["willow": 0]
-        cs.paintIndex = 0; cs.paintFilled = Array(1...40); cs.paint = [12, 30, 4, 25, 3, 0]
+        // about a third painted, spread over the picture: grey line art still shows what is left
+        cs.paintIndex = 0; cs.paintFilled = (1...120).filter { $0 % 3 == 0 }; cs.paint = [12, 30, 4, 25, 3, 0]
         cs.lotteryDay = Int(now.timeIntervalSince1970 / 86400); cs.lotteryToday = 2
         for (n, o) in [("workshops", Overlay.workshops), ("fountain", .fountain), ("wardrobe", .wardrobe), ("studio", .studio), ("lottery", .lottery)] {
             let st = GameStore(preview: cs, tutorial: Self.doneTutorial())

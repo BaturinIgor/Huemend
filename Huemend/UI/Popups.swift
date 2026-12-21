@@ -89,18 +89,19 @@ struct LevelUpPopup: View {
     var body: some View {
         PopupCard(title: L10n.t("lvl.up", level), width: width) {
             ZStack {
+                // r11: the same "moment" as the lucky jar: turning rays, a splash, prizes hopping in
+                PrizeRays(size: 250)
                 HaloGlow(size: 190)
+                BurstPop(trigger: shown ? 1 : 0, size: 210)
                 Twinkles(size: 170)
                 Sprite("plum_cheer").frame(height: 150)
                     .scaleEffect(shown ? 1 : 0.5)
                     .rotationEffect(.degrees(shown ? 0 : -12))
             }
-            .frame(height: 160)
-            HStack(spacing: 18) {
-                reward("ic_energy", "+\(store.game.balance.levelUpEnergy)")
-                reward("ic_gem", "+\(store.game.balance.levelUpGems)")
-                reward("chest_energy_0", "+1")
-            }
+            .frame(width: width - 40, height: 160)
+            .clipped()
+            RewardBurst(items: RewardBurst.items([.energy(store.game.balance.levelUpEnergy), .gems(store.game.balance.levelUpGems),
+                                                  .chest(.energy, 0)]), tile: 60, delay: 0.35)
             // what this level opens: one icon per new feature, so a level means something
             let fresh = Self.unlocks(level, store.game)
             if !fresh.isEmpty {
@@ -127,18 +128,11 @@ struct LevelUpPopup: View {
             }
             ArtButton(title: L10n.t("btn.great"), skin: "btn_green", size: 20) {
                 store.overlay = nil
-                store.bumpHUD("energy"); store.bumpHUD("gems")
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { store.offerAfterHappyMoment() }
+                store.flyToHUD(energy: true, coins: false, gems: true)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { store.offerAfterHappyMoment() }
             }
         }
         .onAppear { withAnimation(.spring(response: 0.5, dampingFraction: 0.45)) { shown = true } }
-    }
-
-    private func reward(_ icon: String, _ text: String) -> some View {
-        VStack(spacing: 2) {
-            Sprite(icon).frame(width: 46, height: 46)
-            Outlined(text: text, size: 18)
-        }
     }
 
     struct Unlock: Hashable { let icon: String; let title: String }
@@ -255,8 +249,16 @@ struct ChapterPopup: View {
             ZStack {
                 // the finale has its own painting: Plum and the villager celebrating the restored place
                 if finale, let img = Art.ui("finale_\(loc)") {
+                    // r11: the paintings are tall (9:16) with the heroes in the lower middle. The window is as
+                    // tall as the screen allows and centred on them: the old bottom-aligned crop cut heads off.
+                    let w = width - 32
+                    let full = w * img.size.height / max(1, img.size.width)
+                    let h = min(full, PopupHost.compact ? 250 : 340)
+                    let shift = min((full - h) / 2, max(-(full - h) / 2, (0.62 - 0.5) * full))
                     Image(uiImage: img).resizable().aspectRatio(contentMode: .fill)
-                        .frame(width: width - 32, height: 230, alignment: .bottom).clipped()
+                        .frame(width: w, height: full)
+                        .offset(y: -shift)
+                        .frame(width: w, height: h).clipped()
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                         .accessibilityHidden(true)
                 } else {
@@ -386,6 +388,8 @@ struct StoragePopup: View {
 struct DailyPopup: View {
     @ObservedObject var store: GameStore
     let width: CGFloat
+    /// What the chest just paid: shown as hopping tiles until the card is closed.
+    @State private var won: [RewardBurst.Item] = []
 
     static func icon(_ k: Quest.Kind) -> String {
         switch k {
@@ -411,14 +415,9 @@ struct DailyPopup: View {
                             Text(L10n.t("quest.\(q.kind.rawValue)", q.target))
                                 .font(Theme.font(14)).foregroundColor(Theme.ink)
                                 .lineLimit(2).minimumScaleFactor(0.7)
-                            ZStack(alignment: .leading) {
-                                Stretch("bar_empty", corner: 0.45)
-                                Stretch(q.done ? "bar_gold" : "bar_green", corner: 0.45)
-                                    .frame(width: max(14, (width - 140) * CGFloat(min(q.progress, q.target)) / CGFloat(max(1, q.target))))
-                                Outlined(text: "\(min(q.progress, q.target))/\(q.target)", size: 12)
-                                    .frame(maxWidth: .infinity)
-                            }
-                            .frame(width: width - 140, height: 16)
+                            FillBar(id: "daily.\(q.kind.rawValue)", value: Double(min(q.progress, q.target)) / Double(max(1, q.target)),
+                                    width: width - 140, height: 16, skin: q.done ? "bar_gold" : "bar_green",
+                                    label: "\(min(q.progress, q.target))/\(q.target)")
                         }
                         Spacer(minLength: 0)
                         if q.done { Sprite("badge_check").frame(width: 26, height: 26).transition(.scale) }
@@ -441,19 +440,36 @@ struct DailyPopup: View {
             .environment(\.layoutDirection, .leftToRight)
             Text(L10n.t("daily.streak", min(7, streak)))
                 .font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
-            Sprite(s.questChestClaimed ? "rchest_\(min(3, streak / 2))_open" : "rchest_\(min(3, streak / 2))")
-                .frame(width: 86, height: 86)
-                .scaleEffect(ready && store.idleBeat % 2 == 0 ? 1.08 : 1)
-                .rotationEffect(.degrees(ready && store.idleBeat % 2 == 0 ? -4 : 0))
-                .animation(.spring(response: 0.35, dampingFraction: 0.35), value: store.idleBeat)
-            if s.questChestClaimed {
+            ZStack {
+                // r11: the opened chest stands on rays and its prizes hop out (it used to just swap the picture)
+                if !won.isEmpty {
+                    PrizeRays(size: 190)
+                    HaloGlow(size: 120)
+                    BurstPop(trigger: won.count, size: 150)
+                }
+                Sprite(s.questChestClaimed ? "rchest_\(min(3, streak / 2))_open" : "rchest_\(min(3, streak / 2))")
+                    .frame(width: 86, height: 86)
+                    .scaleEffect(ready && store.idleBeat % 2 == 0 ? 1.08 : 1)
+                    .rotationEffect(.degrees(ready && store.idleBeat % 2 == 0 ? -4 : 0))
+                    .animation(.spring(response: 0.35, dampingFraction: 0.35), value: store.idleBeat)
+            }
+            .frame(width: width - 40, height: 92)
+            .clipped()
+            if !won.isEmpty {
+                RewardBurst(items: won, tile: 50, delay: 0.15)
+                ArtButton(title: L10n.t("btn.great"), skin: "btn_green", size: 18) {
+                    store.overlay = nil
+                    store.flyToHUD(energy: true, coins: false, gems: true)
+                }
+            } else if s.questChestClaimed {
                 Text(L10n.t("daily.tomorrow")).font(Theme.font(13)).foregroundColor(Theme.ink)
                     .multilineTextAlignment(.center)
             } else {
                 let left = s.quests.filter { !$0.done }.count
                 ArtButton(title: ready || left == 0 ? L10n.t("daily.open") : L10n.t("daily.left", left),
                           skin: ready ? "btn_green" : "btn_grey", size: ready ? 18 : 15) {
-                    store.claimDaily()
+                    let got = store.claimDaily()
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) { won = got }
                 }
                 .disabled(!ready)
             }
