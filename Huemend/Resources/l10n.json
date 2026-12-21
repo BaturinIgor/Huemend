@@ -201,7 +201,8 @@
 "treasure.reward": "All 6: energy, gems and 2 rainbows",
 "treasure.pack": "Treasure pack",
 "treasure.sapphire": "Sapphire",
-"treasure.diamond": "Diamond"
+"treasure.diamond": "Diamond",
+"gen.upgrade": "Upgrade workshop"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -405,7 +406,8 @@
 "treasure.reward": "Все 6: энергия, кристаллы и 2 радуги",
 "treasure.pack": "Особый конверт",
 "treasure.sapphire": "Сапфировая",
-"treasure.diamond": "Бриллиантовая"
+"treasure.diamond": "Бриллиантовая",
+"gen.upgrade": "Улучшить мастерскую"
 },
 "de": {
 "btn.give": "Geben",
@@ -678,7 +680,8 @@
 "treasure.reward": "Alle 6: Energie, Juwelen und 2 Regenbögen",
 "treasure.pack": "Schatzpäckchen",
 "treasure.sapphire": "Saphir",
-"treasure.diamond": "Diamant"
+"treasure.diamond": "Diamant",
+"gen.upgrade": "Werkstatt verbessern"
 },
 "fr": {
 "btn.give": "Donner",
@@ -951,7 +954,8 @@
 "treasure.reward": "Les 6 : énergie, gemmes et 2 arcs-en-ciel",
 "treasure.pack": "Pochette trésor",
 "treasure.sapphire": "Saphir",
-"treasure.diamond": "Diamant"
+"treasure.diamond": "Diamant",
+"gen.upgrade": "Améliorer l'atelier"
 },
 "es": {
 "btn.give": "Dar",
@@ -1224,7 +1228,8 @@
 "treasure.reward": "Las 6: energía, gemas y 2 arcoíris",
 "treasure.pack": "Sobre tesoro",
 "treasure.sapphire": "Zafiro",
-"treasure.diamond": "Diamante"
+"treasure.diamond": "Diamante",
+"gen.upgrade": "Mejorar el taller"
 },
 "it": {
 "btn.give": "Dai",
@@ -1497,7 +1502,8 @@
 "treasure.reward": "Tutte e 6: energia, gemme e 2 arcobaleni",
 "treasure.pack": "Busta tesoro",
 "treasure.sapphire": "Zaffiro",
-"treasure.diamond": "Diamante"
+"treasure.diamond": "Diamante",
+"gen.upgrade": "Migliora il laboratorio"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1770,7 +1776,8 @@
 "treasure.reward": "Todas as 6: energia, gemas e 2 arco-íris",
 "treasure.pack": "Pacote tesouro",
 "treasure.sapphire": "Safira",
-"treasure.diamond": "Diamante"
+"treasure.diamond": "Diamante",
+"gen.upgrade": "Melhorar a oficina"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2043,7 +2050,8 @@
 "treasure.reward": "Alle 6: energie, edelstenen en 2 regenbogen",
 "treasure.pack": "Schattenpakje",
 "treasure.sapphire": "Saffier",
-"treasure.diamond": "Diamant"
+"treasure.diamond": "Diamant",
+"gen.upgrade": "Werkplaats verbeteren"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2316,7 +2324,8 @@
 "treasure.reward": "Alla 6: energi, ädelstenar och 2 regnbågar",
 "treasure.pack": "Skattpaket",
 "treasure.sapphire": "Safir",
-"treasure.diamond": "Diamant"
+"treasure.diamond": "Diamant",
+"gen.upgrade": "Uppgradera verkstaden"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2589,7 +2598,8 @@
 "treasure.reward": "Wszystkie 6: energia, klejnoty i 2 tęcze",
 "treasure.pack": "Paczka skarbów",
 "treasure.sapphire": "Szafirowa",
-"treasure.diamond": "Diamentowa"
+"treasure.diamond": "Diamentowa",
+"gen.upgrade": "Ulepsz warsztat"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2862,7 +2872,8 @@
 "treasure.reward": "6'sı birden: enerji, mücevher ve 2 gökkuşağı",
 "treasure.pack": "Hazine paketi",
 "treasure.sapphire": "Safir",
-"treasure.diamond": "Elmas"
+"treasure.diamond": "Elmas",
+"gen.upgrade": "Atölyeyi geliştir"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3135,7 +3146,8 @@
 "treasure.reward": "Усі 6: енергія, кристали і 2 веселки",
 "treasure.pack": "Особливий конверт",
 "treasure.sapphire": "Сапфірова",
-"treasure.diamond": "Діамантова"
+"treasure.diamond": "Діамантова",
+"gen.upgrade": "Покращити майстерню"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3408,7 +3420,8 @@
 "treasure.reward": "الست كلها: طاقة وجواهر وقوسا قزح",
 "treasure.pack": "ظرف الكنز",
 "treasure.sapphire": "ياقوتية",
-"treasure.diamond": "ماسية"
+"treasure.diamond": "ماسية",
+"gen.upgrade": "طوّر الورشة"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3681,7 +3694,8 @@
 "treasure.reward": "Semua 6: energi, permata, dan 2 pelangi",
 "treasure.pack": "Paket harta",
 "treasure.sapphire": "Safir",
-"treasure.diamond": "Berlian"
+"treasure.diamond": "Berlian",
+"gen.upgrade": "Tingkatkan bengkel"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3954,7 +3968,8 @@
 "treasure.reward": "ครบ 6 ใบ: พลังงาน อัญมณี และรุ้ง 2 อัน",
 "treasure.pack": "ซองสมบัติ",
 "treasure.sapphire": "ไพลิน",
-"treasure.diamond": "เพชร"
+"treasure.diamond": "เพชร",
+"gen.upgrade": "อัปเกรดโรงงาน"
 },
 "vi": {
 "btn.give": "Giao",
@@ -4227,7 +4242,8 @@
 "treasure.reward": "Đủ 6: năng lượng, đá quý và 2 cầu vồng",
 "treasure.pack": "Gói kho báu",
 "treasure.sapphire": "Sapphire",
-"treasure.diamond": "Kim cương"
+"treasure.diamond": "Kim cương",
+"gen.upgrade": "Nâng cấp xưởng"
 },
 "ja": {
 "btn.give": "渡す",
@@ -4500,7 +4516,8 @@
 "treasure.reward": "6枚すべて：エナジー、ジェム、虹2つ",
 "treasure.pack": "宝物パック",
 "treasure.sapphire": "サファイア",
-"treasure.diamond": "ダイヤ"
+"treasure.diamond": "ダイヤ",
+"gen.upgrade": "工房を強化"
 },
 "ko": {
 "btn.give": "전달",
@@ -4773,7 +4790,8 @@
 "treasure.reward": "6장 모두: 에너지, 보석, 무지개 2개",
 "treasure.pack": "보물 팩",
 "treasure.sapphire": "사파이어",
-"treasure.diamond": "다이아"
+"treasure.diamond": "다이아",
+"gen.upgrade": "공방 강화"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -5046,7 +5064,8 @@
 "treasure.reward": "集齐 6 张：能量、宝石和 2 道彩虹",
 "treasure.pack": "宝藏卡包",
 "treasure.sapphire": "蓝宝石",
-"treasure.diamond": "钻石"
+"treasure.diamond": "钻石",
+"gen.upgrade": "升级工坊"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -5319,7 +5338,8 @@
 "treasure.reward": "集齊 6 張：能量、寶石和 2 道彩虹",
 "treasure.pack": "寶藏卡包",
 "treasure.sapphire": "藍寶石",
-"treasure.diamond": "鑽石"
+"treasure.diamond": "鑽石",
+"gen.upgrade": "升級工坊"
 },
 "hi": {
 "btn.give": "दें",
@@ -5592,7 +5612,8 @@
 "treasure.reward": "सभी 6: ऊर्जा, रत्न और 2 इंद्रधनुष",
 "treasure.pack": "ख़ज़ाना पैक",
 "treasure.sapphire": "नीलम",
-"treasure.diamond": "हीरा"
+"treasure.diamond": "हीरा",
+"gen.upgrade": "कार्यशाला सुधारें"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5865,6 +5886,7 @@
 "treasure.reward": "Semua 6: tenaga, permata dan 2 pelangi",
 "treasure.pack": "Pek harta",
 "treasure.sapphire": "Nilam",
-"treasure.diamond": "Berlian"
+"treasure.diamond": "Berlian",
+"gen.upgrade": "Naik taraf bengkel"
 }
 }

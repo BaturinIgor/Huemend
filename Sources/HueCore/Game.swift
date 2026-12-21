@@ -336,7 +336,9 @@ public final class Game {
         guard nearestEmpty(to: index) != nil else { return false }
         // boost: ×2/×4/×8 energy for an item 1/2/3 tiers higher (never past the chain's top)
         let boost = boostOptions.contains(state.spawnBoost) ? state.spawnBoost : 1
-        let cost = frenzy ? 0 : boost
+        // workshop level: a small chance the tap is free (coin sink pays back in energy)
+        let lvl = genLevel(g.chain)
+        let cost = frenzy || (lvl > 0 && random() < Market.genFreeChance * Double(lvl)) ? 0 : boost
         if cost > 0 {
             guard state.energy >= cost else { return false }
             if state.energy == balance.energyMax { state.energyUpdatedAt = now() }
@@ -372,7 +374,8 @@ public final class Game {
 
     func rollTier(_ g: Generator) -> Int {
         var tier = 0
-        if random() < balance.generatorUpgradeChance * Double(g.tier) { tier = 1 }
+        let bonus = Market.genTierBonus * Double(genLevel(g.chain))
+        if random() < balance.generatorUpgradeChance * Double(g.tier) + bonus { tier = 1 }
         if g.tier >= 3, random() < 0.08 * Double(g.tier - 2) { tier = 2 }
         return min(tier, (catalog.chain(g.chain)?.maxTier ?? 9))
     }
@@ -714,16 +717,21 @@ public final class Game {
     }
 
     /// Цена следующего места на складе в кристаллах (nil - склад максимальный).
-    public var storageSlotPrice: Int? {
+    public var storageSlotPrice: Int? { storageSlotCost?.price }
+
+    /// Next storage slot: the first ones for coins, then gems (nil = storage is full size).
+    public var storageSlotCost: (price: Int, currency: Currency)? {
         let prices = [10, 15, 20, 30, 40, 50, 60, 75, 90, 110, 130, 150, 175, 200, 250, 300, 350, 400, 500, 600]
         let bought = state.storageSize - balance.storageSize
-        return bought < prices.count ? prices[bought] : nil
+        let coinN = Market.storageCoinPrices.count
+        if bought < coinN { return (Market.storageCoinPrices[bought], .coins) }
+        let g = bought - coinN
+        return g < prices.count ? (prices[g], .gems) : nil
     }
 
     @discardableResult
     public func buyStorageSlot() -> Bool {
-        guard let price = storageSlotPrice, state.gems >= price else { return false }
-        state.gems -= price
+        guard let c = storageSlotCost, pay(c.price, c.currency) else { return false }
         state.storageSize += 1
         return true
     }

@@ -91,6 +91,8 @@ public struct GameState: Codable, Equatable {
     public var coinEnergyDay: Int = Int.min
     public var coinEnergyBought: Int = 0
     public var decor: [String: Int] = [:]
+    /// Workshop level of each chain's generators (coin sink, Igor Dec 21): 0…5.
+    public var genLevels: [String: Int] = [:]
 
     /// Магазин и донат.
     public var purchased: [String] = []

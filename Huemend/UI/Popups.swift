@@ -318,8 +318,11 @@ struct StoragePopup: View {
             if let c = selected, let p = s.cells[c], p.isMovable, s.storage.count < s.storageSize {
                 ArtButton(title: L10n.t("storage.put"), skin: "btn_blue", size: 17) { store.store(c); selected = nil }
             }
-            if let price = store.game.storageSlotPrice {
-                ArtButton(title: L10n.t("storage.buy") + "  \(price)", skin: s.gems >= price ? "btn_orange" : "btn_grey", icon: "ic_gem", size: 16) {
+            if let cost = store.game.storageSlotCost {
+                let coins = cost.currency == .coins
+                let can = coins ? s.coins >= cost.price : s.gems >= cost.price
+                ArtButton(title: L10n.t("storage.buy") + "  \(L10n.num(cost.price, shortFrom: 10_000))", skin: can ? "btn_orange" : "btn_grey",
+                          icon: coins ? "ic_coin" : "ic_gem", size: 16) {
                     store.buyStorageSlot()
                 }
             }

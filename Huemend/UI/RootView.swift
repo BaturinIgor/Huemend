@@ -215,6 +215,38 @@ struct BottomBar: View {
 }
 
 /// What is selected on the board: name, level and actions (sell, to storage).
+/// «Мастерская» of a generator's chain: level stars + coin price of the next level.
+struct GenUpgradeButton: View {
+    @ObservedObject var store: GameStore
+    let chain: String
+
+    var body: some View {
+        let lvl = store.game.genLevel(chain)
+        HStack(spacing: 3) {
+            HStack(spacing: 0) {
+                ForEach(0..<Market.genMaxLevel, id: \.self) { i in
+                    Image(systemName: i < lvl ? "star.fill" : "star")
+                        .font(.system(size: 8, weight: .black))
+                        .foregroundColor(i < lvl ? Color(red: 1, green: 0.78, blue: 0.2) : Theme.ink.opacity(0.35))
+                }
+            }
+            if let price = store.game.genUpgradePrice(chain) {
+                Button { store.upgradeGenerator(chain) } label: {
+                    HStack(spacing: 2) {
+                        Image(systemName: "arrow.up").font(.system(size: 10, weight: .black)).foregroundColor(.white)
+                        Sprite("ic_coin").frame(width: 14, height: 14)
+                        Outlined(text: L10n.num(price, shortFrom: 10_000), size: 12)
+                    }
+                    .padding(.horizontal, 7).padding(.vertical, 4)
+                    .background(Stretch(store.state.coins >= price ? "btn_green" : "btn_grey"))
+                }
+                .buttonStyle(Squish())
+                .accessibilityLabel(L10n.t("gen.upgrade"))
+            }
+        }
+    }
+}
+
 struct SelectionInfo: View {
     @ObservedObject var store: GameStore
     @Binding var selected: Int?
@@ -236,6 +268,9 @@ struct SelectionInfo: View {
                                 .background(Stretch("btn_yellow"))
                             }
                             .buttonStyle(Squish())
+                        }
+                        if case .generator(let g) = p {
+                            GenUpgradeButton(store: store, chain: g.chain)
                         }
                         if p.isMovable {
                             Button { store.store(c); selected = nil } label: {

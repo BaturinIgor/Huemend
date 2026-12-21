@@ -51,6 +51,15 @@ public enum Market {
     /// Декор деревни за монеты: 8 видов на каждую локацию, цена растет с локацией.
     public static let decorKinds = ["planter", "bench", "bunting", "plum_statue", "lamp", "birdhouse", "mosaic", "fountain"]
     public static func decorPrice(location: Int, kind: Int) -> Int { 300 * (location + 1) + 150 * kind }
+
+    /// Generator workshop (coin sink, Igor Dec 21): each chain levels up 0…5 for coins.
+    /// Per level: +4 % chance of an item one tier higher, +3 % chance the tap costs no energy.
+    public static let genUpgradeCoins = [600, 1800, 4500, 9000, 16000]
+    public static var genMaxLevel: Int { genUpgradeCoins.count }
+    public static let genTierBonus = 0.04
+    public static let genFreeChance = 0.03
+    /// The first storage slots are bought with coins, the rest with gems.
+    public static let storageCoinPrices = [800, 2000, 4000]
 }
 
 extension Game {
@@ -233,6 +242,21 @@ extension Game {
     public func buySkin(_ id: String) -> Bool {
         guard let price = Market.skins[id], !state.purchased.contains("skin_" + id), pay(price, .gems) else { return false }
         state.purchased.append("skin_" + id)
+        return true
+    }
+
+    public func genLevel(_ chain: String) -> Int { min(Market.genMaxLevel, state.genLevels[chain] ?? 0) }
+
+    /// Coins for the next workshop level of this chain, nil at max.
+    public func genUpgradePrice(_ chain: String) -> Int? {
+        let l = genLevel(chain)
+        return l < Market.genMaxLevel ? Market.genUpgradeCoins[l] : nil
+    }
+
+    @discardableResult
+    public func upgradeGenerator(_ chain: String) -> Bool {
+        guard let price = genUpgradePrice(chain), pay(price, .coins) else { return false }
+        state.genLevels[chain] = genLevel(chain) + 1
         return true
     }
 

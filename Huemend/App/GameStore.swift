@@ -510,6 +510,14 @@ final class GameStore: ObservableObject {
         if let cell = game.retrieve(storageIndex: index) { bump(cell); Sound.play(.hop); rev += 1; save() }
     }
 
+    /// Generator workshop level (coins).
+    func upgradeGenerator(_ chain: String) {
+        if game.upgradeGenerator(chain) {
+            Sound.play(.sparkle); Haptic.rigid(); rev += 1; save()
+            Track.log("gen_upgrade", ["chain": chain, "level": game.genLevel(chain)])
+        } else { Sound.play(.fail) }
+    }
+
     func buyStorageSlot() {
         if game.buyStorageSlot() { Sound.play(.coin); rev += 1; save() } else { Sound.play(.fail) }
     }
