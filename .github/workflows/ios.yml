@@ -233,9 +233,9 @@ jobs:
           # NSPrivacyTrackingDomains key, even an EMPTY one (Apple DTS, forum
           # thread 842856). Many SPM bundles ship exactly that: drop the key.
           while read f; do
-            t=$(plutil -extract NSPrivacyTracking raw -o - "$f" 2>/dev/null || echo missing)
+            t=$(plutil -extract NSPrivacyTracking raw -o - "$f" 2>/dev/null || echo missing); case "$t" in true|false) ;; *) t=missing;; esac
             if [ "$t" != "true" ] && plutil -extract NSPrivacyTrackingDomains xml1 -o /dev/null "$f" 2>/dev/null; then
-              n=$(plutil -extract NSPrivacyTrackingDomains raw -o - "$f" 2>/dev/null || echo "?")
+              n=$(plutil -extract NSPrivacyTrackingDomains raw -o - "$f" 2>/dev/null || echo "?"); case "$n" in ""|*[!0-9]*) n="?";; esac
               if [ "$n" = "0" ]; then
                 plutil -remove NSPrivacyTrackingDomains "$f" && echo "removed empty NSPrivacyTrackingDomains: ${f#$APP/}"
               else
@@ -246,15 +246,15 @@ jobs:
           done < <(find "$APP" -name "*.xcprivacy")
           # TN3181: NSPrivacyTracking=true needs a NON-empty domains list
           while read f; do
-            t=$(plutil -extract NSPrivacyTracking raw -o - "$f" 2>/dev/null || echo missing)
-            n=$(plutil -extract NSPrivacyTrackingDomains raw -o - "$f" 2>/dev/null || echo 0)
+            t=$(plutil -extract NSPrivacyTracking raw -o - "$f" 2>/dev/null || echo missing); case "$t" in true|false) ;; *) t=missing;; esac
+            n=$(plutil -extract NSPrivacyTrackingDomains raw -o - "$f" 2>/dev/null || echo 0); case "$n" in ""|*[!0-9]*) n=0;; esac
             if [ "$t" = "true" ] && [ "$n" = "0" ]; then echo "::error::${f#$APP/}: NSPrivacyTracking=true but no tracking domains (TN3181)"; exit 1; fi
           done < <(find "$APP" -name "*.xcprivacy")
           # Every manifest with tracking domains must say NSPrivacyTracking=true
           bad=0
           while read f; do
-            n=$(plutil -extract NSPrivacyTrackingDomains raw -o - "$f" 2>/dev/null || echo 0)
-            t=$(plutil -extract NSPrivacyTracking raw -o - "$f" 2>/dev/null || echo false)
+            n=$(plutil -extract NSPrivacyTrackingDomains raw -o - "$f" 2>/dev/null || echo 0); case "$n" in ""|*[!0-9]*) n=0;; esac
+            t=$(plutil -extract NSPrivacyTracking raw -o - "$f" 2>/dev/null || echo false); case "$t" in true|false) ;; *) t=false;; esac
             if [ "$n" != "0" ] && [ "$t" != "true" ]; then echo "::error::$f has $n tracking domains but NSPrivacyTracking=$t"; bad=1; fi
           done < <(find "$APP" -name "*.xcprivacy")
           exit $bad
