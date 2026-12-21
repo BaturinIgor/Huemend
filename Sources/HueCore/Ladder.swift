@@ -110,6 +110,7 @@ public extension Game {
             for r in Game.ladderRewards(step: step) { pay(boosted(r, bonus), mult: 1) }
             if state.ladderStep == step { state.ladderStep += 1 }
         }
+        if productId == Winter.passProduct { grantWinterPass() }
         if productId == "one_plus" {
             // a free copy still waiting is paid out first, a second purchase never wipes it (r6 QA)
             if onePlusFreeReady || onePlusWaiting { for r in Game.onePlusRewards { pay(r, mult: 1) } }

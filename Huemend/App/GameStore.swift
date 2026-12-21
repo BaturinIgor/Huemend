@@ -51,6 +51,7 @@ enum Overlay: Equatable {
     case miniGame
     case album(Int?)
     case marathon
+    case winter
     case ladder
     case calendar
 }
@@ -798,6 +799,15 @@ final class GameStore: ObservableObject {
                 Sound.play(.fanfare)
             case .chainUnlocked(let id):
                 if tutorial.isDone { present(.chain(id)) }
+            case .winterStarted:
+                bumpHUD("winter")
+                if tutorial.isDone { present(.winter) }
+                Sound.play(.win)
+            case .winterStep(let k):
+                bumpHUD("winter")
+                showToast("winter.step")
+                Sound.play(.win); Haptic.success()
+                Track.log("winter_step", ["step": k])
             case .marathonStarted:
                 bumpHUD("marathon")
             case .marathonStep:

@@ -154,13 +154,14 @@ final class StorageAndRainbowTests: XCTestCase {
     func testStorageSlotsForGemsEscalate() {
         let clock = Clock()
         let g = makeGame(clock)
-        g.testMutate { $0.gems = 25 }
+        // the first slots are for coins now (Igor Dec 21 coin sinks), then gems escalate
+        g.testMutate { $0.gems = 25; $0.storageSize += Market.storageCoinPrices.count }
         XCTAssertEqual(g.storageSlotPrice, 10)
         XCTAssertTrue(g.buyStorageSlot())
         XCTAssertEqual(g.storageSlotPrice, 15)
         XCTAssertTrue(g.buyStorageSlot())
         XCTAssertFalse(g.buyStorageSlot())
-        XCTAssertEqual(g.state.storageSize, Balance().storageSize + 2)
+        XCTAssertEqual(g.state.storageSize, Balance().storageSize + Market.storageCoinPrices.count + 2)
     }
 
     func testFullBoardRewardGoesToStorage() {

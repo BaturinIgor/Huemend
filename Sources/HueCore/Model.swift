@@ -176,6 +176,8 @@ public enum GameEvent: Equatable {
     case frenzyStarted(until: Date)
     case marathonStarted
     case marathonStep(Int)
+    case winterStarted
+    case winterStep(Int)
     case bubbleAppeared(cell: Int, item: Item)
     case bubbleBought(cell: Int, item: Item)
     case bubblePopped(cell: Int)

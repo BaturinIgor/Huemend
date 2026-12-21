@@ -71,6 +71,15 @@ final class ScreenshotTests: XCTestCase {
             s.overlay = o
             list.append((n, AnyView(RootView(store: s))))
         }
+        // «Зимние огни» mid-event: 6 of 10 steps lit, no pass yet
+        Winter.force = true
+        var ws = Self.midState()
+        ws.level = max(ws.level, Winter.minLevel)
+        ws.winterSeason = Winter.season(at: Date())
+        ws.winterLights = 1300; ws.winterPaid = 5
+        let w = GameStore(preview: ws, tutorial: Self.doneTutorial())
+        w.overlay = .winter
+        list.append(("winter", AnyView(RootView(store: w))))
         list.append(("intro", AnyView(IntroComic(shown: .constant(true)))))
         return list
     }

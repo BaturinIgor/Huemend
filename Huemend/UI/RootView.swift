@@ -269,7 +269,7 @@ struct SelectionInfo: View {
                             }
                             .buttonStyle(Squish())
                         }
-                        if case .generator(let g) = p {
+                        if case .generator(let g) = p, g.chain != Winter.chain {
                             GenUpgradeButton(store: store, chain: g.chain)
                         }
                         if p.isMovable {

@@ -1,0 +1,134 @@
+import Foundation
+
+/// «Зимние огни» (Igor Dec 21): New Year event, Dec 26 – Jan 12 (local dates).
+/// A cocoa stove appears on the board; its cocoa chain (10 tiers, art ev_winter_*) merges like any
+/// chain and every merge lights the garland: 2^(tier-1) lights for the result tier, ×2 with the
+/// paid holiday pass. 10 steps of rewards; step 4 and 7 upgrade the stove, the last gives the
+/// winter Plum skin + a treasure pack. When the event ends cocoa left on the board turns into coins.
+/// Winnable by play, buyable with the pass (Igor's rule).
+public enum Winter {
+    public static let chain = "cocoa"
+    public static let minLevel = 4
+    /// Lights needed for each step (cumulative). A steady free player reaches the top in ~2 weeks.
+    public static let steps = [40, 120, 250, 450, 750, 1150, 1700, 2400, 3300, 4500]
+    public static let passProduct = "winter_pass"
+    public static let passBonusLights = 300
+    /// Screenshots / QA: pretend the event is on.
+    public static var force = false
+
+    /// Season id (year of Dec 26) if `date` is inside the event window, local calendar.
+    public static func season(at date: Date, calendar: Calendar = .current) -> Int? {
+        let c = calendar.dateComponents([.year, .month, .day], from: date)
+        guard let y = c.year, let m = c.month, let d = c.day else { return nil }
+        if m == 12 && d >= 26 { return y }
+        if m == 1 && d <= 12 { return y - 1 }
+        return force ? (m == 12 ? y : y - 1) : nil
+    }
+
+    /// End of the window the season belongs to (Jan 13 00:00 local).
+    public static func end(of season: Int, calendar: Calendar = .current) -> Date? {
+        calendar.date(from: DateComponents(year: season + 1, month: 1, day: 13))
+    }
+
+    public static func lights(forTier t: Int) -> Int { 1 << max(0, t - 1) }
+
+    public static func rewards(step: Int) -> [OrderReward] {
+        switch step {
+        case 0: return [.chest(.energy, 0)]
+        case 1: return [.gems(10)]
+        case 2: return [.pack(.copper), .gift(1)]
+        case 3: return [.rainbow]                       // + stove upgrade
+        case 4: return [.gems(25), .chest(.energy, 1)]
+        case 5: return [.pack(.silver)]
+        case 6: return [.gift(2), .rainbow]              // + stove upgrade
+        case 7: return [.gems(50), .pack(.gold)]
+        case 8: return [.chest(.gems, 2), .chest(.energy, 2)]
+        default: return [.gems(100), .treasurePack]      // + winter skin
+        }
+    }
+    public static let stoveUpgradeSteps: Set<Int> = [3, 6]
+    public static let skin = "winter"
+}
+
+public extension Game {
+    var winterSeason: Int? { state.level >= Winter.minLevel ? Winter.season(at: now()) : nil }
+    var isWinter: Bool { winterSeason != nil && state.winterSeason == winterSeason }
+    var winterNext: Int? { state.winterPaid < Winter.steps.count ? state.winterPaid : nil }
+    var winterEnds: Date? { state.winterSeason.flatMap { Winter.end(of: $0) } }
+
+    /// Opens the event (stove on the board) or, after it, melts the leftovers into coins.
+    internal func refreshWinter() {
+        if let s = winterSeason {
+            guard state.winterSeason != s else { return }
+            state.winterSeason = s
+            state.winterLights = 0
+            state.winterPaid = 0
+            state.winterPass = false
+            state.winterMelted = false
+            placeOrPend(.generator(Generator(Winter.chain, 0)))
+            events.append(.winterStarted)
+        } else if state.winterSeason != nil, !state.winterMelted, Winter.season(at: now()) == nil {
+            meltWinter()
+        }
+    }
+
+    /// Event over: cocoa items become coins, stoves go away (board and storage).
+    internal func meltWinter() {
+        state.winterMelted = true
+        var coins = 0
+        for i in state.cells.indices {
+            switch state.cells[i] {
+            case .item(let it)? where it.chain == Winter.chain: coins += it.value; state.cells[i] = nil
+            case .generator(let g)? where g.chain == Winter.chain: state.cells[i] = nil
+            default: break
+            }
+        }
+        state.storage.removeAll { p in
+            switch p {
+            case .item(let it) where it.chain == Winter.chain: coins += it.value; return true
+            case .generator(let g) where g.chain == Winter.chain: return true
+            default: return false
+            }
+        }
+        state.coins += coins
+    }
+
+    internal func winterMerged(tier: Int, count: Int = 1) {
+        guard isWinter else { return }
+        addWinterLights(Winter.lights(forTier: tier) * count * (state.winterPass ? 2 : 1))
+    }
+
+    internal func addWinterLights(_ n: Int) {
+        state.winterLights += n
+        while let k = winterNext, state.winterLights >= Winter.steps[k] {
+            for r in Winter.rewards(step: k) { pay(r, mult: 1) }
+            if Winter.stoveUpgradeSteps.contains(k) { upgradeStoves() }
+            if k == Winter.steps.count - 1, !state.purchased.contains("skin_" + Winter.skin) {
+                state.purchased.append("skin_" + Winter.skin)
+                state.equippedSkin = Winter.skin
+            }
+            state.winterPaid += 1
+            events.append(.winterStep(k))
+        }
+    }
+
+    /// Every cocoa stove on the board / in storage goes up one tier (max 4).
+    internal func upgradeStoves() {
+        for i in state.cells.indices {
+            if case .generator(let g)? = state.cells[i], g.chain == Winter.chain {
+                state.cells[i] = .generator(Generator(g.chain, min(4, g.tier + 1)))
+            }
+        }
+        state.storage = state.storage.map { p in
+            if case .generator(let g) = p, g.chain == Winter.chain { return .generator(Generator(g.chain, min(4, g.tier + 1))) }
+            return p
+        }
+    }
+
+    /// The paid holiday pass: lights ×2 for the rest of the event + an instant head start.
+    func grantWinterPass() {
+        guard !state.winterPass else { return }
+        state.winterPass = true
+        if isWinter { addWinterLights(Winter.passBonusLights) }
+    }
+}

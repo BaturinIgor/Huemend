@@ -89,6 +89,7 @@ public enum Shop {
         ProductDef(id: "ladder_2"),
         ProductDef(id: "ladder_3"),
         ProductDef(id: "one_plus"),
+        ProductDef(id: "winter_pass"),
         ProductDef(id: "gems_1", gems: 80, isGemPack: true),
         ProductDef(id: "gems_2", gems: 550, isGemPack: true),
         ProductDef(id: "gems_3", gems: 1200, isGemPack: true),

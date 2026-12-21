@@ -223,6 +223,7 @@ public final class Game {
         placePendingGenerators()
         breeze(at: t)
         refreshMarathon()
+        refreshWinter()
         refreshLadder()
         refreshRace()
         refreshQuests()
@@ -521,6 +522,7 @@ public final class Game {
             let third = others.dropFirst().first ?? from
             if third != second { state.cells[third] = .item(result) }
             events.append(.mergedFive(cells: [to, second, third], result: result))
+            if item.chain == Winter.chain { winterMerged(tier: result.tier, count: third != second ? 3 : 2) }
             state.mergesTotal += 3
             discover(result)
             afterMerge(at: to)
@@ -537,6 +539,7 @@ public final class Game {
         state.cells[from] = nil
         state.cells[to] = .item(result)
         events.append(lucky ? .lucky(cell: to, result: result) : .merged(cell: to, result: result))
+        if item.chain == Winter.chain { winterMerged(tier: result.tier) }
         state.mergesTotal += 1
         if lucky { discover(Item(item.chain, tier - 1)) }
         discover(result)

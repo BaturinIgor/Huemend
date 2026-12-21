@@ -219,7 +219,7 @@ struct OrderStrip: View {
 /// Every feature button the player has unlocked, most urgent first (a gift waiting beats a timer).
 @MainActor
 enum FeatureList {
-    enum Tile: Hashable { case boost, daily, calendar, marathon, ladder, race, mini, album, lucky }
+    enum Tile: Hashable { case boost, daily, calendar, winter, marathon, ladder, race, mini, album, lucky }
 
     static func available(_ store: GameStore) -> [Tile] {
         let g = store.game, s = store.state
@@ -227,6 +227,7 @@ enum FeatureList {
         var ready: [Tile] = [], rest: [Tile] = []
         func add(_ t: Tile, _ on: Bool, _ hot: Bool = false) { if on { if hot { ready.append(t) } else { rest.append(t) } } }
         add(.calendar, done && s.level >= Game.calendarLevel, g.calendarReady)
+        add(.winter, done && g.isWinter, false)
         add(.daily, done, g.canClaimQuestChest)
         add(.boost, g.boostOptions.count > 1)
         add(.race, done && s.race != nil)
@@ -263,6 +264,11 @@ enum FeatureList {
                         dot: g.canClaimQuestChest, bumpKey: "daily", a11y: "daily.title") { store.present(.daily) }
         case .calendar:
             FeatureIcon(store: store, icon: "ic_gift", label: nil, dot: g.calendarReady, a11y: "cal.title") { store.present(.calendar) }
+        case .winter:
+            let next = g.winterNext.map { Winter.steps[$0] }
+            FeatureIcon(store: store, icon: "ev_winter_tree",
+                        label: next.map { "\(min(s.winterLights, $0))/\($0)" } ?? "✓",
+                        bumpKey: "winter", a11y: "winter.title") { store.present(.winter) }
         case .marathon:
             let next = g.marathonNext.map { g.balance.marathonSteps[$0] }
             FeatureIcon(store: store, icon: "chest_energy_1",

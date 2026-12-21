@@ -202,7 +202,15 @@
 "treasure.pack": "Treasure pack",
 "treasure.sapphire": "Sapphire",
 "treasure.diamond": "Diamond",
-"gen.upgrade": "Upgrade workshop"
+"gen.upgrade": "Upgrade workshop",
+"winter.title": "Winter Lights",
+"winter.desc": "Merge cocoa from the stove: every merge lights the garland. Light the whole tree for the winter Plum!",
+"winter.pass": "Holiday pass",
+"winter.pass.desc": "Twice the lights until the end and +%d right away",
+"winter.pass.on": "Holiday pass: lights ×2",
+"winter.step": "The garland shines brighter!",
+"winter.days": "%d d left",
+"chain.cocoa": "Cocoa"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -407,7 +415,15 @@
 "treasure.pack": "Особый конверт",
 "treasure.sapphire": "Сапфировая",
 "treasure.diamond": "Бриллиантовая",
-"gen.upgrade": "Улучшить мастерскую"
+"gen.upgrade": "Улучшить мастерскую",
+"winter.title": "Зимние огни",
+"winter.desc": "Сливай какао из плиты: каждое слияние зажигает гирлянду. Зажги всю ёлку и получи зимнего Плама!",
+"winter.pass": "Праздничный пропуск",
+"winter.pass.desc": "Вдвое больше огоньков до конца и +%d сразу",
+"winter.pass.on": "Праздничный пропуск: огоньки ×2",
+"winter.step": "Гирлянда горит ярче!",
+"winter.days": "Осталось %d дн.",
+"chain.cocoa": "Какао"
 },
 "de": {
 "btn.give": "Geben",
@@ -681,7 +697,15 @@
 "treasure.pack": "Schatzpäckchen",
 "treasure.sapphire": "Saphir",
 "treasure.diamond": "Diamant",
-"gen.upgrade": "Werkstatt verbessern"
+"gen.upgrade": "Werkstatt verbessern",
+"winter.title": "Winterlichter",
+"winter.desc": "Verschmelze Kakao vom Ofen: jedes Verschmelzen lässt die Lichterkette leuchten. Erleuchte den ganzen Baum für den Winter-Plum!",
+"winter.pass": "Festtagspass",
+"winter.pass.desc": "Doppelte Lichter bis zum Ende und sofort +%d",
+"winter.pass.on": "Festtagspass: Lichter ×2",
+"winter.step": "Die Lichterkette strahlt heller!",
+"winter.days": "Noch %d T.",
+"chain.cocoa": "Kakao"
 },
 "fr": {
 "btn.give": "Donner",
@@ -955,7 +979,15 @@
 "treasure.pack": "Pochette trésor",
 "treasure.sapphire": "Saphir",
 "treasure.diamond": "Diamant",
-"gen.upgrade": "Améliorer l'atelier"
+"gen.upgrade": "Améliorer l'atelier",
+"winter.title": "Lumières d'hiver",
+"winter.desc": "Fusionne le cacao du poêle : chaque fusion allume la guirlande. Illumine tout le sapin pour Plum d'hiver !",
+"winter.pass": "Pass des fêtes",
+"winter.pass.desc": "Deux fois plus de lumières jusqu'à la fin et +%d tout de suite",
+"winter.pass.on": "Pass des fêtes : lumières ×2",
+"winter.step": "La guirlande brille plus fort !",
+"winter.days": "Encore %d j",
+"chain.cocoa": "Cacao"
 },
 "es": {
 "btn.give": "Dar",
@@ -1229,7 +1261,15 @@
 "treasure.pack": "Sobre tesoro",
 "treasure.sapphire": "Zafiro",
 "treasure.diamond": "Diamante",
-"gen.upgrade": "Mejorar el taller"
+"gen.upgrade": "Mejorar el taller",
+"winter.title": "Luces de invierno",
+"winter.desc": "Combina cacao de la estufa: cada fusión enciende la guirnalda. ¡Ilumina todo el árbol y consigue a Plum de invierno!",
+"winter.pass": "Pase festivo",
+"winter.pass.desc": "El doble de luces hasta el final y +%d al instante",
+"winter.pass.on": "Pase festivo: luces ×2",
+"winter.step": "¡La guirnalda brilla más!",
+"winter.days": "Quedan %d d",
+"chain.cocoa": "Cacao"
 },
 "it": {
 "btn.give": "Dai",
@@ -1503,7 +1543,15 @@
 "treasure.pack": "Busta tesoro",
 "treasure.sapphire": "Zaffiro",
 "treasure.diamond": "Diamante",
-"gen.upgrade": "Migliora il laboratorio"
+"gen.upgrade": "Migliora il laboratorio",
+"winter.title": "Luci d'inverno",
+"winter.desc": "Unisci il cacao della stufa: ogni fusione accende la ghirlanda. Illumina tutto l'albero per il Plum invernale!",
+"winter.pass": "Pass delle feste",
+"winter.pass.desc": "Il doppio delle luci fino alla fine e subito +%d",
+"winter.pass.on": "Pass delle feste: luci ×2",
+"winter.step": "La ghirlanda brilla di più!",
+"winter.days": "Ancora %d g",
+"chain.cocoa": "Cacao"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1777,7 +1825,15 @@
 "treasure.pack": "Pacote tesouro",
 "treasure.sapphire": "Safira",
 "treasure.diamond": "Diamante",
-"gen.upgrade": "Melhorar a oficina"
+"gen.upgrade": "Melhorar a oficina",
+"winter.title": "Luzes de inverno",
+"winter.desc": "Junte o cacau do fogão: cada fusão acende a guirlanda. Ilumine a árvore toda e ganhe o Plum de inverno!",
+"winter.pass": "Passe festivo",
+"winter.pass.desc": "O dobro de luzes até o fim e +%d na hora",
+"winter.pass.on": "Passe festivo: luzes ×2",
+"winter.step": "A guirlanda brilha mais!",
+"winter.days": "Faltam %d d",
+"chain.cocoa": "Cacau"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2051,7 +2107,15 @@
 "treasure.pack": "Schattenpakje",
 "treasure.sapphire": "Saffier",
 "treasure.diamond": "Diamant",
-"gen.upgrade": "Werkplaats verbeteren"
+"gen.upgrade": "Werkplaats verbeteren",
+"winter.title": "Winterlichtjes",
+"winter.desc": "Voeg cacao van het fornuis samen: elke samenvoeging laat de slinger branden. Verlicht de hele boom voor winter-Plum!",
+"winter.pass": "Feestpas",
+"winter.pass.desc": "Dubbel zoveel lichtjes tot het einde en meteen +%d",
+"winter.pass.on": "Feestpas: lichtjes ×2",
+"winter.step": "De slinger straalt feller!",
+"winter.days": "Nog %d d",
+"chain.cocoa": "Cacao"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2325,7 +2389,15 @@
 "treasure.pack": "Skattpaket",
 "treasure.sapphire": "Safir",
 "treasure.diamond": "Diamant",
-"gen.upgrade": "Uppgradera verkstaden"
+"gen.upgrade": "Uppgradera verkstaden",
+"winter.title": "Vinterljus",
+"winter.desc": "Slå ihop kakao från spisen: varje sammanslagning tänder girlangen. Tänd hela granen för vinter-Plum!",
+"winter.pass": "Helgpass",
+"winter.pass.desc": "Dubbelt så många ljus till slutet och +%d direkt",
+"winter.pass.on": "Helgpass: ljus ×2",
+"winter.step": "Girlangen lyser starkare!",
+"winter.days": "%d d kvar",
+"chain.cocoa": "Kakao"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2599,7 +2671,15 @@
 "treasure.pack": "Paczka skarbów",
 "treasure.sapphire": "Szafirowa",
 "treasure.diamond": "Diamentowa",
-"gen.upgrade": "Ulepsz warsztat"
+"gen.upgrade": "Ulepsz warsztat",
+"winter.title": "Zimowe światła",
+"winter.desc": "Łącz kakao z pieca: każde połączenie zapala girlandę. Rozświetl całą choinkę i zdobądź zimowego Pluma!",
+"winter.pass": "Przepustka świąteczna",
+"winter.pass.desc": "Dwa razy więcej światełek do końca i od razu +%d",
+"winter.pass.on": "Przepustka świąteczna: światełka ×2",
+"winter.step": "Girlanda świeci jaśniej!",
+"winter.days": "Zostało %d dni",
+"chain.cocoa": "Kakao"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2873,7 +2953,15 @@
 "treasure.pack": "Hazine paketi",
 "treasure.sapphire": "Safir",
 "treasure.diamond": "Elmas",
-"gen.upgrade": "Atölyeyi geliştir"
+"gen.upgrade": "Atölyeyi geliştir",
+"winter.title": "Kış Işıkları",
+"winter.desc": "Ocaktaki kakaoyu birleştir: her birleştirme süs ışıklarını yakar. Bütün ağacı aydınlat, kışlık Plum'u kazan!",
+"winter.pass": "Bayram kartı",
+"winter.pass.desc": "Sonuna kadar iki kat ışık ve hemen +%d",
+"winter.pass.on": "Bayram kartı: ışıklar ×2",
+"winter.step": "Işıklar daha parlak!",
+"winter.days": "%d gün kaldı",
+"chain.cocoa": "Kakao"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3147,7 +3235,15 @@
 "treasure.pack": "Особливий конверт",
 "treasure.sapphire": "Сапфірова",
 "treasure.diamond": "Діамантова",
-"gen.upgrade": "Покращити майстерню"
+"gen.upgrade": "Покращити майстерню",
+"winter.title": "Зимові вогні",
+"winter.desc": "Об'єднуй какао з плити: кожне злиття запалює гірлянду. Запали всю ялинку й отримай зимового Плама!",
+"winter.pass": "Святковий пропуск",
+"winter.pass.desc": "Удвічі більше вогників до кінця і +%d одразу",
+"winter.pass.on": "Святковий пропуск: вогники ×2",
+"winter.step": "Гірлянда горить яскравіше!",
+"winter.days": "Лишилось %d дн.",
+"chain.cocoa": "Какао"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3421,7 +3517,15 @@
 "treasure.pack": "ظرف الكنز",
 "treasure.sapphire": "ياقوتية",
 "treasure.diamond": "ماسية",
-"gen.upgrade": "طوّر الورشة"
+"gen.upgrade": "طوّر الورشة",
+"winter.title": "أضواء الشتاء",
+"winter.desc": "ادمج الكاكاو من الموقد: كل دمج يضيء الزينة. أضئ الشجرة كلها واحصل على بلَم الشتوي!",
+"winter.pass": "بطاقة العيد",
+"winter.pass.desc": "ضعف الأضواء حتى النهاية و+%d فورًا",
+"winter.pass.on": "بطاقة العيد: الأضواء ×2",
+"winter.step": "الزينة تتوهج أكثر!",
+"winter.days": "باقٍ %d يوم",
+"chain.cocoa": "كاكاو"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3695,7 +3799,15 @@
 "treasure.pack": "Paket harta",
 "treasure.sapphire": "Safir",
 "treasure.diamond": "Berlian",
-"gen.upgrade": "Tingkatkan bengkel"
+"gen.upgrade": "Tingkatkan bengkel",
+"winter.title": "Cahaya Musim Dingin",
+"winter.desc": "Gabungkan kakao dari tungku: setiap penggabungan menyalakan untaian lampu. Nyalakan seluruh pohon untuk Plum musim dingin!",
+"winter.pass": "Pas liburan",
+"winter.pass.desc": "Lampu dua kali lipat sampai akhir dan +%d langsung",
+"winter.pass.on": "Pas liburan: lampu ×2",
+"winter.step": "Untaian lampu makin terang!",
+"winter.days": "Sisa %d hari",
+"chain.cocoa": "Kakao"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3969,7 +4081,15 @@
 "treasure.pack": "ซองสมบัติ",
 "treasure.sapphire": "ไพลิน",
 "treasure.diamond": "เพชร",
-"gen.upgrade": "อัปเกรดโรงงาน"
+"gen.upgrade": "อัปเกรดโรงงาน",
+"winter.title": "แสงไฟฤดูหนาว",
+"winter.desc": "รวมโกโก้จากเตา: ทุกการรวมจะจุดไฟประดับ จุดไฟทั้งต้นเพื่อรับพลัมฤดูหนาว!",
+"winter.pass": "บัตรเทศกาล",
+"winter.pass.desc": "ไฟสองเท่าจนจบ และ +%d ทันที",
+"winter.pass.on": "บัตรเทศกาล: ไฟ ×2",
+"winter.step": "ไฟประดับสว่างขึ้น!",
+"winter.days": "เหลือ %d วัน",
+"chain.cocoa": "โกโก้"
 },
 "vi": {
 "btn.give": "Giao",
@@ -4243,7 +4363,15 @@
 "treasure.pack": "Gói kho báu",
 "treasure.sapphire": "Sapphire",
 "treasure.diamond": "Kim cương",
-"gen.upgrade": "Nâng cấp xưởng"
+"gen.upgrade": "Nâng cấp xưởng",
+"winter.title": "Ánh đèn mùa đông",
+"winter.desc": "Ghép ca cao từ bếp: mỗi lần ghép thắp sáng dây đèn. Thắp sáng cả cây thông để nhận Plum mùa đông!",
+"winter.pass": "Vé lễ hội",
+"winter.pass.desc": "Gấp đôi ánh đèn đến hết sự kiện và +%d ngay",
+"winter.pass.on": "Vé lễ hội: ánh đèn ×2",
+"winter.step": "Dây đèn sáng hơn!",
+"winter.days": "Còn %d ngày",
+"chain.cocoa": "Ca cao"
 },
 "ja": {
 "btn.give": "渡す",
@@ -4517,7 +4645,15 @@
 "treasure.pack": "宝物パック",
 "treasure.sapphire": "サファイア",
 "treasure.diamond": "ダイヤ",
-"gen.upgrade": "工房を強化"
+"gen.upgrade": "工房を強化",
+"winter.title": "ウィンターライト",
+"winter.desc": "ストーブのココアを合成しよう：合成するたびにガーランドが灯る。ツリー全体を灯して冬のプラムをゲット！",
+"winter.pass": "ホリデーパス",
+"winter.pass.desc": "最後までライト2倍、今すぐ+%d",
+"winter.pass.on": "ホリデーパス：ライト×2",
+"winter.step": "ガーランドがもっと輝く！",
+"winter.days": "残り%d日",
+"chain.cocoa": "ココア"
 },
 "ko": {
 "btn.give": "전달",
@@ -4791,7 +4927,15 @@
 "treasure.pack": "보물 팩",
 "treasure.sapphire": "사파이어",
 "treasure.diamond": "다이아",
-"gen.upgrade": "공방 강화"
+"gen.upgrade": "공방 강화",
+"winter.title": "겨울 불빛",
+"winter.desc": "난로의 코코아를 합치세요: 합칠 때마다 가랜드에 불이 켜져요. 트리 전체를 밝히고 겨울 플럼을 받으세요!",
+"winter.pass": "홀리데이 패스",
+"winter.pass.desc": "끝까지 불빛 2배, 지금 바로 +%d",
+"winter.pass.on": "홀리데이 패스: 불빛 ×2",
+"winter.step": "가랜드가 더 밝게 빛나요!",
+"winter.days": "%d일 남음",
+"chain.cocoa": "코코아"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -5065,7 +5209,15 @@
 "treasure.pack": "宝藏卡包",
 "treasure.sapphire": "蓝宝石",
 "treasure.diamond": "钻石",
-"gen.upgrade": "升级工坊"
+"gen.upgrade": "升级工坊",
+"winter.title": "冬日灯火",
+"winter.desc": "合成炉子里的可可：每次合成都会点亮彩灯。点亮整棵树，获得冬日梅子！",
+"winter.pass": "节日通行证",
+"winter.pass.desc": "直到活动结束灯光翻倍，立即 +%d",
+"winter.pass.on": "节日通行证：灯光 ×2",
+"winter.step": "彩灯更亮了！",
+"winter.days": "剩余 %d 天",
+"chain.cocoa": "可可"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -5339,7 +5491,15 @@
 "treasure.pack": "寶藏卡包",
 "treasure.sapphire": "藍寶石",
 "treasure.diamond": "鑽石",
-"gen.upgrade": "升級工坊"
+"gen.upgrade": "升級工坊",
+"winter.title": "冬日燈火",
+"winter.desc": "合成爐子裡的可可：每次合成都會點亮彩燈。點亮整棵樹，獲得冬日梅子！",
+"winter.pass": "節日通行證",
+"winter.pass.desc": "直到活動結束燈光翻倍，立即 +%d",
+"winter.pass.on": "節日通行證：燈光 ×2",
+"winter.step": "彩燈更亮了！",
+"winter.days": "剩餘 %d 天",
+"chain.cocoa": "可可"
 },
 "hi": {
 "btn.give": "दें",
@@ -5613,7 +5773,15 @@
 "treasure.pack": "ख़ज़ाना पैक",
 "treasure.sapphire": "नीलम",
 "treasure.diamond": "हीरा",
-"gen.upgrade": "कार्यशाला सुधारें"
+"gen.upgrade": "कार्यशाला सुधारें",
+"winter.title": "सर्दियों की रोशनी",
+"winter.desc": "चूल्हे का कोको मिलाओ: हर मिलान झालर जलाता है। पूरा पेड़ जगमगाओ और सर्दियों वाला प्लम पाओ!",
+"winter.pass": "त्योहार पास",
+"winter.pass.desc": "अंत तक दोगुनी रोशनी और अभी +%d",
+"winter.pass.on": "त्योहार पास: रोशनी ×2",
+"winter.step": "झालर और चमकी!",
+"winter.days": "%d दिन बाकी",
+"chain.cocoa": "कोको"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5887,6 +6055,14 @@
 "treasure.pack": "Pek harta",
 "treasure.sapphire": "Nilam",
 "treasure.diamond": "Berlian",
-"gen.upgrade": "Naik taraf bengkel"
+"gen.upgrade": "Naik taraf bengkel",
+"winter.title": "Cahaya Musim Sejuk",
+"winter.desc": "Gabungkan koko dari dapur: setiap gabungan menyalakan lampu hiasan. Nyalakan seluruh pokok untuk Plum musim sejuk!",
+"winter.pass": "Pas perayaan",
+"winter.pass.desc": "Lampu dua kali ganda hingga akhir dan +%d serta-merta",
+"winter.pass.on": "Pas perayaan: lampu ×2",
+"winter.step": "Lampu hiasan makin terang!",
+"winter.days": "Tinggal %d hari",
+"chain.cocoa": "Koko"
 }
 }

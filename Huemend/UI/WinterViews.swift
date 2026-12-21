@@ -1,0 +1,116 @@
+import SwiftUI
+import HueCore
+
+/// «Зимние огни»: the winter valley at dusk, the tree whose garland lights up step by step,
+/// 10 reward steps, the holiday pass. Art: Igor's ev_winter_* set.
+struct WinterPopup: View {
+    @ObservedObject var store: GameStore
+    @ObservedObject var clock: TickClock
+    let width: CGFloat
+
+    var body: some View {
+        let g = store.game, s = store.state
+        let left = max(0, Int((g.winterEnds ?? .distantPast).timeIntervalSinceNow))
+        let top = Winter.steps.last ?? 1
+        let progress = min(1, Double(s.winterLights) / Double(top))
+        PopupCard(title: L10n.t("winter.title"), width: width, close: { store.overlay = nil }) {
+            ZStack(alignment: .bottom) {
+                if let img = Art.ui("ev_winter_banner") {
+                    Image(uiImage: img).resizable().aspectRatio(contentMode: .fill)
+                        .frame(width: width - 32, height: 150).clipped()
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .accessibilityHidden(true)
+                }
+                HStack(alignment: .bottom, spacing: 4) {
+                    Sprite("plum_skin_winter").frame(width: 70, height: 70)
+                    Spacer(minLength: 0)
+                    // the tree lights up as the garland fills: grey and dim at the start, full colour at the top
+                    Sprite("ev_winter_tree").frame(width: 92, height: 108)
+                        .saturation(0.3 + 0.7 * progress)
+                        .brightness(-0.15 * (1 - progress))
+                        .shadow(color: Color.yellow.opacity(0.6 * progress), radius: 10 * progress)
+                }
+                .padding(.horizontal, 10)
+            }
+            .frame(width: width - 32, height: 150)
+            Text(L10n.t("winter.desc"))
+                .font(Theme.font(13)).foregroundColor(Theme.ink)
+                .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
+            HStack(spacing: 10) {
+                HStack(spacing: 3) {
+                    Sprite("ev_snow").frame(width: 20, height: 20)
+                    Outlined(text: "\(s.winterLights)", size: 15)
+                }
+                HStack(spacing: 3) {
+                    Sprite("ic_hourglass").frame(width: 18, height: 18)
+                    Outlined(text: left >= 86400 ? L10n.t("winter.days", left / 86400)
+                                                 : String(format: "%d:%02d:%02d", left / 3600, left / 60 % 60, left % 60), size: 14)
+                }
+                .id(clock.second)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 5) {
+                    ForEach(Array(Winter.steps.enumerated()), id: \.offset) { i, need in
+                        WinterStepRow(i: i, need: need, lights: s.winterLights, paid: i < s.winterPaid)
+                    }
+                }
+            }
+            .frame(maxHeight: 300)
+            if !s.winterPass {
+                VStack(spacing: 3) {
+                    Text(L10n.t("winter.pass.desc", Winter.passBonusLights))
+                        .font(Theme.font(12)).foregroundColor(Theme.ink)
+                        .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
+                    HStack(spacing: 6) {
+                        Sprite("ev_winter_flag").frame(width: 30, height: 30)
+                        Outlined(text: L10n.t("winter.pass"), size: 14)
+                        PriceButton(id: Winter.passProduct, size: 14, skin: "btn_purple")
+                    }
+                }
+                .padding(6)
+                .background(Stretch("panel_paper", corner: 0.25))
+            } else {
+                HStack(spacing: 4) {
+                    Sprite("ev_winter_flag").frame(width: 24, height: 24)
+                    Outlined(text: L10n.t("winter.pass.on"), size: 13)
+                }
+            }
+        }
+    }
+}
+
+private struct WinterStepRow: View {
+    let i: Int
+    let need: Int
+    let lights: Int
+    let paid: Bool
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Outlined(text: "\(i + 1)", size: 13).frame(width: 18)
+            ZStack(alignment: .leading) {
+                Stretch("bar_empty", corner: 0.45)
+                Stretch(paid ? "bar_gold" : "bar_green", corner: 0.45)
+                    .frame(width: max(10, 64 * CGFloat(min(1, Double(lights) / Double(need)))))
+            }
+            .frame(width: 64, height: 12)
+            Outlined(text: L10n.num(need, shortFrom: 10_000), size: 11).frame(width: 40, alignment: .leading)
+            Spacer(minLength: 0)
+            HStack(spacing: 2) {
+                if Winter.stoveUpgradeSteps.contains(i) { Sprite("gen_cocoa_\(i == 3 ? 1 : 2)").frame(width: 24, height: 24) }
+                ForEach(Array(Winter.rewards(step: i).enumerated()), id: \.offset) { _, r in
+                    HStack(spacing: 0) {
+                        Sprite(OrderCard.icon(r)).frame(width: 24, height: 24)
+                        if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 11) }
+                    }
+                }
+                if i == Winter.steps.count - 1 { Sprite("plum_skin_winter").frame(width: 28, height: 28) }
+            }
+            if paid { Sprite("badge_check").frame(width: 20, height: 20) }
+        }
+        .padding(.horizontal, 8).padding(.vertical, 4)
+        .background(Stretch("panel_paper", corner: 0.25).opacity(paid ? 0.6 : 1))
+        .environment(\.layoutDirection, .leftToRight)
+    }
+}

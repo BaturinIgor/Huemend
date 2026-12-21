@@ -336,6 +336,22 @@
      "description": "Купи сегодня, завтра такой же бесплатно"
     }
    }
+  },
+  {
+   "productId": "com.dawnwell.huemend.winter_pass",
+   "ref": "winter_pass",
+   "type": "CONSUMABLE",
+   "usd": "4.99",
+   "locs": {
+    "en-US": {
+     "name": "Holiday pass",
+     "description": "Winter Lights: twice the lights and a head start"
+    },
+    "ru": {
+     "name": "Праздничный пропуск",
+     "description": "Зимние огни: вдвое больше огоньков и фора"
+    }
+   }
   }
  ],
  "subscriptions": [],

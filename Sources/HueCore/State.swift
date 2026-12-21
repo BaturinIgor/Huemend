@@ -93,6 +93,12 @@ public struct GameState: Codable, Equatable {
     public var decor: [String: Int] = [:]
     /// Workshop level of each chain's generators (coin sink, Igor Dec 21): 0…5.
     public var genLevels: [String: Int] = [:]
+    /// «Зимние огни»: season (year of Dec 26) the event was opened for, lights, paid steps, pass.
+    public var winterSeason: Int?
+    public var winterLights: Int = 0
+    public var winterPaid: Int = 0
+    public var winterPass = false
+    public var winterMelted = false
 
     /// Магазин и донат.
     public var purchased: [String] = []
