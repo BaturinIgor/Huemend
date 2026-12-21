@@ -302,6 +302,7 @@ public enum AdEnergy {
 public extension Game {
     var adEnergyLeft: Int {
         let day = Int(now().timeIntervalSince1970 / 86400)
+        if day < state.adEnergyDay { return 0 }
         return state.adEnergyDay == day ? max(0, AdEnergy.daily - state.adEnergyToday) : AdEnergy.daily
     }
     @discardableResult

@@ -134,7 +134,7 @@ struct MiniGamePopup: View {
                 }
                 .frame(width: inner, height: boardH)
 
-                // bets ×1 ×2 ×3 ×5
+                // bets ×1 ×2
                 HStack(spacing: 6) {
                     ForEach(MiniGames.bets, id: \.self) { b in
                         Button { Sound.play(.click); bet = b } label: {

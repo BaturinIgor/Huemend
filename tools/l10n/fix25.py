@@ -26,3 +26,14 @@ R = {
 }
 for l, v in R.items(): assert len(v) == len(K), (l, len(v))
 L = {l: dict(zip(K, v)) for l, v in R.items()}
+
+# r10: shop "first purchase" caption under the ×2 gem tiles.
+F = {"en": "First purchase", "ru": "Первая покупка", "de": "Erster Kauf", "fr": "1er achat", "es": "Primera compra",
+     "it": "Primo acquisto", "pt": "Primeira compra", "nl": "Eerste aankoop", "sv": "Första köpet", "pl": "Pierwszy zakup",
+     "tr": "İlk satın alma", "uk": "Перша покупка", "ar": "أول شراء", "id": "Pembelian pertama", "th": "ซื้อครั้งแรก",
+     "vi": "Lần mua đầu", "ja": "初回購入", "ko": "첫 구매", "zh-Hans": "首次购买", "zh-Hant": "首次購買",
+     "hi": "पहली खरीद", "ms": "Pembelian pertama"}
+for l, v in F.items(): L[l]["shop.first"] = v
+# r10 (parents / App Review): no casino word in English.
+L["en"].update({"mg.jackpot": "GRAND PRIZE!", "mg.pity": "The grand prize is sure within %d plays.",
+                "lottery.luck": "Luck %d/%d: the 10th draw wins the grand prize", "lottery.jackpot": "Grand prize!"})

@@ -647,7 +647,6 @@ Where each product appears (all are consumables; a fresh install reaches level 3
 - starter: offer after the first location is restored. rescue: when energy runs out. level_push / chapter_push: when a level or chapter is almost done. piggy: piggy bank once it holds enough gems.
 - brushes_s / brushes_l, ladder_1..3 (gift trail), one_plus (buy one, get the same pack free next day): event row from level 5.
 - race_push: Paint Race, from level 6. joker, pack_diamond, album_bundle: Album, from level 7.
-- winter_pass: "Winter Lights" seasonal event, visible only from Dec 26 to Jan 12.
 
 Ads: Google AdMob rewarded videos only, shown only when the player taps a "watch" button for a bonus. No forced or interstitial ads.
 Consent: Google UMP consent form where required (EEA/UK); the App Tracking Transparency prompt appears after the tutorial, never on first launch. Tracking is off unless the player allows it.
@@ -800,6 +799,12 @@ def cmd_attach_build(number=None):
     cur = call("GET", f"/appStoreVersions/{v['id']}/build").get("data")
     say(f"- version {v['attributes'].get('versionString')}: build attached = {cur['attributes'].get('version') if cur else 'NONE'}")
 
+# Seasonal products a reviewer can't reach before their event starts: submitted later, on their own.
+HOLD_BACK = {"winter_pass"}
+
+def _held(pid):
+    return (pid or "").rsplit(".", 1)[-1] in HOLD_BACK
+
 def cmd_submit(confirm=None):
     """Submits IAPs/subscriptions that are READY_TO_SUBMIT plus the editable version to App Review.
     Runs only as `submit yes`; anything else is a dry run."""
@@ -814,6 +819,8 @@ def cmd_submit(confirm=None):
     if not bld: raise RuntimeError("no build attached (run attach_build <n>)")
     rows, subs = _iap_rows()
     for r in rows + subs:
+        if _held(r["pid"]):
+            say(f"- {r['pid']}: held back (seasonal, submit after its event starts)"); continue
         if r["state"] != "READY_TO_SUBMIT":
             say(f"- {r['pid']}: {r['state']}, not submitted" + (f" ({', '.join(_blockers(r))})" if _blockers(r) else "")); continue
         kind, rel, rtype = (("inAppPurchaseSubmissions", "inAppPurchaseV2", "inAppPurchases") if r["kind"] == "iap"
@@ -913,7 +920,7 @@ def cmd_iap_submit(limit=None):
     rows, subs = _iap_rows()
     n = 0
     for r in rows + subs:
-        if r["state"] != "READY_TO_SUBMIT": continue
+        if r["state"] != "READY_TO_SUBMIT" or _held(r["pid"]): continue
         kind, rel, rtype = (("inAppPurchaseSubmissions", "inAppPurchaseV2", "inAppPurchases") if r["kind"] == "iap"
                             else ("subscriptionSubmissions", "subscription", "subscriptions"))
         time.sleep(2)

@@ -123,7 +123,7 @@
 "mg.odds": "Odds",
 "mg.milestone": "Next prize: %d/%d",
 "mg.nobrushes": "Brushes come from orders",
-"mg.jackpot": "JACKPOT!",
+"mg.jackpot": "GRAND PRIZE!",
 "mg.lap": "Lap complete!",
 "mg.back": "Back",
 "mg.week": "This week",
@@ -164,7 +164,7 @@
 "album.odds.gold": "golden card %d%%, sure within %d packs",
 "album.odds.new": "A new card is sure after %d packs without one.",
 "plum.canRestore": "You have enough stars! Open the valley and bring back some colour.",
-"mg.pity": "The jackpot is sure within %d plays.",
+"mg.pity": "The grand prize is sure within %d plays.",
 "marathon.title": "Energy marathon",
 "marathon.desc": "Spend energy before time runs out: every step pays!",
 "boost.hint": "Boost: each tap costs more energy, the item comes out higher",
@@ -251,15 +251,16 @@
 "lottery.odds": "Honest chances:",
 "lottery.left": "Tickets left today: %d",
 "lottery.draw": "Draw",
-"lottery.luck": "Luck %d/%d: the 10th draw is the jackpot",
-"lottery.jackpot": "Jackpot!",
+"lottery.luck": "Luck %d/%d: the 10th draw wins the grand prize",
+"lottery.jackpot": "Grand prize!",
 "wardrobe.wear": "Wear",
 "wardrobe.worn": "Worn",
 "wardrobe.base": "Everyday",
 "wardrobe.coll": "Collection",
 "wardrobe.step": "Outfits: %d",
 "wardrobe.pct": "+%d%% coins",
-"wardrobe.claim": "Claim"
+"wardrobe.claim": "Claim",
+"shop.first": "First purchase"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -521,7 +522,8 @@
 "wardrobe.coll": "Коллекция",
 "wardrobe.step": "Нарядов: %d",
 "wardrobe.pct": "+%d%% монет",
-"wardrobe.claim": "Забрать"
+"wardrobe.claim": "Забрать",
+"shop.first": "Первая покупка"
 },
 "de": {
 "btn.give": "Geben",
@@ -852,7 +854,8 @@
 "wardrobe.coll": "Sammlung",
 "wardrobe.step": "Outfits: %d",
 "wardrobe.pct": "+%d%% Münzen",
-"wardrobe.claim": "Abholen"
+"wardrobe.claim": "Abholen",
+"shop.first": "Erster Kauf"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1183,7 +1186,8 @@
 "wardrobe.coll": "Collection",
 "wardrobe.step": "Tenues : %d",
 "wardrobe.pct": "+%d%% pièces",
-"wardrobe.claim": "Prendre"
+"wardrobe.claim": "Prendre",
+"shop.first": "1er achat"
 },
 "es": {
 "btn.give": "Dar",
@@ -1514,7 +1518,8 @@
 "wardrobe.coll": "Colección",
 "wardrobe.step": "Trajes: %d",
 "wardrobe.pct": "+%d%% monedas",
-"wardrobe.claim": "Recoger"
+"wardrobe.claim": "Recoger",
+"shop.first": "Primera compra"
 },
 "it": {
 "btn.give": "Dai",
@@ -1845,7 +1850,8 @@
 "wardrobe.coll": "Collezione",
 "wardrobe.step": "Abiti: %d",
 "wardrobe.pct": "+%d%% monete",
-"wardrobe.claim": "Ritira"
+"wardrobe.claim": "Ritira",
+"shop.first": "Primo acquisto"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2176,7 +2182,8 @@
 "wardrobe.coll": "Coleção",
 "wardrobe.step": "Roupas: %d",
 "wardrobe.pct": "+%d%% moedas",
-"wardrobe.claim": "Pegar"
+"wardrobe.claim": "Pegar",
+"shop.first": "Primeira compra"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2507,7 +2514,8 @@
 "wardrobe.coll": "Collectie",
 "wardrobe.step": "Outfits: %d",
 "wardrobe.pct": "+%d%% munten",
-"wardrobe.claim": "Ophalen"
+"wardrobe.claim": "Ophalen",
+"shop.first": "Eerste aankoop"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2838,7 +2846,8 @@
 "wardrobe.coll": "Samling",
 "wardrobe.step": "Kläder: %d",
 "wardrobe.pct": "+%d%% mynt",
-"wardrobe.claim": "Hämta"
+"wardrobe.claim": "Hämta",
+"shop.first": "Första köpet"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -3169,7 +3178,8 @@
 "wardrobe.coll": "Kolekcja",
 "wardrobe.step": "Stroje: %d",
 "wardrobe.pct": "+%d%% monet",
-"wardrobe.claim": "Odbierz"
+"wardrobe.claim": "Odbierz",
+"shop.first": "Pierwszy zakup"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3500,7 +3510,8 @@
 "wardrobe.coll": "Koleksiyon",
 "wardrobe.step": "Kıyafet: %d",
 "wardrobe.pct": "+%%%d altın",
-"wardrobe.claim": "Al"
+"wardrobe.claim": "Al",
+"shop.first": "İlk satın alma"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3831,7 +3842,8 @@
 "wardrobe.coll": "Колекція",
 "wardrobe.step": "Вбрань: %d",
 "wardrobe.pct": "+%d%% монет",
-"wardrobe.claim": "Забрати"
+"wardrobe.claim": "Забрати",
+"shop.first": "Перша покупка"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -4162,7 +4174,8 @@
 "wardrobe.coll": "المجموعة",
 "wardrobe.step": "الأزياء: %d",
 "wardrobe.pct": "+%d%% عملات",
-"wardrobe.claim": "استلام"
+"wardrobe.claim": "استلام",
+"shop.first": "أول شراء"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4493,7 +4506,8 @@
 "wardrobe.coll": "Koleksi",
 "wardrobe.step": "Pakaian: %d",
 "wardrobe.pct": "+%d%% koin",
-"wardrobe.claim": "Ambil"
+"wardrobe.claim": "Ambil",
+"shop.first": "Pembelian pertama"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -4824,7 +4838,8 @@
 "wardrobe.coll": "คอลเลกชัน",
 "wardrobe.step": "ชุด: %d",
 "wardrobe.pct": "+%d%% เหรียญ",
-"wardrobe.claim": "รับ"
+"wardrobe.claim": "รับ",
+"shop.first": "ซื้อครั้งแรก"
 },
 "vi": {
 "btn.give": "Giao",
@@ -5155,7 +5170,8 @@
 "wardrobe.coll": "Bộ sưu tập",
 "wardrobe.step": "Trang phục: %d",
 "wardrobe.pct": "+%d%% xu",
-"wardrobe.claim": "Nhận"
+"wardrobe.claim": "Nhận",
+"shop.first": "Lần mua đầu"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5486,7 +5502,8 @@
 "wardrobe.coll": "コレクション",
 "wardrobe.step": "衣装：%d",
 "wardrobe.pct": "コイン+%d%%",
-"wardrobe.claim": "受け取る"
+"wardrobe.claim": "受け取る",
+"shop.first": "初回購入"
 },
 "ko": {
 "btn.give": "전달",
@@ -5817,7 +5834,8 @@
 "wardrobe.coll": "컬렉션",
 "wardrobe.step": "의상: %d",
 "wardrobe.pct": "코인 +%d%%",
-"wardrobe.claim": "받기"
+"wardrobe.claim": "받기",
+"shop.first": "첫 구매"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -6148,7 +6166,8 @@
 "wardrobe.coll": "收藏",
 "wardrobe.step": "服装：%d",
 "wardrobe.pct": "金币+%d%%",
-"wardrobe.claim": "领取"
+"wardrobe.claim": "领取",
+"shop.first": "首次购买"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6479,7 +6498,8 @@
 "wardrobe.coll": "收藏",
 "wardrobe.step": "服裝：%d",
 "wardrobe.pct": "金幣+%d%%",
-"wardrobe.claim": "領取"
+"wardrobe.claim": "領取",
+"shop.first": "首次購買"
 },
 "hi": {
 "btn.give": "दें",
@@ -6810,7 +6830,8 @@
 "wardrobe.coll": "संग्रह",
 "wardrobe.step": "पोशाकें: %d",
 "wardrobe.pct": "+%d%% सिक्के",
-"wardrobe.claim": "लें"
+"wardrobe.claim": "लें",
+"shop.first": "पहली खरीद"
 },
 "ms": {
 "btn.give": "Beri",
@@ -7141,6 +7162,7 @@
 "wardrobe.coll": "Koleksi",
 "wardrobe.step": "Pakaian: %d",
 "wardrobe.pct": "+%d%% syiling",
-"wardrobe.claim": "Ambil"
+"wardrobe.claim": "Ambil",
+"shop.first": "Pembelian pertama"
 }
 }

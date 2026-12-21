@@ -138,9 +138,12 @@ struct WorkshopsScreen: View {
                 if lvl > 0 {
                     Sprite("workshop_\(v)_\(lvl - 1)").frame(width: size, height: size)
                 } else {
-                    Portrait(villager: v, mood: "master").frame(width: size * 0.5, height: size * 0.5)
-                        .saturation(open ? 1 : 0).opacity(open ? 1 : 0.6)
-                        .offset(y: size * 0.2)
+                    // the whole villager standing on the empty plot (Igor: never crop the heroes)
+                    Sprite("vil_\(v)_master").frame(width: size * 0.62, height: size * 0.8)
+                        .saturation(open ? 1 : 0).opacity(open ? 1 : 0.65)
+                        .shadow(color: Theme.ink.opacity(0.3), radius: 3, y: 2)
+                        .modifier(Idle(seed: v.count))
+                        .offset(y: size * 0.08)
                 }
                 if ready > 0 {
                     HStack(spacing: 1) {
@@ -430,7 +433,8 @@ struct WardrobePopup: View {
                 ZStack {
                     if ready { HaloGlow(size: 74) }
                     Sprite("tag_burst").frame(width: 56, height: 56).saturation(g.wardrobeBonus > 0 ? 1 : 0.35)
-                    Outlined(text: "+\(g.wardrobeBonus)%", size: 15)
+                    // before the first step show what it gives, not "+0%"
+                    Outlined(text: "+\(g.wardrobeBonus > 0 ? g.wardrobeBonus : next.bonus)%", size: 15)
                 }
                 .frame(width: 60, height: 60)
                 .overlay(alignment: .topTrailing) { if ready { Circle().fill(Color.red).frame(width: 14, height: 14) } }

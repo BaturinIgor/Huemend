@@ -231,6 +231,10 @@ struct ShopPopup: View {
         return VStack(spacing: 2) {
             Sprite("shop_gems_\(i - 1)").frame(width: width * 0.72, height: width * 0.6)
             Outlined(text: L10n.num(double ? p.gems * 2 : p.gems), size: 17)
+            if double {
+                Text(L10n.t("shop.first")).font(Theme.font(10)).foregroundColor(Theme.ink.opacity(0.75))
+                    .lineLimit(1).minimumScaleFactor(0.6)
+            }
             PriceButton(id: id, size: 14)
         }
         .padding(.vertical, 6)

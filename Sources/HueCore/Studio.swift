@@ -80,6 +80,7 @@ public extension Game {
     var lotteryOpen: Bool { state.level >= Lottery.minLevel }
     var lotteryLeft: Int {
         let day = Int(now().timeIntervalSince1970 / 86400)
+        if day < state.lotteryDay { return 0 }   // clock turned back: no fresh tickets
         return state.lotteryDay == day ? max(0, Lottery.dailyTickets - state.lotteryToday) : Lottery.dailyTickets
     }
 

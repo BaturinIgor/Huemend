@@ -12,7 +12,7 @@ public enum MiniGame: String, Codable, CaseIterable {
 
 public enum MiniGames {
     /// Ставки ×1/×2/×3/×5: тратят столько же кистей и умножают награду.
-    public static let bets = [1, 2, 3, 5]
+    public static let bets = [1, 2]
     /// Unlocks are staggered so each event gets its own moment: mini-game 5, race 6, album 7.
     public static let minLevel = 5
     public static let albumLevel = 7
@@ -20,7 +20,7 @@ public enum MiniGames {
     public static let brushCap = 50
     /// После стольких игр без джекпота (колесо, краскопад) следующая дает джекпот.
     public static let jackpotPity = 1000
-    public static let jackpotEnergy = 5000
+    public static let jackpotEnergy = 2000
 
     public static let firstMilestones = [5, 10, 25, 50, 100, 250, 500, 1000]
 
@@ -95,8 +95,8 @@ extension Game {
     /// Джекпот колеса и краскопада: 5000 энергии, алмазный конверт, золотая карточка, скин.
     func grantJackpot(bet: Int) {
         state.playsSinceJackpot = 0
-        // fixed prize whatever the bet (r9: ×5 bets made it 25 000 energy)
-        addEnergy(MiniGames.jackpotEnergy)
+        // bets are capped at ×2 (r10), so the jackpot scales with the bet like every other prize
+        addEnergy(MiniGames.jackpotEnergy * max(1, bet))
         givePack(.diamond, count: 1)
         refreshAlbum()
         if let gold = Album.allCards.filter({ $0.stars == 5 && cardCount($0.id) == 0 }).randomElement(using: &rng) {
