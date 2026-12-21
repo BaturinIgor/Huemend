@@ -46,23 +46,27 @@ struct RootView: View {
                         // Igor (Dec 21): no bottom bar, the board is the main thing. Valley, events and the
                         // basket sit right under the counters; Plum's tips and villager lines take this row
                         // for a few seconds, a selected item shows its info here.
-                        ZStack {
-                            if let line = store.orderLine {
-                                OrderLineView(store: store, line: line, width: UW, orderH: orderH)
-                                    .transition(.opacity)
-                            } else if store.plumLine != nil {
-                                PlumHelper(store: store, width: UW, compact: true, strip: true)
-                            } else {
-                                BottomBar(store: store, selected: $selected, width: UW)
-                            }
-                        }
-                        .frame(width: UW, height: toolH)
-                        .zIndex(6)
-                        .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking || store.orderLine == nil && store.plumLine == nil)
-                        .animation(.easeInOut(duration: 0.2), value: store.orderLine)
+                        BottomBar(store: store, selected: $selected, width: UW)
+                            .frame(width: UW, height: toolH)
+                            .zIndex(6)
                         Spacer(minLength: 0)
                         // the villagers stand right on the board's top edge, like Merge Restyle
                         OrderStrip(store: store, width: UW, height: orderH)
+                            // Plum's tips and villager lines float for a few seconds over the sky above the
+                            // villagers: the buttons stay visible and the board is never covered
+                            .overlay(alignment: .top) {
+                                Group {
+                                    if let line = store.orderLine {
+                                        OrderLineView(store: store, line: line, width: UW, orderH: orderH)
+                                            .transition(.opacity)
+                                    } else if store.plumLine != nil {
+                                        PlumHelper(store: store, width: UW, compact: true, strip: true)
+                                    }
+                                }
+                                .frame(maxHeight: 52, alignment: .top)
+                                .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
+                                .animation(.easeInOut(duration: 0.2), value: store.orderLine)
+                            }
                             .zIndex(5)
                             .padding(.bottom, -6)
                         BoardView(store: store, cell: cell, selected: $selected)
