@@ -55,6 +55,9 @@ enum Overlay: Equatable {
     case workshops
     case fountain
     case wardrobe
+    case studio
+    case gallery
+    case lottery
     case ladder
     case calendar
 }
@@ -555,6 +558,29 @@ final class GameStore: ObservableObject {
     }
     func buyOutfit(_ v: String, _ k: Int) {
         if game.buyOutfit(v, k) { Sound.play(.sparkle); Haptic.rigid(); rev += 1; save(); Track.log("outfit_buy", ["villager": v, "k": k]) } else { Sound.play(.fail) }
+    }
+    func buyPaint(_ c: Int) {
+        if game.buyPaint(c) { Sound.play(.coin); rev += 1; save() } else { Sound.play(.fail) }
+    }
+    func fillRegion(_ id: Int, color c: Int, total: Int) {
+        switch game.fillRegion(id, color: c, total: total) {
+        case .filled: Sound.play(.pop, pitch: Float(state.paintFilled.count % 8) * 60); Haptic.light(); rev += 1; save()
+        case .finished(let gems):
+            Sound.play(.fanfare); Haptic.success(); rev += 1; save()
+            showToast("studio.done")
+            Track.log("painting_done", ["index": state.paintIndex - 1, "gems": gems])
+        case .noPaint: Sound.play(.fail); showToast("studio.nopaint")
+        case .invalid: break
+        }
+    }
+    func buyFrame(_ p: Int, _ k: Int) {
+        if game.buyFrame(p, k) { Sound.play(.sparkle); Haptic.rigid(); rev += 1; save() } else { Sound.play(.fail) }
+    }
+    func drawLottery() -> OrderReward? {
+        guard let r = game.drawLottery() else { Sound.play(.fail); return nil }
+        Sound.play(.reveal); Haptic.rigid(); rev += 1; save()
+        Track.log("lottery_draw", ["left": game.lotteryLeft])
+        return r
     }
     func wear(_ v: String, _ k: Int?) { game.wear(v, k); Sound.play(.click); rev += 1; save() }
 

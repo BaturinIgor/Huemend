@@ -83,6 +83,26 @@ final class ScreenshotTests: XCTestCase {
         let w = GameStore(preview: ws, tutorial: Self.doneTutorial())
         w.overlay = .winter
         list.append(("winter", AnyView(RootView(store: w))))
+        // coin sinks: workshops (3 built, crates), fountain half full, wardrobe, studio mid-painting, lucky jar
+        var cs = Self.midState()
+        cs.level = max(cs.level, 12); cs.locationIndex = max(cs.locationIndex, 3); cs.coins = 24_000
+        let now = Date()
+        cs.workshops = ["willow": WorkshopState(level: 3, since: now.addingTimeInterval(-3 * 3600)),
+                        "mira": WorkshopState(level: 2, since: now.addingTimeInterval(-1800)),
+                        "toby": WorkshopState(level: 1, since: now.addingTimeInterval(-9 * 3600))]
+        cs.goods = ["willow": 7, "mira": 3, "toby": 2]
+        cs.deliveries = [Delivery(id: 1, needs: ["willow": 4], rewards: [.energy(24), .gems(3)], readyAt: nil),
+                         Delivery(id: 2, needs: ["mira": 5, "toby": 3], rewards: [.energy(52), .gems(6), .pack(.copper)], readyAt: nil),
+                         Delivery(id: 3, needs: ["willow": 2], rewards: [.energy(8)], readyAt: now.addingTimeInterval(1200))]
+        cs.fountainMonth = Fountain.month(of: now); cs.fountainCoins = 6200; cs.fountainPaid = 4
+        cs.outfits = ["willow#0", "bun#1"]; cs.wearing = ["willow": 0]
+        cs.paintIndex = 0; cs.paintFilled = Array(1...40); cs.paint = [12, 30, 4, 25, 3, 0]
+        cs.lotteryDay = Int(now.timeIntervalSince1970 / 86400); cs.lotteryToday = 2
+        for (n, o) in [("workshops", Overlay.workshops), ("fountain", .fountain), ("wardrobe", .wardrobe), ("studio", .studio), ("lottery", .lottery)] {
+            let st = GameStore(preview: cs, tutorial: Self.doneTutorial())
+            st.overlay = o
+            list.append((n, AnyView(RootView(store: st))))
+        }
         list.append(("intro", AnyView(IntroComic(shown: .constant(true)))))
         return list
     }

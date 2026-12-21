@@ -75,3 +75,33 @@ final class WorkshopTests: XCTestCase {
         XCTAssertNil(g.state.wearing["willow"])
     }
 }
+
+final class StudioTests: XCTestCase {
+    func testPaintingFlow() {
+        let g = makeGame(Clock())
+        g.testMutate { $0.level = Studio.minLevel; $0.coins = 10_000; $0.paint = [0, 0, 0, 0, 0, 0] }
+        XCTAssertEqual(g.fillRegion(1, color: 0, total: 3), .noPaint)
+        XCTAssertTrue(g.buyPaint(0))
+        XCTAssertEqual(g.paintFills(0), Studio.jarFills)
+        XCTAssertEqual(g.fillRegion(1, color: 0, total: 3), .filled)
+        XCTAssertEqual(g.fillRegion(1, color: 0, total: 3), .invalid)
+        XCTAssertEqual(g.fillRegion(2, color: 0, total: 3), .filled)
+        let gems = g.state.gems
+        XCTAssertEqual(g.fillRegion(3, color: 0, total: 3), .finished(gems: Studio.doneGems))
+        XCTAssertEqual(g.state.gems, gems + Studio.doneGems)
+        XCTAssertEqual(g.state.paintIndex, 1)
+        XCTAssertEqual(g.state.paintingsDone, [0])
+        XCTAssertTrue(g.buyFrame(0, 2))
+        XCTAssertFalse(g.buyFrame(0, 1))
+    }
+
+    func testLotteryDailyLimit() {
+        let c = Clock()
+        let g = makeGame(c)
+        g.testMutate { $0.level = Lottery.minLevel; $0.coins = 100_000 }
+        for _ in 0..<Lottery.dailyTickets { XCTAssertNotNil(g.drawLottery()) }
+        XCTAssertNil(g.drawLottery())
+        c.advance(86400)
+        XCTAssertEqual(g.lotteryLeft, Lottery.dailyTickets)
+    }
+}

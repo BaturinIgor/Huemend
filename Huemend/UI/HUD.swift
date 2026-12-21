@@ -219,7 +219,7 @@ struct OrderStrip: View {
 /// Every feature button the player has unlocked, most urgent first (a gift waiting beats a timer).
 @MainActor
 enum FeatureList {
-    enum Tile: Hashable { case boost, daily, calendar, winter, workshops, fountain, wardrobe, marathon, ladder, race, mini, album, lucky }
+    enum Tile: Hashable { case boost, daily, calendar, winter, workshops, fountain, wardrobe, studio, lottery, marathon, ladder, race, mini, album, lucky }
 
     static func available(_ store: GameStore) -> [Tile] {
         let g = store.game, s = store.state
@@ -239,6 +239,8 @@ enum FeatureList {
         add(.workshops, done && g.workshopsOpen, Workshops.order.contains { g.workshopReady($0) > 0 } || s.deliveries.indices.contains { g.canShip($0) })
         add(.fountain, done && g.fountainOpen && g.fountainNext != nil)
         add(.wardrobe, done && g.wardrobeOpen)
+        add(.studio, done && g.studioOpen)
+        add(.lottery, done && g.lotteryOpen, g.lotteryLeft == Lottery.dailyTickets)
         add(.lucky, (s.luckyBoostUntil ?? .distantPast) > Date())
         return ready + rest
     }
@@ -303,6 +305,11 @@ enum FeatureList {
                         a11y: "fountain.title") { store.present(.fountain) }
         case .wardrobe:
             FeatureIcon(store: store, icon: "outfit_willow_1", a11y: "wardrobe.title") { store.present(.wardrobe) }
+        case .studio:
+            FeatureIcon(store: store, icon: "paint_jar_\(s.paintIndex % Studio.colors)", label: g.studioAllDone ? "✓" : "\(s.paintIndex + 1)/\(Studio.paintings)",
+                        a11y: "studio.title") { store.present(.studio) }
+        case .lottery:
+            FeatureIcon(store: store, icon: "lottery_jar", label: "\(g.lotteryLeft)", a11y: "lottery.title") { store.present(.lottery) }
         case .lucky:
             LuckyIcon(store: store, clock: store.clock)
         }

@@ -36,6 +36,9 @@ struct PopupHost: View {
         case .workshops: WorkshopsPopup(store: store, clock: store.clock, width: width)
         case .fountain: FountainPopup(store: store, width: width)
         case .wardrobe: WardrobePopup(store: store, width: width)
+        case .studio: StudioPopup(store: store, width: width)
+        case .gallery: GalleryPopup(store: store, width: width)
+        case .lottery: LotteryPopup(store: store, width: width)
         case .calendar: CalendarPopup(store: store, width: width)
         case .ladder: LadderPopup(store: store, clock: store.clock, width: width)
         }

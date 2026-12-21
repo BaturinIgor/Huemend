@@ -239,7 +239,18 @@
 "fountain.done": "The fountain is golden! New one next month",
 "wardrobe.title": "Wardrobe",
 "wardrobe.desc": "Outfits for the villagers. Collect them all: +%d%% coins from orders",
-"wardrobe.bonus": "+%d%% coins from orders"
+"wardrobe.bonus": "+%d%% coins from orders",
+"studio.title": "Paint Studio",
+"studio.progress": "Painted %d of %d",
+"studio.alldone": "All paintings are done! Look at them in the gallery",
+"studio.buy": "Buy paint",
+"studio.done": "The painting is finished! It's in the gallery now",
+"studio.nopaint": "Out of this paint: buy a jar",
+"gallery.title": "Gallery",
+"lottery.title": "Lucky Jar",
+"lottery.odds": "Honest chances:",
+"lottery.left": "Tickets left today: %d",
+"lottery.draw": "Draw"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -481,7 +492,18 @@
 "fountain.done": "Фонтан золотой! Новый в следующем месяце",
 "wardrobe.title": "Гардероб",
 "wardrobe.desc": "Наряды для жителей. Собери все: +%d%% монет за заказы",
-"wardrobe.bonus": "+%d%% монет за заказы"
+"wardrobe.bonus": "+%d%% монет за заказы",
+"studio.title": "Мастерская красок",
+"studio.progress": "Раскрашено %d из %d",
+"studio.alldone": "Все картины готовы! Посмотри их в галерее",
+"studio.buy": "Купить краску",
+"studio.done": "Картина готова! Она уже в галерее",
+"studio.nopaint": "Эта краска закончилась: купи банку",
+"gallery.title": "Галерея",
+"lottery.title": "Банка удачи",
+"lottery.odds": "Честные шансы:",
+"lottery.left": "Билетов на сегодня: %d",
+"lottery.draw": "Тянуть"
 },
 "de": {
 "btn.give": "Geben",
@@ -792,7 +814,18 @@
 "fountain.done": "Der Brunnen ist golden! Neu im nächsten Monat",
 "wardrobe.title": "Kleiderschrank",
 "wardrobe.desc": "Outfits für die Bewohner. Sammle alle: +%d%% Münzen für Aufträge",
-"wardrobe.bonus": "+%d%% Münzen für Aufträge"
+"wardrobe.bonus": "+%d%% Münzen für Aufträge",
+"studio.title": "Malstudio",
+"studio.progress": "%d von %d bemalt",
+"studio.alldone": "Alle Bilder sind fertig! Sieh sie dir in der Galerie an",
+"studio.buy": "Farbe kaufen",
+"studio.done": "Das Bild ist fertig! Es hängt jetzt in der Galerie",
+"studio.nopaint": "Diese Farbe ist leer: kauf ein Glas",
+"gallery.title": "Galerie",
+"lottery.title": "Glücksglas",
+"lottery.odds": "Ehrliche Chancen:",
+"lottery.left": "Lose heute übrig: %d",
+"lottery.draw": "Ziehen"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1103,7 +1136,18 @@
 "fountain.done": "La fontaine est dorée ! Nouvelle le mois prochain",
 "wardrobe.title": "Garde-robe",
 "wardrobe.desc": "Tenues pour les habitants. Toutes réunies : +%d%% de pièces des commandes",
-"wardrobe.bonus": "+%d%% de pièces des commandes"
+"wardrobe.bonus": "+%d%% de pièces des commandes",
+"studio.title": "Atelier de peinture",
+"studio.progress": "%d sur %d peints",
+"studio.alldone": "Tous les tableaux sont finis ! Admire-les dans la galerie",
+"studio.buy": "Acheter de la peinture",
+"studio.done": "Le tableau est fini ! Il est dans la galerie",
+"studio.nopaint": "Plus de cette peinture : achète un pot",
+"gallery.title": "Galerie",
+"lottery.title": "Bocal de chance",
+"lottery.odds": "Chances honnêtes :",
+"lottery.left": "Tickets restants aujourd'hui : %d",
+"lottery.draw": "Tirer"
 },
 "es": {
 "btn.give": "Dar",
@@ -1414,7 +1458,18 @@
 "fountain.done": "¡La fuente es dorada! Nueva el mes que viene",
 "wardrobe.title": "Vestuario",
 "wardrobe.desc": "Trajes para los vecinos. Reúnelos todos: +%d%% monedas por pedidos",
-"wardrobe.bonus": "+%d%% monedas por pedidos"
+"wardrobe.bonus": "+%d%% monedas por pedidos",
+"studio.title": "Estudio de pintura",
+"studio.progress": "Pintado %d de %d",
+"studio.alldone": "¡Todos los cuadros están listos! Míralos en la galería",
+"studio.buy": "Comprar pintura",
+"studio.done": "¡Cuadro terminado! Ya está en la galería",
+"studio.nopaint": "Sin esta pintura: compra un bote",
+"gallery.title": "Galería",
+"lottery.title": "Tarro de la suerte",
+"lottery.odds": "Probabilidades honestas:",
+"lottery.left": "Boletos hoy: %d",
+"lottery.draw": "Sacar"
 },
 "it": {
 "btn.give": "Dai",
@@ -1725,7 +1780,18 @@
 "fountain.done": "La fontana è d'oro! Nuova il mese prossimo",
 "wardrobe.title": "Guardaroba",
 "wardrobe.desc": "Abiti per gli abitanti. Raccoglili tutti: +%d%% monete dagli ordini",
-"wardrobe.bonus": "+%d%% monete dagli ordini"
+"wardrobe.bonus": "+%d%% monete dagli ordini",
+"studio.title": "Studio di pittura",
+"studio.progress": "Dipinte %d su %d",
+"studio.alldone": "Tutti i quadri sono pronti! Guardali in galleria",
+"studio.buy": "Compra colore",
+"studio.done": "Quadro finito! Ora è in galleria",
+"studio.nopaint": "Colore finito: compra un barattolo",
+"gallery.title": "Galleria",
+"lottery.title": "Barattolo fortunato",
+"lottery.odds": "Probabilità oneste:",
+"lottery.left": "Biglietti rimasti oggi: %d",
+"lottery.draw": "Pesca"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2036,7 +2102,18 @@
 "fountain.done": "A fonte está dourada! Nova no mês que vem",
 "wardrobe.title": "Guarda-roupa",
 "wardrobe.desc": "Roupas para os moradores. Junte todas: +%d%% moedas dos pedidos",
-"wardrobe.bonus": "+%d%% moedas dos pedidos"
+"wardrobe.bonus": "+%d%% moedas dos pedidos",
+"studio.title": "Estúdio de pintura",
+"studio.progress": "Pintado %d de %d",
+"studio.alldone": "Todos os quadros prontos! Veja-os na galeria",
+"studio.buy": "Comprar tinta",
+"studio.done": "Quadro pronto! Já está na galeria",
+"studio.nopaint": "Acabou esta tinta: compre um pote",
+"gallery.title": "Galeria",
+"lottery.title": "Pote da sorte",
+"lottery.odds": "Chances honestas:",
+"lottery.left": "Bilhetes hoje: %d",
+"lottery.draw": "Sortear"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2347,7 +2424,18 @@
 "fountain.done": "De fontein is goud! Nieuwe volgende maand",
 "wardrobe.title": "Kledingkast",
 "wardrobe.desc": "Outfits voor de bewoners. Verzamel ze allemaal: +%d%% munten uit bestellingen",
-"wardrobe.bonus": "+%d%% munten uit bestellingen"
+"wardrobe.bonus": "+%d%% munten uit bestellingen",
+"studio.title": "Schilderstudio",
+"studio.progress": "%d van %d geverfd",
+"studio.alldone": "Alle schilderijen zijn klaar! Bekijk ze in de galerie",
+"studio.buy": "Verf kopen",
+"studio.done": "Schilderij klaar! Het hangt in de galerie",
+"studio.nopaint": "Deze verf is op: koop een pot",
+"gallery.title": "Galerie",
+"lottery.title": "Gelukspot",
+"lottery.odds": "Eerlijke kansen:",
+"lottery.left": "Loten over vandaag: %d",
+"lottery.draw": "Trekken"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2658,7 +2746,18 @@
 "fountain.done": "Fontänen är gyllene! Ny nästa månad",
 "wardrobe.title": "Garderob",
 "wardrobe.desc": "Kläder till invånarna. Samla alla: +%d%% mynt från beställningar",
-"wardrobe.bonus": "+%d%% mynt från beställningar"
+"wardrobe.bonus": "+%d%% mynt från beställningar",
+"studio.title": "Målarateljé",
+"studio.progress": "Målat %d av %d",
+"studio.alldone": "Alla tavlor är klara! Titta på dem i galleriet",
+"studio.buy": "Köp färg",
+"studio.done": "Tavlan är klar! Den hänger i galleriet",
+"studio.nopaint": "Färgen är slut: köp en burk",
+"gallery.title": "Galleri",
+"lottery.title": "Lyckoburk",
+"lottery.odds": "Ärliga chanser:",
+"lottery.left": "Lotter kvar i dag: %d",
+"lottery.draw": "Dra"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2969,7 +3068,18 @@
 "fountain.done": "Fontanna jest złota! Nowa w przyszłym miesiącu",
 "wardrobe.title": "Garderoba",
 "wardrobe.desc": "Stroje dla mieszkańców. Zbierz wszystkie: +%d%% monet za zamówienia",
-"wardrobe.bonus": "+%d%% monet za zamówienia"
+"wardrobe.bonus": "+%d%% monet za zamówienia",
+"studio.title": "Pracownia farb",
+"studio.progress": "Pomalowano %d z %d",
+"studio.alldone": "Wszystkie obrazy gotowe! Zobacz je w galerii",
+"studio.buy": "Kup farbę",
+"studio.done": "Obraz gotowy! Wisi już w galerii",
+"studio.nopaint": "Ta farba się skończyła: kup słoik",
+"gallery.title": "Galeria",
+"lottery.title": "Słoik szczęścia",
+"lottery.odds": "Uczciwe szanse:",
+"lottery.left": "Losy na dziś: %d",
+"lottery.draw": "Losuj"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3280,7 +3390,18 @@
 "fountain.done": "Çeşme altın oldu! Gelecek ay yenisi",
 "wardrobe.title": "Gardırop",
 "wardrobe.desc": "Köylüler için kıyafetler. Hepsini topla: siparişlerden +%%%d para",
-"wardrobe.bonus": "Siparişlerden +%%%d para"
+"wardrobe.bonus": "Siparişlerden +%%%d para",
+"studio.title": "Boya Atölyesi",
+"studio.progress": "%d / %d boyandı",
+"studio.alldone": "Tüm tablolar bitti! Galeride bak",
+"studio.buy": "Boya al",
+"studio.done": "Tablo bitti! Artık galeride",
+"studio.nopaint": "Bu boya bitti: bir kavanoz al",
+"gallery.title": "Galeri",
+"lottery.title": "Şans Kavanozu",
+"lottery.odds": "Dürüst şanslar:",
+"lottery.left": "Bugün kalan bilet: %d",
+"lottery.draw": "Çek"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3591,7 +3712,18 @@
 "fountain.done": "Фонтан золотий! Новий наступного місяця",
 "wardrobe.title": "Гардероб",
 "wardrobe.desc": "Вбрання для жителів. Збери всі: +%d%% монет за замовлення",
-"wardrobe.bonus": "+%d%% монет за замовлення"
+"wardrobe.bonus": "+%d%% монет за замовлення",
+"studio.title": "Майстерня фарб",
+"studio.progress": "Розфарбовано %d з %d",
+"studio.alldone": "Усі картини готові! Подивися їх у галереї",
+"studio.buy": "Купити фарбу",
+"studio.done": "Картина готова! Вона вже в галереї",
+"studio.nopaint": "Ця фарба скінчилася: купи банку",
+"gallery.title": "Галерея",
+"lottery.title": "Банка удачі",
+"lottery.odds": "Чесні шанси:",
+"lottery.left": "Квитків на сьогодні: %d",
+"lottery.draw": "Тягнути"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3902,7 +4034,18 @@
 "fountain.done": "النافورة ذهبية! جديدة الشهر القادم",
 "wardrobe.title": "خزانة الملابس",
 "wardrobe.desc": "أزياء للسكان. اجمعها كلها: +%d%% عملات من الطلبات",
-"wardrobe.bonus": "+%d%% عملات من الطلبات"
+"wardrobe.bonus": "+%d%% عملات من الطلبات",
+"studio.title": "مرسم الألوان",
+"studio.progress": "لُوّن %d من %d",
+"studio.alldone": "كل اللوحات جاهزة! شاهدها في المعرض",
+"studio.buy": "اشترِ لونًا",
+"studio.done": "اكتملت اللوحة! إنها في المعرض الآن",
+"studio.nopaint": "نفد هذا اللون: اشترِ برطمانًا",
+"gallery.title": "المعرض",
+"lottery.title": "برطمان الحظ",
+"lottery.odds": "فرص صادقة:",
+"lottery.left": "التذاكر المتبقية اليوم: %d",
+"lottery.draw": "اسحب"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4213,7 +4356,18 @@
 "fountain.done": "Air mancur jadi emas! Yang baru bulan depan",
 "wardrobe.title": "Lemari Baju",
 "wardrobe.desc": "Baju untuk warga. Kumpulkan semua: +%d%% koin dari pesanan",
-"wardrobe.bonus": "+%d%% koin dari pesanan"
+"wardrobe.bonus": "+%d%% koin dari pesanan",
+"studio.title": "Studio Cat",
+"studio.progress": "Diwarnai %d dari %d",
+"studio.alldone": "Semua lukisan selesai! Lihat di galeri",
+"studio.buy": "Beli cat",
+"studio.done": "Lukisan selesai! Sekarang ada di galeri",
+"studio.nopaint": "Cat ini habis: beli satu toples",
+"gallery.title": "Galeri",
+"lottery.title": "Toples Untung",
+"lottery.odds": "Peluang jujur:",
+"lottery.left": "Tiket tersisa hari ini: %d",
+"lottery.draw": "Ambil"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -4524,7 +4678,18 @@
 "fountain.done": "น้ำพุเป็นสีทองแล้ว! อันใหม่เดือนหน้า",
 "wardrobe.title": "ตู้เสื้อผ้า",
 "wardrobe.desc": "ชุดสำหรับชาวบ้าน สะสมครบ: +%d%% เหรียญจากออเดอร์",
-"wardrobe.bonus": "+%d%% เหรียญจากออเดอร์"
+"wardrobe.bonus": "+%d%% เหรียญจากออเดอร์",
+"studio.title": "สตูดิโอระบายสี",
+"studio.progress": "ระบายแล้ว %d จาก %d",
+"studio.alldone": "ภาพวาดเสร็จครบแล้ว! ไปดูในแกลเลอรี",
+"studio.buy": "ซื้อสี",
+"studio.done": "ภาพวาดเสร็จแล้ว! อยู่ในแกลเลอรีแล้ว",
+"studio.nopaint": "สีนี้หมดแล้ว: ซื้อหนึ่งขวด",
+"gallery.title": "แกลเลอรี",
+"lottery.title": "โหลนำโชค",
+"lottery.odds": "โอกาสจริง:",
+"lottery.left": "ตั๋ววันนี้เหลือ: %d",
+"lottery.draw": "จับ"
 },
 "vi": {
 "btn.give": "Giao",
@@ -4835,7 +5000,18 @@
 "fountain.done": "Đài phun đã hóa vàng! Đài mới vào tháng sau",
 "wardrobe.title": "Tủ đồ",
 "wardrobe.desc": "Trang phục cho dân làng. Gom đủ: +%d%% xu từ đơn hàng",
-"wardrobe.bonus": "+%d%% xu từ đơn hàng"
+"wardrobe.bonus": "+%d%% xu từ đơn hàng",
+"studio.title": "Xưởng tô màu",
+"studio.progress": "Đã tô %d/%d",
+"studio.alldone": "Tất cả tranh đã xong! Xem trong phòng tranh",
+"studio.buy": "Mua màu",
+"studio.done": "Tranh xong rồi! Đã treo trong phòng tranh",
+"studio.nopaint": "Hết màu này: mua một hũ",
+"gallery.title": "Phòng tranh",
+"lottery.title": "Hũ may mắn",
+"lottery.odds": "Tỉ lệ thật:",
+"lottery.left": "Vé còn hôm nay: %d",
+"lottery.draw": "Bốc"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5146,7 +5322,18 @@
 "fountain.done": "泉が金色に！来月また新しく",
 "wardrobe.title": "衣装部屋",
 "wardrobe.desc": "住人の衣装。全部集めると注文のコイン+%d%%",
-"wardrobe.bonus": "注文のコイン+%d%%"
+"wardrobe.bonus": "注文のコイン+%d%%",
+"studio.title": "ぬりえ工房",
+"studio.progress": "%d/%d ぬれた",
+"studio.alldone": "全部の絵が完成！ギャラリーで見よう",
+"studio.buy": "絵の具を買う",
+"studio.done": "絵が完成！ギャラリーに飾ったよ",
+"studio.nopaint": "この絵の具がない：瓶を買おう",
+"gallery.title": "ギャラリー",
+"lottery.title": "しあわせの瓶",
+"lottery.odds": "本当の確率：",
+"lottery.left": "今日の残りチケット：%d",
+"lottery.draw": "引く"
 },
 "ko": {
 "btn.give": "전달",
@@ -5457,7 +5644,18 @@
 "fountain.done": "분수가 황금빛이 됐어요! 다음 달에 새로",
 "wardrobe.title": "옷장",
 "wardrobe.desc": "주민 의상. 모두 모으면 주문 코인 +%d%%",
-"wardrobe.bonus": "주문 코인 +%d%%"
+"wardrobe.bonus": "주문 코인 +%d%%",
+"studio.title": "색칠 공방",
+"studio.progress": "%d/%d 색칠함",
+"studio.alldone": "그림을 모두 완성했어요! 갤러리에서 보세요",
+"studio.buy": "물감 사기",
+"studio.done": "그림 완성! 갤러리에 걸렸어요",
+"studio.nopaint": "이 물감이 다 떨어졌어요: 한 병 사세요",
+"gallery.title": "갤러리",
+"lottery.title": "행운 병",
+"lottery.odds": "정직한 확률:",
+"lottery.left": "오늘 남은 티켓: %d",
+"lottery.draw": "뽑기"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -5768,7 +5966,18 @@
 "fountain.done": "喷泉变成金色啦！下月再来",
 "wardrobe.title": "衣柜",
 "wardrobe.desc": "居民的服装。集齐全部：订单金币+%d%%",
-"wardrobe.bonus": "订单金币+%d%%"
+"wardrobe.bonus": "订单金币+%d%%",
+"studio.title": "绘画工坊",
+"studio.progress": "已上色 %d/%d",
+"studio.alldone": "所有画作完成！去画廊看看吧",
+"studio.buy": "购买颜料",
+"studio.done": "画作完成！已挂进画廊",
+"studio.nopaint": "这种颜料用完了：买一罐吧",
+"gallery.title": "画廊",
+"lottery.title": "幸运罐",
+"lottery.odds": "真实概率：",
+"lottery.left": "今日剩余抽奖券：%d",
+"lottery.draw": "抽取"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6079,7 +6288,18 @@
 "fountain.done": "噴泉變成金色啦！下月再來",
 "wardrobe.title": "衣櫃",
 "wardrobe.desc": "居民的服裝。集齊全部：訂單金幣+%d%%",
-"wardrobe.bonus": "訂單金幣+%d%%"
+"wardrobe.bonus": "訂單金幣+%d%%",
+"studio.title": "繪畫工坊",
+"studio.progress": "已上色 %d/%d",
+"studio.alldone": "所有畫作完成！去畫廊看看吧",
+"studio.buy": "購買顏料",
+"studio.done": "畫作完成！已掛進畫廊",
+"studio.nopaint": "這種顏料用完了：買一罐吧",
+"gallery.title": "畫廊",
+"lottery.title": "幸運罐",
+"lottery.odds": "真實機率：",
+"lottery.left": "今日剩餘抽獎券：%d",
+"lottery.draw": "抽取"
 },
 "hi": {
 "btn.give": "दें",
@@ -6390,7 +6610,18 @@
 "fountain.done": "फव्वारा सुनहरा हो गया! अगले महीने नया",
 "wardrobe.title": "अलमारी",
 "wardrobe.desc": "निवासियों के कपड़े। सब इकट्ठा करें: ऑर्डर से +%d%% सिक्के",
-"wardrobe.bonus": "ऑर्डर से +%d%% सिक्के"
+"wardrobe.bonus": "ऑर्डर से +%d%% सिक्के",
+"studio.title": "रंग कार्यशाला",
+"studio.progress": "%2$d में से %1$d रंगे",
+"studio.alldone": "सारी पेंटिंग पूरी! गैलरी में देखें",
+"studio.buy": "रंग खरीदें",
+"studio.done": "पेंटिंग पूरी! अब गैलरी में है",
+"studio.nopaint": "यह रंग खत्म: एक डिब्बा खरीदें",
+"gallery.title": "गैलरी",
+"lottery.title": "किस्मत का जार",
+"lottery.odds": "सच्चे मौके:",
+"lottery.left": "आज बचे टिकट: %d",
+"lottery.draw": "निकालें"
 },
 "ms": {
 "btn.give": "Beri",
@@ -6701,6 +6932,17 @@
 "fountain.done": "Pancutan jadi emas! Baharu bulan depan",
 "wardrobe.title": "Almari Baju",
 "wardrobe.desc": "Pakaian untuk penduduk. Kumpul semua: +%d%% syiling daripada pesanan",
-"wardrobe.bonus": "+%d%% syiling daripada pesanan"
+"wardrobe.bonus": "+%d%% syiling daripada pesanan",
+"studio.title": "Studio Cat",
+"studio.progress": "Diwarnakan %d daripada %d",
+"studio.alldone": "Semua lukisan siap! Lihat di galeri",
+"studio.buy": "Beli cat",
+"studio.done": "Lukisan siap! Kini di galeri",
+"studio.nopaint": "Cat ini habis: beli satu balang",
+"gallery.title": "Galeri",
+"lottery.title": "Balang Tuah",
+"lottery.odds": "Peluang jujur:",
+"lottery.left": "Tiket berbaki hari ini: %d",
+"lottery.draw": "Cabut"
 }
 }
