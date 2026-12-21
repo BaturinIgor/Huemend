@@ -1,0 +1,48 @@
+name: Bots
+
+# Боты разных типов игроков проходят недели игры по настоящим правилам (пакет HueCore).
+# Отчёт печатается в лог между ===SIM-REPORT-BEGIN=== и ===SIM-REPORT-END=== и лежит в артефакте.
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Сколько дней играть"
+        default: "30"
+      seeds:
+        description: "Прогонов на тип игрока"
+        default: "3"
+
+concurrency:
+  group: sim-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container: swift:5.10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bots
+        shell: bash
+        env:
+          HUE_SIM: "1"
+          HUE_SIM_DAYS: ${{ inputs.days }}
+          HUE_SIM_SEEDS: ${{ inputs.seeds }}
+        run: swift test -c release -Xswiftc -enable-testing --filter BotSimTests 2>&1 | tee sim.log
+      - name: Errors as annotations
+        if: failure()
+        shell: bash
+        run: |
+          grep -E "error:|Fatal error|failed" sim.log | head -30 | while IFS= read -r line; do
+            echo "::error::${line//$'\n'/ }"
+          done
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-report
+          path: |
+            sim-report.md
+            sim.log
+          if-no-files-found: ignore
