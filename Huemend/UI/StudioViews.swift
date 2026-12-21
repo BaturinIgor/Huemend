@@ -34,6 +34,16 @@ final class PaintData {
         return Int(labels[iy * s + ix])
     }
 
+    private var memoKey: [Int]?
+    private var memo: UIImage?
+    /// Same as mask(filled:), remembered for the last set (the view asks on every redraw).
+    func cachedMask(filled: [Int]) -> UIImage? {
+        if memoKey == filled, let m = memo { return m }
+        memo = mask(filled: filled)
+        memoKey = filled
+        return memo
+    }
+
     /// White where the coloured painting shows (always-coloured bits + filled areas).
     func mask(filled: [Int]) -> UIImage? {
         var on = [Bool](repeating: false, count: 256)
@@ -61,8 +71,6 @@ struct StudioPopup: View {
     @ObservedObject var store: GameStore
     let width: CGFloat
     @State private var color = 1
-    @State private var maskImg: UIImage?
-    @State private var maskFor: [Int] = [-1]
     @State private var pulse = false
     @State private var wrong: CGPoint?
 
@@ -99,12 +107,7 @@ struct StudioPopup: View {
     private func canvas(_ data: PaintData, side: CGFloat) -> some View {
         let s = store.state
         let filled = s.paintFilled
-        if maskFor != filled + [s.paintIndex] {
-            DispatchQueue.main.async {
-                maskImg = data.mask(filled: filled)
-                maskFor = filled + [s.paintIndex]
-            }
-        }
+        let maskImg = data.cachedMask(filled: filled)
         let left = Set(1...max(1, data.regions.count)).subtracting(filled)
         return ZStack(alignment: .topLeading) {
             if let line = Art.ui("painting_\(s.paintIndex)_line") {
@@ -115,7 +118,7 @@ struct StudioPopup: View {
                     .mask(Image(uiImage: m).resizable().frame(width: side, height: side).luminanceToAlpha())
             }
             // numbers on the areas still to paint with the chosen colour
-            ForEach(Array(data.regions.enumerated()).filter { left.contains($0.offset + 1) && $0.element.c == color && $0.element.r >= 4 }, id: \.offset) { _, r in
+            ForEach(Array(data.regions.enumerated()).filter { left.contains($0.offset + 1) && $0.element.c == color && $0.element.r >= 6 }, id: \.offset) { _, r in
                 Text("\(r.c + 1)")
                     .font(Theme.num(11)).foregroundColor(.white)
                     .frame(width: 18, height: 18)
@@ -205,12 +208,11 @@ struct GalleryPopup: View {
                     Image(uiImage: bg).resizable().aspectRatio(contentMode: .fill)
                         .frame(width: width - 32, height: PopupHost.compact ? 380 : 470).clipped()
                 }
-                ScrollView(.vertical, showsIndicators: false) {
-                    LazyVGrid(columns: [GridItem(.fixed(col)), GridItem(.fixed(col))], spacing: 10) {
-                        ForEach(0..<Studio.paintings, id: \.self) { p in cell(p, col) }
-                    }
-                    .padding(.vertical, 10)
+                let grid = LazyVGrid(columns: [GridItem(.fixed(col)), GridItem(.fixed(col))], spacing: 10) {
+                    ForEach(0..<Studio.paintings, id: \.self) { p in cell(p, col) }
                 }
+                .padding(.vertical, 10)
+                if RootView.forcedInsets != nil { grid } else { ScrollView(.vertical, showsIndicators: false) { grid } }
             }
             .frame(width: width - 32, height: PopupHost.compact ? 380 : 470)
             .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -263,10 +265,13 @@ struct LotteryPopup: View {
             Text(L10n.t("lottery.odds")).font(Theme.font(12)).foregroundColor(Theme.ink)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 4) {
                 ForEach(Array(Lottery.prizes.enumerated()), id: \.offset) { _, p in
-                    HStack(spacing: 2) {
-                        Sprite(OrderCard.icon(p.reward)).frame(width: 24, height: 24)
-                        if let n = OrderCard.amount(p.reward) { Text("\(n)").font(Theme.num(11)).foregroundColor(Theme.ink) }
-                        Text("\(p.weight * 100 / Lottery.totalWeight)%").font(Theme.num(12)).foregroundColor(Theme.ink.opacity(0.8))
+                    VStack(spacing: 1) {
+                        HStack(spacing: 1) {
+                            Sprite(OrderCard.icon(p.reward)).frame(width: 26, height: 26)
+                            if let n = OrderCard.amount(p.reward) { Text("\(n)").font(Theme.num(12)).foregroundColor(Theme.ink) }
+                        }
+                        Text("\(p.weight * 100 / Lottery.totalWeight)%").font(Theme.num(11)).foregroundColor(.white)
+                            .padding(.horizontal, 6).background(Capsule().fill(Theme.ink.opacity(0.6)))
                     }
                 }
             }

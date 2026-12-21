@@ -297,14 +297,14 @@ struct WardrobePopup: View {
             if g.wardrobeComplete {
                 Outlined(text: L10n.t("wardrobe.bonus", Wardrobe.fullSetBonus), size: 14)
             }
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 6) {
-                    ForEach(Workshops.order.filter { g.workshopAvailable($0) && Art.has("outfit_\($0)_0") }, id: \.self) { v in
-                        row(v)
-                    }
+            let list = VStack(spacing: 6) {
+                ForEach(Workshops.order.filter { g.workshopAvailable($0) && Art.has("outfit_\($0)_0") }, id: \.self) { v in
+                    row(v)
                 }
             }
-            .frame(maxHeight: PopupHost.compact ? 360 : 460)
+            if RootView.forcedInsets != nil { list } else {
+                ScrollView(.vertical, showsIndicators: false) { list }.frame(maxHeight: PopupHost.compact ? 360 : 460)
+            }
         }
     }
 
