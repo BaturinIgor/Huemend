@@ -54,7 +54,7 @@ public extension Game {
     }
 
     internal func refreshFountain() {
-        let m = Fountain.month(of: now())
+        let m = calendarNow.fountain
         guard state.fountainMonth != m else { return }
         state.fountainMonth = m
         state.fountainCoins = 0

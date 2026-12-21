@@ -51,7 +51,7 @@ public enum Winter {
 }
 
 public extension Game {
-    var winterSeason: Int? { state.level >= Winter.minLevel ? Winter.season(at: now()) : nil }
+    var winterSeason: Int? { state.level >= Winter.minLevel ? calendarNow.winter : nil }
     var isWinter: Bool { winterSeason != nil && state.winterSeason == winterSeason }
     var winterNext: Int? { state.winterPaid < Winter.steps.count ? state.winterPaid : nil }
     var winterEnds: Date? { state.winterSeason.flatMap { Winter.end(of: $0) } }
@@ -68,7 +68,7 @@ public extension Game {
             state.winterMelted = false
             placeOrPend(.generator(Generator(Winter.chain, 0)))
             events.append(.winterStarted)
-        } else if state.winterSeason != nil, !state.winterMelted, Winter.season(at: now()) == nil {
+        } else if state.winterSeason != nil, !state.winterMelted, calendarNow.winter == nil {
             meltWinter()
         }
     }

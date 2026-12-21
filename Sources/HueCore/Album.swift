@@ -117,9 +117,9 @@ public enum Album {
 }
 
 extension Game {
-    public var albumMonth: Int { Album.month(now()).index }
+    public var albumMonth: Int { calendarNow.album.index }
     /// Финальный рывок: последние 3 дня месяца карточек падает вдвое больше.
-    public var isAlbumFinal: Bool { Album.month(now()).daysLeft < Album.finalDays }
+    public var isAlbumFinal: Bool { calendarNow.album.daysLeft < Album.finalDays }
 
     public func cardCount(_ id: String) -> Int { state.cards[id] ?? 0 }
 

@@ -129,9 +129,10 @@ final class Bot {
 
     // MARK: accounting
 
-    func regen() {
+    func regen(full: Bool = false) {
         let e = g.state.energy
-        g.update()
+        // every tap and move ticks the game itself; between them only the energy clock matters
+        if full { g.update() } else { g.refreshEnergy() }
         let d = g.state.energy - e
         if d > 0 { L.energyIn["regen", default: 0] += d }
     }
@@ -596,7 +597,7 @@ final class Bot {
 
     func session(at start: Date) {
         if clock.t < start { clock.t = start }
-        regen()
+        regen(full: true)
         L.sessions += 1
         let began = clock.t
         let limit = began.addingTimeInterval(p.minutes * 60)
@@ -665,7 +666,9 @@ final class BotSimTests: XCTestCase {
         let marks = BotSimTests.checkpoints.filter { $0 <= days }
         var out = "# Huemend: боты, \(days) дней, по \(seeds) прогона на тип\n\n"
         var rows: [(BotProfile, [Int: [BotSnap]], [Bot])] = []
+        var timing: [String] = []
         for p in BotProfile.all {
+            let began = Date()
             var snaps: [Int: [BotSnap]] = [:]
             var bots: [Bot] = []
             for s in 0..<seeds {
@@ -677,6 +680,7 @@ final class BotSimTests: XCTestCase {
                 bots.append(bot)
             }
             rows.append((p, snaps, bots))
+            timing.append(p.name + ": " + String(format: "%.1f", Date().timeIntervalSince(began)) + " с")
         }
         func avg(_ xs: [Double]) -> Double { xs.isEmpty ? 0 : xs.reduce(0, +) / Double(xs.count) }
         func f0(_ x: Double) -> String { String(Int(x.rounded())) }
@@ -798,6 +802,7 @@ final class BotSimTests: XCTestCase {
             out += row(cells)
         }
 
+        out += "\nВремя счёта: " + timing.joined(separator: "; ") + "\n"
         print("===SIM-REPORT-BEGIN===")
         print(out)
         print("===SIM-REPORT-END===")

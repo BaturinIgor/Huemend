@@ -12,6 +12,25 @@ public final class Game {
     public internal(set) var events: [GameEvent] = []
     /// Last breeze drop (not saved: at most one extra drop after a relaunch).
     var lastBreeze: Date?
+    /// Calendar maths is slow and every tick asks for the month. Inside a quarter of an hour the answer
+    /// cannot change (time zones are offset by multiples of 15 minutes), so it is kept here (not saved).
+    private var calSlot = Int.min
+    private var calForce = false
+    private var calAlbum: (index: Int, daysLeft: Int) = (0, 0)
+    private var calFountain = 0
+    private var calWinter: Int?
+    var calendarNow: (album: (index: Int, daysLeft: Int), fountain: Int, winter: Int?) {
+        let t = now()
+        let slot = Int(floor(t.timeIntervalSince1970 / 900))
+        if slot != calSlot || calForce != Winter.force {
+            calSlot = slot
+            calForce = Winter.force
+            calAlbum = Album.month(t)
+            calFountain = Fountain.month(of: t)
+            calWinter = Winter.season(at: t)
+        }
+        return (calAlbum, calFountain, calWinter)
+    }
 
     public init(state: GameState? = nil,
                 catalog: Catalog = .standard,
