@@ -115,7 +115,13 @@ struct ShopPopup: View {
     private func eventTile(_ id: String, art: String, width: CGFloat) -> some View {
         VStack(spacing: 2) {
             Sprite(art).frame(width: width * 0.55, height: width * 0.5)
-            ProductChips(id: id, size: 18)
+            // packs with many contents (album bundle) step down in size instead of spilling out
+            ViewThatFits(in: .horizontal) {
+                ProductChips(id: id, size: 18)
+                ProductChips(id: id, size: 14)
+                ProductChips(id: id, size: 11)
+            }
+            .frame(maxWidth: width - 8)
             PriceButton(id: id, size: 13, skin: "btn_green")
         }
         .frame(width: width)

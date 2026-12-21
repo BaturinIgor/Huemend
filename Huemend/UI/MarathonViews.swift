@@ -211,10 +211,13 @@ struct CalendarPopup: View {
         let big = i == Game.calendarDays - 1
         return VStack(spacing: 2) {
             Outlined(text: L10n.t("cal.day", i + 1), size: 12, color: big ? Theme.gold : .white)
+            let rs = Game.calendarRewards(day: i)
+            // icons shrink with the count so day 7 (3 prizes) stays inside its card
+            let ic = min(big ? 26 : 22, 70 / CGFloat(max(1, rs.count)))
             VStack(spacing: 0) {
-                ForEach(Array(Game.calendarRewards(day: i).enumerated()), id: \.offset) { _, r in
+                ForEach(Array(rs.enumerated()), id: \.offset) { _, r in
                     HStack(spacing: 1) {
-                        Sprite(OrderCard.icon(r)).frame(width: big ? 26 : 22, height: big ? 26 : 22)
+                        Sprite(OrderCard.icon(r)).frame(width: ic, height: ic)
                         if let n = OrderCard.amount(r) { Outlined(text: "\(n)", size: 12) }
                     }
                 }
