@@ -54,6 +54,15 @@ struct BotLedger {
     var jamSells = 0
     var minutes = 0.0
     var zeroOrderDays = 0
+    /// Item value (1 = one first-tier item = one tap) that appeared on the board, by where it came from.
+    var valueIn: [String: Int] = [:]
+    var valueOut: [String: Int] = [:]
+    /// Energy inside new energy chests, by where the chest came from.
+    var chestIn: [String: Int] = [:]
+    var starsIn: [String: Int] = [:]
+    var taps: [String: Int] = [:]
+    var frenzies = 0
+    var energyPeak = 0
 }
 
 struct BotSnap {
@@ -137,10 +146,47 @@ final class Bot {
         if d > 0 { L.energyIn["regen", default: 0] += d }
     }
 
+    /// Value of the items in sight, energy inside energy chests in sight, locked cells.
+    private func boardTotals() -> (value: Int, chest: Int, fog: Int) {
+        var value = 0, chest = 0, fog = 0
+        for c in g.state.cells {
+            switch c {
+            case .item(let i)?: value += i.value
+            case .chest(.energy, let t)?: chest += Game.chestAmount(.energy, tier: t)
+            case .fog?: fog += 1
+            default: break
+            }
+        }
+        for c in g.state.storage {
+            switch c {
+            case .item(let i): value += i.value
+            case .chest(.energy, let t): chest += Game.chestAmount(.energy, tier: t)
+            default: break
+            }
+        }
+        return (value, chest, fog)
+    }
+
     @discardableResult
     func act(_ label: String, _ cost: Double, _ body: () -> Bool) -> Bool {
         let e = g.state.energy, c = g.state.coins, m = g.state.gems, lvl = g.state.level
+        let b0 = boardTotals(), wasFrenzy = g.isFrenzy
         let ok = body()
+        let b1 = boardTotals()
+        var source = label
+        if label == "генераторы" {
+            source = g.state.energy < e ? "генераторы за энергию" : wasFrenzy ? "генераторы в раже" : "генераторы, бесплатный тап"
+            if ok { L.taps[source, default: 0] += 1 }
+        } else if b1.fog < b0.fog {
+            source = "лёд и ящики"
+        } else if label == "поле" {
+            source = "слияния (удача, радуга)"
+        }
+        if b1.value > b0.value { L.valueIn[source, default: 0] += b1.value - b0.value }
+        else if b1.value < b0.value { L.valueOut[label, default: 0] += b0.value - b1.value }
+        if b1.chest > b0.chest { L.chestIn[label == "поле" ? "слияние сундуков" : source, default: 0] += b1.chest - b0.chest }
+        if !wasFrenzy, g.isFrenzy { L.frenzies += 1 }
+        if g.state.energy > L.energyPeak { L.energyPeak = g.state.energy }
         var de = g.state.energy - e
         let dc = g.state.coins - c
         var dm = g.state.gems - m
@@ -206,7 +252,14 @@ final class Bot {
     private func step() -> Bool {
         // orders first: they pay
         for o in g.state.orders where g.canDeliver(o) {
-            return act("заказы", 2.0) { g.deliver(orderId: o.id) }
+            let before = g.state.passPoints
+            let ok = act("заказы", 2.0) { g.deliver(orderId: o.id) }
+            let got = g.state.passPoints - before
+            if got > 0 {
+                L.starsIn[o.bigOfDay ? "большой заказ дня" : "обычные заказы", default: 0] += min(got, o.stars)
+                if got > o.stars { L.starsIn["бонус цвета ×2", default: 0] += got - o.stars }
+            }
+            return ok
         }
         if let obj = g.nextObject, g.state.stars >= obj.stars {
             let loc = g.state.locationIndex
@@ -667,7 +720,9 @@ final class BotSimTests: XCTestCase {
         var out = "# Huemend: боты, \(days) дней, по \(seeds) прогона на тип\n\n"
         var rows: [(BotProfile, [Int: [BotSnap]], [Bot])] = []
         var timing: [String] = []
-        for p in BotProfile.all {
+        // HUE_SIM_PROFILES=3,4,5 plays only those types (numbers from 0, as in BotProfile.all)
+        let only = Set((env["HUE_SIM_PROFILES"] ?? "").split(separator: ",").compactMap { Int($0) })
+        for (index, p) in BotProfile.all.enumerated() where only.isEmpty || only.contains(index) {
             let began = Date()
             var snaps: [Int: [BotSnap]] = [:]
             var bots: [Bot] = []
@@ -765,6 +820,18 @@ final class BotSimTests: XCTestCase {
         for w in windows { out += breakdown("Монеты: траты", upTo: w) { $0.coinsOut } }
         for w in windows { out += breakdown("Кристаллы: доход", upTo: w) { $0.gemsIn } }
         for w in windows { out += breakdown("Кристаллы: траты", upTo: w) { $0.gemsOut } }
+        for w in windows { out += breakdown("Откуда берутся предметы (1 = один предмет первой ступени = один тап)", upTo: w) { $0.valueIn } }
+        out += breakdown("Куда уходят предметы", upTo: last) { $0.valueOut }
+        for w in windows { out += breakdown("Сундуки энергии: откуда приходят (в энергии)", upTo: w) { $0.chestIn } }
+        for w in windows { out += breakdown("Звёзды: за что", upTo: w) { $0.starsIn } }
+        out += breakdown("Тапы по генераторам", upTo: last) { $0.taps }
+        out += table("Раж и запас энергии за \(last) дней", ["Тип игрока", "ражей в день", "ражей на 10 минут игры", "самый большой запас энергии"])
+        for (p, snaps, _) in rows {
+            let ls = (snaps[last] ?? []).map(\.ledger)
+            let fr = avg(ls.map { Double($0.frenzies) })
+            let mins = avg(ls.map { $0.minutes })
+            out += row([p.name, f1(fr / Double(last)), f1(mins > 0 ? fr * 10 / mins : 0), f0(avg(ls.map { Double($0.energyPeak) }))])
+        }
         out += byDay("Монеты на руках", digits: 0) { Double($0.coins) }
         out += byDay("Кристаллы на руках", digits: 0) { Double($0.gems) }
 
