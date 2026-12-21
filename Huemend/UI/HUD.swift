@@ -40,17 +40,14 @@ struct TopBar: View {
             Spacer(minLength: 0)
             EnergyCounter(store: store, clock: store.clock)
                 .frame(width: pill)
-                .overlay(alignment: .trailing) { PlusBadge() }
                 .hudAnchor("energy")
                 .onTapGesture { store.present(.noEnergy) }
-            Counter(icon: "hud_coin", value: L10n.num(s.coins), sub: nil, bump: store.hudBump["coins"] ?? 0)
+            Counter(icon: "hud_coin", value: L10n.num(s.coins), sub: nil, bump: store.hudBump["coins"] ?? 0, plus: true)
                 .frame(width: pill)
-                .overlay(alignment: .trailing) { PlusBadge() }
                 .hudAnchor("coins")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
-            Counter(icon: "hud_gem", value: L10n.num(s.gems), sub: nil, bump: store.hudBump["gems"] ?? 0)
+            Counter(icon: "hud_gem", value: L10n.num(s.gems), sub: nil, bump: store.hudBump["gems"] ?? 0, plus: true)
                 .frame(width: pill)
-                .overlay(alignment: .trailing) { PlusBadge() }
                 .hudAnchor("gems")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
         }
@@ -59,24 +56,13 @@ struct TopBar: View {
 
 }
 
-/// The genre's "+" on a currency pill: tap opens the shop.
-struct PlusBadge: View {
-    var body: some View {
-        Outlined(text: "+", size: 15)
-            .frame(width: 20, height: 20)
-            .background(Stretch("btn_green", corner: 0.45))
-            .offset(x: 1)
-            .allowsHitTesting(false)
-    }
-}
-
 /// The only HUD piece that changes every second: it observes the small clock, not the whole game.
 struct EnergyCounter: View {
     @ObservedObject var store: GameStore
     @ObservedObject var clock: TickClock
 
     var body: some View {
-        Counter(icon: "hud_energy", value: "\(store.state.energy)", sub: energyTimer, bump: store.hudBump["energy"] ?? 0)
+        Counter(icon: "hud_energy", value: "\(store.state.energy)", sub: energyTimer, bump: store.hudBump["energy"] ?? 0, plus: true)
     }
 
     private var energyTimer: String? {
@@ -113,6 +99,7 @@ struct Counter: View {
     let value: String
     let sub: String?
     let bump: Int
+    var plus = false
     @State private var scale: CGFloat = 1
 
     var body: some View {
@@ -126,8 +113,17 @@ struct Counter: View {
                 if let sub { Text(sub).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
             }
             .frame(maxWidth: .infinity)
-            .padding(.leading, 26)
-            .padding(.trailing, 10)
+            .padding(.leading, 30)
+            .padding(.trailing, plus ? 26 : 10)
+            if plus {
+                // the genre's "+": a neat round green button inside the plaque's end, never over the digits
+                Text("+").font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundColor(.white)
+                    .frame(width: 19, height: 19)
+                    .background(Circle().fill(Color(red: 0.36, green: 0.74, blue: 0.27)))
+                    .overlay(Circle().stroke(Color.white.opacity(0.9), lineWidth: 1.5))
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                    .padding(.trailing, 5)
+            }
         }
         // the text box is exactly the plaque art: numbers never run past its end cap (iPad, long numbers)
         .aspectRatio(Self.aspect(icon), contentMode: .fit)
@@ -209,18 +205,127 @@ enum FeatureList {
         return ready + rest
     }
 
+    /// Every button in the row has one look (Igor, Dec 21): a round 44 pt button with one icon,
+    /// one short dark label under it, a red dot when something can be collected.
     @ViewBuilder static func view(_ t: Tile, _ store: GameStore) -> some View {
+        let g = store.game, s = store.state
         switch t {
-        case .boost: BoostButton(store: store)
-        case .daily: DailyButton(store: store)
-        case .calendar: CalendarButton(store: store)
-        case .marathon: MarathonButton(store: store)
-        case .ladder: LadderButton(store: store)
-        case .race: RaceButton(store: store)
-        case .mini: MiniButton(store: store)
-        case .album: AlbumButton(store: store)
-        case .lucky: LuckyBadge(store: store, clock: store.clock)
+        case .boost:
+            FeatureIcon(store: store, icon: "icon_boost", label: "×\(s.spawnBoost)", gold: s.spawnBoost > 1,
+                        a11y: "boost.hint") { store.cycleBoost() }
+        case .daily:
+            let q = s.quests
+            FeatureIcon(store: store, icon: "ic_daily",
+                        label: s.questChestClaimed || q.isEmpty ? nil : "\(q.filter(\.done).count)/\(q.count)",
+                        dot: g.canClaimQuestChest, bumpKey: "daily", a11y: "daily.title") { store.present(.daily) }
+        case .calendar:
+            FeatureIcon(store: store, icon: "ic_gift", label: nil, dot: g.calendarReady, a11y: "cal.title") { store.present(.calendar) }
+        case .marathon:
+            let next = g.marathonNext.map { g.balance.marathonSteps[$0] }
+            FeatureIcon(store: store, icon: "chest_energy_1",
+                        label: next.map { "\(min(s.marathonSpent, $0))/\($0)" },
+                        bumpKey: "marathon", a11y: "marathon.title") { store.present(.marathon) }
+        case .ladder:
+            FeatureIcon(store: store, icon: "ladder_header", fill: true,
+                        label: "\(min(s.ladderStep, Game.ladderSteps))/\(Game.ladderSteps)", a11y: "ladder.title") { store.present(.ladder) }
+        case .race:
+            let next = g.raceNextChest
+            FeatureIcon(store: store, icon: next.map { "race_chest_\($0.chest.rawValue)" } ?? "race_chest_3_open",
+                        label: next.map { "\(Int($0.progress * 100))%" }, bumpKey: "race", a11y: "race.title") { store.present(.race) }
+        case .mini:
+            FeatureIcon(store: store, icon: "brush_1", label: "\(s.brushes)", dot: s.brushes > 0,
+                        bumpKey: "mini", a11y: "mg.\(g.currentMiniGame.rawValue)") { store.present(.miniGame) }
+        case .album:
+            let packs = s.packs.values.reduce(0, +)
+            FeatureIcon(store: store, icon: "ui_album", label: packs > 0 ? "\(packs)" : nil, dot: packs > 0,
+                        bumpKey: "album", a11y: "album.title") { store.present(.album(nil)) }
+        case .lucky:
+            LuckyIcon(store: store, clock: store.clock)
         }
+    }
+}
+
+/// The one look of every round button on the main screen.
+struct FeatureIcon: View {
+    @ObservedObject var store: GameStore
+    let icon: String
+    var fill = false
+    var label: String?
+    var dot = false
+    var gold = false
+    var bumpKey: String?
+    var a11y: String
+    let action: () -> Void
+    @State private var bounce: CGFloat = 1
+
+    static let size: CGFloat = 44
+
+    var body: some View {
+        Button { Sound.play(.click); action() } label: {
+            ZStack(alignment: .topTrailing) {
+                Group {
+                    if fill {
+                        Sprite(icon).aspectRatio(contentMode: .fill).frame(width: 34, height: 34).clipShape(Circle())
+                    } else {
+                        Sprite(icon).frame(width: 30, height: 30)
+                    }
+                }
+                .frame(width: Self.size, height: Self.size)
+                .background(Stretch(gold ? "btn_purple" : "btn_round_ring", corner: 0.5))
+                .overlay(alignment: .bottom) {
+                    if let label {
+                        PillLabel(text: label).offset(y: 9)
+                    }
+                }
+                if dot {
+                    Sprite("badge_dot").frame(width: 14, height: 14)
+                        .scaleEffect(store.idleBeat % 2 == 0 ? 1.2 : 0.9)
+                        .animation(.spring(response: 0.4, dampingFraction: 0.4), value: store.idleBeat)
+                        .offset(x: 3, y: -3)
+                }
+            }
+            .frame(width: Self.size + 6, height: Self.size + 12, alignment: .top)
+        }
+        .buttonStyle(Squish())
+        .scaleEffect(bounce)
+        .onChange(of: bumpKey.map { store.hudBump[$0] ?? 0 } ?? 0) { _ in
+            var t = Transaction(); t.disablesAnimations = true
+            withTransaction(t) { bounce = 1.35 }
+            DispatchQueue.main.async { withAnimation(.spring(response: 0.35, dampingFraction: 0.35)) { bounce = 1 } }
+        }
+        .modifier(OptionalAnchor(key: bumpKey))
+        .accessibilityLabel(L10n.t(a11y))
+    }
+}
+
+struct OptionalAnchor: ViewModifier {
+    let key: String?
+    func body(content: Content) -> some View {
+        if let key { content.hudAnchor(key) } else { content }
+    }
+}
+
+/// The small dark see-through label used under buttons and as reward pills.
+struct PillLabel: View {
+    let text: String
+    var body: some View {
+        Text(text).font(Theme.font(12)).foregroundColor(.white)
+            .lineLimit(1).minimumScaleFactor(0.7)
+            .padding(.horizontal, 5)
+            .frame(minWidth: 30, maxWidth: 52)
+            .frame(height: 16)
+            .background(RoundedRectangle(cornerRadius: 6).fill(Color.black.opacity(0.45)))
+    }
+}
+
+struct LuckyIcon: View {
+    @ObservedObject var store: GameStore
+    @ObservedObject var clock: TickClock
+    var body: some View {
+        let _ = clock.second
+        let left = max(0, Int((store.state.luckyBoostUntil ?? .distantPast).timeIntervalSinceNow))
+        FeatureIcon(store: store, icon: "ic_hourglass", label: left >= 3600 ? "\(left / 3600)h" : "\(left / 60 + 1)m",
+                    gold: true, a11y: "fx.lucky") { }
     }
 }
 
@@ -236,17 +341,16 @@ struct EventDock: View {
         HStack(spacing: 4) {
             ForEach(shown, id: \.self) { t in
                 FeatureList.view(t, store)
-                    .frame(width: 46, height: 50)
             }
             if more > 0 {
                 Button { Sound.play(.click); showTray.toggle() } label: {
                     Outlined(text: showTray ? "×" : "•••", size: 16)
-                        .frame(width: 44, height: 44)
-                        .background(Stretch("btn_round_ring"))
-                        .overlay(alignment: .bottom) { Outlined(text: "+\(more)", size: 12).offset(y: 6) }
+                        .frame(width: FeatureIcon.size, height: FeatureIcon.size)
+                        .background(Stretch("btn_round_ring", corner: 0.5))
+                        .overlay(alignment: .bottom) { PillLabel(text: "+\(more)").offset(y: 9) }
+                        .frame(width: FeatureIcon.size + 6, height: FeatureIcon.size + 12, alignment: .top)
                 }
                 .buttonStyle(Squish())
-                .frame(width: 46, height: 50)
                 .accessibilityLabel(L10n.t("daily.title"))
             }
         }
@@ -269,8 +373,6 @@ struct FeatureTray: View {
                 HStack(spacing: 10) {
                     ForEach(r, id: \.self) { t in
                         FeatureList.view(t, store)
-                            .scaleEffect(1.2)
-                            .frame(width: 50, height: 52)
                             .simultaneousGesture(TapGesture().onEnded { close() })
                     }
                 }
@@ -348,14 +450,22 @@ struct OrderCard: View {
     @State private var pulse = false
 
     /// One reward on the card: icon, amount, optional tint (the bonus colour).
-    struct Entry: Hashable { let icon: String; let text: String?; let tint: Int? }
+    struct Entry: Hashable {
+        let icon: String; let text: String?; let tint: Int?
+        /// event / rare rewards get a gold rim and a running shine (Merge Restyle's wave)
+        var special = false
+    }
 
     /// Everything this order pays, in a fixed order: stars, coins, extras, the big-of-day gift, ×2 colour.
     static func entries(_ o: Order) -> [Entry] {
         var e: [Entry] = [Entry(icon: "ic_star", text: "+\(o.stars)", tint: nil)]
         if o.coins > 0 { e.append(Entry(icon: "ic_coin", text: "+\(o.coins)", tint: nil)) }
-        for r in o.rewards { e.append(Entry(icon: icon(r), text: amount(r).map { "+\($0)" }, tint: nil)) }
-        if o.bigOfDay { e.append(Entry(icon: "ic_gift", text: nil, tint: nil)) }
+        for r in o.rewards {
+            let special: Bool
+            switch r { case .energy, .gems: special = false; default: special = true }
+            e.append(Entry(icon: icon(r), text: amount(r).map { "+\($0)" }, tint: nil, special: special))
+        }
+        if o.bigOfDay { e.append(Entry(icon: "ic_gift", text: nil, tint: nil, special: true)) }
         if let c = o.bonusColor {
             e.append(Entry(icon: "ic_potion", text: "×2", tint: PaintColor.allCases.firstIndex(of: c)))
         }
@@ -382,30 +492,38 @@ struct OrderCard: View {
         // Igor (Dec 21), Merge Restyle layout: a big villager standing in the scene (no card), a column
         // of dark reward pills to the right of the villager, the order ticket with the items below.
         let ticketH = floor(min(inner * 0.36, 52))
-        let topH = inner - ticketH - 2
-        let itemIcon = floor(min(ticketH - 8, (width - 16) / 3))
-        VStack(spacing: 2) {
+        let topH = inner - ticketH
+        let itemIcon = floor(min(ticketH - 12, (width - 30) / 3))
+        let breathe = (store.idleBeat + order.id) % 2 == 0
+        // the villager stands IN the ticket (Igor: "pressed to the order"): the ticket overlaps the waist
+        VStack(spacing: -10) {
             ZStack(alignment: .topTrailing) {
                 Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
                     .frame(width: topH / 0.56 * 0.85, height: topH / 0.56)
                     .frame(width: width * 0.78, height: topH, alignment: .top)
                     .clipped()
-                    .scaleEffect(pulse ? 1.05 : 1, anchor: .bottom)
+                    // idle life: a slow breath and sway on the shared beat, a hop when the order is ready
+                    .scaleEffect(x: 1, y: breathe ? 1.025 : 1, anchor: .bottom)
+                    .rotationEffect(.degrees(breathe ? -1.2 : 1.2), anchor: .bottom)
+                    .animation(.easeInOut(duration: 1.6), value: breathe)
+                    .offset(y: pulse ? -4 : 0)
+                    .scaleEffect(pulse ? 1.04 : 1, anchor: .bottom)
                     .frame(width: width, height: topH, alignment: .leading)
                 rewardPills(topH)
             }
-            .frame(width: width, height: topH)
-            HStack(spacing: 2) {
+            .frame(width: width, height: topH + 10, alignment: .top)
+            HStack(spacing: 3) {
                 ForEach(Array(order.needs.enumerated()), id: \.offset) { _, it in
                     ZStack(alignment: .bottomTrailing) {
                         Sprite(Art.itemName(it)).frame(width: itemIcon, height: itemIcon)
                         if !missing.contains(it) {
-                            Sprite("order_check").frame(width: itemIcon * 0.5, height: itemIcon * 0.5).offset(x: 3, y: 3)
+                            Sprite("order_check").frame(width: itemIcon * 0.48, height: itemIcon * 0.48)
                         }
                     }
                 }
             }
-            .frame(width: width - 4, height: ticketH)
+            .frame(width: width - 6, height: ticketH)
+            .zIndex(1)
             .background(
                 Stretch("order_bubble", corner: 0.3)
                     .overlay(
@@ -452,6 +570,7 @@ struct OrderCard: View {
                 .padding(.horizontal, 4)
                 .frame(width: pillW, height: 17)
                 .background(RoundedRectangle(cornerRadius: 6).fill(Color.black.opacity(0.38)))
+                .overlay { if e.special { Shine(beat: store.idleBeat) } }
             }
             if hidden > 0 {
                 Text("+\(hidden)").font(Theme.font(12)).foregroundColor(.white)
@@ -575,5 +694,29 @@ struct DailyButton: View {
         }
         .hudAnchor("daily")
         .accessibilityLabel(L10n.t("daily.title"))
+    }
+}
+
+/// A gold rim with a light band running across, for event rewards on order cards.
+struct Shine: View {
+    let beat: Int
+    @State private var x: CGFloat = -1
+    var body: some View {
+        GeometryReader { g in
+            RoundedRectangle(cornerRadius: 6)
+                .stroke(Theme.gold, lineWidth: 1.5)
+                .overlay(
+                    LinearGradient(colors: [.clear, .white.opacity(0.55), .clear], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: g.size.width * 0.45)
+                        .offset(x: x * g.size.width)
+                        .blendMode(.plusLighter)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+        }
+        .allowsHitTesting(false)
+        .onChange(of: beat) { _ in
+            x = -0.6
+            withAnimation(.easeInOut(duration: 0.9)) { x = 1.2 }
+        }
     }
 }

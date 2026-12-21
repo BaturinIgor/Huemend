@@ -27,7 +27,8 @@ struct RootView: View {
             // r7 (Igor): fixed-size cards with the villager on the left: a low strip, a bigger board
             let orderH: CGFloat = W > 700 ? 190 : (H < 700 ? 118 : 146)
             let toolH: CGFloat = 54
-            let avail = H - safeTop - max(safeBottom, 6) - 56 - toolH - orderH - 22 - 24
+            let infoH: CGFloat = 64
+            let avail = H - safeTop - max(safeBottom, 6) - 56 - toolH - orderH - infoH - 22
             let cell = floor(min((W - 10) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
             let UW = min(W, 7 * cell + 60)
@@ -49,12 +50,9 @@ struct RootView: View {
                         Spacer(minLength: 0)
                         BottomBar(store: store, selected: $selected, width: UW)
                             .frame(width: UW, height: toolH)
-                            .zIndex(6)
-                        // the villagers stand right on the board's top edge, like Merge Restyle
-                        OrderStrip(store: store, width: UW, height: orderH)
-                            // Plum's tips and villager lines float for a few seconds over the sky above the
-                            // villagers: the buttons stay visible and the board is never covered
-                            .overlay(alignment: .top) {
+                            // Plum's tips and villager lines cover this row for a few seconds (never the
+                            // orders' rewards, never the board)
+                            .overlay(alignment: .center) {
                                 Group {
                                     if let line = store.orderLine {
                                         OrderLineView(store: store, line: line, width: UW, orderH: orderH)
@@ -63,10 +61,13 @@ struct RootView: View {
                                         PlumHelper(store: store, width: UW, compact: true, strip: true)
                                     }
                                 }
-                                .frame(maxHeight: 52, alignment: .top)
+                                .frame(maxHeight: toolH)
                                 .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
                                 .animation(.easeInOut(duration: 0.2), value: store.orderLine)
                             }
+                            .zIndex(6)
+                        // the villagers stand right on the board's top edge, like Merge Restyle
+                        OrderStrip(store: store, width: UW, height: orderH)
                             .zIndex(5)
                             .padding(.bottom, -6)
                         BoardView(store: store, cell: cell, selected: $selected)
@@ -76,8 +77,15 @@ struct RootView: View {
                             .overlay { if store.game.isFrenzy { FrenzyFrame(beat: store.idleBeat, size: cell * 2.2).transition(.opacity) } }
                             .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
                             .hudAnchor("board")
-                        ComboBar(store: store, clock: store.clock, width: UW)
-                            .frame(height: 22)
+                        // genre: a tapped item shows its whole chain under the board; otherwise the combo meter
+                        Group {
+                            if (selected.map { store.state.cells[$0] != nil } ?? false) || store.lastSold != nil {
+                                SelectionInfo(store: store, selected: $selected)
+                            } else {
+                                ComboBar(store: store, clock: store.clock, width: UW)
+                            }
+                        }
+                        .frame(width: UW, height: infoH)
                         Spacer(minLength: 0)
                     }
                     .frame(width: UW)
@@ -180,52 +188,18 @@ struct BottomBar: View {
     var body: some View {
         let loc = store.game.currentLocation?.id ?? "square"
         let canRestore = (store.game.nextObject?.stars ?? Int.max) <= store.state.stars
-        HStack(spacing: 8) {
-            Button {
-                Sound.play(.click)
+        HStack(spacing: 4) {
+            // every button in this row has one look (Igor, Dec 21)
+            FeatureIcon(store: store, icon: "obj_\(loc)_0_fixed", label: L10n.num(store.state.stars), dot: canRestore,
+                        a11y: "loc.\(loc)") {
                 withAnimation(.easeInOut(duration: 0.35)) { store.screen = .valley }
-            } label: {
-                ZStack(alignment: .topTrailing) {
-                    ZStack(alignment: .bottom) {
-                        Sprite("obj_\(loc)_0_fixed").frame(width: 40, height: 36)
-                        HStack(spacing: 2) {
-                            Sprite("ic_star").frame(width: 16, height: 16)
-                            Outlined(text: L10n.num(store.state.stars), size: 14)
-                        }
-                    }
-                    .frame(width: 52, height: 52)
-                    .background(Stretch("btn_round"))
-                    if canRestore {
-                        Sprite("badge_dot").frame(width: 18, height: 18)
-                            .scaleEffect(store.idleBeat % 2 == 0 ? 1.2 : 0.9)
-                            .animation(.spring(response: 0.4, dampingFraction: 0.4), value: store.idleBeat)
-                    }
-                }
             }
-            .buttonStyle(Squish())
             .hudAnchor("stars_btn")
-
-            // r7 (3 reviewers): events live in the dock, in thumb reach; the order strip is orders only.
-            // A selected item shows its info here instead.
-            Group {
-                if selected != nil && store.state.cells[selected!] != nil {
-                    SelectionInfo(store: store, selected: $selected)
-                } else {
-                    EventDock(store: store, showTray: $showTray)
-                }
-            }
-            .frame(maxWidth: .infinity)
-
-            Button { Sound.play(.click); store.present(.storage) } label: {
-                ZStack(alignment: .topTrailing) {
-                    Sprite("storage_basket").frame(width: 34, height: 34)
-                        .frame(width: 48, height: 48)
-                        .background(Stretch("btn_round"))
-                    Outlined(text: "\(store.state.storage.count)/\(store.state.storageSize)", size: 12)
-                }
-            }
-            .buttonStyle(Squish())
-            .accessibilityLabel(L10n.t("storage.title"))
+            Spacer(minLength: 0)
+            EventDock(store: store, showTray: $showTray)
+            Spacer(minLength: 0)
+            FeatureIcon(store: store, icon: "storage_basket", label: "\(store.state.storage.count)/\(store.state.storageSize)",
+                        a11y: "storage.title") { store.present(.storage) }
         }
         .padding(.horizontal, 10)
         // "More": every other feature on a tray right under this row, over the orders
@@ -250,8 +224,9 @@ struct SelectionInfo: View {
         Group {
             if let c = selected, let p = store.state.cells[c] {
                 VStack(spacing: 3) {
-                    Text(title(p)).font(Theme.font(13)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
                     HStack(spacing: 6) {
+                    Text(title(p)).font(Theme.font(13)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         if case .item(let it) = p {
                             Button { store.sell(c); selected = nil } label: {
                                 HStack(spacing: 2) {
@@ -272,8 +247,9 @@ struct SelectionInfo: View {
                             .buttonStyle(Squish())
                         }
                     }
+                    if let it = chainItem(p) { ChainRow(store: store, item: it) }
                 }
-                .padding(6)
+                .padding(.horizontal, 8).padding(.vertical, 4)
                 .frame(maxWidth: .infinity)
                 .background(Stretch("panel_paper", corner: 0.25))
             } else if let sold = store.lastSold {
@@ -301,6 +277,14 @@ struct SelectionInfo: View {
             }
         }
         .frame(height: 62)
+    }
+
+    private func chainItem(_ p: Piece) -> Item? {
+        switch p {
+        case .item(let it), .bubble(let it, _): return it
+        case .generator(let g): return Item(g.chain, 0)
+        default: return nil
+        }
     }
 
     private func title(_ p: Piece) -> String {
@@ -544,5 +528,36 @@ struct OrderLineView: View {
                                 .padding(.horizontal, 10).padding(.vertical, 4)
                                 .background(Stretch("panel_paper", corner: 0.25))
                                 .padding(.horizontal, 8)
+    }
+}
+
+/// The whole chain of the tapped item: found tiers shown, the next ones as "?", this one highlighted.
+struct ChainRow: View {
+    @ObservedObject var store: GameStore
+    let item: Item
+
+    var body: some View {
+        let tiers = store.game.catalog.chain(item.chain)?.tiers ?? 10
+        let found = Set(store.state.discovered)
+        GeometryReader { g in
+            let sz = min(26, (g.size.width - CGFloat(tiers - 1) * 2) / CGFloat(tiers))
+            HStack(spacing: 2) {
+                ForEach(0..<tiers, id: \.self) { t in
+                    let known = found.contains(Item(item.chain, t).key)
+                    ZStack {
+                        if known {
+                            Sprite(Art.itemName(Item(item.chain, t, item.color))).frame(width: sz - 2, height: sz - 2)
+                        } else {
+                            Sprite("ic_help").frame(width: sz * 0.6, height: sz * 0.6).opacity(0.6)
+                        }
+                    }
+                    .frame(width: sz, height: sz)
+                    .background(RoundedRectangle(cornerRadius: 5).fill(t == item.tier ? Theme.gold.opacity(0.45) : Color.black.opacity(0.07)))
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .frame(height: 26)
+        .environment(\.layoutDirection, .leftToRight)
     }
 }
