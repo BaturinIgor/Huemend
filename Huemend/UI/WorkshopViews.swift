@@ -414,7 +414,8 @@ struct WardrobePopup: View {
             }
             .environment(\.layoutDirection, .leftToRight)
             if let v = pickV ?? list.first { stage(v, pickV == nil ? s.wearing[v] : pickK) }
-            let rows = VStack(spacing: 6) { ForEach(list, id: \.self) { v in row(v) } }
+            // CI renders can't scroll: show the first two shelves there so the card fits the screen
+            let rows = VStack(spacing: 6) { ForEach(RootView.forcedInsets != nil ? Array(list.prefix(2)) : list, id: \.self) { v in row(v) } }
             if RootView.forcedInsets != nil { rows } else {
                 ScrollView(.vertical, showsIndicators: false) { rows }.frame(maxHeight: PopupHost.compact ? 200 : 300)
             }
