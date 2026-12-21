@@ -43,7 +43,9 @@ public enum Race {
     /// bought for saved gems).
     /// Bots v4 (30 days): copper 69 % of a 2×5-minute novice's races, silver 61 % of a 3×8 novice's, gold 85 % of
     /// an everyday player's (diamond 15 %), diamond 86 % of a strong one's; copper and silver came down a little.
-    public static let thresholds = [80, 250, 500, 900, 1300, 1800, 2800, 4000, 5200, 7000, 9000, 11500]
+    /// Bots v6 (45 days): after the free gems were trimmed a 3×8 novice ended a race at step 6.0 on average and
+    /// took silver in 67 % of races, so steps 4...8 came down a little; the chests' gold and diamond steps stay.
+    public static let thresholds = [80, 250, 500, 850, 1200, 1600, 2500, 3700, 5200, 7000, 9000, 11500]
 
     public static func chest(atStep step: Int) -> RaceChest? {
         switch step {

@@ -39,7 +39,14 @@ final class GoldenTests: XCTestCase {
         let t = g.nextGolden!
         g.testMutate { $0.stars = t.stars + 7; $0.coins = t.coins + 11 }
         XCTAssertTrue(g.canGild)
+        // a high level, so that the XP of gilding does not add a level's energy to the count
+        g.testMutate { $0.level = 60; $0.xp = 0 }
+        let energy = g.state.energy
         XCTAssertTrue(g.gild())
+        XCTAssertEqual(g.state.level, 60)
+        // every object gives a little energy back
+        XCTAssertEqual(g.state.energy, energy + Golden.objectEnergy)
+        XCTAssertTrue(t.rewards.contains(.energy(Golden.objectEnergy)))
         XCTAssertEqual(g.state.stars, 7)
         XCTAssertEqual(g.state.coins, 11)
         XCTAssertTrue(g.isGilded(location: "square", object: t.object))

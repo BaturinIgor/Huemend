@@ -618,6 +618,11 @@ final class Bot {
             let gold = g.nextGolden
             let reserve = gold.map { g.state.stars >= $0.stars / 2 ? $0.coins : 0 } ?? 0
             let coins = g.state.coins - reserve
+            // an upgrade that pays back (generator, workshop) and costs no more than the gild itself is
+            // bought before it; HUE_SIM_BAL=botGoldFirst=1 turns this off (gilding before everything)
+            func purse(_ price: Int) -> Int {
+                !BotSimTests.goldFirst && price <= (gold?.coins ?? 0) ? g.state.coins : coins
+            }
             // cheapest generator upgrade
             var gen: (String, Int)?
             for chain in g.state.unlockedChains.sorted() {
@@ -629,10 +634,10 @@ final class Bot {
                     if let price = g.workshopPrice(w), price < (shop?.1 ?? Int.max) { shop = (w, price) }
                 }
             }
-            if let shop, shop.1 <= (gen?.1 ?? Int.max), coins >= shop.1 {
+            if let shop, shop.1 <= (gen?.1 ?? Int.max), purse(shop.1) >= shop.1 {
                 if act("мастерские", 5, { g.upgradeWorkshop(shop.0) }) { continue }
             }
-            if let gen, coins >= gen.1 + 200 {
+            if let gen, purse(gen.1) >= gen.1 + 200 {
                 if act("улучшение генераторов", 5, { g.upgradeGenerator(gen.0) }) { continue }
             }
             if let slot = g.storageSlotCost, slot.currency == .coins, p.skill != .novice, coins >= slot.price * 2 {
@@ -733,6 +738,8 @@ final class Bot {
 
 final class BotSimTests: XCTestCase {
     static let checkpoints = [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60]
+    /// Bot option: gilding before every other coin sink (HUE_SIM_BAL=botGoldFirst=1).
+    static var goldFirst = false
 
     func testBotSim() throws {
         let env = ProcessInfo.processInfo.environment
@@ -785,6 +792,7 @@ final class BotSimTests: XCTestCase {
             case "goldenStarsBase": balance.goldenStarsBase = Int(x)
             case "goldenStarsStep": balance.goldenStarsStep = Int(x)
             case "goldenCoinsPerStar": balance.goldenCoinsPerStar = Int(x)
+            case "botGoldFirst": BotSimTests.goldFirst = x != 0
             default: XCTFail("unknown balance key \(kv[0])")
             }
         }

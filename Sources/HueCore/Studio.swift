@@ -86,6 +86,14 @@ public extension Game {
         return state.lotteryDay == day ? max(0, Lottery.dailyTickets - state.lotteryToday) : Lottery.dailyTickets
     }
 
+    /// Seconds until fresh tickets (the next UTC day), nil while tickets are left today.
+    var lotteryNextIn: TimeInterval? {
+        guard lotteryLeft == 0 else { return nil }
+        let t = now().timeIntervalSince1970
+        let day = max(Double(state.lotteryDay), floor(t / 86400))
+        return max(0, (day + 1) * 86400 - t)
+    }
+
     /// Price of the next ticket today (dearer with each draw).
     var lotteryPrice: Int {
         let day = Int(now().timeIntervalSince1970 / 86400)

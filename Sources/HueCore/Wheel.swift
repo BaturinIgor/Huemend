@@ -9,14 +9,14 @@ public struct WheelSector: Equatable {
 /// Колесо красок. Шансы обязательно показываются в игре (App Store 3.1.1).
 public enum Wheel {
     public static let sectors: [WheelSector] = [
-        // round 11: about 7 energy and 0.7 gems a spin (was 13.5 and 1.4)
+        // round 11: about 7 energy and 0.5 gems a spin (was 13.5 and 1.4)
         WheelSector(prize: .coins(150), weight: 340),
         WheelSector(prize: .energy(8), weight: 200),
         WheelSector(prize: .energy(15), weight: 110),
-        WheelSector(prize: .gems(3), weight: 90),
+        WheelSector(prize: .gems(2), weight: 90),
         WheelSector(prize: .chest(.energy, 0), weight: 70),
         WheelSector(prize: .pack(.copper), weight: 60),
-        WheelSector(prize: .gems(8), weight: 40),
+        WheelSector(prize: .gems(6), weight: 40),
         WheelSector(prize: .pack(.silver), weight: 35),
         WheelSector(prize: .chest(.gems, 0), weight: 25),
         WheelSector(prize: .energy(60), weight: 15),
