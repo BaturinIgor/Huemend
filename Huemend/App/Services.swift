@@ -139,6 +139,20 @@ enum Notifs {
             let t = end.timeIntervalSinceNow - 3600
             if t > 10 * 60 { items.append(("marathon", L10n.t("notif.marathon"), t)) }
         }
+        // «Зимние огни»: the start (Dec 26, 10:00) and two days before the end (Jan 10, 10:00)
+        if game.state.level >= Winter.minLevel {
+            let cal = Calendar.current
+            let y = cal.component(.year, from: Date()), m = cal.component(.month, from: Date())
+            let startYear = m == 1 ? y - 1 : y
+            if let start = cal.date(from: DateComponents(year: startYear, month: 12, day: 26, hour: 10)),
+               start.timeIntervalSinceNow > 10 * 60, start.timeIntervalSinceNow < 7 * 86400 {
+                items.append(("winter_start", L10n.t("notif.winter"), start.timeIntervalSinceNow))
+            }
+            if game.isWinter, let last = cal.date(from: DateComponents(year: startYear + 1, month: 1, day: 10, hour: 10)),
+               last.timeIntervalSinceNow > 10 * 60 {
+                items.append(("winter_end", L10n.t("notif.winter.end"), last.timeIntervalSinceNow))
+            }
+        }
         items.append(("back1", L10n.t("notif.back"), 24 * 3600))
         items.append(("back3", L10n.t("notif.back3"), 72 * 3600))
         let app = UIApplication.shared

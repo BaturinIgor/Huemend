@@ -260,7 +260,10 @@
 "wardrobe.step": "Outfits: %d",
 "wardrobe.pct": "+%d%% coins",
 "wardrobe.claim": "Claim",
-"shop.first": "First purchase"
+"shop.first": "First purchase",
+"daily.left": "Tasks left: %d",
+"notif.winter": "Winter Lights are on in the valley! Light the trees with Plum.",
+"notif.winter.end": "Winter Lights end in 2 days: collect your last rewards!"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -523,7 +526,10 @@
 "wardrobe.step": "Нарядов: %d",
 "wardrobe.pct": "+%d%% монет",
 "wardrobe.claim": "Забрать",
-"shop.first": "Первая покупка"
+"shop.first": "Первая покупка",
+"daily.left": "Осталось заданий: %d",
+"notif.winter": "В долине зажглись «Зимние огни»! Зажги ёлки вместе с Пламом.",
+"notif.winter.end": "«Зимние огни» закончатся через 2 дня: забери последние награды!"
 },
 "de": {
 "btn.give": "Geben",
@@ -855,7 +861,10 @@
 "wardrobe.step": "Outfits: %d",
 "wardrobe.pct": "+%d%% Münzen",
 "wardrobe.claim": "Abholen",
-"shop.first": "Erster Kauf"
+"shop.first": "Erster Kauf",
+"daily.left": "Noch Aufgaben: %d",
+"notif.winter": "Die Winterlichter leuchten im Tal! Schmücke die Bäume mit Plum.",
+"notif.winter.end": "Die Winterlichter enden in 2 Tagen: hol dir die letzten Belohnungen!"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1187,7 +1196,10 @@
 "wardrobe.step": "Tenues : %d",
 "wardrobe.pct": "+%d%% pièces",
 "wardrobe.claim": "Prendre",
-"shop.first": "1er achat"
+"shop.first": "1er achat",
+"daily.left": "Tâches restantes : %d",
+"notif.winter": "Les Lumières d'hiver brillent dans la vallée ! Illumine les sapins avec Plum.",
+"notif.winter.end": "Les Lumières d'hiver finissent dans 2 jours : récupère tes dernières récompenses !"
 },
 "es": {
 "btn.give": "Dar",
@@ -1519,7 +1531,10 @@
 "wardrobe.step": "Trajes: %d",
 "wardrobe.pct": "+%d%% monedas",
 "wardrobe.claim": "Recoger",
-"shop.first": "Primera compra"
+"shop.first": "Primera compra",
+"daily.left": "Tareas restantes: %d",
+"notif.winter": "¡Las Luces de invierno brillan en el valle! Ilumina los árboles con Plum.",
+"notif.winter.end": "Las Luces de invierno terminan en 2 días: ¡recoge tus últimas recompensas!"
 },
 "it": {
 "btn.give": "Dai",
@@ -1851,7 +1866,10 @@
 "wardrobe.step": "Abiti: %d",
 "wardrobe.pct": "+%d%% monete",
 "wardrobe.claim": "Ritira",
-"shop.first": "Primo acquisto"
+"shop.first": "Primo acquisto",
+"daily.left": "Compiti rimasti: %d",
+"notif.winter": "Le Luci d'inverno brillano nella valle! Illumina gli alberi con Plum.",
+"notif.winter.end": "Le Luci d'inverno finiscono tra 2 giorni: ritira gli ultimi premi!"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2183,7 +2201,10 @@
 "wardrobe.step": "Roupas: %d",
 "wardrobe.pct": "+%d%% moedas",
 "wardrobe.claim": "Pegar",
-"shop.first": "Primeira compra"
+"shop.first": "Primeira compra",
+"daily.left": "Tarefas restantes: %d",
+"notif.winter": "As Luzes de inverno acenderam no vale! Ilumine as árvores com o Plum.",
+"notif.winter.end": "As Luzes de inverno acabam em 2 dias: pegue suas últimas recompensas!"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2515,7 +2536,10 @@
 "wardrobe.step": "Outfits: %d",
 "wardrobe.pct": "+%d%% munten",
 "wardrobe.claim": "Ophalen",
-"shop.first": "Eerste aankoop"
+"shop.first": "Eerste aankoop",
+"daily.left": "Nog taken: %d",
+"notif.winter": "De Winterlichtjes branden in het dal! Versier de bomen met Plum.",
+"notif.winter.end": "De Winterlichtjes eindigen over 2 dagen: haal je laatste beloningen!"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2847,7 +2871,10 @@
 "wardrobe.step": "Kläder: %d",
 "wardrobe.pct": "+%d%% mynt",
 "wardrobe.claim": "Hämta",
-"shop.first": "Första köpet"
+"shop.first": "Första köpet",
+"daily.left": "Uppgifter kvar: %d",
+"notif.winter": "Vinterljusen lyser i dalen! Tänd granarna med Plum.",
+"notif.winter.end": "Vinterljusen slutar om 2 dagar: hämta dina sista belöningar!"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -3179,7 +3206,10 @@
 "wardrobe.step": "Stroje: %d",
 "wardrobe.pct": "+%d%% monet",
 "wardrobe.claim": "Odbierz",
-"shop.first": "Pierwszy zakup"
+"shop.first": "Pierwszy zakup",
+"daily.left": "Zostało zadań: %d",
+"notif.winter": "Zimowe światła rozbłysły w dolinie! Rozświetl choinki z Plumem.",
+"notif.winter.end": "Zimowe światła kończą się za 2 dni: odbierz ostatnie nagrody!"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3511,7 +3541,10 @@
 "wardrobe.step": "Kıyafet: %d",
 "wardrobe.pct": "+%%%d altın",
 "wardrobe.claim": "Al",
-"shop.first": "İlk satın alma"
+"shop.first": "İlk satın alma",
+"daily.left": "Kalan görev: %d",
+"notif.winter": "Kış Işıkları vadide yandı! Plum ile ağaçları ışıklandır.",
+"notif.winter.end": "Kış Işıkları 2 gün sonra bitiyor: son ödüllerini al!"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3843,7 +3876,10 @@
 "wardrobe.step": "Вбрань: %d",
 "wardrobe.pct": "+%d%% монет",
 "wardrobe.claim": "Забрати",
-"shop.first": "Перша покупка"
+"shop.first": "Перша покупка",
+"daily.left": "Залишилось завдань: %d",
+"notif.winter": "У долині засяяли «Зимові вогні»! Запали ялинки разом із Пламом.",
+"notif.winter.end": "«Зимові вогні» закінчаться за 2 дні: забери останні нагороди!"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -4175,7 +4211,10 @@
 "wardrobe.step": "الأزياء: %d",
 "wardrobe.pct": "+%d%% عملات",
 "wardrobe.claim": "استلام",
-"shop.first": "أول شراء"
+"shop.first": "أول شراء",
+"daily.left": "المهام المتبقية: %d",
+"notif.winter": "أضواء الشتاء أُضيئت في الوادي! زيّن الأشجار مع بلَم.",
+"notif.winter.end": "تنتهي أضواء الشتاء بعد يومين: اجمع آخر جوائزك!"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4507,7 +4546,10 @@
 "wardrobe.step": "Pakaian: %d",
 "wardrobe.pct": "+%d%% koin",
 "wardrobe.claim": "Ambil",
-"shop.first": "Pembelian pertama"
+"shop.first": "Pembelian pertama",
+"daily.left": "Tugas tersisa: %d",
+"notif.winter": "Lampu Musim Dingin menyala di lembah! Terangi pohon bersama Plum.",
+"notif.winter.end": "Lampu Musim Dingin berakhir 2 hari lagi: ambil hadiah terakhirmu!"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -4839,7 +4881,10 @@
 "wardrobe.step": "ชุด: %d",
 "wardrobe.pct": "+%d%% เหรียญ",
 "wardrobe.claim": "รับ",
-"shop.first": "ซื้อครั้งแรก"
+"shop.first": "ซื้อครั้งแรก",
+"daily.left": "งานที่เหลือ: %d",
+"notif.winter": "ไฟฤดูหนาวสว่างไสวทั่วหุบเขาแล้ว! มาประดับต้นไม้กับพลัมกัน",
+"notif.winter.end": "ไฟฤดูหนาวจะจบในอีก 2 วัน: รับรางวัลสุดท้ายเลย!"
 },
 "vi": {
 "btn.give": "Giao",
@@ -5171,7 +5216,10 @@
 "wardrobe.step": "Trang phục: %d",
 "wardrobe.pct": "+%d%% xu",
 "wardrobe.claim": "Nhận",
-"shop.first": "Lần mua đầu"
+"shop.first": "Lần mua đầu",
+"daily.left": "Nhiệm vụ còn lại: %d",
+"notif.winter": "Đèn Mùa Đông đã sáng khắp thung lũng! Cùng Plum thắp sáng cây thông.",
+"notif.winter.end": "Đèn Mùa Đông kết thúc sau 2 ngày: nhận nốt phần thưởng nhé!"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5503,7 +5551,10 @@
 "wardrobe.step": "衣装：%d",
 "wardrobe.pct": "コイン+%d%%",
 "wardrobe.claim": "受け取る",
-"shop.first": "初回購入"
+"shop.first": "初回購入",
+"daily.left": "残りのタスク：%d",
+"notif.winter": "谷に冬の灯りがともったよ！プラムと木を飾ろう。",
+"notif.winter.end": "冬の灯りはあと2日で終わり：最後のごほうびを受け取ろう！"
 },
 "ko": {
 "btn.give": "전달",
@@ -5835,7 +5886,10 @@
 "wardrobe.step": "의상: %d",
 "wardrobe.pct": "코인 +%d%%",
 "wardrobe.claim": "받기",
-"shop.first": "첫 구매"
+"shop.first": "첫 구매",
+"daily.left": "남은 과제: %d",
+"notif.winter": "계곡에 겨울 불빛이 켜졌어요! 플럼과 나무를 밝혀요.",
+"notif.winter.end": "겨울 불빛이 2일 후 끝나요: 마지막 보상을 받으세요!"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -6167,7 +6221,10 @@
 "wardrobe.step": "服装：%d",
 "wardrobe.pct": "金币+%d%%",
 "wardrobe.claim": "领取",
-"shop.first": "首次购买"
+"shop.first": "首次购买",
+"daily.left": "剩余任务：%d",
+"notif.winter": "山谷里的冬日灯火点亮啦！和梅子一起装饰树木吧。",
+"notif.winter.end": "冬日灯火将在2天后结束：快领取最后的奖励！"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6499,7 +6556,10 @@
 "wardrobe.step": "服裝：%d",
 "wardrobe.pct": "金幣+%d%%",
 "wardrobe.claim": "領取",
-"shop.first": "首次購買"
+"shop.first": "首次購買",
+"daily.left": "剩餘任務：%d",
+"notif.winter": "山谷裡的冬日燈火點亮啦！和梅子一起裝飾樹木吧。",
+"notif.winter.end": "冬日燈火將在2天後結束：快領取最後的獎勵！"
 },
 "hi": {
 "btn.give": "दें",
@@ -6831,7 +6891,10 @@
 "wardrobe.step": "पोशाकें: %d",
 "wardrobe.pct": "+%d%% सिक्के",
 "wardrobe.claim": "लें",
-"shop.first": "पहली खरीद"
+"shop.first": "पहली खरीद",
+"daily.left": "बचे काम: %d",
+"notif.winter": "घाटी में सर्दियों की रोशनी जगमगा उठी! प्लम के साथ पेड़ सजाओ।",
+"notif.winter.end": "सर्दियों की रोशनी 2 दिन में खत्म: अपने आखिरी इनाम ले लो!"
 },
 "ms": {
 "btn.give": "Beri",
@@ -7163,6 +7226,9 @@
 "wardrobe.step": "Pakaian: %d",
 "wardrobe.pct": "+%d%% syiling",
 "wardrobe.claim": "Ambil",
-"shop.first": "Pembelian pertama"
+"shop.first": "Pembelian pertama",
+"daily.left": "Tugasan berbaki: %d",
+"notif.winter": "Lampu Musim Sejuk menyala di lembah! Terangi pokok bersama Plum.",
+"notif.winter.end": "Lampu Musim Sejuk tamat dalam 2 hari: ambil ganjaran terakhir anda!"
 }
 }

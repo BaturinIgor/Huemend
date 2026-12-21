@@ -384,7 +384,13 @@ struct DailyPopup: View {
             }
             HStack(spacing: 4) {
                 ForEach(1...7, id: \.self) { d in
-                    Sprite(d <= s.questStreak ? "badge_check" : "badge_ring").frame(width: 20, height: 20)
+                    // today's circle glows so "day 3" never sits over only 2 ticks
+                    ZStack {
+                        if d == streak && !s.questChestClaimed { HaloGlow(size: 30) }
+                        Sprite(d <= s.questStreak || (d == streak && s.questChestClaimed) ? "badge_check" : "badge_ring")
+                            .frame(width: d == streak ? 24 : 20, height: d == streak ? 24 : 20)
+                    }
+                    .frame(width: 24, height: 24)
                 }
             }
             .environment(\.layoutDirection, .leftToRight)
@@ -399,7 +405,9 @@ struct DailyPopup: View {
                 Text(L10n.t("daily.tomorrow")).font(Theme.font(13)).foregroundColor(Theme.ink)
                     .multilineTextAlignment(.center)
             } else {
-                ArtButton(title: L10n.t("daily.open"), skin: ready ? "btn_green" : "btn_grey", size: 18) {
+                let left = s.quests.filter { !$0.done }.count
+                ArtButton(title: ready || left == 0 ? L10n.t("daily.open") : L10n.t("daily.left", left),
+                          skin: ready ? "btn_green" : "btn_grey", size: ready ? 18 : 15) {
                     store.claimDaily()
                 }
                 .disabled(!ready)

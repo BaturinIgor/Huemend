@@ -93,7 +93,7 @@ enum Autoplay {
         var s = Game(seed: 11, now: { now }).state
         s.locationIndex = 1
         s.unlockedChains = ["paint", "flower", "bake"]
-        s.level = 8; s.xp = 120; s.stars = 14; s.coins = 2450; s.gems = 85; s.energy = 64; s.piggyGems = 120
+        s.level = 10; s.xp = 120; s.stars = 14; s.coins = 2450; s.gems = 85; s.energy = 64; s.piggyGems = 120
         s.restored = ["square/fountain", "square/bench", "square/lamp", "square/flower_cart", "square/notice_board",
                       "square/well", "square/cottage_door", "square/clock_post", "meadow/windmill", "meadow/beehive", "meadow/haystack"]
         var cells = [Piece?](repeating: nil, count: 63)
@@ -121,6 +121,10 @@ enum Autoplay {
         var q1 = Quest(kind: .merge, target: 50); q1.progress = 50
         var q2 = Quest(kind: .order, target: 8); q2.progress = 5
         var q3 = Quest(kind: .spawn, target: 70); q3.progress = 22
+        // believable timed states for the store shots: marathon mid-way, ladder period running
+        let today = Int(floor(now.timeIntervalSince1970 / 86400))
+        s.marathonDay = today; s.marathonEnds = Date().addingTimeInterval(3 * 3600 + 1240); s.marathonSpent = 260; s.marathonPaid = 2
+        s.ladderDay = Int(floor(Date().timeIntervalSince1970 / 86400)) / 3; s.ladderStep = 1
         s.quests = [q1, q2, q3]; s.questDay = Int(floor(now.timeIntervalSince1970 / 86400)); s.questStreak = 2
         return s
     }

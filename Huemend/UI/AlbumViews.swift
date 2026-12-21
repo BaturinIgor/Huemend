@@ -194,31 +194,7 @@ struct AlbumPopup: View {
         }
     }
 
-    /// Honest pack odds (App Store 3.1.1): size, guaranteed card, golden chance and pity.
-    private var oddsList: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Outlined(text: L10n.t("album.odds.t"), size: 15)
-            ForEach(Array(PackKind.allCases.enumerated()), id: \.offset) { i, k in
-                HStack(spacing: 8) {
-                    Sprite("pack_\(i)").frame(width: 40, height: 30)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(L10n.t("album.odds.cards", k.size)).font(Theme.font(12)).foregroundColor(Theme.ink)
-                        if let m = k.guaranteedStars {
-                            Text(L10n.t("album.odds.min", m)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
-                        }
-                        if let p = Album.goldPity(k) {
-                            Text(L10n.t("album.odds.gold", Int((k.goldChance * 100).rounded()), p)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
-                        }
-                    }
-                    Spacer(minLength: 0)
-                }
-            }
-            Text(L10n.t("album.odds.new", Album.pity)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(10)
-        .background(Stretch("panel_paper", corner: 0.2))
-    }
+    private var oddsList: some View { PackOddsList() }
 
     @ViewBuilder
     private func coversGrid(inner: CGFloat, s: GameState) -> some View {
@@ -492,5 +468,34 @@ struct AlbumPopup: View {
             .background(Stretch("panel_paper", corner: 0.3))
             .opacity(full ? 0.6 : 1)
         }
+    }
+}
+
+/// Honest pack odds (App Store 3.1.1): size, guaranteed card, golden chance and pity.
+/// Shown in the album and next to every paid random pack (joker offer, album offer, shop bundle).
+struct PackOddsList: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Outlined(text: L10n.t("album.odds.t"), size: 15)
+            ForEach(Array(PackKind.allCases.enumerated()), id: \.offset) { i, k in
+                HStack(spacing: 8) {
+                    Sprite("pack_\(i)").frame(width: 40, height: 30)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(L10n.t("album.odds.cards", k.size)).font(Theme.font(12)).foregroundColor(Theme.ink)
+                        if let m = k.guaranteedStars {
+                            Text(L10n.t("album.odds.min", m)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
+                        }
+                        if let p = Album.goldPity(k) {
+                            Text(L10n.t("album.odds.gold", Int((k.goldChance * 100).rounded()), p)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
+            Text(L10n.t("album.odds.new", Album.pity)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .background(Stretch("panel_paper", corner: 0.2))
     }
 }

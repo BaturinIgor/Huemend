@@ -62,6 +62,7 @@ struct PriceButton: View {
 struct ShopPopup: View {
     @ObservedObject var store: GameStore
     let width: CGFloat
+    @State private var odds = false
 
     var body: some View {
         let s = store.state
@@ -108,6 +109,7 @@ struct ShopPopup: View {
                     eventTile("album_bundle", art: "pack_3", width: col)
                 }
             }
+            if odds { PackOddsList() }
         }
     }
 
@@ -127,6 +129,9 @@ struct ShopPopup: View {
         .frame(width: width)
         .padding(.vertical, 6)
         .background(Stretch("panel_paper", corner: 0.25))
+        .overlay(alignment: .topTrailing) {
+            if id == "album_bundle" { OddsInfoButton(on: $odds, size: 22).padding(3) }
+        }
     }
 
     private var starterOpen: Bool {
@@ -266,13 +271,22 @@ struct OfferPopup: View {
     let reason: Offer.Reason
     let width: CGFloat
     @State private var shown = false
+    @State private var odds = false
 
     var body: some View {
         let id = OfferPopup.product(reason)
         PopupCard(title: L10n.t(OfferPopup.titleKey(reason)), width: width, close: { store.overlay = nil }) {
-            Sprite(OfferPopup.picture(reason, piggy: store.state.piggyGems))
-                .frame(height: 130)
-                .scaleEffect(shown ? 1 : 0.6)
+            if odds {
+                PackOddsList()
+            } else {
+                Sprite(OfferPopup.picture(reason, piggy: store.state.piggyGems))
+                    .frame(height: 130)
+                    .scaleEffect(shown ? 1 : 0.6)
+                    .overlay(alignment: .topTrailing) {
+                        if OfferPopup.random(reason) { OddsInfoButton(on: $odds) }
+                    }
+            }
+            if odds { OddsInfoButton(on: $odds) }
             Text(reason == .albumFinal ? L10n.t("offer.album", Album.month(Date()).daysLeft + 1) : L10n.t(OfferPopup.lineKey(reason)))
                 .font(Theme.font(15)).foregroundColor(Theme.ink)
                 .multilineTextAlignment(.center)
@@ -295,6 +309,9 @@ struct OfferPopup: View {
             withAnimation(.spring(response: 0.5, dampingFraction: 0.5)) { shown = true }
         }
     }
+
+    /// Offers that sell random cards: the odds must be one tap away where they are bought.
+    static func random(_ r: Offer.Reason) -> Bool { r == .albumOneAway || r == .albumFinal }
 
     static func product(_ r: Offer.Reason) -> String {
         switch r {
@@ -389,5 +406,18 @@ struct CountdownPill: View {
             .padding(.horizontal, 10).padding(.vertical, 4)
             .background(Stretch("panel_tooltip", corner: 0.4))
         }
+    }
+}
+
+/// Round «i» that flips to the honest odds and back (same look as in the album).
+struct OddsInfoButton: View {
+    @Binding var on: Bool
+    var size: CGFloat = 28
+    var body: some View {
+        Button { Sound.play(.click); withAnimation(.easeInOut(duration: 0.2)) { on.toggle() } } label: {
+            Sprite(on ? "btn_back" : "ic_info").frame(width: size, height: size)
+        }
+        .buttonStyle(Squish())
+        .accessibilityLabel(L10n.t("album.odds.t"))
     }
 }

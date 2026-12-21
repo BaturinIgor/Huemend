@@ -59,7 +59,8 @@ public extension Game {
     /// Opens the event (stove on the board) or, after it, melts the leftovers into coins.
     internal func refreshWinter() {
         if let s = winterSeason {
-            guard state.winterSeason != s else { return }
+            // forward only: turning the clock back never reopens an older season
+            guard state.winterSeason != s, s >= (state.winterSeason ?? .min) else { return }
             state.winterSeason = s
             state.winterLights = 0
             state.winterPaid = 0

@@ -60,7 +60,8 @@ struct WinterPopup: View {
             if RootView.forcedInsets != nil { steps } else {
                 ScrollView(.vertical, showsIndicators: false) { steps }.frame(maxHeight: 300)
             }
-            if !s.winterPass {
+            // no pass sale in the last 48 h or when almost everything is already lit
+            if !s.winterPass, (store.game.winterEnds?.timeIntervalSinceNow ?? 0) > 48 * 3600, s.winterPaid < Winter.steps.count - 1 {
                 VStack(spacing: 3) {
                     Text(L10n.t("winter.pass.desc", Winter.passBonusLights))
                         .font(Theme.font(12)).foregroundColor(Theme.ink)

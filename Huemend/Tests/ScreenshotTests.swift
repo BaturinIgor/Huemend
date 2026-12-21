@@ -70,7 +70,9 @@ final class ScreenshotTests: XCTestCase {
                                            ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue)), ("offer_race", .offer(.raceAlmost)), ("offer_joker", .offer(.albumOneAway)), ("offer_album", .offer(.albumFinal)), ("offer_piggy", .offer(.piggyFull)),
                                            ("daily", .daily), ("race", .race), ("race_chest", .raceChest(5)), ("mini_wheel", .miniGame), ("mini_drip", .miniGame), ("mini_trail", .miniGame), ("album", .album(nil)), ("album_set", .album(1)), ("calendar", .calendar), ("ladder", .ladder), ("marathon", .marathon)]
         for (n, o) in popups {
-            let s = GameStore(preview: Self.midState(), tutorial: Self.doneTutorial())
+            var ps = Self.midState()
+            if n == "offer_piggy" { ps.piggyGems = Shop.piggyMax }   // the offer only shows when the piggy is full
+            let s = GameStore(preview: ps, tutorial: Self.doneTutorial())
             s.overlay = o
             list.append((n, AnyView(RootView(store: s))))
         }
@@ -85,7 +87,7 @@ final class ScreenshotTests: XCTestCase {
         list.append(("winter", AnyView(RootView(store: w))))
         // coin sinks: workshops (3 built, crates), fountain half full, wardrobe, studio mid-painting, lucky jar
         var cs = Self.midState()
-        cs.level = max(cs.level, 12); cs.locationIndex = max(cs.locationIndex, 3); cs.coins = 24_000
+        cs.level = max(cs.level, Wardrobe.minLevel); cs.locationIndex = max(cs.locationIndex, 3); cs.coins = 24_000
         let now = Date()
         cs.workshops = ["willow": WorkshopState(level: 3, since: now.addingTimeInterval(-3 * 3600)),
                         "mira": WorkshopState(level: 2, since: now.addingTimeInterval(-1800)),
