@@ -15,6 +15,19 @@ for k, v in out["zh-Hant"].items():
     for a, b in fixmap.items():
         v = v.replace(a, b)
     out["zh-Hant"][k] = v
+# Guard: placeholders must match English in type AND order unless the translation uses positions (%1$d).
+# A swapped "%@ ... %d" crashes String(format:) (found in ws.rate, Dec 21).
+import re
+_pat = re.compile(r"%(\d\$)?([@dsf])")
+for l in out:
+    for k, v in out["en"].items():
+        t = out[l].get(k)
+        if t is None: continue
+        mb = _pat.findall(t.replace("%%", ""))
+        a = [m[1] for m in _pat.findall(v.replace("%%", ""))]
+        b = [m[1] for m in mb]
+        if any(m[0] for m in mb): b, a = sorted(b), sorted(a)
+        assert a == b, f"placeholder mismatch {l} {k}: {v!r} vs {t!r}"
 json.dump(out, open("Huemend/Resources/l10n.json", "w"), ensure_ascii=False, indent=0)
 print(len(out), "languages")
 

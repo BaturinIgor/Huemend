@@ -37,3 +37,8 @@ for l, v in F.items(): L[l]["shop.first"] = v
 # r10 (parents / App Review): no casino word in English.
 L["en"].update({"mg.jackpot": "GRAND PRIZE!", "mg.pity": "The grand prize is sure within %d plays.",
                 "lottery.luck": "Luck %d/%d: the 10th draw wins the grand prize", "lottery.jackpot": "Grand prize!"})
+
+# r10 crash fix: ws.rate is called with (Int, String); languages that put the time first need positions.
+for l, v in {"tr": "%2$@ başına %1$d", "ja": "%2$@ごとに%1$d", "ko": "%2$@마다 %1$d", "zh-Hans": "每%2$@产出%1$d",
+             "zh-Hant": "每%2$@產出%1$d", "hi": "हर %2$@ में %1$d"}.items():
+    L[l]["ws.rate"] = v
