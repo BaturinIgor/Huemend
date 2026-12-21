@@ -150,7 +150,8 @@ struct OrderStrip: View {
     let height: CGFloat
 
     static func cardWidth(_ width: CGFloat) -> CGFloat {
-        width > 600 ? 236 : max(150, min(178, (width - 24) / 2.2))
+        // three villagers side by side like the genre (a fourth peeks in on wide screens)
+        width > 600 ? 190 : floor((width - 16 - 12) / 3)
     }
 
     var body: some View {
@@ -379,23 +380,22 @@ struct OrderCard: View {
         let missing = store.game.missing(for: order)
         let almost = !ready && missing.count == 1 && order.needs.count > 1
         let inner = height - 8
-        // Igor (Dec 21): the order itself at the bottom; above it the villager on the left and the
-        // list of rewards on the right of the villager. Fixed size, nothing jumps.
-        let topH = floor(inner * 0.56)
-        let bubbleH = inner - topH
-        let bustW = floor(topH * 0.95)
-        let listW = width - bustW - 12
-        let itemIcon = floor(min(bubbleH - 6, (width - 20) / 3))
+        // Igor (Dec 21), Merge Restyle layout: a big villager standing in the scene (no card), a column
+        // of dark reward pills to the right of the villager, the order ticket with the items below.
+        let ticketH = floor(min(inner * 0.36, 52))
+        let topH = inner - ticketH - 2
+        let itemIcon = floor(min(ticketH - 8, (width - 16) / 3))
         VStack(spacing: 2) {
-            HStack(alignment: .top, spacing: 4) {
+            ZStack(alignment: .topTrailing) {
                 Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
-                    .frame(width: topH / 0.62 * 0.85, height: topH / 0.62)
-                    .frame(width: bustW, height: topH, alignment: .top)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .frame(width: topH / 0.56 * 0.85, height: topH / 0.56)
+                    .frame(width: width * 0.78, height: topH, alignment: .top)
+                    .clipped()
                     .scaleEffect(pulse ? 1.05 : 1, anchor: .bottom)
-                rewardList(listW, topH)
+                    .frame(width: width, height: topH, alignment: .leading)
+                rewardPills(topH)
             }
-            .frame(width: width - 8, height: topH, alignment: .leading)
+            .frame(width: width, height: topH)
             HStack(spacing: 2) {
                 ForEach(Array(order.needs.enumerated()), id: \.offset) { _, it in
                     ZStack(alignment: .bottomTrailing) {
@@ -406,7 +406,7 @@ struct OrderCard: View {
                     }
                 }
             }
-            .frame(width: width - 8, height: bubbleH)
+            .frame(width: width - 4, height: ticketH)
             .background(
                 Stretch("order_bubble", corner: 0.3)
                     .overlay(
@@ -427,51 +427,40 @@ struct OrderCard: View {
                 }
             }
         }
-        .padding(4)
+        .padding(.vertical, 4)
         .frame(width: width, height: height)
         .contentShape(Rectangle())
         .onTapGesture { store.focusOrder(order) }
         .accessibilityAddTraits(.isButton)
     }
 
-    /// Every reward as a small list right of the villager: two columns, fixed slots, "+N" if more.
-    private func rewardList(_ w: CGFloat, _ h: CGFloat) -> some View {
+    /// The genre's reward pills: a short column right of the villager, "+N" when more don't fit.
+    private func rewardPills(_ h: CGFloat) -> some View {
         let all = Self.entries(order)
-        let rows = max(1, Int((h - 6) / 15))
-        let cap = rows * 2
+        let cap = max(1, Int((h + 2) / 22))
         let shown = all.count > cap ? Array(all.prefix(cap - 1)) : all
         let hidden = all.count - shown.count
-        let colW = (w - 4) / 2
-        let cells: [Entry?] = shown.map { $0 } + (hidden > 0 ? [nil] : [])
-        return VStack(alignment: .leading, spacing: 0) {
-            ForEach(0..<rows, id: \.self) { r in
-                HStack(spacing: 4) {
-                    ForEach(0..<2, id: \.self) { c in
-                        let k = r * 2 + c
-                        Group {
-                            if k < cells.count {
-                                if let e = cells[k] {
-                                    HStack(spacing: 1) {
-                                        Sprite(e.icon).frame(width: 14, height: 14)
-                                            .colorMultiply(e.tint == nil ? .white : Self.tintColor(e.tint))
-                                        if let t = e.text {
-                                            Text(t).font(Theme.font(12)).foregroundColor(Theme.ink)
-                                                .lineLimit(1).minimumScaleFactor(0.7)
-                                        }
-                                    }
-                                } else {
-                                    Text("+\(hidden)").font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7))
-                                }
-                            }
-                        }
-                        .frame(width: colW, height: 15, alignment: .leading)
+        return VStack(alignment: .trailing, spacing: 2) {
+            ForEach(shown, id: \.self) { e in
+                HStack(spacing: 2) {
+                    Sprite(e.icon).frame(width: 15, height: 15)
+                        .colorMultiply(e.tint == nil ? .white : Self.tintColor(e.tint))
+                    if let t = e.text {
+                        Text(t).font(Theme.font(12)).foregroundColor(.white).fixedSize()
+                            .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
                     }
                 }
+                .padding(.horizontal, 5).frame(height: 20)
+                .background(Stretch("reward_chip", corner: 0.45))
+            }
+            if hidden > 0 {
+                Text("+\(hidden)").font(Theme.font(12)).foregroundColor(.white).fixedSize()
+                    .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
+                    .padding(.horizontal, 6).frame(height: 20)
+                    .background(Stretch("reward_chip", corner: 0.45))
             }
         }
-        .padding(.horizontal, 4).padding(.vertical, 3)
-        .frame(width: w, height: h, alignment: .topLeading)
-        .background(Stretch("panel_paper", corner: 0.3))
+        .padding(.top, 2)
     }
 
     static func icon(_ r: OrderReward) -> String {
