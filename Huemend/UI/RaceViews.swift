@@ -86,16 +86,10 @@ struct RacePopup: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(L10n.t("race.c\(i)")).font(Theme.font(14)).foregroundColor(Theme.ink)
                                 .lineLimit(1).minimumScaleFactor(0.7)
-                            ZStack(alignment: .leading) {
-                                Stretch("bar_empty", corner: 0.45)
-                                Stretch(done ? "bar_gold" : "bar_green", corner: 0.45)
-                                    .frame(width: max(14, (inner - 110) * CGFloat(frac)))
-                                    .opacity(frac > 0.01 ? 1 : 0)
-                                Outlined(text: done ? "\(to)" : "\(min(points, to))/\(to)", size: 12)
-                                    .frame(maxWidth: .infinity)
-                            }
-                            .frame(width: inner - 110, height: 16)
-                            .environment(\.layoutDirection, .leftToRight)
+                            // r11: fills from the value seen last time; from the right in Arabic
+                            FillBar(id: "race.\(r?.index ?? 0).\(i)", value: frac, width: inner - 110, height: 16,
+                                    skin: done ? "bar_gold" : "bar_green",
+                                    label: done ? L10n.num(to, shortFrom: 100_000) : "\(L10n.num(min(points, to), shortFrom: 100_000))/\(L10n.num(to, shortFrom: 100_000))")
                         }
                         Spacer(minLength: 0)
                         if done { Sprite("badge_check").frame(width: 24, height: 24) }
@@ -125,38 +119,43 @@ struct RaceChestPopup: View {
     var body: some View {
         let i = Race.chest(atStep: step)?.rawValue ?? 0
         let r = Race.reward(step: step)
-        var items: [(String, String)] = []
-        if r.energy > 0 { items.append(("ic_energy", "+\(r.energy)")) }
-        if r.coins > 0 { items.append(("ic_coin", "+\(L10n.num(r.coins))")) }
-        if r.gems > 0 { items.append(("ic_gem", "+\(r.gems)")) }
-        if r.giftTier != nil { items.append(("gift_\(min(3, r.giftTier ?? 0))", "×1")) }
-        for c in r.chests { if case .chest(let k, let t) = c { items.append(("chest_\(k.rawValue)_\(t)", "×1")) } else if case .rainbow = c { items.append(("rainbow_drop", "×1")) } }
-        if let skin = r.skin { items.append(("plum_skin_\(skin)", "")) }
-        return PopupCard(title: L10n.t("race.chest"), width: width, close: { store.overlay = nil }) {
+        var items: [RewardBurst.Item] = []
+        if r.energy > 0 { items.append(.init(icon: "ic_energy", text: "+\(r.energy)")) }
+        if r.coins > 0 { items.append(.init(icon: "ic_coin", text: "+\(L10n.num(r.coins, shortFrom: 10_000))")) }
+        if r.gems > 0 { items.append(.init(icon: "ic_gem", text: "+\(r.gems)")) }
+        if r.giftTier != nil { items.append(.init(icon: "gift_\(min(3, r.giftTier ?? 0))", text: "×1")) }
+        for c in r.chests {
+            if case .chest(let k, let t) = c { items.append(.init(icon: "chest_\(k.rawValue)_\(t)", text: "×1")) }
+            else if case .rainbow = c { items.append(.init(icon: "rainbow_drop", text: "×1")) }
+        }
+        if let skin = r.skin { items.append(.init(icon: "plum_skin_\(skin)", text: nil)) }
+        let chest: CGFloat = PopupHost.compact ? 96 : 124
+        return PopupCard(title: L10n.t("race.chest"), width: width, close: { close(r) }) {
             VStack(spacing: 8) {
                 Text(L10n.t("race.c\(i)")).font(Theme.font(16)).foregroundColor(Theme.ink)
-                Sprite("race_chest_\(i)_open")
-                    .frame(width: PopupHost.compact ? 88 : 112, height: PopupHost.compact ? 88 : 112)
-                    .scaleEffect(shown ? 1 : 0.3)
-                    .rotationEffect(.degrees(shown ? 0 : -12))
-                    .animation(.spring(response: 0.45, dampingFraction: 0.5), value: shown)
-                LazyVGrid(columns: Array(repeating: GridItem(.fixed(64), spacing: 6), count: min(4, max(1, items.count))), spacing: 6) {
-                    ForEach(Array(items.enumerated()), id: \.offset) { n, it in
-                        VStack(spacing: 2) {
-                            Sprite(it.0).frame(width: 36, height: 36)
-                            if !it.1.isEmpty { Outlined(text: it.1, size: 13) }
-                        }
-                        .frame(width: 64, height: 58)
-                        .background(Stretch("panel_paper", corner: 0.25))
-                        .scaleEffect(shown ? 1 : 0.2)
-                        .opacity(shown ? 1 : 0)
-                        .animation(.spring(response: 0.4, dampingFraction: 0.55).delay(0.25 + Double(n) * 0.08), value: shown)
-                    }
+                // r11: the chest opens on turning rays with a paint splash, the prizes hop in one by one
+                ZStack {
+                    PrizeRays(size: chest * 1.9)
+                    HaloGlow(size: chest * 1.25)
+                    BurstPop(trigger: shown ? 1 : 0, size: chest * 1.5)
+                    Sprite("race_chest_\(i)_open")
+                        .frame(width: chest, height: chest)
+                        .scaleEffect(shown ? 1 : 0.3)
+                        .rotationEffect(.degrees(shown ? 0 : -12))
+                        .animation(.spring(response: 0.45, dampingFraction: 0.5), value: shown)
                 }
-                .environment(\.layoutDirection, .leftToRight)
-                ArtButton(title: L10n.t("btn.great"), skin: "btn_green", size: 18) { store.overlay = nil }
+                .frame(width: width - 40, height: chest * 1.15)
+                .clipped()
+                RewardBurst(items: items, tile: PopupHost.compact ? 52 : 60)
+                ArtButton(title: L10n.t("btn.great"), skin: "btn_green", size: 18) { close(r) }
             }
             .onAppear { shown = true }
         }
+    }
+
+    /// The prizes fly from the card to the counters when it closes.
+    private func close(_ r: RaceReward) {
+        store.overlay = nil
+        store.flyToHUD(energy: r.energy > 0, coins: r.coins > 0, gems: r.gems > 0)
     }
 }

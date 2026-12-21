@@ -26,13 +26,19 @@ struct RootView: View {
             // villagers stand above the board (genre layout); the board takes the rest, edge to edge
             // r7 (Igor): fixed-size cards with the villager on the left: a low strip, a bigger board
             // Igor (Dec 21): the buttons row moved into a 2×3 block left of the orders, the strip got taller
-            let orderH: CGFloat = W > 700 ? 210 : (H < 700 ? 138 : 166)
+            // r11: on an iPad the counters and the villagers are drawn 1.2–1.25 times bigger (they were
+            // phone-sized on a big screen); the board gives up about 4 % of a cell for it
+            let wide = W > 700
+            let hudScale: CGFloat = wide ? 1.2 : 1
+            let stripScale: CGFloat = wide ? 1.25 : 1
+            let hudH: CGFloat = floor(56 * hudScale)
+            let orderH: CGFloat = wide ? 240 : (H < 700 ? 138 : 166)
             let toolH: CGFloat = 0
             // r8: the slot under the board only reserves what the home-indicator area can't hold;
             // the chain row / tips may hang into the safe area, the board gets the rest
             let infoH: CGFloat = max(30, 62 - safeBottom)
             // Igor's carved board frame (Dec 21) takes 12 pt a side
-            let avail = H - safeTop - max(safeBottom, 6) - 56 - toolH - orderH - infoH - 14 - 16
+            let avail = H - safeTop - max(safeBottom, 6) - hudH - toolH - orderH - infoH - 14 - 16
             let cell = floor(min((W - 26) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
             let UW = min(W, 7 * cell + 60)
@@ -46,14 +52,19 @@ struct RootView: View {
                     .opacity(store.screen == .board ? 0.65 + 0.35 * store.game.colorProgress(loc) : 0)
                 if store.screen == .board {
                     VStack(spacing: 4) {
-                        TopBar(store: store, width: UW)
+                        TopBar(store: store, width: UW / hudScale)
                             .frame(height: 56)
+                            .scaleEffect(hudScale)
+                            .frame(width: UW, height: hudH)
                         // Igor (Dec 21): no bottom bar, the board is the main thing. Valley, events and the
                         // basket sit right under the counters; Plum's tips and villager lines take this row
                         // for a few seconds, a selected item shows its info here.
                         Spacer(minLength: 0)
                         // the villagers stand right on the board's top edge, like Merge Restyle
-                        OrderStrip(store: store, width: UW, height: orderH)
+                        // r11: on a wide screen the strip starts at the board's column and runs to the screen
+                        // edge (it used to be cut at the column: a villager sliced in half, a visible seam)
+                        OrderStrip(store: store, width: UW + (W - UW) / 2, height: orderH, scale: stripScale)
+                            .frame(width: UW, height: orderH, alignment: .leading)
                             .zIndex(5)
                             .padding(.bottom, -6)
                         BoardView(store: store, cell: cell, selected: $selected)
@@ -95,10 +106,11 @@ struct RootView: View {
                     ValleyView(store: store, size: geo.size)
                         .transition(.opacity)
                     VStack {
-                        TopBar(store: store, width: W).frame(height: 56).padding(.top, safeTop)
+                        TopBar(store: store, width: min(W, 700) / hudScale).frame(height: 56)
+                            .scaleEffect(hudScale).frame(height: hudH).padding(.top, safeTop)
                         Spacer()
                     }
-                    ValleyNav(store: store, safeTop: safeTop)
+                    ValleyNav(store: store, safeTop: safeTop + hudH - 56)
                 }
                 if store.screen == .valley {
                     PlumHelper(store: store, width: W)
@@ -545,7 +557,7 @@ struct OrderLineView: View {
         let UW = width
         HStack(spacing: 6) {
                                     if let o = store.state.orders.first(where: { $0.id == line.order }) {
-                                        Sprite("vil_\(o.villager)_master").frame(width: 40, height: 40).clipShape(Circle())
+                                        Sprite("vil_\(o.villager)_master").frame(width: 40, height: 44)   // whole figure, never clipped
                                     }
                                     Text(L10n.t(line.key))
                                         .font(Theme.font(13)).foregroundColor(Theme.ink)

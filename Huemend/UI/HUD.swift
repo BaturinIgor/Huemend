@@ -144,22 +144,31 @@ struct Counter: View {
 /// ALL rewards in a row on the right. Nothing jumps. r7 (3 reviewers): orders only, events live in the dock.
 struct OrderStrip: View {
     @ObservedObject var store: GameStore
+    /// The strip's size on screen.
     let width: CGFloat
     let height: CGFloat
+    /// iPad draws the same strip bigger: the layout is made for `width / scale` and blown up.
+    var scale: CGFloat = 1
 
     @State private var showTray = false
 
     static func cardWidth(_ width: CGFloat) -> CGFloat {
         // three villagers side by side like the genre (a fourth peeks in on wide screens)
-        floor((width - 16 - 12) / 3)
+        min(150, floor((width - 16 - 12) / 3))
     }
 
     var body: some View {
+        inner(width: width / scale, height: height / scale)
+            .scaleEffect(scale, anchor: .topLeading)
+            .frame(width: width, height: height, alignment: .topLeading)
+    }
+
+    private func inner(width: CGFloat, height: CGFloat) -> some View {
         let orders = store.state.orders
         let w = Self.cardWidth(width)
-        let s = min(1, (height - 4) / ButtonBlock.naturalH)
+        let s = min(1.1, (height - 4) / ButtonBlock.naturalH)
         let bw = ButtonBlock.cellW * s
-        HStack(spacing: 0) {
+        return HStack(spacing: 0) {
             // Igor (Dec 21): valley and basket pinned on the left; the events block scrolls in front of the orders
             ButtonBlock(store: store, showTray: $showTray, pinned: true)
                 .frame(width: ButtonBlock.cellW, height: ButtonBlock.cellH * 2)
@@ -171,17 +180,26 @@ struct OrderStrip: View {
             Group {
                 // ImageRenderer (CI screenshots) draws ScrollView content blank: plain row there, same layout
                 if RootView.forcedInsets != nil {
-                    row(orders, w).frame(width: width - bw - 4, alignment: .leading).clipped()
+                    row(orders, w, height).frame(width: width - bw - 4, alignment: .leading).clipped()
                 } else {
-                    ScrollView(.horizontal, showsIndicators: false) { row(orders, w) }
+                    ScrollView(.horizontal, showsIndicators: false) { row(orders, w, height) }
                 }
             }
             .frame(width: width - bw - 4, height: height)
+            // r11: a ticket that does not fit melts into the scene instead of being cut by the screen edge:
+            // it reads as "scroll for more"
+            .mask(
+                HStack(spacing: 0) {
+                    Color.black
+                    LinearGradient(colors: [.black, .black.opacity(0)], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: 30)
+                }
+            )
         }
         .frame(width: width, height: height)
         .overlay(alignment: .topLeading) {
             if showTray {
-                FeatureTray(store: store, width: width - bw - 16) { showTray = false }
+                FeatureTray(store: store, width: min(width, 420) - bw - 16) { showTray = false }
                     .fixedSize()
                     .offset(x: bw + 8, y: 4)
                     .transition(.scale(scale: 0.8, anchor: .leading).combined(with: .opacity))
@@ -191,8 +209,8 @@ struct OrderStrip: View {
         .environment(\.layoutDirection, .leftToRight)
     }
 
-    private func row(_ orders: [Order], _ w: CGFloat) -> some View {
-        let s = min(1, (height - 4) / ButtonBlock.naturalH)
+    private func row(_ orders: [Order], _ w: CGFloat, _ height: CGFloat) -> some View {
+        let s = min(1.1, (height - 4) / ButtonBlock.naturalH)
         return HStack(spacing: 6) {
             if !FeatureList.available(store).isEmpty {
                 ButtonBlock(store: store, showTray: $showTray, pinned: false)

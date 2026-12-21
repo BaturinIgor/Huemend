@@ -112,6 +112,7 @@ final class GameStore: ObservableObject {
     @Published var screen: Screen = .board
     @Published var overlay: Overlay? {
         didSet {
+            lastAction = Date()   // a pop-up opening or closing counts as "the player is here"
             if oldValue != nil, overlay == nil {
                 lastOverlay = oldValue
                 popupClosed()
@@ -254,7 +255,9 @@ final class GameStore: ObservableObject {
             present(.calendar)
         }
         if ticks % 4 == 0 {
-            idleBeat += 1
+            // r11 heat: the idle life (breathing villagers, shines, wiggling chests) rests after 40 s
+            // without a touch and in Reduce Motion / Low Power Mode: nothing redraws while nobody plays
+            if Date().timeIntervalSince(lastAction) < 40 && !Calm.on { idleBeat += 1 }
             let pair = Date().timeIntervalSince(lastAction) > 6 ? findPair() : []
             if pair != hintPair { hintPair = pair }
         }
@@ -617,14 +620,36 @@ final class GameStore: ObservableObject {
         lastSold = nil
     }
 
-    func claimDaily() {
-        if game.claimQuestChest() {
-            Sound.play(.win); Haptic.success()
-            bumpHUD("gems"); bumpHUD("energy")
-            Track.log("daily_chest", ["streak": game.state.questStreak])
-            play(game.events)
-            rev += 1; save()
-        } else { Sound.play(.fail) }
+    /// Opens the daily chest; returns what it paid (for the reveal). Empty = nothing to claim.
+    @discardableResult
+    func claimDaily() -> [RewardBurst.Item] {
+        let before = game.state
+        guard game.claimQuestChest() else { Sound.play(.fail); return [] }
+        Sound.play(.fanfare); Haptic.success()
+        bumpHUD("gems"); bumpHUD("energy")
+        Track.log("daily_chest", ["streak": game.state.questStreak])
+        play(game.events)
+        rev += 1; save()
+        // numbers are read from the state itself, so the card can never promise more than was paid
+        let after = game.state
+        let streak = min(7, after.questStreak)
+        var won: [RewardBurst.Item] = []
+        if after.energy > before.energy { won.append(.init(icon: "ic_energy", text: "+\(after.energy - before.energy)")) }
+        if after.gems > before.gems { won.append(.init(icon: "ic_gem", text: "+\(after.gems - before.gems)")) }
+        if after.brushes > before.brushes { won.append(.init(icon: "brush_1", text: "+\(after.brushes - before.brushes)")) }
+        // the pieces follow Daily.swift (chest from day 3, gift on day 7, a card pack every day)
+        if streak >= 3 { won.append(.init(icon: "chest_energy_\(streak >= 7 ? 1 : 0)", text: "×1")) }
+        if streak == 7 { won.append(.init(icon: "gift_3", text: "×1")) }
+        won.append(.init(icon: "pack_\(streak >= 5 ? 1 : 0)", text: "×1"))
+        return won
+    }
+
+    /// Prizes of a closed pop-up fly from the middle of the board to their counters; the numbers tick up.
+    func flyToHUD(energy: Bool, coins: Bool, gems: Bool) {
+        if energy { flights.append(Flight(sprite: "ic_energy", from: 31, to: .hud("energy"), count: 5)); bumpHUD("energy") }
+        if coins { flights.append(Flight(sprite: "ic_coin", from: 31, to: .hud("coins"), count: 5)); bumpHUD("coins") }
+        if gems { flights.append(Flight(sprite: "ic_gem", from: 31, to: .hud("gems"), count: 5)); bumpHUD("gems") }
+        if energy || coins || gems { Sound.play(.coin) }
     }
 
     private var pendingMini: [GameEvent] = []

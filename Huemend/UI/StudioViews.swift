@@ -123,7 +123,9 @@ struct StudioScreen: View {
         .frame(width: size.width, height: size.height)
         .onAppear {
             guard RootView.forcedInsets == nil else { return }
-            withAnimation(.easeInOut(duration: 0.8).repeatForever()) { pulse = true }
+            // r11 heat: the number badges beat for ~15 s after the screen opens, then rest
+            guard !Calm.on else { return }
+            withAnimation(.easeInOut(duration: 0.8).repeatCount(19, autoreverses: true)) { pulse = true }
         }
     }
 
@@ -255,7 +257,9 @@ struct StudioScreen: View {
                         .background(Circle().fill(PaintColors.all[r.c]))
                         .overlay(Circle().stroke(Color.white, lineWidth: 1.5))
                         .scaleEffect((pulse ? 1.1 : 0.94) / zoom)
-                        .position(x: CGFloat(r.x) * k, y: CGFloat(r.y) * k)
+                        // a badge of an area at the very edge stays whole inside the frame
+                        .position(x: min(side - 12 / zoom, max(12 / zoom, CGFloat(r.x) * k)),
+                                  y: min(side - 12 / zoom, max(12 / zoom, CGFloat(r.y) * k)))
                 }
                 if let p = popAt {
                     BurstPop(trigger: pops, sprite: "paint_burst_\(min(3, color % 4))", size: 70 / zoom).position(p)
@@ -574,7 +578,7 @@ struct LotteryPopup: View {
             Theme.ink.opacity(0.55)
             Sprite("frenzy_burst").frame(width: h * 1.2, height: h * 1.2)
                 .rotationEffect(.degrees(spin ? 360 : 0))
-                .animation(.linear(duration: 6).repeatForever(autoreverses: false), value: spin)
+                .animation(.linear(duration: 14), value: spin)   // one slow turn, then the rays rest (heat)
                 .opacity(0.85)
             HaloGlow(color: jackpot ? Theme.gold : .white, size: h * 0.9)
             BurstPop(trigger: pops, sprite: "paint_burst_\(pops % 4)", size: h * 0.9)

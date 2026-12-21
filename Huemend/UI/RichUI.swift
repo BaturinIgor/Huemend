@@ -51,8 +51,9 @@ struct HaloGlow: View {
             .blendMode(.plusLighter)
             .allowsHitTesting(false)
             .onAppear {
-                guard !still, RootView.forcedInsets == nil else { return }
-                withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { on = true }
+                // r11 heat: a dozen breaths, then the light rests (it used to pulse forever under every pop-up)
+                guard !still, !Calm.on, RootView.forcedInsets == nil else { return }
+                withAnimation(.easeInOut(duration: 1.6).repeatCount(11, autoreverses: true)) { on = true }
             }
     }
 }
@@ -81,8 +82,8 @@ struct Twinkles: View {
         .frame(width: size, height: size)
         .allowsHitTesting(false)
         .onAppear {
-            guard !still, RootView.forcedInsets == nil else { phase = true; return }
-            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { phase = true }
+            guard !still, !Calm.on, RootView.forcedInsets == nil else { phase = true; return }
+            withAnimation(.easeInOut(duration: 0.9).repeatCount(17, autoreverses: true)) { phase = true }
         }
     }
 }
@@ -91,22 +92,35 @@ struct Twinkles: View {
 /// runs a shine, `done` greys out under a tick.
 struct RewardTile: View {
     enum Look { case plain, next, done }
-    let reward: OrderReward
+    let icon: String
+    /// The amount as shown ("120", "×1"); nil shows the icon alone.
+    let text: String?
     var size: CGFloat = 52
     var look: Look = .plain
     var beat = 0
-    /// Show «×1» for chests, packs and the rainbow too (they have no amount of their own).
-    var countOne = false
+
+    /// `countOne`: show «×1» for chests, packs and the rainbow too (they have no amount of their own).
+    init(reward: OrderReward, size: CGFloat = 52, look: Look = .plain, beat: Int = 0, countOne: Bool = false) {
+        icon = OrderCard.icon(reward)
+        text = OrderCard.amount(reward).map { L10n.num($0, shortFrom: 10_000) } ?? (countOne ? "×1" : nil)
+        self.size = size; self.look = look; self.beat = beat
+    }
+
+    /// Anything that is not an `OrderReward` (coins, a skin, a generator) on the same wooden slot.
+    init(icon: String, text: String?, size: CGFloat = 52, look: Look = .plain, beat: Int = 0) {
+        self.icon = icon; self.text = text; self.size = size; self.look = look; self.beat = beat
+    }
 
     var body: some View {
         ZStack {
             Sprite(look == .next ? "tile_glow" : "tile_slot").frame(width: size, height: size)
-            Sprite(OrderCard.icon(reward)).frame(width: size * 0.68, height: size * 0.68)
+            Sprite(icon).frame(width: size * 0.68, height: size * 0.68)
                 .offset(y: -size * 0.04)
                 .saturation(look == .done ? 0.2 : 1).opacity(look == .done ? 0.55 : 1)
-            if let n = OrderCard.amount(reward) ?? (countOne ? 1 : nil) {
-                Outlined(text: OrderCard.amount(reward) == nil ? "×\(n)" : "\(n)", size: max(11, size * 0.26))
-                    .offset(x: size * 0.18, y: size * 0.3)
+            if let text {
+                Outlined(text: text, size: max(10, size * 0.26), minScale: 0.6)
+                    .frame(width: size * 0.94, alignment: .trailing)
+                    .offset(y: size * 0.3)
             }
             if look == .done {
                 Sprite("badge_check").frame(width: size * 0.42, height: size * 0.42)
@@ -116,6 +130,120 @@ struct RewardTile: View {
         }
         .frame(width: size, height: size)
         .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
+/// Reduce Motion or Low Power Mode: decorative loops stay still, one-shot moments are kept short.
+enum Calm {
+    static var on: Bool {
+        UIAccessibility.isReduceMotionEnabled || ProcessInfo.processInfo.isLowPowerModeEnabled
+    }
+}
+
+/// Rays that turn slowly behind a prize (frenzy_burst art): one calm turn of a few seconds, then rest.
+struct PrizeRays: View {
+    let size: CGFloat
+    @State private var turn = false
+    @State private var shown = false
+
+    var body: some View {
+        // screenshots render before onAppear runs: there the rays are simply there
+        let vis = self.shown || RootView.forcedInsets != nil
+        Sprite("frenzy_burst").frame(width: size, height: size)
+            .rotationEffect(.degrees(turn ? 150 : 0))
+            .scaleEffect(vis ? 1 : 0.4).opacity(vis ? 0.9 : 0)
+            .allowsHitTesting(false)
+            .onAppear {
+                guard RootView.forcedInsets == nil, !Calm.on else { shown = true; return }
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) { shown = true }
+                withAnimation(.linear(duration: 12)) { turn = true }
+            }
+    }
+}
+
+/// Reward tiles in centred rows that hop in one by one (the lottery's reveal, shared by every chest).
+struct RewardBurst: View {
+    struct Item: Hashable { let icon: String; let text: String? }
+    let items: [Item]
+    var tile: CGFloat = 58
+    /// The first tile waits this long (the chest opens first).
+    var delay: Double = 0.25
+    @State private var shown = 0
+
+    static func items(_ rewards: [OrderReward]) -> [Item] {
+        rewards.map { Item(icon: OrderCard.icon($0), text: OrderCard.amount($0).map { "+\(L10n.num($0, shortFrom: 10_000))" } ?? "×1") }
+    }
+
+    var body: some View {
+        // 5 → 3 + 2, 6 → 3 + 3, 7 → 4 + 3: never a lonely tile on its own row
+        let perRow = items.count <= 4 ? max(1, items.count) : (items.count + 1) / 2
+        let rows = stride(from: 0, to: items.count, by: perRow).map { Array(items[$0..<min($0 + perRow, items.count)]) }
+        let vis = RootView.forcedInsets != nil ? items.count : self.shown   // screenshots: everything is out
+        VStack(spacing: 6) {
+            ForEach(Array(rows.enumerated()), id: \.offset) { r, row in
+                HStack(spacing: 6) {
+                    ForEach(Array(row.enumerated()), id: \.offset) { c, it in
+                        let n = r * perRow + c
+                        RewardTile(icon: it.icon, text: it.text, size: tile)
+                            .scaleEffect(n < vis ? 1 : 0.2)
+                            .opacity(n < vis ? 1 : 0)
+                    }
+                }
+            }
+        }
+        .environment(\.layoutDirection, .leftToRight)
+        .onAppear {
+            guard RootView.forcedInsets == nil, !Calm.on else { shown = items.count; return }
+            for i in 0..<items.count {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay + Double(i) * 0.12) {
+                    withAnimation(.spring(response: 0.38, dampingFraction: 0.5)) { shown = max(shown, i + 1) }
+                    Haptic.light()
+                }
+            }
+        }
+    }
+}
+
+/// A progress bar from the bar art that fills from the value the player saw last time to the new one,
+/// so progress made on the board is noticed when the screen opens. Fills from the leading edge:
+/// from the right in Arabic.
+struct FillBar: View {
+    /// Remembers the last shown fraction per bar for this run of the app.
+    private static var seen: [String: Double] = [:]
+    let id: String
+    let value: Double
+    let width: CGFloat
+    var height: CGFloat = 16
+    var skin = "bar_green"
+    var label: String?
+    @State private var shown: Double = 0
+
+    var body: some View {
+        let v = max(0, min(1, value))
+        let cur = RootView.forcedInsets != nil ? v : self.shown   // screenshots render before onAppear
+        ZStack(alignment: .leading) {
+            Stretch("bar_empty", corner: 0.45)
+            Stretch(skin, corner: 0.45)
+                .frame(width: max(height * 0.9, width * CGFloat(cur)))
+                .opacity(cur > 0.005 ? 1 : 0)
+            if let label {
+                Outlined(text: label, size: max(10, height * 0.75), minScale: 0.7)
+                    .frame(maxWidth: .infinity)
+                    .environment(\.layoutDirection, .leftToRight)
+            }
+        }
+        .frame(width: width, height: height)
+        .onAppear {
+            let from = Self.seen[id] ?? 0
+            Self.seen[id] = v
+            guard RootView.forcedInsets == nil, !Calm.on, v > from + 0.01 else { shown = v; return }
+            shown = min(from, v)
+            withAnimation(.easeOut(duration: 0.7).delay(0.25)) { shown = v }
+        }
+        .onChange(of: v) { nv in
+            Self.seen[id] = nv
+            withAnimation(.easeOut(duration: 0.4)) { shown = nv }
+        }
     }
 }
 

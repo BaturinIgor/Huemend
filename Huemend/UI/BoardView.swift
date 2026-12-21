@@ -459,7 +459,8 @@ struct TutorialPulse: View {
             .frame(width: size * 1.15, height: size * 1.15)
             .scaleEffect(on ? 1.12 : 0.92)
             .opacity(on ? 1 : 0.55)
-            .onAppear { withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) { on = true } }
+            // r11 heat: 30 beats (18 s) and the ring stays lit; it used to pulse for as long as the step waited
+            .onAppear { withAnimation(.easeInOut(duration: 0.6).repeatCount(31, autoreverses: true)) { on = true } }
     }
 }
 

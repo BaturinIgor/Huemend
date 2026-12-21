@@ -46,9 +46,23 @@ struct WorkshopsScreen: View {
     var body: some View {
         let W = size.width, H = size.height
         let sheetW = min(W - 16, 520)
-        let sheetH: CGFloat = 96 + 8 + 150 + 20
+        // r11: iPad draws the bar and the sheet 1.25 times bigger (they were phone-sized on a big screen)
+        let big: CGFloat = W > 700 ? 1.25 : 1
+        let sheetH: CGFloat = (96 + 8 + 150 + 20) * big
         ZStack(alignment: .top) {
+            // the same map, blurred and dimmed, lies under everything: on a wide screen the band beside
+            // the sheet is the valley out of focus, not a flat green strip
+            if let img = Art.ui("workshops_map") {
+                Image(uiImage: img).resizable().aspectRatio(contentMode: .fill)
+                    .frame(width: W, height: H).clipped()
+                    .blur(radius: 14).overlay(Theme.ink.opacity(0.25))
+                    .clipped().ignoresSafeArea()
+            }
             map(W, H - sheetH - max(safeBottom, 8) + 30, sheetH: sheetH + max(safeBottom, 8) - 30)
+            // a soft shade under the top bar: the title and the courier read as a bar, not as things
+            // lying on a workshop
+            LinearGradient(colors: [Theme.ink.opacity(0.55), .clear], startPoint: .top, endPoint: .bottom)
+                .frame(width: W, height: safeTop + 84 * big).ignoresSafeArea().allowsHitTesting(false)
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
                     Button { Sound.play(.click); store.overlay = nil } label: { Sprite("btn_close").frame(width: 42, height: 42) }
@@ -60,6 +74,9 @@ struct WorkshopsScreen: View {
                     courierChip.id(clock.second)
                 }
                 .padding(.horizontal, 10)
+                .frame(width: W / big)
+                .scaleEffect(big, anchor: .top)
+                .frame(width: W, height: 46 * big, alignment: .top)
                 .padding(.top, safeTop + 4)
                 Spacer(minLength: 0)
                 VStack(spacing: 8) {
@@ -69,6 +86,8 @@ struct WorkshopsScreen: View {
                 .padding(10)
                 .frame(width: sheetW)
                 .background(Stretch("panel", corner: 0.22))
+                .scaleEffect(big, anchor: .bottom)
+                .frame(height: sheetH, alignment: .bottom)
                 .padding(.bottom, max(safeBottom, 8))
             }
         }
@@ -76,7 +95,9 @@ struct WorkshopsScreen: View {
         .background(Color(red: 0.45, green: 0.62, blue: 0.35).ignoresSafeArea())
         .onAppear {
             guard RootView.forcedInsets == nil else { return }
-            withAnimation(.easeInOut(duration: 4).repeatForever(autoreverses: true)) { walk = true }
+            // r11 heat: the courier walks the path for half a minute, then waits (no endless animation)
+            guard !Calm.on else { return }
+            withAnimation(.easeInOut(duration: 4).repeatCount(7, autoreverses: true)) { walk = true }
         }
     }
 
@@ -93,11 +114,17 @@ struct WorkshopsScreen: View {
                 .offset(x: (w - mw) / 2, y: -(full - h) * 0.85)
                 .frame(width: w, height: h, alignment: .topLeading)
                 .clipped()
+                .mask(VStack(spacing: 0) {
+                    Color.black
+                    LinearGradient(colors: [.black, .black.opacity(0)], startPoint: .top, endPoint: .bottom).frame(height: 36)
+                })
                 .ignoresSafeArea()
         } else {
             ScrollViewReader { pr in
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(spacing: 0) {
+                        // scrolled to the top, the first plots stop below the title bar instead of under it
+                        Color.clear.frame(height: safeTop + (w > 700 ? 60 : 48))
                         mapContent(mw, full)
                             .frame(width: w, height: full)
                             .clipped()
@@ -529,7 +556,7 @@ struct WardrobePopup: View {
                     } else if s.wearing[v] == k {
                         label(L10n.t("wardrobe.worn"), on: true)
                     } else {
-                        ArtButton(title: L10n.t("wardrobe.wear"), skin: "btn_green", size: 15) { store.wear(v, k) }
+                        ArtButton(title: L10n.t("wardrobe.wear"), skin: "btn_blue", size: 15) { store.wear(v, k) }
                     }
                 }
                 .padding(10)
@@ -541,13 +568,15 @@ struct WardrobePopup: View {
         if let k { Sprite("outfit_\(v)_\(k)") } else { Sprite("vil_\(v)_master") }
     }
 
+    /// r11, one style under the tiles: a status is a tick and a word, an action is a painted button
+    /// (blue "Wear" for an outfit you own, green price for one you can buy).
     private func label(_ t: String, on: Bool) -> some View {
         HStack(spacing: 3) {
             if on { Sprite("badge_check").frame(width: 18, height: 18) }
-            Outlined(text: t, size: 13)
+            Outlined(text: t, size: 13, minScale: 0.7)
         }
-        .padding(.horizontal, 8).frame(height: 26)
-        .background(Capsule().fill(on ? Color(red: 0.25, green: 0.6, blue: 0.3) : Theme.ink.opacity(0.55)))
+        .padding(.horizontal, on ? 2 : 12).frame(height: 26)
+        .background { if !on { Stretch("btn_blue") } }
     }
 
     /// One villager: three equal rounded tiles (everyday + 2 outfits), the whole figure in each,
@@ -576,6 +605,10 @@ struct WardrobePopup: View {
                                 .saturation(own ? 1 : 0.7)
                         }
                         .frame(width: tile, height: tile)
+                        .overlay(alignment: .topTrailing) {
+                            // an outfit you own carries a tick, so bought and not-yet-bought never look alike
+                            if own, k != nil { Sprite("badge_check").frame(width: 20, height: 20).padding(5) }
+                        }
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                         .overlay {
                             RoundedRectangle(cornerRadius: 16)
@@ -620,7 +653,9 @@ struct Idle: ViewModifier {
             .rotationEffect(.degrees(on ? 1.8 : -1.8), anchor: .bottom)
             .onAppear {
                 guard !still, RootView.forcedInsets == nil else { return }
-                withAnimation(.easeInOut(duration: 1.3 + Double(seed % 3) * 0.15).repeatForever(autoreverses: true)) { on = true }
+                // r11 heat: ~20 s of idle life, then the villager stands still until the screen opens again
+                guard !Calm.on else { return }
+                withAnimation(.easeInOut(duration: 1.3 + Double(seed % 3) * 0.15).repeatCount(15, autoreverses: true)) { on = true }
             }
     }
 }

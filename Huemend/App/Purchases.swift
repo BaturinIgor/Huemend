@@ -46,6 +46,19 @@ final class Purchases: ObservableObject {
 
     func price(_ id: String) -> String { products[id]?.displayPrice ?? Self.fallback[id] ?? "" }
 
+    /// The price as a number, for honest "more per coin" ribbons (store price; the fallback in tests).
+    func amount(_ id: String) -> Double? {
+        if let p = products[id] { return NSDecimalNumber(decimal: p.price).doubleValue }
+        return Self.fallback[id].flatMap { Double($0.dropFirst()) }
+    }
+
+    /// How many percent more gems per unit of money a pack gives than the smallest one (0 when unknown).
+    func extraValue(_ id: String, gems: Int, baseId: String, baseGems: Int) -> Int {
+        guard let a = amount(id), let b = amount(baseId), a > 0, b > 0, baseGems > 0 else { return 0 }
+        let more = (Double(gems) / a) / (Double(baseGems) / b) - 1
+        return max(0, Int((more * 100).rounded(.down)))
+    }
+
     func buy(_ id: String) {
         guard busy == nil else { return }
         guard let p = products[id] else {
