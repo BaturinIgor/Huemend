@@ -224,6 +224,8 @@ public final class Game {
         breeze(at: t)
         refreshMarathon()
         refreshWinter()
+        refreshWorkshops()
+        refreshFountain()
         refreshLadder()
         refreshRace()
         refreshQuests()

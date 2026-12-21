@@ -169,7 +169,7 @@ extension Game {
         let mult = m.bonus ? 2 : 1
         for cell in m.cells { state.cells[cell] = nil }
         state.orders.remove(at: idx)
-        state.coins += order.coins * mult
+        state.coins += order.coins * mult * (100 + wardrobeBonus) / 100
         state.stars += order.stars * mult
         state.passPoints += order.stars * mult
         if m.bonus { events.append(.colorBonus(id: order.id)) }

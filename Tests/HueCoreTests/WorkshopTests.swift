@@ -1,0 +1,77 @@
+import XCTest
+@testable import HueCore
+
+final class WorkshopTests: XCTestCase {
+    func testBuildProduceCollectShip() {
+        let c = Clock()
+        let g = makeGame(c)
+        g.testMutate { $0.level = Workshops.minLevel; $0.coins = 100_000; $0.locationIndex = 0 }
+        XCTAssertTrue(g.workshopAvailable("willow"))
+        XCTAssertFalse(g.workshopAvailable("gus"))
+        XCTAssertFalse(g.upgradeWorkshop("gus"))
+        XCTAssertTrue(g.upgradeWorkshop("willow"))          // free build
+        XCTAssertEqual(g.workshopLevel("willow"), 1)
+        XCTAssertEqual(g.state.deliveries.count, Workshops.deliverySlots)
+        XCTAssertEqual(g.workshopReady("willow"), 0)
+        c.advance(Workshops.cycle("willow") * 2 + 10)
+        XCTAssertEqual(g.workshopReady("willow"), 2)
+        c.advance(Workshops.cycle("willow") * 10)
+        XCTAssertEqual(g.workshopReady("willow"), Workshops.capacity(level: 1))   // capped
+        XCTAssertEqual(g.collectWorkshop("willow"), 4)
+        XCTAssertEqual(g.workshopReady("willow"), 0)
+        // ship a crate the stock covers
+        g.testMutate { $0.goods["willow"] = 50 }
+        let energy = g.state.energy
+        XCTAssertTrue(g.canShip(0))
+        XCTAssertTrue(g.ship(0))
+        XCTAssertGreaterThan(g.state.energy, energy)
+        XCTAssertFalse(g.canShip(0))                          // cooling down
+        c.advance(Workshops.deliveryCooldown + 1)
+        g.tick()
+        XCTAssertNil(g.state.deliveries[0].readyAt)
+    }
+
+    func testUpgradeCostsAndCourier() {
+        let c = Clock()
+        let g = makeGame(c)
+        g.testMutate { $0.level = Workshops.minLevel; $0.coins = 100_000; $0.locationIndex = 7 }
+        let start = g.state.coins
+        for _ in 0..<Workshops.maxLevel { XCTAssertTrue(g.upgradeWorkshop("mira")) }
+        XCTAssertNil(g.workshopPrice("mira"))
+        XCTAssertEqual(start - g.state.coins, (1...3).map { Workshops.price("mira", level: $0) }.reduce(0, +))
+        XCTAssertTrue(g.hireCourier())
+        c.advance(Workshops.cycle("mira") + 5)
+        g.tick()
+        XCTAssertEqual(g.state.goods["mira"], 3)
+        XCTAssertEqual(g.workshopReady("mira"), 0)
+    }
+
+    func testFountainSteps() {
+        let c = Clock()
+        let g = makeGame(c)
+        g.testMutate { $0.level = Fountain.minLevel; $0.coins = 100_000 }
+        XCTAssertEqual(g.throwCoins(500), [0])
+        XCTAssertEqual(g.fountainStage, 0)
+        _ = g.throwCoins(100_000)
+        XCTAssertEqual(g.state.fountainPaid, Fountain.steps.count)
+        XCTAssertEqual(g.fountainStage, 2)
+        XCTAssertEqual(g.state.fountainCoins, Fountain.steps.last)
+        XCTAssertEqual(g.throwCoins(100), [])
+        c.advance(32 * 86400)
+        g.tick()
+        XCTAssertEqual(g.state.fountainPaid, 0)
+    }
+
+    func testWardrobeBonus() {
+        let g = makeGame(Clock())
+        g.testMutate { $0.level = Wardrobe.minLevel; $0.coins = 1_000_000 }
+        XCTAssertTrue(g.buyOutfit("willow", 0))
+        XCTAssertEqual(g.state.wearing["willow"], 0)
+        XCTAssertFalse(g.buyOutfit("willow", 0))
+        XCTAssertEqual(g.wardrobeBonus, 0)
+        for v in Workshops.order { for k in 0..<2 { _ = g.buyOutfit(v, k) } }
+        XCTAssertEqual(g.wardrobeBonus, Wardrobe.fullSetBonus)
+        g.wear("willow", nil)
+        XCTAssertNil(g.state.wearing["willow"])
+    }
+}

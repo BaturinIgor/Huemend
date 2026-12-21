@@ -99,6 +99,20 @@ public struct GameState: Codable, Equatable {
     public var winterPaid: Int = 0
     public var winterPass = false
     public var winterMelted = false
+    /// Valley workshops: per villager level + batch start, goods in stock, courier crates.
+    public var workshops: [String: WorkshopState] = [:]
+    public var goods: [String: Int] = [:]
+    public var deliveries: [Delivery] = []
+    public var nextDeliveryId: Int = 0
+    public var deliveriesDone: Int = 0
+    public var courierUntil: Date?
+    /// Coin fountain (monthly): coins thrown in, steps paid.
+    public var fountainMonth: Int = -1
+    public var fountainCoins: Int = 0
+    public var fountainPaid: Int = 0
+    /// Wardrobe: owned outfits ("willow#0") and what each villager wears.
+    public var outfits: [String] = []
+    public var wearing: [String: Int] = [:]
 
     /// Магазин и донат.
     public var purchased: [String] = []
