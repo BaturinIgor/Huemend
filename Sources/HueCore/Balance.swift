@@ -45,7 +45,7 @@ public struct Balance: Equatable {
     public var pinataDrops = 4
     public var visitorInterval: TimeInterval = 15 * 60
     public var visitorStay: TimeInterval = 180
-    public var visitorGems = 3
+    public var visitorGems = 2
     public var startFogLayers = 2
     /// Boxes in the top locked rows open by player level, so the board unfolds over 1–2 weeks
     /// (Igor, Dec 20): row 0 → level 11 (~day 10), row 1 → 8 (~day 4), row 2 → 5 (day 1–2). Row 3 is ice.
@@ -59,7 +59,7 @@ public struct Balance: Equatable {
     /// Energy marathon: from this level, once a day, this long, steps by energy spent.
     public var marathonLevel = 9
     public var marathonLength: TimeInterval = 5 * 3600
-    public var marathonSteps = [80, 200, 350, 550, 800]
+    public var marathonSteps = [100, 250, 450, 700, 1000]
     public var boxRowLevels = [14, 10, 6]
 
     // Заказы
@@ -77,6 +77,9 @@ public struct Balance: Equatable {
 
     // Опыт: xpBase * уровень^2 до следующего уровня
     public var xpBase = 10
+    /// XP for each star spent on the valley (round 11: 2 → 1, since the star prices grew several times;
+    /// the board rows at levels 6, 10 and 14 now open on days 1, 3-4 and 9-10 for an everyday player).
+    public var restoreXpPerStar = 1
 
     public init() {}
 

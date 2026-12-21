@@ -49,7 +49,7 @@ public struct Catalog: Equatable {
     public static let standard: Catalog = {
         // later locations cost more: the valley should last weeks, not days (r3 balance).
         // Round 11 bots: an everyday player finished all eight in 5 days, so the scales from the
-        // third location on grew (3 3 3 3 3 3 → 4 6 9 9 12 15): about a month of play for them.
+        // third location on grew (3 3 3 3 3 3 → 4 8 12 14 20 27): about a month of play for them.
         func objs(_ ids: [String], base: Int, step: Int, scale: Int = 1) -> [ObjectDef] {
             ids.enumerated().map { ObjectDef(id: $0.element, stars: (base + $0.offset * step) * scale) }
         }
@@ -61,15 +61,15 @@ public struct Catalog: Equatable {
             LocationDef(id: "orchard", chains: ["fruit"], villagers: ["pip", "bun", "mira"],
                         objects: objs(["apple_tree", "fruit_stand", "ladder", "footbridge", "swing", "water_wheel", "picnic", "shed"], base: 4, step: 2, scale: 4)),
             LocationDef(id: "yard", chains: ["wood"], villagers: ["toby", "pip", "bun"],
-                        objects: objs(["workshop", "log_pile", "sawhorse", "cart", "mailbox", "arch_bridge", "toy_stand", "weather_vane"], base: 5, step: 2, scale: 6)),
+                        objects: objs(["workshop", "log_pile", "sawhorse", "cart", "mailbox", "arch_bridge", "toy_stand", "weather_vane"], base: 5, step: 2, scale: 8)),
             LocationDef(id: "cave", chains: ["gem"], villagers: ["brick", "toby", "willow"],
-                        objects: objs(["cave_arch", "mine_cart", "crystal_cluster", "lantern_post", "tool_rack", "gem_stall", "rope_elevator", "geode"], base: 6, step: 2, scale: 9)),
+                        objects: objs(["cave_arch", "mine_cart", "crystal_cluster", "lantern_post", "tool_rack", "gem_stall", "rope_elevator", "geode"], base: 6, step: 2, scale: 12)),
             LocationDef(id: "teagarden", chains: ["tea"], villagers: ["plume", "mira", "bun"],
-                        objects: objs(["gazebo", "tea_bushes", "lantern_string", "stone_lantern", "tea_table", "koi_pond", "pagoda_gate", "bamboo_fence"], base: 7, step: 3, scale: 9)),
+                        objects: objs(["gazebo", "tea_bushes", "lantern_string", "stone_lantern", "tea_table", "koi_pond", "pagoda_gate", "bamboo_fence"], base: 7, step: 3, scale: 14)),
             LocationDef(id: "harbor", chains: ["sea"], villagers: ["gus", "pip", "brick"],
-                        objects: objs(["pier", "fishing_boat", "net_rack", "fish_stall", "buoy", "anchor", "bollard", "crane"], base: 8, step: 3, scale: 12)),
+                        objects: objs(["pier", "fishing_boat", "net_rack", "fish_stall", "buoy", "anchor", "bollard", "crane"], base: 8, step: 3, scale: 20)),
             LocationDef(id: "lighthouse", chains: ["star"], villagers: ["willow", "gus", "plume"],
-                        objects: objs(["lighthouse", "keeper_cottage", "cliff_stairs", "telescope", "bell_post", "sea_garden", "flag_pole", "star_platform"], base: 10, step: 3, scale: 15))
+                        objects: objs(["lighthouse", "keeper_cottage", "cliff_stairs", "telescope", "bell_post", "sea_garden", "flag_pole", "star_platform"], base: 10, step: 3, scale: 27))
         ]
         let chainIds = ["paint", "flower", "bake", "fruit", "wood", "gem", "tea", "sea", "star"]
         return Catalog(chains: chainIds.map { ChainDef(id: $0) },

@@ -65,7 +65,8 @@ public enum Shop {
     public static let piggyMin = 300
     public static let passTiers = 30
     public static let passPointsPerTier = 10
-    public static let energyForGems = [(gems: 20, energy: 100), (gems: 50, energy: 300), (gems: 120, energy: 800)]
+    /// round 11: 20/50/120 gems made free gems worth 1000+ energy a day for an active player
+    public static let energyForGems = [(gems: 30, energy: 100), (gems: 80, energy: 300), (gems: 200, energy: 800)]
     public static let frenzyGems = 15
     public static let starterWindow: TimeInterval = 48 * 3600
 

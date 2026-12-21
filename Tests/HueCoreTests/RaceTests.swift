@@ -78,11 +78,11 @@ final class RaceTests: XCTestCase {
     func testStepsAndChests() {
         let clock = Clock()
         let g = startedRace(clock)
-        g.addRacePoints(300)
+        g.addRacePoints(Race.thresholds[2])
         XCTAssertEqual(g.state.race?.stepsGiven, 3)
         XCTAssertTrue(g.events.contains(.raceStep(2, chest: .copper)))
         XCTAssertEqual(g.raceNextChest?.chest, .silver)
-        g.addRacePoints(4700)
+        g.addRacePoints(Race.thresholds.last!)
         XCTAssertEqual(g.state.race?.stepsGiven, 12)
         XCTAssertTrue(g.events.contains(.raceStep(11, chest: .diamond)))
         XCTAssertTrue(g.state.purchased.contains("skin_painter_diamond"))
@@ -102,15 +102,19 @@ final class RaceTests: XCTestCase {
     func testDiamondNeedsMoreThanFreeEnergy() {
         // бесплатная энергия за 3 дня после стартовых дней: восстановление + запас
         let free = Int(3 * 86400 / Balance().energyRegen) + Balance().energyMax
-        XCTAssertGreaterThan(Race.thresholds.last!, free)  // diamond needs extra energy from chests, mini-games or gems
-        XCTAssertLessThan(Race.thresholds.last!, free * 2)
-        XCTAssertLessThan(Race.thresholds[5], free)
+        // a point is one first-tier piece; bots (round 11) make about 1.8 of them per energy
+        let points = free * 18 / 10
+        XCTAssertGreaterThan(Race.thresholds.last!, points)  // diamond needs extra energy from chests, mini-games or gems
+        XCTAssertLessThan(Race.thresholds.last!, points * 2)
+        XCTAssertLessThan(Race.thresholds[5], points / 2)    // silver is for casual players
+        XCTAssertEqual(Race.thresholds, Race.thresholds.sorted())
     }
 
     func testRaceAlmostOffer() {
         let clock = Clock()
         let g = startedRace(clock)
-        g.addRacePoints(780) // silver at 850: 88% of the way from 260
+        // 88% of the way from copper to silver
+        g.addRacePoints(Race.thresholds[2] + (Race.thresholds[5] - Race.thresholds[2]) * 88 / 100)
         clock.t = g.state.race!.endsAt.addingTimeInterval(-3600)
         g.testMutate { $0.locationIndex = 1 }
         XCTAssertTrue(g.offers().contains { $0.reason == .raceAlmost && $0.productId == "race_push" })

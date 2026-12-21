@@ -427,7 +427,7 @@ public final class Game {
         let t = max(0, min(2, tier))
         switch kind {
         case .energy: return [25, 75, 200][t]
-        case .gems: return [5, 15, 40][t]
+        case .gems: return [3, 10, 25][t]
         case .coins: return [100, 300, 800][t]
         }
     }

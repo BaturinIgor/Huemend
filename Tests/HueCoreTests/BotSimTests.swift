@@ -744,6 +744,7 @@ final class BotSimTests: XCTestCase {
             guard kv.count == 2, let x = Double(kv[1]) else { continue }
             switch String(kv[0]) {
             case "xpBase": balance.xpBase = Int(x)
+            case "restoreXpPerStar": balance.restoreXpPerStar = Int(x)
             case "comboPerMerge": balance.comboPerMerge = x
             case "comboChainBonus": balance.comboChainBonus = x
             case "frenzyFatigue": balance.frenzyFatigue = x

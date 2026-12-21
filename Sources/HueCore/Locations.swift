@@ -41,7 +41,7 @@ extension Game {
         state.stars -= obj.stars
         state.restored.append(restoredKey(loc.id, id))
         events.append(.objectRestored(location: loc.id, object: id))
-        addXP(obj.stars * 2)
+        addXP(obj.stars * balance.restoreXpPerStar)
         if colorProgress(loc.id) >= 1 {
             events.append(.locationCompleted(loc.id))
             state.gems += 20
