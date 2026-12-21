@@ -107,7 +107,16 @@ struct RootView: View {
                 }
                 FlightsLayer(store: store, frames: frames, cell: cell)
                     .allowsHitTesting(false)
-                if let o = store.overlay {
+                if store.overlay == .studio {
+                    // the paint studio is its own full screen (zoom + pan), not a card
+                    StudioScreen(store: store, size: geo.size, safeTop: safeTop, safeBottom: safeBottom)
+                        .transition(.opacity)
+                        .zIndex(50)
+                } else if store.overlay == .workshops {
+                    WorkshopsScreen(store: store, clock: store.clock, size: geo.size, safeTop: safeTop, safeBottom: safeBottom)
+                        .transition(.opacity)
+                        .zIndex(50)
+                } else if let o = store.overlay {
                     Theme.dim.ignoresSafeArea().onTapGesture { if case .levelUp = o { } else { store.overlay = nil } }
                     PopupHost(store: store, overlay: o, width: min(W - 32, 420), selected: $selected)
                         // iPad: the same tuned layout, just larger

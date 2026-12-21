@@ -20,9 +20,14 @@ public enum Lottery {
     public static let minLevel = 7
     public static let ticketCoins = 300
     public static let dailyTickets = 5
+    /// Nine prizes, rarest last (the gold pack is the jackpot). Weights sum to 100 = percent.
     public static let prizes: [(weight: Int, reward: OrderReward)] = [
-        (40, .energy(20)), (25, .gems(5)), (15, .pack(.copper)), (10, .chest(.energy, 0)), (7, .gems(25)), (3, .pack(.gold)),
+        (26, .energy(20)), (18, .gems(5)), (14, .pack(.copper)), (12, .chest(.energy, 0)), (8, .rainbow),
+        (8, .gems(15)), (6, .chest(.gems, 1)), (5, .pack(.silver)), (3, .pack(.gold)),
     ]
+    public static var jackpot: OrderReward { prizes[prizes.count - 1].reward }
+    /// Luck meter: every draw without the jackpot adds one; the 10th is the jackpot for sure.
+    public static let luckMax = 10
     public static var totalWeight: Int { prizes.reduce(0) { $0 + $1.weight } }
 }
 
@@ -91,6 +96,9 @@ public extension Game {
             if roll < p.weight { prize = p.reward; break }
             roll -= p.weight
         }
+        state.lotteryLuck += 1
+        if state.lotteryLuck >= Lottery.luckMax { prize = Lottery.jackpot }
+        if prize == Lottery.jackpot { state.lotteryLuck = 0 }
         pay(prize, mult: 1)
         return prize
     }

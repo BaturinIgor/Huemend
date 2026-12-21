@@ -250,7 +250,9 @@
 "lottery.title": "Lucky Jar",
 "lottery.odds": "Honest chances:",
 "lottery.left": "Tickets left today: %d",
-"lottery.draw": "Draw"
+"lottery.draw": "Draw",
+"lottery.luck": "Luck %d/%d: the 10th draw is the jackpot",
+"lottery.jackpot": "Jackpot!"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -503,7 +505,9 @@
 "lottery.title": "Банка удачи",
 "lottery.odds": "Честные шансы:",
 "lottery.left": "Билетов на сегодня: %d",
-"lottery.draw": "Тянуть"
+"lottery.draw": "Тянуть",
+"lottery.luck": "Удача %d/%d: 10-й билет — джекпот",
+"lottery.jackpot": "Джекпот!"
 },
 "de": {
 "btn.give": "Geben",
@@ -825,7 +829,9 @@
 "lottery.title": "Glücksglas",
 "lottery.odds": "Ehrliche Chancen:",
 "lottery.left": "Lose heute übrig: %d",
-"lottery.draw": "Ziehen"
+"lottery.draw": "Ziehen",
+"lottery.luck": "Glück %d/%d: das 10. Los ist der Jackpot",
+"lottery.jackpot": "Jackpot!"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1147,7 +1153,9 @@
 "lottery.title": "Bocal de chance",
 "lottery.odds": "Chances honnêtes :",
 "lottery.left": "Tickets restants aujourd'hui : %d",
-"lottery.draw": "Tirer"
+"lottery.draw": "Tirer",
+"lottery.luck": "Chance %d/%d : le 10e tirage est le jackpot",
+"lottery.jackpot": "Jackpot !"
 },
 "es": {
 "btn.give": "Dar",
@@ -1469,7 +1477,9 @@
 "lottery.title": "Tarro de la suerte",
 "lottery.odds": "Probabilidades honestas:",
 "lottery.left": "Boletos hoy: %d",
-"lottery.draw": "Sacar"
+"lottery.draw": "Sacar",
+"lottery.luck": "Suerte %d/%d: el 10.º boleto es el premio gordo",
+"lottery.jackpot": "¡Premio gordo!"
 },
 "it": {
 "btn.give": "Dai",
@@ -1791,7 +1801,9 @@
 "lottery.title": "Barattolo fortunato",
 "lottery.odds": "Probabilità oneste:",
 "lottery.left": "Biglietti rimasti oggi: %d",
-"lottery.draw": "Pesca"
+"lottery.draw": "Pesca",
+"lottery.luck": "Fortuna %d/%d: la 10ª pesca è il jackpot",
+"lottery.jackpot": "Jackpot!"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2113,7 +2125,9 @@
 "lottery.title": "Pote da sorte",
 "lottery.odds": "Chances honestas:",
 "lottery.left": "Bilhetes hoje: %d",
-"lottery.draw": "Sortear"
+"lottery.draw": "Sortear",
+"lottery.luck": "Sorte %d/%d: o 10º sorteio é o prêmio máximo",
+"lottery.jackpot": "Prêmio máximo!"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2435,7 +2449,9 @@
 "lottery.title": "Gelukspot",
 "lottery.odds": "Eerlijke kansen:",
 "lottery.left": "Loten over vandaag: %d",
-"lottery.draw": "Trekken"
+"lottery.draw": "Trekken",
+"lottery.luck": "Geluk %d/%d: de 10e trekking is de jackpot",
+"lottery.jackpot": "Jackpot!"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2757,7 +2773,9 @@
 "lottery.title": "Lyckoburk",
 "lottery.odds": "Ärliga chanser:",
 "lottery.left": "Lotter kvar i dag: %d",
-"lottery.draw": "Dra"
+"lottery.draw": "Dra",
+"lottery.luck": "Tur %d/%d: tionde dragningen är jackpotten",
+"lottery.jackpot": "Jackpott!"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -3079,7 +3097,9 @@
 "lottery.title": "Słoik szczęścia",
 "lottery.odds": "Uczciwe szanse:",
 "lottery.left": "Losy na dziś: %d",
-"lottery.draw": "Losuj"
+"lottery.draw": "Losuj",
+"lottery.luck": "Szczęście %d/%d: 10. los to główna nagroda",
+"lottery.jackpot": "Główna nagroda!"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3401,7 +3421,9 @@
 "lottery.title": "Şans Kavanozu",
 "lottery.odds": "Dürüst şanslar:",
 "lottery.left": "Bugün kalan bilet: %d",
-"lottery.draw": "Çek"
+"lottery.draw": "Çek",
+"lottery.luck": "Şans %d/%d: 10. çekiliş büyük ödül",
+"lottery.jackpot": "Büyük ödül!"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3723,7 +3745,9 @@
 "lottery.title": "Банка удачі",
 "lottery.odds": "Чесні шанси:",
 "lottery.left": "Квитків на сьогодні: %d",
-"lottery.draw": "Тягнути"
+"lottery.draw": "Тягнути",
+"lottery.luck": "Удача %d/%d: 10-й квиток — джекпот",
+"lottery.jackpot": "Джекпот!"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -4045,7 +4069,9 @@
 "lottery.title": "برطمان الحظ",
 "lottery.odds": "فرص صادقة:",
 "lottery.left": "التذاكر المتبقية اليوم: %d",
-"lottery.draw": "اسحب"
+"lottery.draw": "اسحب",
+"lottery.luck": "الحظ %d/%d: السحبة العاشرة هي الجائزة الكبرى",
+"lottery.jackpot": "الجائزة الكبرى!"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4367,7 +4393,9 @@
 "lottery.title": "Toples Untung",
 "lottery.odds": "Peluang jujur:",
 "lottery.left": "Tiket tersisa hari ini: %d",
-"lottery.draw": "Ambil"
+"lottery.draw": "Ambil",
+"lottery.luck": "Untung %d/%d: tarikan ke-10 pasti jackpot",
+"lottery.jackpot": "Jackpot!"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -4689,7 +4717,9 @@
 "lottery.title": "โหลนำโชค",
 "lottery.odds": "โอกาสจริง:",
 "lottery.left": "ตั๋ววันนี้เหลือ: %d",
-"lottery.draw": "จับ"
+"lottery.draw": "จับ",
+"lottery.luck": "โชค %d/%d: ครั้งที่ 10 ได้แจ็กพอต",
+"lottery.jackpot": "แจ็กพอต!"
 },
 "vi": {
 "btn.give": "Giao",
@@ -5011,7 +5041,9 @@
 "lottery.title": "Hũ may mắn",
 "lottery.odds": "Tỉ lệ thật:",
 "lottery.left": "Vé còn hôm nay: %d",
-"lottery.draw": "Bốc"
+"lottery.draw": "Bốc",
+"lottery.luck": "May mắn %d/%d: lượt thứ 10 là giải lớn",
+"lottery.jackpot": "Giải lớn!"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5333,7 +5365,9 @@
 "lottery.title": "しあわせの瓶",
 "lottery.odds": "本当の確率：",
 "lottery.left": "今日の残りチケット：%d",
-"lottery.draw": "引く"
+"lottery.draw": "引く",
+"lottery.luck": "運 %d/%d：10回目は大当たり",
+"lottery.jackpot": "大当たり！"
 },
 "ko": {
 "btn.give": "전달",
@@ -5655,7 +5689,9 @@
 "lottery.title": "행운 병",
 "lottery.odds": "정직한 확률:",
 "lottery.left": "오늘 남은 티켓: %d",
-"lottery.draw": "뽑기"
+"lottery.draw": "뽑기",
+"lottery.luck": "행운 %d/%d: 10번째 뽑기는 대박",
+"lottery.jackpot": "대박!"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -5977,7 +6013,9 @@
 "lottery.title": "幸运罐",
 "lottery.odds": "真实概率：",
 "lottery.left": "今日剩余抽奖券：%d",
-"lottery.draw": "抽取"
+"lottery.draw": "抽取",
+"lottery.luck": "幸运 %d/%d：第10次必中大奖",
+"lottery.jackpot": "大奖！"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6299,7 +6337,9 @@
 "lottery.title": "幸運罐",
 "lottery.odds": "真實機率：",
 "lottery.left": "今日剩餘抽獎券：%d",
-"lottery.draw": "抽取"
+"lottery.draw": "抽取",
+"lottery.luck": "幸運 %d/%d：第10次必中大獎",
+"lottery.jackpot": "大獎！"
 },
 "hi": {
 "btn.give": "दें",
@@ -6621,7 +6661,9 @@
 "lottery.title": "किस्मत का जार",
 "lottery.odds": "सच्चे मौके:",
 "lottery.left": "आज बचे टिकट: %d",
-"lottery.draw": "निकालें"
+"lottery.draw": "निकालें",
+"lottery.luck": "किस्मत %1$d/%2$d: 10वां टिकट जैकपॉट",
+"lottery.jackpot": "जैकपॉट!"
 },
 "ms": {
 "btn.give": "Beri",
@@ -6943,6 +6985,8 @@
 "lottery.title": "Balang Tuah",
 "lottery.odds": "Peluang jujur:",
 "lottery.left": "Tiket berbaki hari ini: %d",
-"lottery.draw": "Cabut"
+"lottery.draw": "Cabut",
+"lottery.luck": "Tuah %d/%d: cabutan ke-10 ialah jackpot",
+"lottery.jackpot": "Jackpot!"
 }
 }

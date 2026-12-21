@@ -104,4 +104,20 @@ final class StudioTests: XCTestCase {
         c.advance(86400)
         XCTAssertEqual(g.lotteryLeft, Lottery.dailyTickets)
     }
+
+    func testLotteryLuckMeterGivesJackpot() {
+        let c = Clock()
+        let g = makeGame(c)
+        g.testMutate { $0.level = Lottery.minLevel; $0.coins = 1_000_000 }
+        XCTAssertEqual(Lottery.totalWeight, 100)
+        var got = false
+        for i in 0..<Lottery.luckMax {
+            if g.lotteryLeft == 0 { c.advance(86400) }
+            let r = g.drawLottery()
+            if r == Lottery.jackpot { got = true; break }
+            XCTAssertEqual(g.state.lotteryLuck, i + 1)
+        }
+        XCTAssertTrue(got)
+        XCTAssertEqual(g.state.lotteryLuck, 0)
+    }
 }

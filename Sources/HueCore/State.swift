@@ -122,6 +122,7 @@ public struct GameState: Codable, Equatable {
     /// Lucky jar tickets used today.
     public var lotteryDay: Int = -1
     public var lotteryToday: Int = 0
+    public var lotteryLuck: Int = 0
 
     /// Магазин и донат.
     public var purchased: [String] = []
