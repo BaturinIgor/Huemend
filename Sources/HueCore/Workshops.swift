@@ -167,12 +167,13 @@ public extension Game {
             needs[v] = n
             total += n * (Workshops.index(v) / 3 + 1)
         }
-        var rewards: [OrderReward] = [.energy(3 * total)]
-        if total >= 6 { rewards.append(.gems(min(8, total / 4))) }
+        // round 11: crates paid a regular player 330 energy a day on top of everything else
+        var rewards: [OrderReward] = [.energy(2 * total)]
+        if total >= 8 { rewards.append(.gems(min(5, total / 6))) }
         let roll = random()
-        if roll < 0.25 { rewards.append(.pack(total >= 12 ? .silver : .copper)) }
-        else if roll < 0.5 { rewards.append(.chest(.energy, min(2, total / 8))) }
-        else if roll < 0.7 { rewards.append(.gift(min(2, total / 8))) }
+        if roll < 0.3 { rewards.append(.pack(total >= 12 ? .silver : .copper)) }
+        else if roll < 0.5 { rewards.append(.chest(.energy, min(1, total / 10))) }
+        else if roll < 0.75 { rewards.append(.gift(min(2, total / 8))) }
         return Delivery(id: state.nextDeliveryId, needs: needs, rewards: rewards, readyAt: nil)
     }
 

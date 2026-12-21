@@ -122,13 +122,13 @@ final class Bot {
     private var ladderAsked: Set<String> = []
     private var ordersAtDayStart = 0
 
-    init(_ profile: BotProfile, seed: UInt64, start: Date) {
+    init(_ profile: BotProfile, seed: UInt64, start: Date, catalog: Catalog = .standard, balance: Balance = Balance()) {
         p = profile
         let c = Clock()
         c.t = start
         clock = c
         rng = SplitMix64(seed: seed &* 7919 &+ 13)
-        g = Game(seed: seed, now: { c.t })
+        g = Game(catalog: catalog, balance: balance, seed: seed, now: { c.t })
     }
 
     func roll() -> Double { Double.random(in: 0..<1, using: &rng) }
@@ -284,6 +284,13 @@ final class Bot {
             needTiers[vis.wants.chain, default: []].append(vis.wants.tier)
         }
         let skilled = p.skill.rawValue >= BotSkill.strong.rawValue
+
+        // the rush: generators are free for a few seconds, everybody taps as fast as they can
+        if g.isFrenzy, v.empty > 1, !v.gens.isEmpty {
+            let gens = v.gens.sorted { ($0.gen.tier, $0.cell) > ($1.gen.tier, $1.cell) }
+            let choice = gens.first { needTiers[$0.gen.chain] != nil } ?? gens[0]
+            if act("генераторы", moveCost * 0.3, { g.tap(at: choice.cell) }) { return true }
+        }
 
         // generators of the same tier merge into a stronger one
         for i in v.gens.indices {
@@ -717,7 +724,46 @@ final class BotSimTests: XCTestCase {
         // Feb 1, 2027, 00:00 UTC: outside the winter event
         let start = Date(timeIntervalSince1970: 1_801_440_000)
         let marks = BotSimTests.checkpoints.filter { $0 <= days }
-        var out = "# Huemend: боты, \(days) дней, по \(seeds) прогона на тип\n\n"
+        // What-if runs without touching the rules:
+        // HUE_SIM_STARS=1,1,1.5,2,2,2,2,2 multiplies the star prices of locations 1...8,
+        // HUE_SIM_BAL=xpBase=12;comboPerMerge=0.05 overrides numbers of Balance.
+        let variant = env["HUE_SIM_NAME"] ?? ""
+        let starScale = (env["HUE_SIM_STARS"] ?? "").split(separator: ",").compactMap { Double($0) }
+        var catalog = Catalog.standard
+        if !starScale.isEmpty {
+            let locations = catalog.locations.enumerated().map { i, loc in
+                let k = i < starScale.count ? starScale[i] : (starScale.last ?? 1)
+                return LocationDef(id: loc.id, chains: loc.chains, villagers: loc.villagers,
+                                   objects: loc.objects.map { ObjectDef(id: $0.id, stars: max(1, Int((Double($0.stars) * k).rounded()))) })
+            }
+            catalog = Catalog(chains: catalog.chains, locations: locations, visitors: catalog.visitors)
+        }
+        var balance = Balance()
+        for pair in (env["HUE_SIM_BAL"] ?? "").split(separator: ";") {
+            let kv = pair.split(separator: "=")
+            guard kv.count == 2, let x = Double(kv[1]) else { continue }
+            switch String(kv[0]) {
+            case "xpBase": balance.xpBase = Int(x)
+            case "comboPerMerge": balance.comboPerMerge = x
+            case "comboChainBonus": balance.comboChainBonus = x
+            case "frenzyFatigue": balance.frenzyFatigue = x
+            case "frenzyDuration": balance.frenzyDuration = x
+            case "luckyChance": balance.luckyChance = x
+            case "luckyMaxTier": balance.luckyMaxTier = Int(x)
+            case "orderBrushChance": balance.orderBrushChance = x
+            case "energyMax": balance.energyMax = Int(x)
+            case "energyRegen": balance.energyRegen = x
+            case "graceRegen": balance.graceRegen = x
+            case "levelUpEnergy": balance.levelUpEnergy = Int(x)
+            case "giftDropChance": balance.giftDropChance = x
+            case "generatorUpgradeChance": balance.generatorUpgradeChance = x
+            case "finishedStarCoins": balance.finishedStarCoins = Int(x)
+            default: XCTFail("unknown balance key \(kv[0])")
+            }
+        }
+        let starTotals = catalog.locations.map { String($0.objects.reduce(0) { $0 + $1.stars }) }.joined(separator: ", ")
+        var out = "# Huemend: боты, \(days) дней, по \(seeds) прогона на тип" + (variant.isEmpty ? "" : ", вариант «\(variant)»") + "\n\n"
+        out += "Звёзд на локацию: " + starTotals + ". Правки баланса: " + (env["HUE_SIM_BAL"] ?? "нет") + "\n\n"
         var rows: [(BotProfile, [Int: [BotSnap]], [Bot])] = []
         var timing: [String] = []
         // HUE_SIM_PROFILES=3,4,5 plays only those types (numbers from 0, as in BotProfile.all)
@@ -727,7 +773,7 @@ final class BotSimTests: XCTestCase {
             var snaps: [Int: [BotSnap]] = [:]
             var bots: [Bot] = []
             for s in 0..<seeds {
-                let bot = Bot(p, seed: UInt64(1000 + s * 77), start: start)
+                let bot = Bot(p, seed: UInt64(1000 + s * 77), start: start, catalog: catalog, balance: balance)
                 for d in 0..<days {
                     bot.playDay(d + 1, dayStart: start.addingTimeInterval(Double(d) * 86400))
                     if marks.contains(d + 1) { snaps[d + 1, default: []].append(bot.snap()) }
@@ -877,7 +923,7 @@ final class BotSimTests: XCTestCase {
         print("===SIM-REPORT-BEGIN===")
         print(out)
         print("===SIM-REPORT-END===")
-        try? out.write(toFile: "sim-report.md", atomically: true, encoding: .utf8)
+        try? out.write(toFile: variant.isEmpty ? "sim-report.md" : "sim-report-\(variant).md", atomically: true, encoding: .utf8)
         XCTAssertFalse(rows.isEmpty)
     }
 }

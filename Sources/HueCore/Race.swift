@@ -54,25 +54,25 @@ public enum Race {
         r.chest = chest(atStep: step)
         switch r.chest {
         case .copper?:
-            r.energy = 50; r.coins = 200; r.giftTier = 1
+            r.energy = 30; r.coins = 200; r.giftTier = 1
         case .silver?:
-            r.energy = 120; r.coins = 500; r.gems = 10; r.giftTier = 2
-            r.chests = [.chest(.energy, 1)]
+            r.energy = 60; r.coins = 500; r.gems = 5; r.giftTier = 2
+            r.chests = [.chest(.energy, 0)]
         case .gold?:
-            r.energy = 250; r.coins = 1000; r.gems = 40; r.giftTier = 3
-            r.chests = [.chest(.energy, 2), .chest(.gems, 1)]
+            r.energy = 120; r.coins = 1000; r.gems = 20; r.giftTier = 3
+            r.chests = [.chest(.energy, 1), .chest(.gems, 0)]
         case .diamond?:
-            r.energy = 500; r.coins = 2500; r.gems = 100; r.giftTier = 3
-            r.chests = [.chest(.energy, 2), .chest(.gems, 2), .chest(.coins, 2)]
+            r.energy = 250; r.coins = 2500; r.gems = 60; r.giftTier = 3
+            r.chests = [.chest(.energy, 2), .chest(.gems, 1), .chest(.coins, 2)]
             r.topGenerator = true
             r.skin = "painter_diamond"
         case nil where step >= 9:
             // предпоследние ступени: радужная капля
-            r.energy = 80; r.chests = [.rainbow]
+            r.energy = 40; r.chests = [.rainbow]
         case nil:
             // мелкие ступени чередуют энергию, монеты и подарок
             switch step % 3 {
-            case 0: r.energy = 20 + step * 5
+            case 0: r.energy = 10 + step * 3
             default: r.coins = 100 + step * 40; r.chests = [.chest(.energy, 0)]
             }
         }

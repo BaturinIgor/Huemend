@@ -21,12 +21,19 @@ public struct Balance: Equatable {
     public var giftDropChance = 0.03
 
     // Слияния
-    public var luckyChance = 0.04
+    /// Bots (round 11): a lucky merge at any tier added a third to everything players made, so it
+    /// is kept for small pieces only (the result of the ordinary merge is at most this tier).
+    public var luckyChance = 0.03
+    public var luckyMaxTier = 4
     /// Шкала комбо: слияния в пределах окна добавляют очки, полная шкала включает раж.
+    /// Bots (round 11): the rush came 13 times in 10 minutes and gave a third of all pieces for free.
+    /// Now it takes ~25 quick merges, and every next rush of the day takes as much again
+    /// (25, 50, 75...), so it stays a treat: about one per visit.
     public var comboWindow: TimeInterval = 2.5
-    public var comboPerMerge = 0.08
-    public var comboChainBonus = 0.04
-    public var frenzyDuration: TimeInterval = 20
+    public var comboPerMerge = 0.03
+    public var comboChainBonus = 0.01
+    public var frenzyFatigue = 1.0
+    public var frenzyDuration: TimeInterval = 15
 
     // Сюрпризы
     /// Breeze refill: below this share of the open board in use, free tier-0 drops arrive.
@@ -56,6 +63,10 @@ public struct Balance: Equatable {
     public var boxRowLevels = [14, 10, 6]
 
     // Заказы
+    /// Share of ordinary orders that carry a brush for the mini-game (the big order always has 3).
+    public var orderBrushChance = 0.35
+    /// The valley is finished: each star of an order is paid as this many coins.
+    public var finishedStarCoins = 8
     public var orderSlots = 4
     public var bigOrderGiftTier = 2
     public var storageSize = 4

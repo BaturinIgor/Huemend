@@ -154,6 +154,9 @@ public struct GameState: Codable, Equatable {
     /// Breeze refill (r5 "the board empties"): UTC day and free drops given that day.
     public var breezeDay: Int = Int.min
     public var breezeCount: Int = 0
+    /// Rushes earned by merging today (UTC day): each next one fills slower.
+    public var frenzyDay: Int = Int.min
+    public var frenzyCount: Int = 0
     /// Daily gift calendar: UTC day of the last gift and gifts taken so far.
     public var calendarDay: Int = Int.min
     public var calendarStep: Int = 0

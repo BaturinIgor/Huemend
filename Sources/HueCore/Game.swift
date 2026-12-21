@@ -552,7 +552,7 @@ public final class Game {
         var tier = item.tier + 1
         let luck = balance.luckyChance * (isLuckyBoost ? 3 : 1) * (isGoldenHour ? 2 : 1)
         var lucky = false
-        if tier + 1 <= maxTier, random() < luck {
+        if tier + 1 <= maxTier, tier <= balance.luckyMaxTier, random() < luck {
             tier += 1
             lucky = true
         }
@@ -640,15 +640,20 @@ public final class Game {
     func bumpCombo() {
         let t = now()
         guard !isFrenzy else { return }
+        if state.frenzyDay != t.utcDay { state.frenzyDay = t.utcDay; state.frenzyCount = 0 }
+        // every rush earned today makes the next one as much longer to fill
+        let slow = 1 + balance.frenzyFatigue * Double(state.frenzyCount)
+        let step = balance.comboPerMerge / slow, chain = balance.comboChainBonus / slow
         if let last = state.lastMergeAt, t.timeIntervalSince(last) <= balance.comboWindow {
-            state.combo += balance.comboPerMerge + balance.comboChainBonus
+            state.combo += step + chain
         } else if let last = state.lastMergeAt, t.timeIntervalSince(last) > balance.comboWindow * 4 {
-            state.combo = balance.comboPerMerge
+            state.combo = step
         } else {
-            state.combo += balance.comboPerMerge
+            state.combo += step
         }
         state.lastMergeAt = t
         if state.combo >= 1 {
+            state.frenzyCount += 1
             startFrenzy()
         } else {
             events.append(.comboChanged(state.combo))

@@ -1,7 +1,7 @@
 name: Bots
 
 # Боты разных типов игроков проходят недели игры по настоящим правилам (пакет HueCore).
-# Отчёт печатается в лог между ===SIM-REPORT-BEGIN=== и ===SIM-REPORT-END=== и лежит в артефакте.
+# Отчёты ложатся в ветку `sim`: sim-report.md, а для вариантов sim-report-<имя>.md.
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +11,12 @@ on:
       seeds:
         description: "Прогонов на тип игрока"
         default: "3"
+      profiles:
+        description: "Только эти типы игроков (номера с 0 через запятую), пусто = все"
+        default: ""
+      variants:
+        description: 'Варианты «что если»: JSON-массив {"name","stars","bal"}; пусто = один прогон по текущим правилам'
+        default: '[{"name":"","stars":"","bal":""}]'
 
 permissions:
   contents: write
@@ -24,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     container: swift:5.10
+    strategy:
+      fail-fast: false
+      matrix:
+        v: ${{ fromJSON(inputs.variants) }}
     steps:
       - uses: actions/checkout@v4
       - name: Bots
@@ -32,6 +42,10 @@ jobs:
           HUE_SIM: "1"
           HUE_SIM_DAYS: ${{ inputs.days }}
           HUE_SIM_SEEDS: ${{ inputs.seeds }}
+          HUE_SIM_PROFILES: ${{ inputs.profiles }}
+          HUE_SIM_NAME: ${{ matrix.v.name }}
+          HUE_SIM_STARS: ${{ matrix.v.stars }}
+          HUE_SIM_BAL: ${{ matrix.v.bal }}
         run: swift test -c release -Xswiftc -enable-testing --filter BotSimTests 2>&1 | tee sim.log
       - name: Errors as annotations
         if: failure()
@@ -40,21 +54,27 @@ jobs:
           grep -E "error:|Fatal error|failed" sim.log | head -30 | while IFS= read -r line; do
             echo "::error::${line//$'\n'/ }"
           done
-      - name: Push the report to branch `sim`
-        if: always()
-        shell: bash
-        run: |
-          mkdir -p /tmp/simout && cp sim-report*.md /tmp/simout/ 2>/dev/null || true
-          cd /tmp/simout && ls
-          git init -q -b sim && git add -A
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "bots run ${{ github.run_number }} (${{ github.sha }})" || exit 0
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "sim:sim"
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sim-report
-          path: |
-            sim-report.md
-            sim.log
+          name: sim-report-${{ strategy.job-index }}
+          path: sim-report*.md
           if-no-files-found: ignore
+
+  publish:
+    needs: sim
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Push the reports to branch `sim`
+        shell: bash
+        run: |
+          cd out && ls
+          git init -q -b sim && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "bots run ${{ github.run_number }} (${{ github.sha }})" || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "sim:sim"

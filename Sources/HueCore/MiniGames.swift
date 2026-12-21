@@ -20,7 +20,7 @@ public enum MiniGames {
     public static let brushCap = 50
     /// После стольких игр без джекпота (колесо, краскопад) следующая дает джекпот.
     public static let jackpotPity = 1000
-    public static let jackpotEnergy = 2000
+    public static let jackpotEnergy = 1000
 
     public static let firstMilestones = [5, 10, 25, 50, 100, 250, 500, 1000]
 

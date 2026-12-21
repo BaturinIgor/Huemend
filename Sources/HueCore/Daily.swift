@@ -89,10 +89,10 @@ extension Game {
         state.questClaimedAt = now()
         state.questStreak += 1
         let s = min(7, state.questStreak)
-        state.gems += 5 + s * 3
-        addEnergy(40 + s * 10)
+        state.gems += 3 + s * 2
+        addEnergy(30 + s * 5)
         addBrushes(3 + s, capped: false)
-        if s >= 3 { placeOrPend(.chest(.energy, s >= 7 ? 2 : 1)) }
+        if s >= 3 { placeOrPend(.chest(.energy, s >= 7 ? 1 : 0)) }
         if s == 7 { placeOrPend(.gift(3)) }
         givePack(s >= 5 ? .silver : .copper)
         return true

@@ -7,9 +7,9 @@ public extension Game {
     static func marathonRewards(step: Int) -> [OrderReward] {
         switch step {
         case 0: return [.chest(.energy, 0)]
-        case 1: return [.gems(10), .pack(.copper)]
+        case 1: return [.gems(5), .pack(.copper)]
         case 2: return [.chest(.energy, 1), .rainbow]
-        case 3: return [.gems(25), .pack(.silver)]
+        case 3: return [.gems(15), .pack(.silver)]
         default: return [.chest(.gems, 2), .gift(2), .pack(.gold), .treasurePack]
         }
     }

@@ -93,7 +93,7 @@ public enum Album {
 
     /// Награда набора: чем тяжелее набор, тем она больше.
     public static func setReward(_ set: Int) -> (energy: Int, gems: Int, chest: Piece, pack: PackKind?) {
-        let energy = [60, 80, 100, 130, 160, 200, 250, 300, 380, 460, 560, 700][set]
+        let energy = [40, 50, 60, 80, 100, 120, 150, 180, 220, 260, 320, 400][set]
         let gems = [5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60][set]
         let chest: Piece = set < 4 ? .chest(.energy, 0) : (set < 8 ? .chest(.energy, 1) : .chest(.gems, 2))
         let pack: PackKind? = set < 3 ? nil : (set < 6 ? .silver : (set < 9 ? .gold : .diamond))
@@ -101,10 +101,10 @@ public enum Album {
     }
 
     /// Обмен звезд дублей на энергию.
-    public static let dupeEnergy: [(stars: Int, energy: Int)] = [(20, 40), (60, 130), (150, 350)]
+    public static let dupeEnergy: [(stars: Int, energy: Int)] = [(20, 25), (60, 80), (150, 220)]
 
-    public static let albumEnergy = 2500
-    public static let albumGems = 300
+    public static let albumEnergy = 1500
+    public static let albumGems = 200
 
     /// Номер месяца UTC (год * 12 + месяц) и дней до конца месяца.
     public static func month(_ date: Date) -> (index: Int, daysLeft: Int) {
@@ -145,7 +145,7 @@ extension Game {
         let m = albumMonth
         guard state.albumMonth != m else { return }
         if state.albumMonth != -1, state.dupeStars > 0 {
-            addEnergy(min(500, state.dupeStars))
+            addEnergy(min(300, state.dupeStars))
         }
         state.albumMonth = m
         state.cards = [:]
