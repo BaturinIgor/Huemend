@@ -236,8 +236,7 @@ struct EventDock: View {
         HStack(spacing: 4) {
             ForEach(shown, id: \.self) { t in
                 FeatureList.view(t, store)
-                    .scaleEffect(1.2)
-                    .frame(width: 50, height: 58)
+                    .frame(width: 46, height: 50)
             }
             if more > 0 {
                 Button { Sound.play(.click); showTray.toggle() } label: {
@@ -247,7 +246,7 @@ struct EventDock: View {
                         .overlay(alignment: .bottom) { Outlined(text: "+\(more)", size: 12).offset(y: 6) }
                 }
                 .buttonStyle(Squish())
-                .frame(width: 50, height: 58)
+                .frame(width: 46, height: 50)
                 .accessibilityLabel(L10n.t("daily.title"))
             }
         }

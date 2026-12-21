@@ -26,8 +26,8 @@ struct RootView: View {
             // villagers stand above the board (genre layout); the board takes the rest, edge to edge
             // r7 (Igor): fixed-size cards with the villager on the left: a low strip, a bigger board
             let orderH: CGFloat = W > 700 ? 190 : (H < 700 ? 118 : 146)
-            let bottomH: CGFloat = 68
-            let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 40 - 26
+            let toolH: CGFloat = 54
+            let avail = H - safeTop - max(safeBottom, 6) - 56 - toolH - orderH - 22 - 24
             let cell = floor(min((W - 10) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
             let UW = min(W, 7 * cell + 60)
@@ -43,9 +43,9 @@ struct RootView: View {
                     VStack(spacing: 4) {
                         TopBar(store: store, width: UW)
                             .frame(height: 56)
-                        // the event/boost row never hides (r5: Plum lines used to replace it); lines float over the board top
-                        // r7 (both review rounds): Plum's tips and the villagers' lines live in their own row
-                        // above the board and never cover cells; the combo meter shows here otherwise
+                        // Igor (Dec 21): no bottom bar, the board is the main thing. Valley, events and the
+                        // basket sit right under the counters; Plum's tips and villager lines take this row
+                        // for a few seconds, a selected item shows its info here.
                         ZStack {
                             if let line = store.orderLine {
                                 OrderLineView(store: store, line: line, width: UW, orderH: orderH)
@@ -53,15 +53,15 @@ struct RootView: View {
                             } else if store.plumLine != nil {
                                 PlumHelper(store: store, width: UW, compact: true, strip: true)
                             } else {
-                                ComboBar(store: store, clock: store.clock, width: UW)
+                                BottomBar(store: store, selected: $selected, width: UW)
                             }
                         }
-                        .frame(width: UW, height: 40)
-                        .zIndex(4)
-                        .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
+                        .frame(width: UW, height: toolH)
+                        .zIndex(6)
+                        .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking || store.orderLine == nil && store.plumLine == nil)
                         .animation(.easeInOut(duration: 0.2), value: store.orderLine)
                         Spacer(minLength: 0)
-                        // Igor (Dec 21): the villagers stand right on the board's top edge, like Merge Restyle
+                        // the villagers stand right on the board's top edge, like Merge Restyle
                         OrderStrip(store: store, width: UW, height: orderH)
                             .zIndex(5)
                             .padding(.bottom, -6)
@@ -72,9 +72,9 @@ struct RootView: View {
                             .overlay { if store.game.isFrenzy { FrenzyFrame(beat: store.idleBeat, size: cell * 2.2).transition(.opacity) } }
                             .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
                             .hudAnchor("board")
+                        ComboBar(store: store, clock: store.clock, width: UW)
+                            .frame(height: 22)
                         Spacer(minLength: 0)
-                        BottomBar(store: store, selected: $selected, width: UW)
-                            .frame(height: bottomH)
                     }
                     .frame(width: UW)
                     .padding(.top, safeTop)
@@ -183,13 +183,13 @@ struct BottomBar: View {
             } label: {
                 ZStack(alignment: .topTrailing) {
                     ZStack(alignment: .bottom) {
-                        Sprite("obj_\(loc)_0_fixed").frame(width: 50, height: 46)
+                        Sprite("obj_\(loc)_0_fixed").frame(width: 40, height: 36)
                         HStack(spacing: 2) {
                             Sprite("ic_star").frame(width: 16, height: 16)
                             Outlined(text: L10n.num(store.state.stars), size: 14)
                         }
                     }
-                    .frame(width: 64, height: 64)
+                    .frame(width: 52, height: 52)
                     .background(Stretch("btn_round"))
                     if canRestore {
                         Sprite("badge_dot").frame(width: 18, height: 18)
@@ -214,8 +214,8 @@ struct BottomBar: View {
 
             Button { Sound.play(.click); store.present(.storage) } label: {
                 ZStack(alignment: .topTrailing) {
-                    Sprite("storage_basket").frame(width: 40, height: 40)
-                        .frame(width: 56, height: 56)
+                    Sprite("storage_basket").frame(width: 34, height: 34)
+                        .frame(width: 48, height: 48)
                         .background(Stretch("btn_round"))
                     Outlined(text: "\(store.state.storage.count)/\(store.state.storageSize)", size: 12)
                 }
@@ -224,12 +224,13 @@ struct BottomBar: View {
             .accessibilityLabel(L10n.t("storage.title"))
         }
         .padding(.horizontal, 10)
-        // "More": every other feature on a tray right above the dock
-        .overlay(alignment: .bottom) {
+        // "More": every other feature on a tray right under this row, over the orders
+        .overlay(alignment: .top) {
             if showTray {
                 FeatureTray(store: store, width: width - 20) { showTray = false }
-                    .offset(y: -76)
-                    .transition(.scale(scale: 0.8, anchor: .bottom).combined(with: .opacity))
+                    .fixedSize()
+                    .offset(y: 58)
+                    .transition(.scale(scale: 0.8, anchor: .top).combined(with: .opacity))
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.75), value: showTray)
