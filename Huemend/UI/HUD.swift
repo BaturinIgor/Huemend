@@ -158,13 +158,13 @@ struct OrderStrip: View {
         let orders = store.state.orders
         let w = Self.cardWidth(width)
         let s = min(1, (height - 4) / ButtonBlock.naturalH)
-        let bw = ButtonBlock.naturalW * s
+        let bw = ButtonBlock.cellW * s
         HStack(spacing: 0) {
-            // Igor (Dec 21): valley, events and basket in a pinned 2×3 block; the orders scroll beside it
-            ButtonBlock(store: store, showTray: $showTray)
-                .frame(width: ButtonBlock.naturalW, height: ButtonBlock.naturalH)
+            // Igor (Dec 21): valley and basket pinned on the left; the events block scrolls in front of the orders
+            ButtonBlock(store: store, showTray: $showTray, pinned: true)
+                .frame(width: ButtonBlock.cellW, height: ButtonBlock.cellH * 2)
                 .scaleEffect(s, anchor: .topLeading)
-                .frame(width: bw, height: bw / ButtonBlock.naturalW * ButtonBlock.naturalH, alignment: .topLeading)
+                .frame(width: bw, height: ButtonBlock.cellH * 2 * s, alignment: .topLeading)
                 .padding(.leading, 4)
                 .frame(maxHeight: .infinity, alignment: .center)
                 .zIndex(2)
@@ -192,7 +192,15 @@ struct OrderStrip: View {
     }
 
     private func row(_ orders: [Order], _ w: CGFloat) -> some View {
-        HStack(spacing: 6) {
+        let s = min(1, (height - 4) / ButtonBlock.naturalH)
+        return HStack(spacing: 6) {
+            if !FeatureList.available(store).isEmpty {
+                ButtonBlock(store: store, showTray: $showTray, pinned: false)
+                    .frame(width: ButtonBlock.naturalW, height: ButtonBlock.naturalH)
+                    .scaleEffect(s, anchor: .topLeading)
+                    .frame(width: ButtonBlock.naturalW * s, height: ButtonBlock.naturalH * s, alignment: .topLeading)
+                    .frame(height: height - 8)
+            }
             ForEach(orders) { o in
                 OrderCard(store: store, order: o, width: w, height: height - 8)
                     .zIndex(store.orderLine?.order == o.id ? 1 : 0)
@@ -369,6 +377,8 @@ struct LuckyIcon: View {
 struct ButtonBlock: View {
     @ObservedObject var store: GameStore
     @Binding var showTray: Bool
+    /// true: valley + basket (pinned column); false: the event buttons (scroll with the orders).
+    var pinned = false
     static let cellW = FeatureIcon.size + 6
     static let cellH = FeatureIcon.size + 14
     static let naturalW = cellW * 2 + 2
@@ -378,10 +388,12 @@ struct ButtonBlock: View {
         let loc = store.game.currentLocation?.id ?? "square"
         let canRestore = (store.game.nextObject?.stars ?? Int.max) <= store.state.stars
         let all = FeatureList.available(store)
-        let shown = all.count > 4 ? Array(all.prefix(3)) : all
+        let shown = all.count > 6 ? Array(all.prefix(5)) : all
         let more = all.count - shown.count
-        let cols = [GridItem(.fixed(Self.cellW), spacing: 2), GridItem(.fixed(Self.cellW), spacing: 2)]
+        let cols = pinned ? [GridItem(.fixed(Self.cellW), spacing: 0)]
+            : [GridItem(.fixed(Self.cellW), spacing: 2), GridItem(.fixed(Self.cellW), spacing: 2)]
         LazyVGrid(columns: cols, spacing: 0) {
+          if pinned {
             FeatureIcon(store: store, icon: "obj_\(loc)_0_fixed", label: L10n.num(store.state.stars), dot: canRestore,
                         a11y: "loc.\(loc)") {
                 withAnimation(.easeInOut(duration: 0.35)) { store.screen = .valley }
@@ -391,6 +403,7 @@ struct ButtonBlock: View {
             FeatureIcon(store: store, icon: "storage_basket", label: "\(store.state.storage.count)/\(store.state.storageSize)",
                         a11y: "storage.title") { store.present(.storage) }
             .frame(height: Self.cellH, alignment: .top)
+          } else {
             ForEach(shown, id: \.self) { t in
                 FeatureList.view(t, store).frame(height: Self.cellH, alignment: .top)
             }
@@ -400,7 +413,7 @@ struct ButtonBlock: View {
                         .frame(width: FeatureIcon.size, height: FeatureIcon.size)
                         .background(Stretch("btn_round_ring", corner: 0.5))
                         .overlay(alignment: .topTrailing) {
-                            if all.dropFirst(3).contains(where: { FeatureList.isReady($0, store) }) {
+                            if all.dropFirst(5).contains(where: { FeatureList.isReady($0, store) }) {
                                 Sprite("badge_dot").frame(width: 14, height: 14).offset(x: 3, y: -3)
                             }
                         }
@@ -409,6 +422,7 @@ struct ButtonBlock: View {
                 .buttonStyle(Squish())
                 .accessibilityLabel(L10n.t("daily.title"))
             }
+          }
         }
         .environment(\.layoutDirection, .leftToRight)
     }
