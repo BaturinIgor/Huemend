@@ -400,7 +400,13 @@ struct ButtonBlock: View {
             : [GridItem(.fixed(Self.cellW), spacing: 2), GridItem(.fixed(Self.cellW), spacing: 2)]
         LazyVGrid(columns: cols, spacing: 0) {
           if pinned {
-            FeatureIcon(store: store, icon: "obj_\(loc)_0_fixed", label: L10n.num(store.state.stars), dot: canRestore,
+            // the build goal on the main screen (r8): the next object to repair and stars toward it
+            let locDef = store.game.catalog.location(loc)
+            let nextIdx = store.game.nextObject.flatMap { n in locDef?.objects.firstIndex { $0.id == n.id } }
+            let need = store.game.nextObject?.stars
+            FeatureIcon(store: store, icon: nextIdx.map { "obj_\(loc)_\($0)_broken" } ?? "obj_\(loc)_0_fixed",
+                        label: need.map { "\(L10n.num(min(store.state.stars, $0)))/\(L10n.num($0))" } ?? L10n.num(store.state.stars),
+                        dot: canRestore,
                         a11y: "loc.\(loc)") {
                 withAnimation(.easeInOut(duration: 0.35)) { store.screen = .valley }
             }
