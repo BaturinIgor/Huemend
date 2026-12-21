@@ -109,7 +109,7 @@ extension Game {
         if big {
             r.append(.gift(balance.bigOrderGiftTier))
             if state.level >= MiniGames.albumLevel { r.append(.pack(.silver)) }
-            r.append(.gems(3))
+            r.append(.gems(2))
         } else if state.ordersTotal + state.orders.count < 4 {
             // the first orders of the game are generous (Igor: hook the first 10 minutes)
             r.append(.chest(.energy, 0))
@@ -117,10 +117,11 @@ extension Game {
         } else {
             let roll = random()
             if roll < 0.15 { r.append(.energy(min(12, 3 + value / 4))) }
-            else if roll < 0.23 { r.append(.gems(value >= 24 ? 2 : 1)) }
-            else if roll < 0.28, state.level >= 3 { r.append(.chest(.energy, 0)) }
-            else if roll < 0.36, state.level >= 4 { r.append(.chest(.coins, 0)) }
-            else if roll < 0.38, state.level >= 6 { r.append(.rainbow) }
+            // round 11 bots: an everyday player got 81 free gems a day, as much as the smallest pack holds
+            else if roll < 0.20 { r.append(.gems(value >= 24 ? 2 : 1)) }
+            else if roll < 0.25, state.level >= 3 { r.append(.chest(.energy, 0)) }
+            else if roll < 0.33, state.level >= 4 { r.append(.chest(.coins, 0)) }
+            else if roll < 0.35, state.level >= 6 { r.append(.rainbow) }
             if state.level >= MiniGames.albumLevel, random() < orderPackChance { r.append(.pack(.copper)) }
         }
         if Game.miniGamesLive && state.level >= MiniGames.minLevel, big || random() < balance.orderBrushChance {

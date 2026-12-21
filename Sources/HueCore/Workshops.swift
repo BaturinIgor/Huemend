@@ -169,7 +169,7 @@ public extension Game {
         }
         // round 11: crates paid a regular player 330 energy a day on top of everything else
         var rewards: [OrderReward] = [.energy(2 * total)]
-        if total >= 8 { rewards.append(.gems(min(5, total / 6))) }
+        if total >= 10 { rewards.append(.gems(min(4, total / 8))) }
         let roll = random()
         if roll < 0.3 { rewards.append(.pack(total >= 12 ? .silver : .copper)) }
         else if roll < 0.5 { rewards.append(.chest(.energy, min(1, total / 10))) }

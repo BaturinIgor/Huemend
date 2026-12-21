@@ -8,8 +8,8 @@ public enum Drip {
     /// Лунки слева направо: левый край - джекпот, правый - алмазный конверт.
     public static let slots: [Prize] = [
         // round 11: about 9 energy and 0.9 gems a drop (was 21.6 and 2.3)
-        .jackpot, .pack(.gold), .energy(40), .gems(4), .energy(8), .coins(120),
-        .energy(8), .gems(4), .chest(.energy, 1), .pack(.silver), .pack(.diamond)
+        .jackpot, .pack(.gold), .energy(40), .gems(3), .energy(8), .coins(120),
+        .energy(8), .gems(3), .chest(.energy, 1), .pack(.silver), .pack(.diamond)
     ]
 
     static func binomial(_ n: Int, _ k: Int) -> Int {

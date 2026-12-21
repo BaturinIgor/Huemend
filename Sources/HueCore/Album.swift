@@ -94,7 +94,7 @@ public enum Album {
     /// Награда набора: чем тяжелее набор, тем она больше.
     public static func setReward(_ set: Int) -> (energy: Int, gems: Int, chest: Piece, pack: PackKind?) {
         let energy = [40, 50, 60, 80, 100, 120, 150, 180, 220, 260, 320, 400][set]
-        let gems = [5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60][set]
+        let gems = [4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50][set]
         let chest: Piece = set < 4 ? .chest(.energy, 0) : (set < 8 ? .chest(.energy, 1) : .chest(.gems, 1))
         let pack: PackKind? = set < 3 ? nil : (set < 6 ? .silver : (set < 9 ? .gold : .diamond))
         return (energy, gems, chest, pack)

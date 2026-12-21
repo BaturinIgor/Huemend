@@ -71,7 +71,7 @@ public struct Balance: Equatable {
     public var bigOrderGiftTier = 2
     /// A second big order a day for gems (round 11 gem sink): bots showed an everyday player piling
     /// 3.7k free gems by day 45 with nothing to spend them on.
-    public var extraBigOrderGems = 60
+    public var extraBigOrderGems = 80
     public var extraBigOrderLevel = 6
     /// «Золотая долина»: stars for gilding one object of the first location, the step per location, and
     /// coins per star (an order pays about 30 coins per star, so 25 leaves a little for other sinks).
