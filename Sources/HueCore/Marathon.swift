@@ -10,7 +10,7 @@ public extension Game {
         case 1: return [.gems(10), .pack(.copper)]
         case 2: return [.chest(.energy, 1), .rainbow]
         case 3: return [.gems(25), .pack(.silver)]
-        default: return [.chest(.gems, 2), .gift(2), .pack(.gold)]
+        default: return [.chest(.gems, 2), .gift(2), .pack(.gold), .treasurePack]
         }
     }
 

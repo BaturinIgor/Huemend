@@ -79,6 +79,9 @@ public struct GameState: Codable, Equatable {
     public var packsSinceNew: Int = 0
     /// Gold or diamond packs opened since the last golden (5★) card: drives the gold pity.
     public var packsSinceGold: Int = 0
+    /// Treasure packs (event-only special cards, Igor Dec 21): opened since the last diamond card.
+    public var treasureSinceDiamond: Int = 0
+    public var treasureClaimed = false
 
     /// Лавка: слоты, когда обновится сама, день бесплатного обновления; энергия за монеты; декор.
     public var market: [MarketSlot] = []

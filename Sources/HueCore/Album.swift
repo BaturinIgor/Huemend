@@ -152,6 +152,7 @@ extension Game {
         state.dupeStars = 0
         state.setsClaimed = []
         state.albumClaimed = false
+        state.treasureClaimed = false
         state.packsSinceNew = 0
     }
 

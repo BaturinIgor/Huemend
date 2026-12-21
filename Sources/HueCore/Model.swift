@@ -120,6 +120,8 @@ public enum OrderReward: Codable, Hashable {
     case gift(Int)
     case pack(PackKind)
     case rainbow
+    /// Особый конверт: только из верхних наград ивентов, в нём карточка-сокровище (Album.treasures).
+    case treasurePack
 }
 
 /// Заказ жителя. bigOfDay - большой заказ дня с подарком.

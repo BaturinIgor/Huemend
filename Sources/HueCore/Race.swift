@@ -150,7 +150,7 @@ extension Game {
         case .copper?: givePack(.silver)
         case .silver?: givePack(.gold)
         case .gold?: givePack(.gold); givePack(.silver)
-        case .diamond?: givePack(.diamond)
+        case .diamond?: givePack(.diamond); giveTreasurePack()
         case nil: break
         }
         if let skin = r.skin, !state.purchased.contains("skin_" + skin) { state.purchased.append("skin_" + skin); state.equippedSkin = skin }

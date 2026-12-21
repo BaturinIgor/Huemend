@@ -111,6 +111,7 @@ extension Game {
         case .gift(let t): placeOrPend(.gift(t))
         case .pack(let p): givePack(p)
         case .rainbow: placeOrPend(.rainbow)
+        case .treasurePack: giveTreasurePack()
         }
     }
 

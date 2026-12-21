@@ -21,7 +21,7 @@ public extension Game {
         case 4: return [.chest(.gems, 1), .rainbow]
         case 5: return [.gems(400), .energy(600), .pack(.gold)]
         case 6: return [.chest(.gems, 2), .gift(3)]
-        default: return [.chest(.gems, 2), .pack(.diamond), .rainbow]
+        default: return [.chest(.gems, 2), .pack(.diamond), .rainbow, .treasurePack]
         }
     }
 
