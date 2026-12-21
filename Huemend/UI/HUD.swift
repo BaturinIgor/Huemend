@@ -42,11 +42,11 @@ struct TopBar: View {
                 .frame(width: pill)
                 .hudAnchor("energy")
                 .onTapGesture { store.present(.noEnergy) }
-            Counter(icon: "hud_coin", value: L10n.num(s.coins, shortFrom: pill < 96 ? 1000 : 10_000), sub: nil, bump: store.hudBump["coins"] ?? 0, plus: true, narrow: pill < 96)
+            Counter(icon: "hud_coin", value: L10n.num(s.coins, shortFrom: 1000), sub: nil, bump: store.hudBump["coins"] ?? 0, plus: true, narrow: pill < 96)
                 .frame(width: pill)
                 .hudAnchor("coins")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
-            Counter(icon: "hud_gem", value: L10n.num(s.gems, shortFrom: pill < 96 ? 1000 : 10_000), sub: nil, bump: store.hudBump["gems"] ?? 0, plus: true, narrow: pill < 96)
+            Counter(icon: "hud_gem", value: L10n.num(s.gems, shortFrom: 1000), sub: nil, bump: store.hudBump["gems"] ?? 0, plus: true, narrow: pill < 96)
                 .frame(width: pill)
                 .hudAnchor("gems")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
@@ -109,7 +109,7 @@ struct Counter: View {
             Sprite(icon)
             VStack(spacing: -2) {
                 // r5: numbers roll to the new value instead of snapping
-                Text(value).font(Theme.font(20)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
+                Text(value).font(Theme.font(20)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.45)
                     .contentTransition(.numericText())
                     .animation(.easeOut(duration: 0.35), value: value)
                 if let sub { Text(sub).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
