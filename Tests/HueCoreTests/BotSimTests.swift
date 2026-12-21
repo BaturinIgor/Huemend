@@ -63,6 +63,8 @@ struct BotLedger {
     var taps: [String: Int] = [:]
     var frenzies = 0
     var energyPeak = 0
+    /// Steps reached in every finished race.
+    var raceSteps: [Int] = []
 }
 
 struct BotSnap {
@@ -167,6 +169,8 @@ final class Bot {
         return (value, chest, fog)
     }
 
+    var seenRace: RaceState?
+
     @discardableResult
     func act(_ label: String, _ cost: Double, _ body: () -> Bool) -> Bool {
         let e = g.state.energy, c = g.state.coins, m = g.state.gems, lvl = g.state.level
@@ -186,6 +190,10 @@ final class Bot {
         else if b1.value < b0.value { L.valueOut[label, default: 0] += b0.value - b1.value }
         if b1.chest > b0.chest { L.chestIn[label == "поле" ? "слияние сундуков" : source, default: 0] += b1.chest - b0.chest }
         if !wasFrenzy, g.isFrenzy { L.frenzies += 1 }
+        if let cur = g.state.race {
+            if let old = seenRace, old.index != cur.index { L.raceSteps.append(old.stepsGiven) }
+            seenRace = cur
+        }
         if g.state.energy > L.energyPeak { L.energyPeak = g.state.energy }
         var de = g.state.energy - e
         let dc = g.state.coins - c
@@ -878,6 +886,13 @@ final class BotSimTests: XCTestCase {
             let fr = avg(ls.map { Double($0.frenzies) })
             let mins = avg(ls.map { $0.minutes })
             out += row([p.name, f1(fr / Double(last)), f1(mins > 0 ? fr * 10 / mins : 0), f0(avg(ls.map { Double($0.energyPeak) }))])
+        }
+        out += table("Гонка красок за \(last) дней (12 ступеней; сундуки: 3 медный, 6 серебряный, 9 золотой, 12 алмазный)", ["Тип игрока", "гонок закончено", "ступеней в среднем", "медный, %", "серебряный, %", "золотой, %", "алмазный, %"])
+        for (p, snaps, _) in rows {
+            let all = (snaps[last] ?? []).flatMap { $0.ledger.raceSteps }
+            let n = Double(max(1, all.count))
+            func share(_ step: Int) -> String { f0(Double(all.filter { $0 >= step }.count) * 100 / n) }
+            out += row([p.name, f1(Double(all.count) / Double(max(1, (snaps[last] ?? []).count))), f1(Double(all.reduce(0, +)) / n), share(3), share(6), share(9), share(12)])
         }
         out += byDay("Монеты на руках", digits: 0) { Double($0.coins) }
         out += byDay("Кристаллы на руках", digits: 0) { Double($0.gems) }

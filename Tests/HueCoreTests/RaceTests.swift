@@ -100,13 +100,16 @@ final class RaceTests: XCTestCase {
     }
 
     func testDiamondNeedsMoreThanFreeEnergy() {
-        // бесплатная энергия за 3 дня после стартовых дней: восстановление + запас
+        // energy that comes by itself in the 3 days of a race: regeneration plus a full bar
         let free = Int(3 * 86400 / Balance().energyRegen) + Balance().energyMax
         // a point is one first-tier piece; bots (round 11) make about 1.8 of them per energy
         let points = free * 18 / 10
-        XCTAssertGreaterThan(Race.thresholds.last!, points)  // diamond needs extra energy from chests, mini-games or gems
-        XCTAssertLessThan(Race.thresholds.last!, points * 2)
-        XCTAssertLessThan(Race.thresholds[5], points / 2)    // silver is for casual players
+        // round 11 bots: chests, mini-games and the album about triple the bare regeneration for an everyday
+        // player (gold), so diamond sits above that and below what a strong player makes (about 5 times)
+        XCTAssertGreaterThan(Race.thresholds.last!, points * 2)
+        XCTAssertLessThan(Race.thresholds.last!, points * 4)
+        XCTAssertLessThan(Race.thresholds[8], points * 3 / 2)  // gold: an everyday player
+        XCTAssertLessThan(Race.thresholds[5], points / 2)      // silver: a casual player
         XCTAssertEqual(Race.thresholds, Race.thresholds.sorted())
     }
 
