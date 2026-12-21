@@ -187,6 +187,10 @@ public enum GameEvent: Equatable {
     case levelUp(Int)
     case objectRestored(location: String, object: String)
     case locationCompleted(String)
+    /// «Золотая долина»: an object, a whole location, the whole valley is gilded; rewards are already paid.
+    case objectGilded(location: String, object: String, rewards: [OrderReward])
+    case locationGilded(String, rewards: [OrderReward])
+    case valleyGilded(rewards: [OrderReward])
     case chainUnlocked(String)
     case chainCompleted(String)
     case chestMerged(cell: Int, kind: ChestKind, tier: Int)

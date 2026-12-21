@@ -114,12 +114,29 @@ public enum Album {
         let days = cal.range(of: .day, in: .month, for: date)?.count ?? 30
         return ((c.year ?? 0) * 12 + (c.month ?? 1) - 1, days - (c.day ?? 1))
     }
+
+    /// A first album started with fewer days left than this lasts through the next month too.
+    public static let graceDays = 10
+
+    static func daysInMonth(index: Int) -> Int {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "UTC")!
+        guard let d = cal.date(from: DateComponents(year: index / 12, month: index % 12 + 1, day: 1)) else { return 30 }
+        return cal.range(of: .day, in: .month, for: d)?.count ?? 30
+    }
 }
 
 extension Game {
     public var albumMonth: Int { calendarNow.album.index }
     /// Финальный рывок: последние 3 дня месяца карточек падает вдвое больше.
-    public var isAlbumFinal: Bool { calendarNow.album.daysLeft < Album.finalDays }
+    public var isAlbumFinal: Bool { albumDaysLeft < Album.finalDays }
+    /// Days left in the player's album. A first album started in the last days of a month runs through
+    /// the next month too (r10: a Dec 24 install lost its album after 6 days).
+    public var albumDaysLeft: Int {
+        let cal = calendarNow.album
+        guard state.albumMonth > cal.index else { return cal.daysLeft }
+        return cal.daysLeft + Album.daysInMonth(index: state.albumMonth)
+    }
 
     public func cardCount(_ id: String) -> Int { state.cards[id] ?? 0 }
 
@@ -143,11 +160,14 @@ extension Game {
     /// Новый месяц: звезды дублей становятся энергией, альбом начинается заново.
     func refreshAlbum() {
         let m = albumMonth
-        guard state.albumMonth != m else { return }
-        if state.albumMonth != -1, state.dupeStars > 0 {
+        // forward only: a clock moved back never wipes the album
+        guard state.albumMonth < m else { return }
+        let first = state.albumMonth == -1
+        if !first, state.dupeStars > 0 {
             addEnergy(min(300, state.dupeStars))
         }
-        state.albumMonth = m
+        // a first album started in the last days of a month runs through the next month too
+        state.albumMonth = first && calendarNow.album.daysLeft < Album.graceDays ? m + 1 : m
         state.cards = [:]
         state.dupeStars = 0
         state.setsClaimed = []

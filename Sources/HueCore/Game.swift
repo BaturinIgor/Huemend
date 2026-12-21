@@ -186,23 +186,23 @@ public final class Game {
 
     /// Сколько секунд до следующей единицы энергии (nil - энергия полная).
     public var nextEnergyIn: TimeInterval? {
-        guard state.energy < balance.energyMax else { return nil }
+        guard state.energy < energyCap else { return nil }
         return max(0, state.energyUpdatedAt.addingTimeInterval(regenInterval).timeIntervalSince(now()))
     }
 
     public func refreshEnergy() {
         let t = now()
         if state.energyUpdatedAt > t { state.energyUpdatedAt = t }
-        guard state.energy < balance.energyMax else {
+        guard state.energy < energyCap else {
             state.energyUpdatedAt = t
             return
         }
         let interval = regenInterval
         let gained = Int(t.timeIntervalSince(state.energyUpdatedAt) / interval)
         guard gained > 0 else { return }
-        let room = balance.energyMax - state.energy
+        let room = energyCap - state.energy
         if gained >= room {
-            state.energy = balance.energyMax
+            state.energy = energyCap
             state.energyUpdatedAt = t
         } else {
             state.energy += gained
@@ -241,7 +241,6 @@ public final class Game {
         }
         placePendingGenerators()
         breeze(at: t)
-        refreshMarathon()
         refreshWinter()
         refreshWorkshops()
         refreshFountain()
@@ -363,8 +362,10 @@ public final class Game {
         let cost = frenzy || (lvl > 0 && random() < Market.genFreeChance * Double(lvl)) ? 0 : boost
         if cost > 0 {
             guard state.energy >= cost else { return false }
-            if state.energy == balance.energyMax { state.energyUpdatedAt = now() }
+            if state.energy == energyCap { state.energyUpdatedAt = now() }
             state.energy -= cost
+            // the 5-hour window opens with the first paid tap of the day, not with the first launch (r10)
+            refreshMarathon()
             marathonSpend(cost)
         }
         // the lift is paid for with energy: free Rainbow Rush taps never lift (r5 speedrunner hole)

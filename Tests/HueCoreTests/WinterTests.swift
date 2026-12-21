@@ -50,6 +50,26 @@ final class WinterTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(g.state.winterPaid, 3)
     }
 
+    func testPassIsPaidBackInGemsWhenItCannotPayOff() {
+        let clock = Clock()
+        clock.t = Date(timeIntervalSince1970: 1_798_372_800)
+        let g = makeGame(clock)
+        g.testMutate { $0.level = 5 }
+        g.update()
+        guard g.isWinter, let end = g.winterEnds else { return }
+        XCTAssertTrue(g.winterPassOnSale)
+        XCTAssertTrue(g.grantPurchase(Winter.passProduct, transactionId: "t1"))
+        XCTAssertFalse(g.winterPassOnSale)
+        // a second purchase (another device) is paid back in gems
+        let gems = g.state.gems
+        g.grantWinterPass()
+        XCTAssertEqual(g.state.gems, gems + Winter.passRefundGems)
+        // no pass on the shelf in the last 48 hours
+        g.testMutate { $0.winterPass = false }
+        clock.t = end.addingTimeInterval(-47 * 3600)
+        if g.isWinter { XCTAssertFalse(g.winterPassOnSale) }
+    }
+
     func testAllStepsGiveSkin() {
         let clock = Clock()
         clock.t = Date(timeIntervalSince1970: 1_798_372_800)

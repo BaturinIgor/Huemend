@@ -13,6 +13,10 @@ public enum Winter {
     public static let steps = [40, 120, 250, 450, 750, 1150, 1700, 2400, 3300, 4500]
     public static let passProduct = "winter_pass"
     public static let passBonusLights = 300
+    /// A pass that can no longer pay off (bought twice, or after the event) is paid back in gems.
+    public static let passRefundGems = 500
+    /// The pass leaves the shelf this long before the event ends.
+    public static let passLastCall: TimeInterval = 48 * 3600
     /// Screenshots / QA: pretend the event is on.
     public static var force = false
 
@@ -55,6 +59,11 @@ public extension Game {
     var isWinter: Bool { winterSeason != nil && state.winterSeason == winterSeason }
     var winterNext: Int? { state.winterPaid < Winter.steps.count ? state.winterPaid : nil }
     var winterEnds: Date? { state.winterSeason.flatMap { Winter.end(of: $0) } }
+    /// The pass is offered only while it can still pay off: not owned, more than 48 h left, steps left to climb.
+    var winterPassOnSale: Bool {
+        guard isWinter, !state.winterPass, state.winterPaid < Winter.steps.count - 1, let end = winterEnds else { return false }
+        return end.timeIntervalSince(now()) > Winter.passLastCall
+    }
 
     /// Opens the event (stove on the board) or, after it, melts the leftovers into coins.
     internal func refreshWinter() {
@@ -128,7 +137,8 @@ public extension Game {
 
     /// The paid holiday pass: lights ×2 for the rest of the event + an instant head start.
     func grantWinterPass() {
-        guard !state.winterPass else { return }
+        // bought a second time, or the purchase landed after the event: gems instead of nothing
+        guard isWinter, !state.winterPass else { state.gems += Winter.passRefundGems; return }
         state.winterPass = true
         if isWinter { addWinterLights(Winter.passBonusLights) }
     }

@@ -71,6 +71,7 @@ struct BotSnap {
     var level = 0
     var location = 0
     var objects = 0
+    var gilded = 0
     var orders = 0
     var openCells = 0
     var coins = 0
@@ -275,6 +276,12 @@ final class Bot {
             if g.state.locationIndex != loc, locationDay[loc] == nil { locationDay[loc] = day }
             if g.valleyFinished, finishedDay == nil { finishedDay = day; locationDay[loc] = day }
             if ok { return true }
+        }
+        // the golden lap: gild the next object as soon as stars and coins allow
+        if g.canGild, act("позолота", 6.0, { g.gild() }) { return true }
+        // a second big order for gems: everyone who spends gems at all, except novices and savers
+        if p.gemsForEnergy, p.skill != .novice, g.extraBigOrderAvailable, g.state.gems >= g.extraBigOrderPrice + 60 {
+            if act("второй большой заказ", 4.0, { g.buyExtraBigOrder() }) { return true }
         }
         let v = scan()
         var reserved = Set<Int>()
@@ -607,7 +614,10 @@ final class Bot {
         var n = 0
         while n < 12 {
             n += 1
-            let coins = g.state.coins
+            // the golden lap comes first once its stars are there: other sinks get what is left
+            let gold = g.nextGolden
+            let reserve = gold.map { g.state.stars >= $0.stars / 2 ? $0.coins : 0 } ?? 0
+            let coins = g.state.coins - reserve
             // cheapest generator upgrade
             var gen: (String, Int)?
             for chain in g.state.unlockedChains.sorted() {
@@ -636,12 +646,13 @@ final class Bot {
                 }
             }
             if g.fountainOpen, g.fountainNext != nil, coins >= 4000 {
-                if act("фонтан", 5, { !g.throwCoins(coins >= 8000 ? 2000 : 500).isEmpty || g.state.coins < coins }) { continue }
+                let had = g.state.coins
+                if act("фонтан", 5, { !g.throwCoins(coins >= 8000 ? 2000 : 500).isEmpty || g.state.coins < had }) { continue }
             }
             if g.wardrobeOpen, coins >= 9000 {
                 var done = false
                 for w in Workshops.order where g.workshopAvailable(w) && !done {
-                    for k in 0..<Wardrobe.prices.count where !g.ownsOutfit(w, k) && g.state.coins >= Wardrobe.prices[k] + 2000 {
+                    for k in 0..<Wardrobe.prices.count where !g.ownsOutfit(w, k) && coins >= Wardrobe.prices[k] + 2000 {
                         if act("гардероб", 6, { g.buyOutfit(w, k) }) { done = true; break }
                     }
                 }
@@ -654,7 +665,8 @@ final class Bot {
             var wanted = Set<String>()
             for o in g.state.orders { for m in g.missing(for: o) { wanted.insert(m.key) } }
             for (i, slot) in g.market.enumerated() where !slot.sold && slot.currency == .coins {
-                if case .item(let it) = slot.goods, wanted.contains(it.key), g.state.coins >= slot.price + 500, g.emptyCount > 1 {
+                let spare = g.state.coins - (g.nextGolden?.coins ?? 0)
+                if case .item(let it) = slot.goods, wanted.contains(it.key), spare >= slot.price + 500, g.emptyCount > 1 {
                     act("лавка", 5) { g.buyMarketSlot(i) }
                 }
             }
@@ -709,6 +721,7 @@ final class Bot {
         s.level = g.state.level
         s.location = g.state.locationIndex
         s.objects = g.state.restored.count
+        s.gilded = g.state.gilded.count
         s.orders = g.state.ordersTotal
         s.openCells = g.state.cells.filter { if case .fog? = $0 { return false }; return true }.count
         s.coins = g.state.coins
@@ -767,6 +780,11 @@ final class BotSimTests: XCTestCase {
             case "giftDropChance": balance.giftDropChance = x
             case "generatorUpgradeChance": balance.generatorUpgradeChance = x
             case "finishedStarCoins": balance.finishedStarCoins = Int(x)
+            case "extraBigOrderGems": balance.extraBigOrderGems = Int(x)
+            case "extraBigOrderLevel": balance.extraBigOrderLevel = Int(x)
+            case "goldenStarsBase": balance.goldenStarsBase = Int(x)
+            case "goldenStarsStep": balance.goldenStarsStep = Int(x)
+            case "goldenCoinsPerStar": balance.goldenCoinsPerStar = Int(x)
             default: XCTFail("unknown balance key \(kv[0])")
             }
         }
@@ -823,6 +841,7 @@ final class BotSimTests: XCTestCase {
         }
         out += byDay("Уровень по дням", digits: 1) { Double($0.level) }
         out += byDay("Починено объектов долины (всего 64, по 8 на локацию)", digits: 1) { Double($0.objects) }
+        out += byDay("Позолочено объектов («Золотая долина», всего 64; открывается после восьмой локации)", digits: 1) { Double($0.gilded) }
         out += byDay("Открытых клеток поля (из 63)", digits: 0) { Double($0.openCells) }
         out += byDay("Заказов сдано", digits: 0) { Double($0.orders) }
 

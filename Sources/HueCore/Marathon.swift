@@ -24,7 +24,13 @@ public extension Game {
         state.marathonPaid < balance.marathonSteps.count ? state.marathonPaid : nil
     }
 
-    /// Opens today's window on the first visit of the day from the unlock level.
+    /// Today's window is still closed and opens with the next paid generator tap.
+    var marathonWaiting: Bool {
+        state.level >= balance.marathonLevel && now().utcDay > state.marathonDay
+    }
+
+    /// Opens today's window on the first paid generator tap of the day from the unlock level
+    /// (r10: it used to open on the first launch and ran out while the player was away).
     internal func refreshMarathon() {
         let day = now().utcDay
         // only forward: turning the clock back never restarts a finished day (r5)

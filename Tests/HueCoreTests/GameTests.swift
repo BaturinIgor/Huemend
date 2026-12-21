@@ -95,7 +95,13 @@ final class BoardTests: XCTestCase {
         g.testSet(60, .generator(Generator("paint", 0)))
         g.testMutate { $0.level = 9; $0.energy = 100; $0.energyUpdatedAt = clock.t; $0.gems = 0 }
         g.tick()
+        // the window waits for the first paid tap of the day
+        XCTAssertFalse(g.isMarathon)
+        XCTAssertTrue(g.marathonWaiting)
+        XCTAssertTrue(g.tap(at: 60))
         XCTAssertTrue(g.isMarathon)
+        XCTAssertFalse(g.marathonWaiting)
+        XCTAssertEqual(g.state.marathonSpent, 1)
         g.marathonSpend(260)
         XCTAssertEqual(g.state.marathonPaid, 2)
         XCTAssertEqual(g.state.gems, 5)
