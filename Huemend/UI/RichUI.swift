@@ -95,6 +95,8 @@ struct RewardTile: View {
     var size: CGFloat = 52
     var look: Look = .plain
     var beat = 0
+    /// Show «×1» for chests, packs and the rainbow too (they have no amount of their own).
+    var countOne = false
 
     var body: some View {
         ZStack {
@@ -102,8 +104,8 @@ struct RewardTile: View {
             Sprite(OrderCard.icon(reward)).frame(width: size * 0.68, height: size * 0.68)
                 .offset(y: -size * 0.04)
                 .saturation(look == .done ? 0.2 : 1).opacity(look == .done ? 0.55 : 1)
-            if let n = OrderCard.amount(reward) {
-                Outlined(text: "\(n)", size: max(11, size * 0.26))
+            if let n = OrderCard.amount(reward) ?? (countOne ? 1 : nil) {
+                Outlined(text: OrderCard.amount(reward) == nil ? "×\(n)" : "\(n)", size: max(11, size * 0.26))
                     .offset(x: size * 0.18, y: size * 0.3)
             }
             if look == .done {

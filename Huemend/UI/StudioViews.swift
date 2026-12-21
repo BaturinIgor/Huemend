@@ -451,6 +451,7 @@ struct LotteryPopup: View {
     @State private var shake = false
     @State private var pops = 0
     @State private var spin = false
+    @State private var odds = false
 
     var body: some View {
         let g = store.game, s = store.state
@@ -481,20 +482,28 @@ struct LotteryPopup: View {
                 }
             }
             .overlay { if reveal, let r = last { revealView(r, w: w, h: h) } }
+            .overlay(alignment: .topTrailing) {
+                Button { Sound.play(.click); withAnimation { odds.toggle() } } label: {
+                    ZStack {
+                        Circle().fill(Theme.ink.opacity(0.55)).frame(width: 34, height: 34)
+                        Image(systemName: "questionmark").font(.system(size: 17, weight: .black)).foregroundColor(.white)
+                    }
+                }
+                .buttonStyle(Squish()).padding(8)
+                .accessibilityLabel(L10n.t("lottery.odds"))
+            }
             luckMeter(w)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
-                ForEach(Array(Lottery.prizes.enumerated()), id: \.offset) { i, p in
-                    let jackpot = i == Lottery.prizes.count - 1
-                    VStack(spacing: 2) {
+            if odds { oddsList(w) } else {
+                let tile: CGFloat = PopupHost.compact ? 48 : 56
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
+                    ForEach(Array(Lottery.prizes.enumerated()), id: \.offset) { i, p in
+                        let jackpot = i == Lottery.prizes.count - 1
                         ZStack {
-                            if jackpot { HaloGlow(size: 66) }
-                            RewardTile(reward: p.reward, size: PopupHost.compact ? 46 : 52,
-                                       look: jackpot || (reveal && last == p.reward) ? .next : .plain, beat: pops)
+                            if jackpot { HaloGlow(size: tile * 1.3) }
+                            RewardTile(reward: p.reward, size: tile, look: jackpot || (reveal && last == p.reward) ? .next : .plain,
+                                       beat: pops, countOne: true)
                         }
-                        .frame(height: PopupHost.compact ? 48 : 54)
-                        Text("\(p.weight * 100 / Lottery.totalWeight)%").font(Theme.num(12)).foregroundColor(.white)
-                            .padding(.horizontal, 8).padding(.vertical, 1)
-                            .background(Capsule().fill(Self.tint(p.weight)))
+                        .frame(height: tile + 2)
                     }
                 }
             }
@@ -505,6 +514,28 @@ struct LotteryPopup: View {
                 Text(L10n.t("lottery.left", 0)).font(Theme.font(13)).foregroundColor(Theme.ink)
             }
         }
+    }
+
+    /// The honest odds, behind the «?»: every prize with its chance, one per line.
+    private func oddsList(_ w: CGFloat) -> some View {
+        VStack(spacing: 3) {
+            Text(L10n.t("lottery.odds")).font(Theme.font(13)).foregroundColor(Theme.ink)
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 3) {
+                ForEach(Array(Lottery.prizes.enumerated()), id: \.offset) { _, p in
+                    HStack(spacing: 4) {
+                        Sprite(OrderCard.icon(p.reward)).frame(width: 24, height: 24)
+                        Text(OrderCard.amount(p.reward).map { "\($0)" } ?? "×1").font(Theme.num(13)).foregroundColor(Theme.ink)
+                        Spacer(minLength: 0)
+                        Text("\(p.weight * 100 / Lottery.totalWeight)%").font(Theme.num(13)).foregroundColor(.white)
+                            .padding(.horizontal, 7).background(Capsule().fill(Self.tint(p.weight)))
+                    }
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.5)))
+                }
+            }
+        }
+        .frame(width: w)
+        .onTapGesture { withAnimation { odds = false } }
     }
 
     private func luckMeter(_ w: CGFloat) -> some View {
@@ -544,7 +575,7 @@ struct LotteryPopup: View {
             HaloGlow(color: jackpot ? Theme.gold : .white, size: h * 0.9)
             BurstPop(trigger: pops, sprite: "paint_burst_\(pops % 4)", size: h * 0.9)
             VStack(spacing: 4) {
-                RewardTile(reward: r, size: h * 0.48, look: .next, beat: pops)
+                RewardTile(reward: r, size: h * 0.48, look: .next, beat: pops, countOne: true)
                 if jackpot { Outlined(text: L10n.t("lottery.jackpot"), size: 22, color: Theme.gold) }
             }
             .transition(.scale(scale: 0.2).combined(with: .opacity))

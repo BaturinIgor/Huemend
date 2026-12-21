@@ -20,10 +20,10 @@ public enum Lottery {
     public static let minLevel = 7
     public static let ticketCoins = 300
     public static let dailyTickets = 5
-    /// Nine prizes, rarest last (the gold pack is the jackpot). Weights sum to 100 = percent.
+    /// Twelve prizes, rarest last (the gold pack is the jackpot). Weights sum to 100 = percent.
     public static let prizes: [(weight: Int, reward: OrderReward)] = [
-        (26, .energy(20)), (18, .gems(5)), (14, .pack(.copper)), (12, .chest(.energy, 0)), (8, .rainbow),
-        (8, .gems(15)), (6, .chest(.gems, 1)), (5, .pack(.silver)), (3, .pack(.gold)),
+        (20, .energy(20)), (14, .gems(5)), (10, .energy(50)), (12, .pack(.copper)), (10, .chest(.energy, 0)), (7, .rainbow),
+        (7, .gems(15)), (6, .chest(.coins, 1)), (5, .chest(.gems, 1)), (4, .pack(.silver)), (2, .gems(50)), (3, .pack(.gold)),
     ]
     public static var jackpot: OrderReward { prizes[prizes.count - 1].reward }
     /// Luck meter: every draw without the jackpot adds one; the 10th is the jackpot for sure.
