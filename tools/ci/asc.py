@@ -810,8 +810,9 @@ def _upload_asset(kind, rel_name, rel_type, rel_id, path, extra):
         hdr = {h["name"]: h["value"] for h in op.get("requestHeaders") or []}
         up = requests.request(op["method"], op["url"], data=data[op["offset"]: op["offset"] + op["length"]], headers=hdr, timeout=120)
         if up.status_code >= 400: raise RuntimeError(f"upload -> {up.status_code}")
-    call("PATCH", f"/{kind}/{x['id']}", {"data": {"type": kind, "id": x["id"],
-        "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+    at = {"uploaded": True}
+    if kind != "appEventScreenshots": at["sourceFileChecksum"] = hashlib.md5(data).hexdigest()
+    call("PATCH", f"/{kind}/{x['id']}", {"data": {"type": kind, "id": x["id"], "attributes": at}})
     return x["id"]
 
 def cmd_event(name="winter"):
@@ -841,8 +842,11 @@ def cmd_event(name="winter"):
                 a["locale"] = loc
                 lid = call("POST", "/appEventLocalizations", {"data": {"type": "appEventLocalizations", "attributes": a,
                     "relationships": {"appEvent": {"data": {"type": "appEvents", "id": ev["id"]}}}}})["data"]["id"]
-            shots = paged(f"/v1/appEventLocalizations/{lid}/appEventScreenshots")
-            got = {x["attributes"].get("appEventAssetType") for x in shots}
+            got = set()
+            for x in paged(f"/v1/appEventLocalizations/{lid}/appEventScreenshots"):
+                st = ((x["attributes"].get("assetDeliveryState") or {}).get("state"))
+                if st in ("COMPLETE", "UPLOAD_COMPLETE"): got.add(x["attributes"].get("appEventAssetType"))
+                else: call("DELETE", f"/appEventScreenshots/{x['id']}")
             for t, f in (("EVENT_CARD", cfg["card"]), ("EVENT_DETAILS_PAGE", cfg["detail"])):
                 if t not in got:
                     _upload_asset("appEventScreenshots", "appEventLocalization", "appEventLocalizations", lid,
