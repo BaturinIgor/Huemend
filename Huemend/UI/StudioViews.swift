@@ -507,7 +507,6 @@ struct LotteryPopup: View {
                     }
                 }
             }
-            .environment(\.layoutDirection, .leftToRight)
             if g.lotteryLeft > 0 {
                 CoinCostButton(price: Lottery.ticketCoins, have: s.coins, label: L10n.t("lottery.draw"), size: 17) { draw() }
             } else {
