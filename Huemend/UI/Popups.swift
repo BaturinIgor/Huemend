@@ -33,6 +33,9 @@ struct PopupHost: View {
         case .album(let set): AlbumPopup(store: store, width: width, openSet: set)
         case .marathon: MarathonPopup(store: store, clock: store.clock, width: width)
         case .winter: WinterPopup(store: store, clock: store.clock, width: width)
+        case .workshops: WorkshopsPopup(store: store, clock: store.clock, width: width)
+        case .fountain: FountainPopup(store: store, width: width)
+        case .wardrobe: WardrobePopup(store: store, width: width)
         case .calendar: CalendarPopup(store: store, width: width)
         case .ladder: LadderPopup(store: store, clock: store.clock, width: width)
         }

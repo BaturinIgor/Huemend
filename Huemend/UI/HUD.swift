@@ -219,7 +219,7 @@ struct OrderStrip: View {
 /// Every feature button the player has unlocked, most urgent first (a gift waiting beats a timer).
 @MainActor
 enum FeatureList {
-    enum Tile: Hashable { case boost, daily, calendar, winter, marathon, ladder, race, mini, album, lucky }
+    enum Tile: Hashable { case boost, daily, calendar, winter, workshops, fountain, wardrobe, marathon, ladder, race, mini, album, lucky }
 
     static func available(_ store: GameStore) -> [Tile] {
         let g = store.game, s = store.state
@@ -236,6 +236,9 @@ enum FeatureList {
         // paid: never before the chapter-1 finale (r5 rule)
         add(.ladder, done && g.isLadderOpen && s.locationIndex >= 1)
         add(.mini, done && Game.miniGamesLive && s.level >= MiniGames.minLevel)
+        add(.workshops, done && g.workshopsOpen, Workshops.order.contains { g.workshopReady($0) > 0 } || s.deliveries.indices.contains { g.canShip($0) })
+        add(.fountain, done && g.fountainOpen && g.fountainNext != nil)
+        add(.wardrobe, done && g.wardrobeOpen)
         add(.lucky, (s.luckyBoostUntil ?? .distantPast) > Date())
         return ready + rest
     }
@@ -245,6 +248,9 @@ enum FeatureList {
         switch t {
         case .calendar: return store.game.calendarReady
         case .daily: return store.game.canClaimQuestChest
+        case .workshops:
+            let g = store.game
+            return Workshops.order.contains { g.workshopReady($0) > 0 } || g.state.deliveries.indices.contains { g.canShip($0) }
         default: return false
         }
     }
@@ -288,6 +294,15 @@ enum FeatureList {
             let packs = s.packs.values.reduce(0, +)
             FeatureIcon(store: store, icon: "ui_album", label: packs > 0 ? "\(packs)" : nil, dot: packs > 0,
                         bumpKey: "album", a11y: "album.title") { store.present(.album(nil)) }
+        case .workshops:
+            FeatureIcon(store: store, icon: "workshop_willow_\(max(0, g.workshopLevel("willow") - 1))",
+                        dot: isReady(.workshops, store), a11y: "ws.title") { store.present(.workshops) }
+        case .fountain:
+            FeatureIcon(store: store, icon: "fountain_\(g.fountainStage)",
+                        label: g.fountainNext.map { "\(L10n.num(s.fountainCoins, shortFrom: 1000))/\(L10n.num(Fountain.steps[$0], shortFrom: 1000))" },
+                        a11y: "fountain.title") { store.present(.fountain) }
+        case .wardrobe:
+            FeatureIcon(store: store, icon: "outfit_willow_1", a11y: "wardrobe.title") { store.present(.wardrobe) }
         case .lucky:
             LuckyIcon(store: store, clock: store.clock)
         }
@@ -611,7 +626,7 @@ struct OrderCard: View {
                 // r8: the sprite never gets wider than its slot, so only the waist (under the ticket) is cut
                 // Igor (Dec 21): no gap: the villager's waist goes straight into the ticket
                 let sh = min(topH / 0.68, width * 0.74 / 0.85)
-                Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
+                Sprite(store.villagerSprite(order.villager, ready: ready))
                     .frame(width: sh * 0.85, height: sh)
                     .offset(y: sh * 0.3)
                     .frame(width: width * 0.78, height: topH + 10, alignment: .bottom)

@@ -52,6 +52,9 @@ enum Overlay: Equatable {
     case album(Int?)
     case marathon
     case winter
+    case workshops
+    case fountain
+    case wardrobe
     case ladder
     case calendar
 }
@@ -518,6 +521,42 @@ final class GameStore: ObservableObject {
             Track.log("decor_buy", ["location": location, "kind": kind])
         } else { Sound.play(.fail) }
     }
+
+    // MARK: valley workshops, fountain, wardrobe (coin sinks)
+    /// The villager's picture on the order strip: the outfit they wear, the happy face when ready.
+    func villagerSprite(_ v: String, ready: Bool) -> String {
+        if !ready, let k = state.wearing[v], Art.has("outfit_\(v)_\(k)") { return "outfit_\(v)_\(k)" }
+        return "vil_\(v)_\(ready ? "joy" : "master")"
+    }
+    func upgradeWorkshop(_ v: String) {
+        let first = game.workshopLevel(v) == 0
+        if game.upgradeWorkshop(v) {
+            Sound.play(.sparkle); Haptic.rigid(); rev += 1; save()
+            Track.log(first ? "workshop_build" : "workshop_upgrade", ["villager": v, "level": game.workshopLevel(v)])
+        } else { Sound.play(.fail) }
+    }
+    func collectWorkshop(_ v: String) {
+        if game.collectWorkshop(v) > 0 { Sound.play(.coin); Haptic.light(); rev += 1; save() }
+    }
+    func hireCourier() {
+        if game.hireCourier() { Sound.play(.sparkle); rev += 1; save(); Track.log("courier_hire", [:]) } else { Sound.play(.fail) }
+    }
+    func ship(_ i: Int) {
+        if game.ship(i) { Sound.play(.win); Haptic.rigid(); rev += 1; save(); Track.log("crate_ship", ["done": state.deliveriesDone]) } else { Sound.play(.fail) }
+    }
+    func skipDelivery(_ i: Int) {
+        if game.skipDelivery(i) { Sound.play(.click); rev += 1; save() } else { Sound.play(.fail) }
+    }
+    func throwCoins(_ n: Int) {
+        let steps = game.throwCoins(n)
+        guard state.fountainCoins > 0 else { Sound.play(.fail); return }
+        Sound.play(steps.isEmpty ? .coin : .win); Haptic.light(); rev += 1; save()
+        for k in steps { Track.log("fountain_step", ["step": k]) }
+    }
+    func buyOutfit(_ v: String, _ k: Int) {
+        if game.buyOutfit(v, k) { Sound.play(.sparkle); Haptic.rigid(); rev += 1; save(); Track.log("outfit_buy", ["villager": v, "k": k]) } else { Sound.play(.fail) }
+    }
+    func wear(_ v: String, _ k: Int?) { game.wear(v, k); Sound.play(.click); rev += 1; save() }
 
     /// Generator workshop level (coins).
     func upgradeGenerator(_ chain: String) {
