@@ -42,11 +42,11 @@ struct TopBar: View {
                 .frame(width: pill)
                 .hudAnchor("energy")
                 .onTapGesture { store.present(.noEnergy) }
-            Counter(icon: "hud_coin", value: L10n.num(s.coins, shortFrom: pill < 96 ? 1000 : 10_000), sub: nil, bump: store.hudBump["coins"] ?? 0, plus: true)
+            Counter(icon: "hud_coin", value: L10n.num(s.coins, shortFrom: pill < 96 ? 1000 : 10_000), sub: nil, bump: store.hudBump["coins"] ?? 0, plus: true, narrow: pill < 96)
                 .frame(width: pill)
                 .hudAnchor("coins")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
-            Counter(icon: "hud_gem", value: L10n.num(s.gems, shortFrom: pill < 96 ? 1000 : 10_000), sub: nil, bump: store.hudBump["gems"] ?? 0, plus: true)
+            Counter(icon: "hud_gem", value: L10n.num(s.gems, shortFrom: pill < 96 ? 1000 : 10_000), sub: nil, bump: store.hudBump["gems"] ?? 0, plus: true, narrow: pill < 96)
                 .frame(width: pill)
                 .hudAnchor("gems")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
@@ -100,6 +100,8 @@ struct Counter: View {
     let sub: String?
     let bump: Int
     var plus = false
+    /// Narrow phones (SE): the digits get a little more of the plaque.
+    var narrow = false
     @State private var scale: CGFloat = 1
 
     var body: some View {
@@ -113,8 +115,8 @@ struct Counter: View {
                 if let sub { Text(sub).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
             }
             .frame(maxWidth: .infinity)
-            .padding(.leading, 33)
-            .padding(.trailing, plus ? 22 : 10)
+            .padding(.leading, narrow ? 27 : 33)
+            .padding(.trailing, plus ? (narrow ? 19 : 22) : 10)
             if plus {
                 // the genre's "+": a neat round green button inside the plaque's end, never over the digits
                 Text("+").font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundColor(.white)
