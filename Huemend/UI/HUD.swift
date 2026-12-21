@@ -434,30 +434,30 @@ struct OrderCard: View {
         .accessibilityAddTraits(.isButton)
     }
 
-    /// The genre's reward pills: a short column right of the villager, "+N" when more don't fit.
+    /// The genre's reward pills (Merge Restyle): small, one width, see-through dark, white numbers.
     private func rewardPills(_ h: CGFloat) -> some View {
         let all = Self.entries(order)
-        let cap = max(1, Int((h + 2) / 22))
+        let cap = max(1, Int((h + 2) / 19))
         let shown = all.count > cap ? Array(all.prefix(cap - 1)) : all
         let hidden = all.count - shown.count
+        let pillW: CGFloat = 48
         return VStack(alignment: .trailing, spacing: 2) {
             ForEach(shown, id: \.self) { e in
                 HStack(spacing: 2) {
-                    Sprite(e.icon).frame(width: 15, height: 15)
+                    Sprite(e.icon).frame(width: 13, height: 13)
                         .colorMultiply(e.tint == nil ? .white : Self.tintColor(e.tint))
-                    if let t = e.text {
-                        Text(t).font(Theme.font(12)).foregroundColor(.white).fixedSize()
-                            .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
-                    }
+                    Text(e.text ?? "").font(Theme.font(12)).foregroundColor(.white)
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.horizontal, 5).frame(height: 20)
-                .background(Stretch("reward_chip", corner: 0.45))
+                .padding(.horizontal, 4)
+                .frame(width: pillW, height: 17)
+                .background(RoundedRectangle(cornerRadius: 6).fill(Color.black.opacity(0.38)))
             }
             if hidden > 0 {
-                Text("+\(hidden)").font(Theme.font(12)).foregroundColor(.white).fixedSize()
-                    .shadow(color: Theme.ink.opacity(0.9), radius: 0, x: 1, y: 1)
-                    .padding(.horizontal, 6).frame(height: 20)
-                    .background(Stretch("reward_chip", corner: 0.45))
+                Text("+\(hidden)").font(Theme.font(12)).foregroundColor(.white)
+                    .frame(width: pillW, height: 17)
+                    .background(RoundedRectangle(cornerRadius: 6).fill(Color.black.opacity(0.38)))
             }
         }
         .padding(.top, 2)

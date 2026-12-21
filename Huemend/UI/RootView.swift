@@ -43,8 +43,6 @@ struct RootView: View {
                     VStack(spacing: 4) {
                         TopBar(store: store, width: UW)
                             .frame(height: 56)
-                        OrderStrip(store: store, width: UW, height: orderH)
-                            .zIndex(5)
                         // the event/boost row never hides (r5: Plum lines used to replace it); lines float over the board top
                         // r7 (both review rounds): Plum's tips and the villagers' lines live in their own row
                         // above the board and never cover cells; the combo meter shows here otherwise
@@ -63,6 +61,10 @@ struct RootView: View {
                         .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
                         .animation(.easeInOut(duration: 0.2), value: store.orderLine)
                         Spacer(minLength: 0)
+                        // Igor (Dec 21): the villagers stand right on the board's top edge, like Merge Restyle
+                        OrderStrip(store: store, width: UW, height: orderH)
+                            .zIndex(5)
+                            .padding(.bottom, -6)
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(4)
                             .background(Stretch("panel_dark", corner: 0.2).opacity(0.8))
