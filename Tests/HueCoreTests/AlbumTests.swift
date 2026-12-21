@@ -147,6 +147,32 @@ final class AlbumTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(g.state.energy, 200)
     }
 
+    func testFirstAlbumStartedLateInAMonthLastsThroughTheNext() {
+        let clock = Clock()
+        clock.t = Date(timeIntervalSince1970: 1_798_113_600)   // 2026-12-24 12:00 UTC
+        let g = makeGame(clock)
+        g.refreshAlbum()
+        g.testMutate { $0.cards["s0c0"] = 1 }
+        XCTAssertEqual(g.state.albumMonth, g.albumMonth + 1)
+        XCTAssertEqual(g.albumDaysLeft, 7 + 31)
+        XCTAssertFalse(g.isAlbumFinal)
+        clock.t = Date(timeIntervalSince1970: 1_799_150_400)   // 2027-01-05: still the same album
+        g.update()
+        g.refreshAlbum()
+        XCTAssertEqual(g.state.cards["s0c0"], 1)
+        XCTAssertEqual(g.albumDaysLeft, 26)
+        clock.t = Date(timeIntervalSince1970: 1_801_569_600)   // 2027-02-02: a new album
+        g.update()
+        g.refreshAlbum()
+        XCTAssertTrue(g.state.cards.isEmpty)
+        // a clock moved back never wipes it
+        g.testMutate { $0.cards["s0c0"] = 1 }
+        clock.t = Date(timeIntervalSince1970: 1_799_150_400)
+        g.update()
+        g.refreshAlbum()
+        XCTAssertEqual(g.state.cards["s0c0"], 1)
+    }
+
     func testBigOrderGivesSilverPack() {
         let clock = Clock()
         let g = freshGame(clock)
@@ -180,6 +206,9 @@ final class AlbumTests: XCTestCase {
             st.restored = loc.objects.map { "\(loc.id)/\($0.id)" }
         }
         XCTAssertTrue(g.valleyFinished)
+        // the golden lap keeps stars for gilding; they turn into coins only when all is gilded
+        g.testMutate { st in st.gilded = g.catalog.locations.flatMap { l in l.objects.map { "\(l.id)/\($0.id)" } } }
+        XCTAssertTrue(g.goldenFinished)
         let order = Order(id: 79, villager: "bun", needs: [Item("paint", 1)], coins: 0, stars: 3, xp: 0)
         g.testMutate { $0.orders = [order]; $0.coins = 0; $0.stars = 0 }
         g.testSet(0, .item(Item("paint", 1)))

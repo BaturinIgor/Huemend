@@ -17,6 +17,8 @@ public struct GameState: Codable, Equatable {
     public var ordersTotal: Int = 0
     /// День (номер дня UTC), за который уже выдан большой заказ.
     public var bigOrderDay: Int = Int.min
+    /// День UTC, когда куплен второй большой заказ за кристаллы.
+    public var bigOrderExtraDay: Int = Int.min
 
     /// Склад: что угодно подвижное (предметы, сундуки, подарки, генераторы, капли).
     public var storage: [Piece] = []
@@ -46,6 +48,10 @@ public struct GameState: Codable, Equatable {
     /// Локации: текущая (индекс в каталоге) и починенные объекты ("square/fountain").
     public var locationIndex: Int = 0
     public var restored: [String] = []
+    /// «Золотая долина»: gilded objects ("square/fountain"), in the order they were gilded.
+    public var gilded: [String] = []
+    /// Added to the energy bar's size by gilded locations.
+    public var energyCapBonus: Int = 0
 
     /// Текущая гонка красок (nil - не идет или еще не началась у игрока).
     public var race: RaceState?

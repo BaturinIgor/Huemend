@@ -24,6 +24,31 @@ extension Game {
         }
     }
 
+    /// A second big order today for gems: offered once the day's own big order is delivered.
+    /// Honest sink: the price buys an order card with its rewards shown, the player still has to fill it.
+    public var extraBigOrderAvailable: Bool {
+        let today = now().utcDay
+        // forward only: a clock moved back never sells another one
+        return state.level >= balance.extraBigOrderLevel && state.bigOrderDay == today && today > state.bigOrderExtraDay
+            && !state.orders.contains(where: { $0.bigOfDay })
+    }
+
+    public var extraBigOrderPrice: Int { balance.extraBigOrderGems }
+
+    @discardableResult
+    public func buyExtraBigOrder() -> Bool {
+        events = []
+        tick()
+        guard extraBigOrderAvailable, state.gems >= extraBigOrderPrice else { return false }
+        state.gems -= extraBigOrderPrice
+        state.bigOrderExtraDay = now().utcDay
+        var order = makeOrder(big: true)
+        // gems were just paid for it: the card gives everything a big order gives except gems
+        order.extras = order.extras?.filter { if case .gems = $0 { return false }; return true }
+        state.orders.insert(order, at: 0)
+        return true
+    }
+
     func makeOrder(big: Bool) -> Order {
         // a villager who is not already waiting, and never the same list twice on screen
         let busy = Set(state.orders.map(\.villager))
@@ -172,8 +197,8 @@ extension Game {
         for cell in m.cells { state.cells[cell] = nil }
         state.orders.remove(at: idx)
         state.coins += order.coins * mult * (100 + wardrobeBonus) / 100
-        if valleyFinished {
-            // nothing left to restore: stars would be dead, pay them as coins
+        if goldenFinished {
+            // nothing left to restore or gild: stars would be dead, pay them as coins
             state.coins += order.stars * mult * balance.finishedStarCoins
         } else {
             state.stars += order.stars * mult

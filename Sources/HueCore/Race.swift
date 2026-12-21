@@ -41,7 +41,9 @@ public enum Race {
     /// for everybody. Copper is for a 10-minutes-a-day player, silver for a casual one, gold for an
     /// everyday one, diamond needs about 1.6 times an everyday player's three days (strong players, or energy
     /// bought for saved gems).
-    public static let thresholds = [80, 250, 600, 1000, 1500, 2000, 3000, 4000, 5200, 7000, 9000, 11500]
+    /// Bots v4 (30 days): copper 69 % of a 2×5-minute novice's races, silver 61 % of a 3×8 novice's, gold 85 % of
+    /// an everyday player's (diamond 15 %), diamond 86 % of a strong one's; copper and silver came down a little.
+    public static let thresholds = [80, 250, 500, 900, 1300, 1800, 2800, 4000, 5200, 7000, 9000, 11500]
 
     public static func chest(atStep step: Int) -> RaceChest? {
         switch step {
