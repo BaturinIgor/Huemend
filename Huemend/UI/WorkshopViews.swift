@@ -123,6 +123,8 @@ struct WorkshopsScreen: View {
             ScrollViewReader { pr in
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(spacing: 0) {
+                        // scrolled to the top, the first plots stop below the title bar instead of under it
+                        Color.clear.frame(height: safeTop + (w > 700 ? 60 : 48))
                         mapContent(mw, full)
                             .frame(width: w, height: full)
                             .clipped()
@@ -554,7 +556,7 @@ struct WardrobePopup: View {
                     } else if s.wearing[v] == k {
                         label(L10n.t("wardrobe.worn"), on: true)
                     } else {
-                        ArtButton(title: L10n.t("wardrobe.wear"), skin: "btn_green", size: 15) { store.wear(v, k) }
+                        ArtButton(title: L10n.t("wardrobe.wear"), skin: "btn_blue", size: 15) { store.wear(v, k) }
                     }
                 }
                 .padding(10)
@@ -566,13 +568,15 @@ struct WardrobePopup: View {
         if let k { Sprite("outfit_\(v)_\(k)") } else { Sprite("vil_\(v)_master") }
     }
 
+    /// r11, one style under the tiles: a status is a tick and a word, an action is a painted button
+    /// (blue "Wear" for an outfit you own, green price for one you can buy).
     private func label(_ t: String, on: Bool) -> some View {
         HStack(spacing: 3) {
             if on { Sprite("badge_check").frame(width: 18, height: 18) }
-            Outlined(text: t, size: 13)
+            Outlined(text: t, size: 13, minScale: 0.7)
         }
-        .padding(.horizontal, 8).frame(height: 26)
-        .background(Capsule().fill(on ? Color(red: 0.25, green: 0.6, blue: 0.3) : Theme.ink.opacity(0.55)))
+        .padding(.horizontal, on ? 2 : 12).frame(height: 26)
+        .background { if !on { Stretch("btn_blue") } }
     }
 
     /// One villager: three equal rounded tiles (everyday + 2 outfits), the whole figure in each,
@@ -601,6 +605,10 @@ struct WardrobePopup: View {
                                 .saturation(own ? 1 : 0.7)
                         }
                         .frame(width: tile, height: tile)
+                        .overlay(alignment: .topTrailing) {
+                            // an outfit you own carries a tick, so bought and not-yet-bought never look alike
+                            if own, k != nil { Sprite("badge_check").frame(width: 20, height: 20).padding(5) }
+                        }
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                         .overlay {
                             RoundedRectangle(cornerRadius: 16)

@@ -33,7 +33,7 @@ struct ProductChips: View {
         if p.energy > 0 { r.append(("ic_energy", "+\(p.energy)")) }
         if p.stars > 0 { r.append(("ic_star", "+\(p.stars)")) }
         if let t = p.giftTier { r.append(("gift_\(min(3, t))", "+1")) }
-        if p.frenzy { r.append(("hud_bar_rainbow", L10n.duration(20))) }
+        if p.frenzy { r.append(("hud_bar_rainbow", L10n.duration(Balance().frenzyDuration))) }
         if p.luckyBoost > 0 { r.append(("ic_hourglass", L10n.duration(p.luckyBoost))) }
         if let s = p.skin { r.append(("plum_skin_\(s)", "")) }
         if p.brushes > 0 { r.append(("brush_3", "+\(p.brushes)")) }
@@ -42,6 +42,28 @@ struct ProductChips: View {
         }
         if p.jokers > 0 { r.append(("card_joker", "×\(p.jokers)")) }
         return r
+    }
+}
+
+/// What the less obvious icons of a bundle do, one short line each (r10: "1h", "20s" and "+1" explained nothing).
+struct ProductNotes: View {
+    let id: String
+    var body: some View {
+        let p = Shop.product(id)
+        VStack(alignment: .leading, spacing: 3) {
+            if let t = p?.giftTier { line("gift_\(min(3, t))", L10n.t("piece.gift")) }
+            if p?.frenzy == true { line("hud_bar_rainbow", L10n.t("bonus.frenzy")) }
+            if (p?.luckyBoost ?? 0) > 0 { line("ic_hourglass", L10n.t("bonus.lucky")) }
+        }
+    }
+
+    private func line(_ icon: String, _ text: String) -> some View {
+        HStack(spacing: 6) {
+            Sprite(icon).frame(width: 18, height: 18)
+            Text(text).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.8))
+                .lineLimit(2).minimumScaleFactor(0.8)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 
@@ -187,7 +209,8 @@ struct ShopPopup: View {
 
     private var ladderRow: some View {
         HStack(spacing: 8) {
-            Sprite("ladder_header").aspectRatio(2.3, contentMode: .fit).frame(width: 76).clipShape(RoundedRectangle(cornerRadius: 8))
+            // r11: with only a width the picture collapsed to nothing next to a one-line title (EN); fixed box
+            Sprite("ladder_header").frame(width: 76, height: 36).clipShape(RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 4) {
                 Outlined(text: L10n.t("ladder.title"), size: 16)
                 Text(L10n.t("ladder.step", store.state.ladderStep + 1, Game.ladderSteps))
@@ -277,6 +300,19 @@ struct ShopPopup: View {
         .padding(.vertical, 6)
         .frame(width: width)
         .background(Stretch("panel_paper", corner: 0.25))
+        .overlay(alignment: .top) {
+            // r11: how much more a bigger pack gives per unit of money than the smallest one (store prices)
+            let extra = Purchases.shared.extraValue(id, gems: p.gems, baseId: "gems_1", baseGems: Shop.product("gems_1")?.gems ?? 0)
+            if extra >= 5 {
+                ZStack {
+                    Sprite("tag_ribbon_gold")
+                    Outlined(text: "+\(extra)%", size: 11, minScale: 0.7).offset(y: -2)
+                }
+                .frame(width: min(74, width * 0.7), height: 26)
+                .offset(y: -7)
+                .environment(\.layoutDirection, .leftToRight)
+            }
+        }
     }
 }
 
@@ -313,6 +349,7 @@ struct OfferPopup: View {
                 }
             } else {
                 ProductChips(id: id, size: 40)
+                ProductNotes(id: id)
             }
             if reason == .starter, let ends = store.state.offerShownAt["starter_first"] {
                 CountdownPill(ends: ends.addingTimeInterval(Shop.starterWindow))
@@ -389,13 +426,14 @@ struct OfferPopup: View {
 struct OfferBanner: View {
     @ObservedObject var store: GameStore
     let reason: Offer.Reason
+    @Environment(\.layoutDirection) private var dir
 
     var body: some View {
         let id = OfferPopup.product(reason)
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 3) {
                 Outlined(text: L10n.t(OfferPopup.titleKey(reason)), size: 15)
-                    .padding(.leading, 20)   // room for the corner tag (it covered the first letters in Arabic)
+                    .padding(.leading, dir == .leftToRight ? 20 : 0)   // room for the corner tag
                 ProductChips(id: id, size: 26)
             }
             Spacer(minLength: 0)
@@ -403,8 +441,13 @@ struct OfferBanner: View {
         }
         .padding(8)
         .background(Stretch("panel_paper", corner: 0.25))
-        .overlay(alignment: .topLeading) {
+        .overlay {
+            // the ribbon is painted for the left corner: it stays there in Arabic too, where the
+            // title starts on the right (r10: it covered the first letters)
             Sprite("tag_corner").frame(width: 34, height: 34).offset(x: -6, y: -6)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .environment(\.layoutDirection, .leftToRight)
+                .allowsHitTesting(false)
         }
         .onAppear { store.markShown(reason) }
     }

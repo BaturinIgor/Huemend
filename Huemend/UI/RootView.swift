@@ -557,7 +557,7 @@ struct OrderLineView: View {
         let UW = width
         HStack(spacing: 6) {
                                     if let o = store.state.orders.first(where: { $0.id == line.order }) {
-                                        Sprite("vil_\(o.villager)_master").frame(width: 40, height: 40).clipShape(Circle())
+                                        Sprite("vil_\(o.villager)_master").frame(width: 40, height: 44)   // whole figure, never clipped
                                     }
                                     Text(L10n.t(line.key))
                                         .font(Theme.font(13)).foregroundColor(Theme.ink)

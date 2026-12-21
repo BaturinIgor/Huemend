@@ -267,7 +267,9 @@
 "lvl.new": "New!",
 "boost.x2": "Boost ×2",
 "boost.x4": "Boost ×4",
-"boost.x8": "Boost ×8"
+"boost.x8": "Boost ×8",
+"bonus.frenzy": "Rainbow frenzy: free taps, 2 items each",
+"bonus.lucky": "Lucky merges 3× more often"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -537,7 +539,9 @@
 "lvl.new": "Новое!",
 "boost.x2": "Буст ×2",
 "boost.x4": "Буст ×4",
-"boost.x8": "Буст ×8"
+"boost.x8": "Буст ×8",
+"bonus.frenzy": "Радужный раж: нажатия бесплатны и дают по 2 предмета",
+"bonus.lucky": "Удачные слияния в 3 раза чаще"
 },
 "de": {
 "btn.give": "Geben",
@@ -876,7 +880,9 @@
 "lvl.new": "Neu!",
 "boost.x2": "Boost ×2",
 "boost.x4": "Boost ×4",
-"boost.x8": "Boost ×8"
+"boost.x8": "Boost ×8",
+"bonus.frenzy": "Regenbogenrausch: Tippen kostet nichts und gibt 2 Teile",
+"bonus.lucky": "Glücks-Merges 3× häufiger"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1215,7 +1221,9 @@
 "lvl.new": "Nouveau !",
 "boost.x2": "Boost ×2",
 "boost.x4": "Boost ×4",
-"boost.x8": "Boost ×8"
+"boost.x8": "Boost ×8",
+"bonus.frenzy": "Folie arc-en-ciel : touches gratuites, 2 objets à chaque fois",
+"bonus.lucky": "Fusions chanceuses 3× plus souvent"
 },
 "es": {
 "btn.give": "Dar",
@@ -1554,7 +1562,9 @@
 "lvl.new": "¡Nuevo!",
 "boost.x2": "Impulso ×2",
 "boost.x4": "Impulso ×4",
-"boost.x8": "Impulso ×8"
+"boost.x8": "Impulso ×8",
+"bonus.frenzy": "Locura arcoíris: toques gratis y 2 objetos cada vez",
+"bonus.lucky": "Fusiones con suerte 3× más a menudo"
 },
 "it": {
 "btn.give": "Dai",
@@ -1893,7 +1903,9 @@
 "lvl.new": "Novità!",
 "boost.x2": "Boost ×2",
 "boost.x4": "Boost ×4",
-"boost.x8": "Boost ×8"
+"boost.x8": "Boost ×8",
+"bonus.frenzy": "Furia arcobaleno: tocchi gratis, 2 oggetti ogni volta",
+"bonus.lucky": "Fusioni fortunate 3× più spesso"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2232,7 +2244,9 @@
 "lvl.new": "Novo!",
 "boost.x2": "Turbo ×2",
 "boost.x4": "Turbo ×4",
-"boost.x8": "Turbo ×8"
+"boost.x8": "Turbo ×8",
+"bonus.frenzy": "Frenesi arco-íris: toques grátis, 2 itens de cada vez",
+"bonus.lucky": "Fusões de sorte 3× mais vezes"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2571,7 +2585,9 @@
 "lvl.new": "Nieuw!",
 "boost.x2": "Boost ×2",
 "boost.x4": "Boost ×4",
-"boost.x8": "Boost ×8"
+"boost.x8": "Boost ×8",
+"bonus.frenzy": "Regenboogroes: tikken is gratis en geeft 2 items",
+"bonus.lucky": "Geluksmerges 3× zo vaak"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2910,7 +2926,9 @@
 "lvl.new": "Nytt!",
 "boost.x2": "Boost ×2",
 "boost.x4": "Boost ×4",
-"boost.x8": "Boost ×8"
+"boost.x8": "Boost ×8",
+"bonus.frenzy": "Regnbågsyra: tryck är gratis och ger 2 saker",
+"bonus.lucky": "Turmerges 3× oftare"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -3249,7 +3267,9 @@
 "lvl.new": "Nowość!",
 "boost.x2": "Doładowanie ×2",
 "boost.x4": "Doładowanie ×4",
-"boost.x8": "Doładowanie ×8"
+"boost.x8": "Doładowanie ×8",
+"bonus.frenzy": "Tęczowy szał: darmowe stuknięcia, po 2 przedmioty",
+"bonus.lucky": "Szczęśliwe połączenia 3× częściej"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3588,7 +3608,9 @@
 "lvl.new": "Yeni!",
 "boost.x2": "Güçlendirme ×2",
 "boost.x4": "Güçlendirme ×4",
-"boost.x8": "Güçlendirme ×8"
+"boost.x8": "Güçlendirme ×8",
+"bonus.frenzy": "Gökkuşağı çılgınlığı: dokunuşlar bedava, her biri 2 eşya",
+"bonus.lucky": "Şanslı birleştirmeler 3 kat sık"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3927,7 +3949,9 @@
 "lvl.new": "Нове!",
 "boost.x2": "Буст ×2",
 "boost.x4": "Буст ×4",
-"boost.x8": "Буст ×8"
+"boost.x8": "Буст ×8",
+"bonus.frenzy": "Веселковий шал: натискання безкоштовні й дають по 2 предмети",
+"bonus.lucky": "Вдалі злиття втричі частіше"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -4266,7 +4290,9 @@
 "lvl.new": "جديد!",
 "boost.x2": "تعزيز ×2",
 "boost.x4": "تعزيز ×4",
-"boost.x8": "تعزيز ×8"
+"boost.x8": "تعزيز ×8",
+"bonus.frenzy": "هيجان قوس قزح: نقرات مجانية وكل نقرة تعطي قطعتين",
+"bonus.lucky": "دمج محظوظ أكثر بـ 3 مرات"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4605,7 +4631,9 @@
 "lvl.new": "Baru!",
 "boost.x2": "Boost ×2",
 "boost.x4": "Boost ×4",
-"boost.x8": "Boost ×8"
+"boost.x8": "Boost ×8",
+"bonus.frenzy": "Pesta pelangi: ketukan gratis, tiap ketukan 2 benda",
+"bonus.lucky": "Gabungan hoki 3× lebih sering"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -4944,7 +4972,9 @@
 "lvl.new": "ใหม่!",
 "boost.x2": "บูสต์ ×2",
 "boost.x4": "บูสต์ ×4",
-"boost.x8": "บูสต์ ×8"
+"boost.x8": "บูสต์ ×8",
+"bonus.frenzy": "สายรุ้งคลั่ง: แตะฟรี ได้ครั้งละ 2 ชิ้น",
+"bonus.lucky": "รวมแบบโชคดีบ่อยขึ้น 3 เท่า"
 },
 "vi": {
 "btn.give": "Giao",
@@ -5283,7 +5313,9 @@
 "lvl.new": "Mới!",
 "boost.x2": "Tăng tốc ×2",
 "boost.x4": "Tăng tốc ×4",
-"boost.x8": "Tăng tốc ×8"
+"boost.x8": "Tăng tốc ×8",
+"bonus.frenzy": "Cuồng cầu vồng: chạm miễn phí, mỗi lần 2 món",
+"bonus.lucky": "Ghép may mắn nhiều gấp 3 lần"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5622,7 +5654,9 @@
 "lvl.new": "新登場！",
 "boost.x2": "ブースト ×2",
 "boost.x4": "ブースト ×4",
-"boost.x8": "ブースト ×8"
+"boost.x8": "ブースト ×8",
+"bonus.frenzy": "虹フィーバー：タップ無料で2個ずつ出る",
+"bonus.lucky": "ラッキーマージが3倍出やすい"
 },
 "ko": {
 "btn.give": "전달",
@@ -5961,7 +5995,9 @@
 "lvl.new": "새로 열림!",
 "boost.x2": "부스트 ×2",
 "boost.x4": "부스트 ×4",
-"boost.x8": "부스트 ×8"
+"boost.x8": "부스트 ×8",
+"bonus.frenzy": "무지개 열풍: 탭이 무료, 한 번에 2개",
+"bonus.lucky": "행운 합치기 3배 더 자주"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -6300,7 +6336,9 @@
 "lvl.new": "新内容！",
 "boost.x2": "加速 ×2",
 "boost.x4": "加速 ×4",
-"boost.x8": "加速 ×8"
+"boost.x8": "加速 ×8",
+"bonus.frenzy": "彩虹狂欢：点击免费，每次出2个",
+"bonus.lucky": "幸运合成概率×3"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6639,7 +6677,9 @@
 "lvl.new": "新內容！",
 "boost.x2": "加速 ×2",
 "boost.x4": "加速 ×4",
-"boost.x8": "加速 ×8"
+"boost.x8": "加速 ×8",
+"bonus.frenzy": "彩虹狂歡：點擊免費，每次出2個",
+"bonus.lucky": "幸運合成機率×3"
 },
 "hi": {
 "btn.give": "दें",
@@ -6978,7 +7018,9 @@
 "lvl.new": "नया!",
 "boost.x2": "बूस्ट ×2",
 "boost.x4": "बूस्ट ×4",
-"boost.x8": "बूस्ट ×8"
+"boost.x8": "बूस्ट ×8",
+"bonus.frenzy": "इंद्रधनुष धमाल: टैप मुफ़्त, हर बार 2 चीज़ें",
+"bonus.lucky": "क़िस्मत वाले मर्ज 3 गुना ज़्यादा"
 },
 "ms": {
 "btn.give": "Beri",
@@ -7317,6 +7359,8 @@
 "lvl.new": "Baharu!",
 "boost.x2": "Galakan ×2",
 "boost.x4": "Galakan ×4",
-"boost.x8": "Galakan ×8"
+"boost.x8": "Galakan ×8",
+"bonus.frenzy": "Pesta pelangi: ketikan percuma, 2 barang setiap kali",
+"bonus.lucky": "Gabungan bertuah 3× lebih kerap"
 }
 }

@@ -147,9 +147,11 @@ struct PrizeRays: View {
     @State private var shown = false
 
     var body: some View {
+        // screenshots render before onAppear runs: there the rays are simply there
+        let vis = self.shown || RootView.forcedInsets != nil
         Sprite("frenzy_burst").frame(width: size, height: size)
             .rotationEffect(.degrees(turn ? 150 : 0))
-            .scaleEffect(shown ? 1 : 0.4).opacity(shown ? 0.9 : 0)
+            .scaleEffect(vis ? 1 : 0.4).opacity(vis ? 0.9 : 0)
             .allowsHitTesting(false)
             .onAppear {
                 guard RootView.forcedInsets == nil, !Calm.on else { shown = true; return }
@@ -176,14 +178,15 @@ struct RewardBurst: View {
         // 5 → 3 + 2, 6 → 3 + 3, 7 → 4 + 3: never a lonely tile on its own row
         let perRow = items.count <= 4 ? max(1, items.count) : (items.count + 1) / 2
         let rows = stride(from: 0, to: items.count, by: perRow).map { Array(items[$0..<min($0 + perRow, items.count)]) }
+        let vis = RootView.forcedInsets != nil ? items.count : self.shown   // screenshots: everything is out
         VStack(spacing: 6) {
             ForEach(Array(rows.enumerated()), id: \.offset) { r, row in
                 HStack(spacing: 6) {
                     ForEach(Array(row.enumerated()), id: \.offset) { c, it in
                         let n = r * perRow + c
                         RewardTile(icon: it.icon, text: it.text, size: tile)
-                            .scaleEffect(n < shown ? 1 : 0.2)
-                            .opacity(n < shown ? 1 : 0)
+                            .scaleEffect(n < vis ? 1 : 0.2)
+                            .opacity(n < vis ? 1 : 0)
                     }
                 }
             }
@@ -217,11 +220,12 @@ struct FillBar: View {
 
     var body: some View {
         let v = max(0, min(1, value))
+        let cur = RootView.forcedInsets != nil ? v : self.shown   // screenshots render before onAppear
         ZStack(alignment: .leading) {
             Stretch("bar_empty", corner: 0.45)
             Stretch(skin, corner: 0.45)
-                .frame(width: max(height * 0.9, width * CGFloat(shown)))
-                .opacity(shown > 0.005 ? 1 : 0)
+                .frame(width: max(height * 0.9, width * CGFloat(cur)))
+                .opacity(cur > 0.005 ? 1 : 0)
             if let label {
                 Outlined(text: label, size: max(10, height * 0.75), minScale: 0.7)
                     .frame(maxWidth: .infinity)
