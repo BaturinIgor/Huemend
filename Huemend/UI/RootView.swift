@@ -46,10 +46,10 @@ struct RootView: View {
                         // Igor (Dec 21): no bottom bar, the board is the main thing. Valley, events and the
                         // basket sit right under the counters; Plum's tips and villager lines take this row
                         // for a few seconds, a selected item shows its info here.
+                        Spacer(minLength: 0)
                         BottomBar(store: store, selected: $selected, width: UW)
                             .frame(width: UW, height: toolH)
                             .zIndex(6)
-                        Spacer(minLength: 0)
                         // the villagers stand right on the board's top edge, like Merge Restyle
                         OrderStrip(store: store, width: UW, height: orderH)
                             // Plum's tips and villager lines float for a few seconds over the sky above the
