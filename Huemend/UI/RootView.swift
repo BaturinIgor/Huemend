@@ -31,8 +31,9 @@ struct RootView: View {
             // r8: the slot under the board only reserves what the home-indicator area can't hold;
             // the chain row / tips may hang into the safe area, the board gets the rest
             let infoH: CGFloat = max(30, 62 - safeBottom)
-            let avail = H - safeTop - max(safeBottom, 6) - 56 - toolH - orderH - infoH - 14
-            let cell = floor(min((W - 10) / 7, avail / 9, 92))
+            // Igor's carved board frame (Dec 21) takes 12 pt a side
+            let avail = H - safeTop - max(safeBottom, 6) - 56 - toolH - orderH - infoH - 14 - 16
+            let cell = floor(min((W - 26) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
             let UW = min(W, 7 * cell + 60)
             let loc = store.game.currentLocation?.id ?? "square"
@@ -58,6 +59,8 @@ struct RootView: View {
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(4)
                             .background(Stretch("panel_dark", corner: 0.2).opacity(0.8))
+                            .padding(8)
+                            .background(Stretch("board_frame", corner: 0.14))
                             .shadow(color: .black.opacity(0.3), radius: 6, y: 3)
                             .overlay { if store.game.isFrenzy { FrenzyFrame(beat: store.idleBeat, size: cell * 2.2).transition(.opacity) } }
                             .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
