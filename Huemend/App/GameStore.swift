@@ -602,6 +602,19 @@ final class GameStore: ObservableObject {
         return drops
     }
 
+    func openTreasurePack() -> [CardDrop] {
+        let drops = game.openTreasurePack()
+        guard !drops.isEmpty else { Sound.play(.fail); return [] }
+        Sound.play(.pack); Haptic.rigid()
+        Track.log("pack_open", ["kind": "treasure"])
+        let ev = game.events
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6 + 0.35 * Double(drops.count)) { [weak self] in
+            self?.play(ev); self?.bumpHUD("energy"); self?.bumpHUD("gems")
+        }
+        rev += 1; save()
+        return drops
+    }
+
     func useJoker(_ id: String) -> Bool {
         guard game.useJoker(card: id) else { Sound.play(.fail); return false }
         play(game.events); rev += 1; save()

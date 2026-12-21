@@ -590,6 +590,7 @@ struct OrderCard: View {
         case .gift(let t): return "gift_\(t)"
         case .pack(let p): return "pack_\(PackKind.allCases.firstIndex(of: p) ?? 0)"
         case .rainbow: return "rainbow_drop"
+        case .treasurePack: return "pack_3"
         }
     }
 

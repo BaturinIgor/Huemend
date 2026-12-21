@@ -191,7 +191,17 @@
 "fx.nice": "Nice!",
 "fx.great": "Great!",
 "fx.amazing": "Amazing!",
-"notif.calendar": "Your daily gift is ready!"
+"notif.calendar": "Your daily gift is ready!",
+"treasure.title": "Event treasures",
+"treasure.how": "How to get it",
+"treasure.src.race": "Paint Race: diamond chest",
+"treasure.src.marathon": "Energy marathon: last step",
+"treasure.src.calendar": "Daily gifts: day 7",
+"treasure.src.ladder": "Gift path: last step",
+"treasure.reward": "All 6: energy, gems and 2 rainbows",
+"treasure.pack": "Treasure pack",
+"treasure.sapphire": "Sapphire",
+"treasure.diamond": "Diamond"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -385,7 +395,17 @@
 "fx.nice": "Неплохо!",
 "fx.great": "Отлично!",
 "fx.amazing": "Потрясающе!",
-"notif.calendar": "Подарок дня готов! Заходи забрать."
+"notif.calendar": "Подарок дня готов! Заходи забрать.",
+"treasure.title": "Сокровища ивентов",
+"treasure.how": "Как получить",
+"treasure.src.race": "Гонка красок: алмазный сундук",
+"treasure.src.marathon": "Энергомарафон: последняя ступень",
+"treasure.src.calendar": "Подарки дня: 7-й день",
+"treasure.src.ladder": "Тропинка подарков: последняя ступень",
+"treasure.reward": "Все 6: энергия, кристаллы и 2 радуги",
+"treasure.pack": "Особый конверт",
+"treasure.sapphire": "Сапфировая",
+"treasure.diamond": "Бриллиантовая"
 },
 "de": {
 "btn.give": "Geben",
@@ -648,7 +668,17 @@
 "fx.nice": "Schön!",
 "fx.great": "Super!",
 "fx.amazing": "Fantastisch!",
-"notif.calendar": "Dein Tagesgeschenk ist bereit!"
+"notif.calendar": "Dein Tagesgeschenk ist bereit!",
+"treasure.title": "Event-Schätze",
+"treasure.how": "So bekommst du sie",
+"treasure.src.race": "Farbrennen: Diamanttruhe",
+"treasure.src.marathon": "Energiemarathon: letzte Stufe",
+"treasure.src.calendar": "Tagesgeschenke: Tag 7",
+"treasure.src.ladder": "Geschenkpfad: letzte Stufe",
+"treasure.reward": "Alle 6: Energie, Juwelen und 2 Regenbögen",
+"treasure.pack": "Schatzpäckchen",
+"treasure.sapphire": "Saphir",
+"treasure.diamond": "Diamant"
 },
 "fr": {
 "btn.give": "Donner",
@@ -911,7 +941,17 @@
 "fx.nice": "Joli !",
 "fx.great": "Génial !",
 "fx.amazing": "Incroyable !",
-"notif.calendar": "Ton cadeau du jour est prêt !"
+"notif.calendar": "Ton cadeau du jour est prêt !",
+"treasure.title": "Trésors d'événement",
+"treasure.how": "Comment l'obtenir",
+"treasure.src.race": "Course des couleurs : coffre diamant",
+"treasure.src.marathon": "Marathon d'énergie : dernière étape",
+"treasure.src.calendar": "Cadeaux du jour : jour 7",
+"treasure.src.ladder": "Chemin des cadeaux : dernière étape",
+"treasure.reward": "Les 6 : énergie, gemmes et 2 arcs-en-ciel",
+"treasure.pack": "Pochette trésor",
+"treasure.sapphire": "Saphir",
+"treasure.diamond": "Diamant"
 },
 "es": {
 "btn.give": "Dar",
@@ -1174,7 +1214,17 @@
 "fx.nice": "¡Bien!",
 "fx.great": "¡Genial!",
 "fx.amazing": "¡Increíble!",
-"notif.calendar": "¡Tu regalo diario está listo!"
+"notif.calendar": "¡Tu regalo diario está listo!",
+"treasure.title": "Tesoros de eventos",
+"treasure.how": "Cómo conseguirla",
+"treasure.src.race": "Carrera de colores: cofre de diamante",
+"treasure.src.marathon": "Maratón de energía: último paso",
+"treasure.src.calendar": "Regalos diarios: día 7",
+"treasure.src.ladder": "Camino de regalos: último paso",
+"treasure.reward": "Las 6: energía, gemas y 2 arcoíris",
+"treasure.pack": "Sobre tesoro",
+"treasure.sapphire": "Zafiro",
+"treasure.diamond": "Diamante"
 },
 "it": {
 "btn.give": "Dai",
@@ -1437,7 +1487,17 @@
 "fx.nice": "Bene!",
 "fx.great": "Grande!",
 "fx.amazing": "Fantastico!",
-"notif.calendar": "Il tuo regalo del giorno è pronto!"
+"notif.calendar": "Il tuo regalo del giorno è pronto!",
+"treasure.title": "Tesori degli eventi",
+"treasure.how": "Come ottenerla",
+"treasure.src.race": "Gara dei colori: forziere diamante",
+"treasure.src.marathon": "Maratona di energia: ultimo gradino",
+"treasure.src.calendar": "Regali del giorno: giorno 7",
+"treasure.src.ladder": "Sentiero dei regali: ultimo gradino",
+"treasure.reward": "Tutte e 6: energia, gemme e 2 arcobaleni",
+"treasure.pack": "Busta tesoro",
+"treasure.sapphire": "Zaffiro",
+"treasure.diamond": "Diamante"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1700,7 +1760,17 @@
 "fx.nice": "Boa!",
 "fx.great": "Ótimo!",
 "fx.amazing": "Incrível!",
-"notif.calendar": "Seu presente do dia está pronto!"
+"notif.calendar": "Seu presente do dia está pronto!",
+"treasure.title": "Tesouros de eventos",
+"treasure.how": "Como conseguir",
+"treasure.src.race": "Corrida de cores: baú de diamante",
+"treasure.src.marathon": "Maratona de energia: último degrau",
+"treasure.src.calendar": "Presentes do dia: dia 7",
+"treasure.src.ladder": "Trilha de presentes: último degrau",
+"treasure.reward": "Todas as 6: energia, gemas e 2 arco-íris",
+"treasure.pack": "Pacote tesouro",
+"treasure.sapphire": "Safira",
+"treasure.diamond": "Diamante"
 },
 "nl": {
 "btn.give": "Geven",
@@ -1963,7 +2033,17 @@
 "fx.nice": "Mooi!",
 "fx.great": "Super!",
 "fx.amazing": "Geweldig!",
-"notif.calendar": "Je dagcadeau staat klaar!"
+"notif.calendar": "Je dagcadeau staat klaar!",
+"treasure.title": "Evenementschatten",
+"treasure.how": "Zo krijg je hem",
+"treasure.src.race": "Kleurenrace: diamanten kist",
+"treasure.src.marathon": "Energiemarathon: laatste trede",
+"treasure.src.calendar": "Dagcadeaus: dag 7",
+"treasure.src.ladder": "Cadeaupad: laatste trede",
+"treasure.reward": "Alle 6: energie, edelstenen en 2 regenbogen",
+"treasure.pack": "Schattenpakje",
+"treasure.sapphire": "Saffier",
+"treasure.diamond": "Diamant"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2226,7 +2306,17 @@
 "fx.nice": "Snyggt!",
 "fx.great": "Toppen!",
 "fx.amazing": "Fantastiskt!",
-"notif.calendar": "Din dagliga gåva väntar!"
+"notif.calendar": "Din dagliga gåva väntar!",
+"treasure.title": "Eventskatter",
+"treasure.how": "Så får du den",
+"treasure.src.race": "Färgloppet: diamantkista",
+"treasure.src.marathon": "Energimaraton: sista steget",
+"treasure.src.calendar": "Dagens gåvor: dag 7",
+"treasure.src.ladder": "Gåvostigen: sista steget",
+"treasure.reward": "Alla 6: energi, ädelstenar och 2 regnbågar",
+"treasure.pack": "Skattpaket",
+"treasure.sapphire": "Safir",
+"treasure.diamond": "Diamant"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2489,7 +2579,17 @@
 "fx.nice": "Nieźle!",
 "fx.great": "Świetnie!",
 "fx.amazing": "Niesamowite!",
-"notif.calendar": "Twój prezent dnia czeka!"
+"notif.calendar": "Twój prezent dnia czeka!",
+"treasure.title": "Skarby wydarzeń",
+"treasure.how": "Jak zdobyć",
+"treasure.src.race": "Wyścig kolorów: diamentowa skrzynia",
+"treasure.src.marathon": "Maraton energii: ostatni stopień",
+"treasure.src.calendar": "Prezenty dnia: dzień 7",
+"treasure.src.ladder": "Ścieżka prezentów: ostatni stopień",
+"treasure.reward": "Wszystkie 6: energia, klejnoty i 2 tęcze",
+"treasure.pack": "Paczka skarbów",
+"treasure.sapphire": "Szafirowa",
+"treasure.diamond": "Diamentowa"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2752,7 +2852,17 @@
 "fx.nice": "Güzel!",
 "fx.great": "Harika!",
 "fx.amazing": "Muhteşem!",
-"notif.calendar": "Günlük hediyen hazır!"
+"notif.calendar": "Günlük hediyen hazır!",
+"treasure.title": "Etkinlik hazineleri",
+"treasure.how": "Nasıl alınır",
+"treasure.src.race": "Renk yarışı: elmas sandık",
+"treasure.src.marathon": "Enerji maratonu: son basamak",
+"treasure.src.calendar": "Günlük hediyeler: 7. gün",
+"treasure.src.ladder": "Hediye yolu: son basamak",
+"treasure.reward": "6'sı birden: enerji, mücevher ve 2 gökkuşağı",
+"treasure.pack": "Hazine paketi",
+"treasure.sapphire": "Safir",
+"treasure.diamond": "Elmas"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3015,7 +3125,17 @@
 "fx.nice": "Непогано!",
 "fx.great": "Чудово!",
 "fx.amazing": "Неймовірно!",
-"notif.calendar": "Подарунок дня готовий! Заходь забрати."
+"notif.calendar": "Подарунок дня готовий! Заходь забрати.",
+"treasure.title": "Скарби івентів",
+"treasure.how": "Як отримати",
+"treasure.src.race": "Перегони фарб: діамантова скриня",
+"treasure.src.marathon": "Енергомарафон: остання сходинка",
+"treasure.src.calendar": "Подарунки дня: 7-й день",
+"treasure.src.ladder": "Стежка подарунків: остання сходинка",
+"treasure.reward": "Усі 6: енергія, кристали і 2 веселки",
+"treasure.pack": "Особливий конверт",
+"treasure.sapphire": "Сапфірова",
+"treasure.diamond": "Діамантова"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3278,7 +3398,17 @@
 "fx.nice": "جميل!",
 "fx.great": "رائع!",
 "fx.amazing": "مذهل!",
-"notif.calendar": "هديتك اليومية جاهزة!"
+"notif.calendar": "هديتك اليومية جاهزة!",
+"treasure.title": "كنوز الفعاليات",
+"treasure.how": "كيف تحصل عليها",
+"treasure.src.race": "سباق الألوان: الصندوق الماسي",
+"treasure.src.marathon": "ماراثون الطاقة: الدرجة الأخيرة",
+"treasure.src.calendar": "هدايا اليوم: اليوم 7",
+"treasure.src.ladder": "درب الهدايا: الدرجة الأخيرة",
+"treasure.reward": "الست كلها: طاقة وجواهر وقوسا قزح",
+"treasure.pack": "ظرف الكنز",
+"treasure.sapphire": "ياقوتية",
+"treasure.diamond": "ماسية"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3541,7 +3671,17 @@
 "fx.nice": "Bagus!",
 "fx.great": "Hebat!",
 "fx.amazing": "Luar biasa!",
-"notif.calendar": "Hadiah harianmu sudah siap!"
+"notif.calendar": "Hadiah harianmu sudah siap!",
+"treasure.title": "Harta event",
+"treasure.how": "Cara mendapatkan",
+"treasure.src.race": "Balap warna: peti berlian",
+"treasure.src.marathon": "Maraton energi: anak tangga terakhir",
+"treasure.src.calendar": "Hadiah harian: hari ke-7",
+"treasure.src.ladder": "Jalur hadiah: anak tangga terakhir",
+"treasure.reward": "Semua 6: energi, permata, dan 2 pelangi",
+"treasure.pack": "Paket harta",
+"treasure.sapphire": "Safir",
+"treasure.diamond": "Berlian"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -3804,7 +3944,17 @@
 "fx.nice": "ดีมาก!",
 "fx.great": "เยี่ยม!",
 "fx.amazing": "สุดยอด!",
-"notif.calendar": "ของขวัญประจำวันพร้อมแล้ว!"
+"notif.calendar": "ของขวัญประจำวันพร้อมแล้ว!",
+"treasure.title": "สมบัติกิจกรรม",
+"treasure.how": "วิธีรับ",
+"treasure.src.race": "แข่งสี: หีบเพชร",
+"treasure.src.marathon": "มาราธอนพลังงาน: ขั้นสุดท้าย",
+"treasure.src.calendar": "ของขวัญรายวัน: วันที่ 7",
+"treasure.src.ladder": "เส้นทางของขวัญ: ขั้นสุดท้าย",
+"treasure.reward": "ครบ 6 ใบ: พลังงาน อัญมณี และรุ้ง 2 อัน",
+"treasure.pack": "ซองสมบัติ",
+"treasure.sapphire": "ไพลิน",
+"treasure.diamond": "เพชร"
 },
 "vi": {
 "btn.give": "Giao",
@@ -4067,7 +4217,17 @@
 "fx.nice": "Tốt lắm!",
 "fx.great": "Tuyệt!",
 "fx.amazing": "Quá đỉnh!",
-"notif.calendar": "Quà hôm nay đã sẵn sàng!"
+"notif.calendar": "Quà hôm nay đã sẵn sàng!",
+"treasure.title": "Kho báu sự kiện",
+"treasure.how": "Cách nhận",
+"treasure.src.race": "Đua màu: rương kim cương",
+"treasure.src.marathon": "Marathon năng lượng: bậc cuối",
+"treasure.src.calendar": "Quà mỗi ngày: ngày 7",
+"treasure.src.ladder": "Đường quà: bậc cuối",
+"treasure.reward": "Đủ 6: năng lượng, đá quý và 2 cầu vồng",
+"treasure.pack": "Gói kho báu",
+"treasure.sapphire": "Sapphire",
+"treasure.diamond": "Kim cương"
 },
 "ja": {
 "btn.give": "渡す",
@@ -4330,7 +4490,17 @@
 "fx.nice": "ナイス！",
 "fx.great": "グレート！",
 "fx.amazing": "すごい！",
-"notif.calendar": "今日のギフトが届いています！"
+"notif.calendar": "今日のギフトが届いています！",
+"treasure.title": "イベントの宝物",
+"treasure.how": "入手方法",
+"treasure.src.race": "カラーレース：ダイヤの宝箱",
+"treasure.src.marathon": "エナジーマラソン：最後の段",
+"treasure.src.calendar": "毎日のギフト：7日目",
+"treasure.src.ladder": "ギフトの小道：最後の段",
+"treasure.reward": "6枚すべて：エナジー、ジェム、虹2つ",
+"treasure.pack": "宝物パック",
+"treasure.sapphire": "サファイア",
+"treasure.diamond": "ダイヤ"
 },
 "ko": {
 "btn.give": "전달",
@@ -4593,7 +4763,17 @@
 "fx.nice": "좋아요!",
 "fx.great": "멋져요!",
 "fx.amazing": "대단해요!",
-"notif.calendar": "오늘의 선물이 준비됐어요!"
+"notif.calendar": "오늘의 선물이 준비됐어요!",
+"treasure.title": "이벤트 보물",
+"treasure.how": "얻는 방법",
+"treasure.src.race": "색깔 레이스: 다이아 상자",
+"treasure.src.marathon": "에너지 마라톤: 마지막 단계",
+"treasure.src.calendar": "오늘의 선물: 7일째",
+"treasure.src.ladder": "선물 길: 마지막 단계",
+"treasure.reward": "6장 모두: 에너지, 보석, 무지개 2개",
+"treasure.pack": "보물 팩",
+"treasure.sapphire": "사파이어",
+"treasure.diamond": "다이아"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -4856,7 +5036,17 @@
 "fx.nice": "不错！",
 "fx.great": "很棒！",
 "fx.amazing": "太神了！",
-"notif.calendar": "今日礼物已准备好！"
+"notif.calendar": "今日礼物已准备好！",
+"treasure.title": "活动宝藏",
+"treasure.how": "获取方式",
+"treasure.src.race": "色彩竞赛：钻石宝箱",
+"treasure.src.marathon": "能量马拉松：最后一级",
+"treasure.src.calendar": "每日礼物：第 7 天",
+"treasure.src.ladder": "礼物小路：最后一级",
+"treasure.reward": "集齐 6 张：能量、宝石和 2 道彩虹",
+"treasure.pack": "宝藏卡包",
+"treasure.sapphire": "蓝宝石",
+"treasure.diamond": "钻石"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -5119,7 +5309,17 @@
 "fx.nice": "不錯！",
 "fx.great": "很棒！",
 "fx.amazing": "太神了！",
-"notif.calendar": "今日禮物已準備好！"
+"notif.calendar": "今日禮物已準備好！",
+"treasure.title": "活動寶藏",
+"treasure.how": "獲取方式",
+"treasure.src.race": "色彩競賽：鑽石寶箱",
+"treasure.src.marathon": "能量馬拉松：最後一級",
+"treasure.src.calendar": "每日禮物：第 7 天",
+"treasure.src.ladder": "禮物小路：最後一級",
+"treasure.reward": "集齊 6 張：能量、寶石和 2 道彩虹",
+"treasure.pack": "寶藏卡包",
+"treasure.sapphire": "藍寶石",
+"treasure.diamond": "鑽石"
 },
 "hi": {
 "btn.give": "दें",
@@ -5382,7 +5582,17 @@
 "fx.nice": "बढ़िया!",
 "fx.great": "शानदार!",
 "fx.amazing": "कमाल!",
-"notif.calendar": "आपका आज का उपहार तैयार है!"
+"notif.calendar": "आपका आज का उपहार तैयार है!",
+"treasure.title": "इवेंट के ख़ज़ाने",
+"treasure.how": "कैसे पाएँ",
+"treasure.src.race": "रंग दौड़: हीरे की संदूक",
+"treasure.src.marathon": "ऊर्जा मैराथन: आख़िरी सीढ़ी",
+"treasure.src.calendar": "रोज़ के उपहार: दिन 7",
+"treasure.src.ladder": "उपहार राह: आख़िरी सीढ़ी",
+"treasure.reward": "सभी 6: ऊर्जा, रत्न और 2 इंद्रधनुष",
+"treasure.pack": "ख़ज़ाना पैक",
+"treasure.sapphire": "नीलम",
+"treasure.diamond": "हीरा"
 },
 "ms": {
 "btn.give": "Beri",
@@ -5645,6 +5855,16 @@
 "fx.nice": "Bagus!",
 "fx.great": "Hebat!",
 "fx.amazing": "Menakjubkan!",
-"notif.calendar": "Hadiah harian anda sudah sedia!"
+"notif.calendar": "Hadiah harian anda sudah sedia!",
+"treasure.title": "Harta acara",
+"treasure.how": "Cara dapatkan",
+"treasure.src.race": "Lumba warna: peti berlian",
+"treasure.src.marathon": "Maraton tenaga: anak tangga terakhir",
+"treasure.src.calendar": "Hadiah harian: hari ke-7",
+"treasure.src.ladder": "Laluan hadiah: anak tangga terakhir",
+"treasure.reward": "Semua 6: tenaga, permata dan 2 pelangi",
+"treasure.pack": "Pek harta",
+"treasure.sapphire": "Nilam",
+"treasure.diamond": "Berlian"
 }
 }
