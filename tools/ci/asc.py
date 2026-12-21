@@ -799,6 +799,60 @@ def cmd_attach_build(number=None):
     cur = call("GET", f"/appStoreVersions/{v['id']}/build").get("data")
     say(f"- version {v['attributes'].get('versionString')}: build attached = {cur['attributes'].get('version') if cur else 'NONE'}")
 
+
+def _upload_asset(kind, rel_name, rel_type, rel_id, path, extra):
+    import hashlib
+    data = open(path, "rb").read()
+    a = {"fileName": os.path.basename(path), "fileSize": len(data)}; a.update(extra)
+    x = call("POST", f"/{kind}", {"data": {"type": kind, "attributes": a,
+        "relationships": {rel_name: {"data": {"type": rel_type, "id": rel_id}}}}})["data"]
+    for op in x["attributes"].get("uploadOperations") or []:
+        hdr = {h["name"]: h["value"] for h in op.get("requestHeaders") or []}
+        up = requests.request(op["method"], op["url"], data=data[op["offset"]: op["offset"] + op["length"]], headers=hdr, timeout=120)
+        if up.status_code >= 400: raise RuntimeError(f"upload -> {up.status_code}")
+    call("PATCH", f"/{kind}/{x['id']}", {"data": {"type": kind, "id": x["id"],
+        "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+    return x["id"]
+
+def cmd_event(name="winter"):
+    """In-App Event from store/event/<name>.json (+ card/detail images): creates or updates it, all locales, media."""
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "store", "event")
+    cfg = json.load(open(os.path.join(root, f"{name}.json"), encoding="utf-8"))
+    aid = app_id()
+    ev = next((e for e in paged(f"/v1/apps/{aid}/appEvents") if e["attributes"].get("referenceName") == cfg["referenceName"]), None)
+    sched = [{"territories": territories(), "publishStart": cfg["publishStart"], "eventStart": cfg["eventStart"], "eventEnd": cfg["eventEnd"]}]
+    attrs = {"referenceName": cfg["referenceName"], "badge": cfg["badge"], "purpose": cfg["purpose"], "priority": "HIGH",
+             "primaryLocale": "en-US", "territorySchedules": sched}
+    if ev:
+        call("PATCH", f"/appEvents/{ev['id']}", {"data": {"type": "appEvents", "id": ev["id"], "attributes": attrs}})
+        say(f"- event {ev['id']} updated ({ev['attributes'].get('eventState')})")
+    else:
+        ev = call("POST", "/appEvents", {"data": {"type": "appEvents", "attributes": attrs,
+            "relationships": {"app": {"data": {"type": "apps", "id": aid}}}}})["data"]
+        say(f"- event {ev['id']} created")
+    have = {l["attributes"]["locale"]: l for l in paged(f"/v1/appEvents/{ev['id']}/localizations")}
+    for loc, (nm, short, long_) in cfg["texts"].items():
+        try:
+            a = {"name": nm, "shortDescription": short, "longDescription": long_}
+            if loc in have:
+                lid = have[loc]["id"]
+                call("PATCH", f"/appEventLocalizations/{lid}", {"data": {"type": "appEventLocalizations", "id": lid, "attributes": a}})
+            else:
+                a["locale"] = loc
+                lid = call("POST", "/appEventLocalizations", {"data": {"type": "appEventLocalizations", "attributes": a,
+                    "relationships": {"appEvent": {"data": {"type": "appEvents", "id": ev["id"]}}}}})["data"]["id"]
+            shots = paged(f"/v1/appEventLocalizations/{lid}/appEventScreenshots")
+            got = {x["attributes"].get("appEventAssetType") for x in shots}
+            for t, f in (("EVENT_CARD", cfg["card"]), ("EVENT_DETAILS_PAGE", cfg["detail"])):
+                if t not in got:
+                    _upload_asset("appEventScreenshots", "appEventLocalization", "appEventLocalizations", lid,
+                                  os.path.join(root, f), {"appEventAssetType": t})
+            say(f"- {loc}: texts + media ok")
+        except Exception as e:
+            say(f"- {loc}: ERROR {str(e)[:300]}")
+    e2 = call("GET", f"/appEvents/{ev['id']}")["data"]["attributes"]
+    say(f"- event state {e2.get('eventState')}")
+
 # Seasonal products a reviewer can't reach before their event starts: submitted later, on their own.
 HOLD_BACK = {"winter_pass"}
 
@@ -854,6 +908,15 @@ def cmd_submit(confirm=None):
         say(f"- item added {it['id']} (appStoreVersion {va.get('versionString')})")
     else:
         say("- version already an item of this submission")
+    for e in paged(f"/v1/apps/{aid}/appEvents"):
+        if e["attributes"].get("eventState") not in ("DRAFT", "READY_FOR_REVIEW"): continue
+        try:
+            call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+                "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": rs["id"]}},
+                "appEvent": {"data": {"type": "appEvents", "id": e["id"]}}}}})
+            say(f"- in-app event {e['attributes'].get('referenceName')} added")
+        except RuntimeError as err:
+            say(f"- in-app event {e['attributes'].get('referenceName')}: {str(err)[:300]}")
     s = call("PATCH", f"/reviewSubmissions/{rs['id']}", {"data": {"type": "reviewSubmissions", "id": rs["id"],
         "attributes": {"submitted": True}}})["data"]
     say(f"- reviewSubmission {rs['id']}: {s['attributes'].get('state')}")
@@ -1036,7 +1099,7 @@ if __name__ == "__main__":
         else:
             {"review_prep": cmd_review_prep, "iap_status": cmd_iap_status, "iap_shots": cmd_iap_shots, "status": cmd_status, "bundle": cmd_bundle, "testflight": cmd_testflight,
              "iaps": cmd_iaps, "builds": cmd_builds, "compliance": cmd_compliance, "subs": cmd_subs, "gamecenter": cmd_gamecenter, "crashes": cmd_crashes, "certs": cmd_certs, "diag": cmd_diag, "certs_snapshot": cmd_certs_snapshot, "certs_revoke_new": cmd_certs_revoke_new, "certs_revoke_api": cmd_certs_revoke_api, "age_show": cmd_age_show, "review_show": cmd_review_show, "age_set": cmd_age_set,
-             "meta_show": cmd_meta_show, "set_version": cmd_set_version, "store_basics": cmd_store_basics, "gc_version": cmd_gc_version, "cancel_review": cmd_cancel_review, "versions": cmd_versions, "sub_items": cmd_sub_items, "resubmit": cmd_resubmit}[c]()
+             "meta_show": cmd_meta_show, "event": cmd_event, "set_version": cmd_set_version, "store_basics": cmd_store_basics, "gc_version": cmd_gc_version, "cancel_review": cmd_cancel_review, "versions": cmd_versions, "sub_items": cmd_sub_items, "resubmit": cmd_resubmit}[c]()
         code = 0
     except Exception as e:
         say(f"- ERROR: {e}"); code = 1
