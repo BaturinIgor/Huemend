@@ -47,8 +47,8 @@ enum L10n {
     }
 
     /// Short number: 1.2K, 34K, 1.5M.
-    static func num(_ n: Int) -> String {
-        if n < 10_000 { return "\(n)" }
+    static func num(_ n: Int, shortFrom: Int = 10_000) -> String {
+        if n < shortFrom { return "\(n)" }
         if n < 1_000_000 { return String(format: "%.1fK", Double(n) / 1000).replacingOccurrences(of: ".0K", with: "K") }
         return String(format: "%.1fM", Double(n) / 1_000_000).replacingOccurrences(of: ".0M", with: "M")
     }

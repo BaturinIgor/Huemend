@@ -27,8 +27,10 @@ struct RootView: View {
             // r7 (Igor): fixed-size cards with the villager on the left: a low strip, a bigger board
             let orderH: CGFloat = W > 700 ? 190 : (H < 700 ? 118 : 146)
             let toolH: CGFloat = 54
-            let infoH: CGFloat = 64
-            let avail = H - safeTop - max(safeBottom, 6) - 56 - toolH - orderH - infoH - 22
+            // r8: the slot under the board only reserves what the home-indicator area can't hold;
+            // the chain row / tips may hang into the safe area, the board gets the rest
+            let infoH: CGFloat = max(30, 62 - safeBottom)
+            let avail = H - safeTop - max(safeBottom, 6) - 56 - toolH - orderH - infoH - 14
             let cell = floor(min((W - 10) / 7, avail / 9, 92))
             // iPad: bars stay a phone-like column around the board instead of stretching edge to edge
             let UW = min(W, 7 * cell + 60)
@@ -50,21 +52,6 @@ struct RootView: View {
                         Spacer(minLength: 0)
                         BottomBar(store: store, selected: $selected, width: UW)
                             .frame(width: UW, height: toolH)
-                            // Plum's tips and villager lines cover this row for a few seconds (never the
-                            // orders' rewards, never the board)
-                            .overlay(alignment: .center) {
-                                Group {
-                                    if let line = store.orderLine {
-                                        OrderLineView(store: store, line: line, width: UW, orderH: orderH)
-                                            .transition(.opacity)
-                                    } else if store.plumLine != nil {
-                                        PlumHelper(store: store, width: UW, compact: true, strip: true)
-                                    }
-                                }
-                                .frame(maxHeight: toolH)
-                                .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
-                                .animation(.easeInOut(duration: 0.2), value: store.orderLine)
-                            }
                             .zIndex(6)
                         // the villagers stand right on the board's top edge, like Merge Restyle
                         OrderStrip(store: store, width: UW, height: orderH)
@@ -78,14 +65,24 @@ struct RootView: View {
                             .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
                             .hudAnchor("board")
                         // genre: a tapped item shows its whole chain under the board; otherwise the combo meter
+                        // r8 (Igor): Plum's tips and villager lines live under the board, never over the
+                        // rewards or the buttons; a tapped item's chain wins over them
                         Group {
                             if (selected.map { store.state.cells[$0] != nil } ?? false) || store.lastSold != nil {
                                 SelectionInfo(store: store, selected: $selected)
+                            } else if let line = store.orderLine {
+                                OrderLineView(store: store, line: line, width: UW, orderH: orderH)
+                                    .transition(.opacity)
+                            } else if store.plumLine != nil {
+                                PlumHelper(store: store, width: UW, compact: true, strip: true)
+                                    .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
                             } else {
                                 ComboBar(store: store, clock: store.clock, width: UW)
                             }
                         }
-                        .frame(width: UW, height: infoH)
+                        .animation(.easeInOut(duration: 0.2), value: store.orderLine)
+                        .frame(width: UW, height: infoH, alignment: .top)
+                        .zIndex(6)
                         Spacer(minLength: 0)
                     }
                     .frame(width: UW)

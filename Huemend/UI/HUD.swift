@@ -42,11 +42,11 @@ struct TopBar: View {
                 .frame(width: pill)
                 .hudAnchor("energy")
                 .onTapGesture { store.present(.noEnergy) }
-            Counter(icon: "hud_coin", value: L10n.num(s.coins), sub: nil, bump: store.hudBump["coins"] ?? 0, plus: true)
+            Counter(icon: "hud_coin", value: L10n.num(s.coins, shortFrom: pill < 96 ? 1000 : 10_000), sub: nil, bump: store.hudBump["coins"] ?? 0, plus: true)
                 .frame(width: pill)
                 .hudAnchor("coins")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
-            Counter(icon: "hud_gem", value: L10n.num(s.gems), sub: nil, bump: store.hudBump["gems"] ?? 0, plus: true)
+            Counter(icon: "hud_gem", value: L10n.num(s.gems, shortFrom: pill < 96 ? 1000 : 10_000), sub: nil, bump: store.hudBump["gems"] ?? 0, plus: true)
                 .frame(width: pill)
                 .hudAnchor("gems")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
@@ -114,15 +114,15 @@ struct Counter: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.leading, 30)
-            .padding(.trailing, plus ? 26 : 10)
+            .padding(.trailing, plus ? 22 : 10)
             if plus {
                 // the genre's "+": a neat round green button inside the plaque's end, never over the digits
                 Text("+").font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundColor(.white)
-                    .frame(width: 19, height: 19)
+                    .frame(width: 18, height: 18)
                     .background(Circle().fill(Color(red: 0.36, green: 0.74, blue: 0.27)))
                     .overlay(Circle().stroke(Color.white.opacity(0.9), lineWidth: 1.5))
                     .frame(maxWidth: .infinity, alignment: .trailing)
-                    .padding(.trailing, 5)
+                    .padding(.trailing, 3)
             }
         }
         // the text box is exactly the plaque art: numbers never run past its end cap (iPad, long numbers)
