@@ -303,8 +303,9 @@ struct PieceView: View {
                     if let lv = boxLevel {
                         // the box opens by level: a goal for the coming days
                         // plain text on a dark chip: up to 27 boxes, so no 4-shadow outline here (r6 perf)
-                        Text(L10n.t("lvl", lv)).font(Theme.font(max(11, size * 0.2))).foregroundColor(Theme.gold)
-                            .lineLimit(1).minimumScaleFactor(0.8)
+                        Text(L10n.t("lvl", lv)).font(Theme.font(max(12, size * 0.2))).foregroundColor(Theme.gold)
+                            .lineLimit(1).minimumScaleFactor(0.55)
+                            .fixedSize()
                             .padding(.horizontal, 4)
                             .background(Capsule().fill(Theme.ink.opacity(0.55)))
                             .offset(y: -size * 0.02)
