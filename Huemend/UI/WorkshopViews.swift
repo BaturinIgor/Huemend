@@ -161,7 +161,8 @@ struct WorkshopsScreen: View {
                 .shadow(color: Theme.gold, radius: pick == v ? 5 : 0))
         }
         .buttonStyle(Squish())
-        .position(p)
+        // the house stands with its base on the plot centre (Igor), not centred on it
+        .position(x: p.x, y: p.y - size * 0.36)
         .accessibilityLabel(L10n.t("ws.name.\(v)"))
     }
 
