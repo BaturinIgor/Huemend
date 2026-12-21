@@ -30,6 +30,7 @@ struct ValleyView: View {
                         .frame(width: size.height * 2.4 * wave, height: size.height * 2.4 * wave)
                         .position(x: size.width / 2, y: size.height * 0.62)
                 )
+            DecorLayer(store: store, loc: loc.id, size: size)
             VStack(spacing: 0) {
                 Spacer(minLength: 0)
                 ObjectsPanel(store: store, loc: loc, width: min(size.width - 24, 560))
@@ -64,14 +65,28 @@ struct ObjectsPanel: View {
     @ObservedObject var store: GameStore
     let loc: LocationDef
     let width: CGFloat
+    @State private var decor = false
 
     var body: some View {
         let colsN = 4
         let w = (width - 24 - CGFloat(colsN - 1) * 6) / CGFloat(colsN)
+        let li = store.game.catalog.locations.firstIndex { $0.id == loc.id } ?? 0
         VStack(spacing: 6) {
             HStack {
                 Outlined(text: L10n.t("loc.\(loc.id)"), size: 20)
                 Spacer()
+                // coin sink (Igor Dec 21): decorations for a reached location
+                if li <= store.state.locationIndex {
+                    Button { withAnimation(.easeInOut(duration: 0.2)) { decor.toggle() } } label: {
+                        HStack(spacing: 3) {
+                            Sprite(decor ? "ic_star" : "decor_\(loc.id)_0").frame(width: 20, height: 20)
+                            Outlined(text: L10n.t(decor ? "valley.repair" : "valley.decor"), size: 13)
+                        }
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .background(Stretch(decor ? "btn_blue" : "btn_yellow"))
+                    }
+                    .buttonStyle(Squish())
+                }
                 HStack(spacing: 4) {
                     Sprite("ic_star").frame(width: 22, height: 22)
                     Outlined(text: L10n.num(store.state.stars), size: 20)
@@ -79,8 +94,14 @@ struct ObjectsPanel: View {
                 .hudAnchor("stars")
             }
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(w), spacing: 6), count: colsN), spacing: 6) {
-                ForEach(Array(loc.objects.enumerated()), id: \.offset) { i, obj in
-                    ObjectCard(store: store, loc: loc.id, index: i, obj: obj, width: w)
+                if decor {
+                    ForEach(0..<Market.decorKinds.count, id: \.self) { k in
+                        DecorCard(store: store, locIndex: li, loc: loc.id, kind: k, width: w)
+                    }
+                } else {
+                    ForEach(Array(loc.objects.enumerated()), id: \.offset) { i, obj in
+                        ObjectCard(store: store, loc: loc.id, index: i, obj: obj, width: w)
+                    }
                 }
             }
         }
@@ -130,5 +151,68 @@ struct ObjectCard: View {
         .frame(width: width)
         .padding(.vertical, 4)
         .background(Stretch("tile_glow", corner: 0.3).opacity(isNext && can ? 0.8 : 0))
+    }
+}
+
+/// One decoration for coins: bought once, then it stands in the scene above the panel.
+struct DecorCard: View {
+    @ObservedObject var store: GameStore
+    let locIndex: Int
+    let loc: String
+    let kind: Int
+    let width: CGFloat
+
+    var body: some View {
+        let owned = (store.state.decor["\(loc)/\(Market.decorKinds[kind])"] ?? 0) > 0
+        let price = Market.decorPrice(location: locIndex, kind: kind)
+        VStack(spacing: 2) {
+            Sprite("decor_\(loc)_\(kind)")
+                .frame(width: width * 0.8, height: width * 0.7)
+            if owned {
+                Sprite("order_check").frame(width: 22, height: 22)
+            } else {
+                Button { store.buyDecor(location: locIndex, kind: kind) } label: {
+                    HStack(spacing: 2) {
+                        Sprite("ic_coin").frame(width: 15, height: 15)
+                        Outlined(text: L10n.num(price, shortFrom: 10_000), size: 13)
+                    }
+                    .padding(.horizontal, 8).padding(.vertical, 3)
+                    .background(Stretch(store.state.coins >= price ? "btn_green" : "btn_grey"))
+                }
+                .buttonStyle(Squish())
+            }
+        }
+        .frame(width: width)
+        .padding(.vertical, 4)
+    }
+}
+
+/// Bought decorations stand along the path in the scene: fixed spots, back row smaller.
+struct DecorLayer: View {
+    @ObservedObject var store: GameStore
+    let loc: String
+    let size: CGSize
+    private static let spots: [(x: CGFloat, y: CGFloat, s: CGFloat)] = [
+        (0.10, 0.50, 1), (0.90, 0.50, 1), (0.28, 0.46, 0.85), (0.72, 0.46, 0.85),
+        (0.18, 0.40, 0.7), (0.82, 0.40, 0.7), (0.40, 0.38, 0.65), (0.60, 0.38, 0.65)
+    ]
+
+    var body: some View {
+        let base = min(size.width, size.height) * 0.16
+        ZStack {
+            ForEach(0..<Market.decorKinds.count, id: \.self) { k in
+                if (store.state.decor["\(loc)/\(Market.decorKinds[k])"] ?? 0) > 0 {
+                    let p = Self.spots[k % Self.spots.count]
+                    Sprite("decor_\(loc)_\(k)")
+                        .frame(width: base * p.s, height: base * p.s)
+                        .shadow(color: .black.opacity(0.25), radius: 3, y: 2)
+                        .position(x: size.width * p.x, y: size.height * p.y)
+                        .transition(.scale.combined(with: .opacity))
+                }
+            }
+        }
+        .frame(width: size.width, height: size.height)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }

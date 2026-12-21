@@ -210,7 +210,9 @@
 "winter.pass.on": "Holiday pass: lights ×2",
 "winter.step": "The garland shines brighter!",
 "winter.days": "%d d left",
-"chain.cocoa": "Cocoa"
+"chain.cocoa": "Cocoa",
+"valley.decor": "Decor",
+"valley.repair": "Repairs"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -423,7 +425,9 @@
 "winter.pass.on": "Праздничный пропуск: огоньки ×2",
 "winter.step": "Гирлянда горит ярче!",
 "winter.days": "Осталось %d дн.",
-"chain.cocoa": "Какао"
+"chain.cocoa": "Какао",
+"valley.decor": "Украшения",
+"valley.repair": "Ремонт"
 },
 "de": {
 "btn.give": "Geben",
@@ -705,7 +709,9 @@
 "winter.pass.on": "Festtagspass: Lichter ×2",
 "winter.step": "Die Lichterkette strahlt heller!",
 "winter.days": "Noch %d T.",
-"chain.cocoa": "Kakao"
+"chain.cocoa": "Kakao",
+"valley.decor": "Deko",
+"valley.repair": "Reparatur"
 },
 "fr": {
 "btn.give": "Donner",
@@ -987,7 +993,9 @@
 "winter.pass.on": "Pass des fêtes : lumières ×2",
 "winter.step": "La guirlande brille plus fort !",
 "winter.days": "Encore %d j",
-"chain.cocoa": "Cacao"
+"chain.cocoa": "Cacao",
+"valley.decor": "Déco",
+"valley.repair": "Réparations"
 },
 "es": {
 "btn.give": "Dar",
@@ -1269,7 +1277,9 @@
 "winter.pass.on": "Pase festivo: luces ×2",
 "winter.step": "¡La guirnalda brilla más!",
 "winter.days": "Quedan %d d",
-"chain.cocoa": "Cacao"
+"chain.cocoa": "Cacao",
+"valley.decor": "Decoración",
+"valley.repair": "Reparar"
 },
 "it": {
 "btn.give": "Dai",
@@ -1551,7 +1561,9 @@
 "winter.pass.on": "Pass delle feste: luci ×2",
 "winter.step": "La ghirlanda brilla di più!",
 "winter.days": "Ancora %d g",
-"chain.cocoa": "Cacao"
+"chain.cocoa": "Cacao",
+"valley.decor": "Decori",
+"valley.repair": "Riparazioni"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -1833,7 +1845,9 @@
 "winter.pass.on": "Passe festivo: luzes ×2",
 "winter.step": "A guirlanda brilha mais!",
 "winter.days": "Faltam %d d",
-"chain.cocoa": "Cacau"
+"chain.cocoa": "Cacau",
+"valley.decor": "Enfeites",
+"valley.repair": "Reparos"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2115,7 +2129,9 @@
 "winter.pass.on": "Feestpas: lichtjes ×2",
 "winter.step": "De slinger straalt feller!",
 "winter.days": "Nog %d d",
-"chain.cocoa": "Cacao"
+"chain.cocoa": "Cacao",
+"valley.decor": "Decoratie",
+"valley.repair": "Herstel"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2397,7 +2413,9 @@
 "winter.pass.on": "Helgpass: ljus ×2",
 "winter.step": "Girlangen lyser starkare!",
 "winter.days": "%d d kvar",
-"chain.cocoa": "Kakao"
+"chain.cocoa": "Kakao",
+"valley.decor": "Dekor",
+"valley.repair": "Reparera"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -2679,7 +2697,9 @@
 "winter.pass.on": "Przepustka świąteczna: światełka ×2",
 "winter.step": "Girlanda świeci jaśniej!",
 "winter.days": "Zostało %d dni",
-"chain.cocoa": "Kakao"
+"chain.cocoa": "Kakao",
+"valley.decor": "Ozdoby",
+"valley.repair": "Naprawy"
 },
 "tr": {
 "btn.give": "Ver",
@@ -2961,7 +2981,9 @@
 "winter.pass.on": "Bayram kartı: ışıklar ×2",
 "winter.step": "Işıklar daha parlak!",
 "winter.days": "%d gün kaldı",
-"chain.cocoa": "Kakao"
+"chain.cocoa": "Kakao",
+"valley.decor": "Süsler",
+"valley.repair": "Onarım"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3243,7 +3265,9 @@
 "winter.pass.on": "Святковий пропуск: вогники ×2",
 "winter.step": "Гірлянда горить яскравіше!",
 "winter.days": "Лишилось %d дн.",
-"chain.cocoa": "Какао"
+"chain.cocoa": "Какао",
+"valley.decor": "Прикраси",
+"valley.repair": "Ремонт"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -3525,7 +3549,9 @@
 "winter.pass.on": "بطاقة العيد: الأضواء ×2",
 "winter.step": "الزينة تتوهج أكثر!",
 "winter.days": "باقٍ %d يوم",
-"chain.cocoa": "كاكاو"
+"chain.cocoa": "كاكاو",
+"valley.decor": "زينة",
+"valley.repair": "ترميم"
 },
 "id": {
 "btn.give": "Berikan",
@@ -3807,7 +3833,9 @@
 "winter.pass.on": "Pas liburan: lampu ×2",
 "winter.step": "Untaian lampu makin terang!",
 "winter.days": "Sisa %d hari",
-"chain.cocoa": "Kakao"
+"chain.cocoa": "Kakao",
+"valley.decor": "Hiasan",
+"valley.repair": "Perbaikan"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -4089,7 +4117,9 @@
 "winter.pass.on": "บัตรเทศกาล: ไฟ ×2",
 "winter.step": "ไฟประดับสว่างขึ้น!",
 "winter.days": "เหลือ %d วัน",
-"chain.cocoa": "โกโก้"
+"chain.cocoa": "โกโก้",
+"valley.decor": "ของตกแต่ง",
+"valley.repair": "ซ่อมแซม"
 },
 "vi": {
 "btn.give": "Giao",
@@ -4371,7 +4401,9 @@
 "winter.pass.on": "Vé lễ hội: ánh đèn ×2",
 "winter.step": "Dây đèn sáng hơn!",
 "winter.days": "Còn %d ngày",
-"chain.cocoa": "Ca cao"
+"chain.cocoa": "Ca cao",
+"valley.decor": "Trang trí",
+"valley.repair": "Sửa chữa"
 },
 "ja": {
 "btn.give": "渡す",
@@ -4653,7 +4685,9 @@
 "winter.pass.on": "ホリデーパス：ライト×2",
 "winter.step": "ガーランドがもっと輝く！",
 "winter.days": "残り%d日",
-"chain.cocoa": "ココア"
+"chain.cocoa": "ココア",
+"valley.decor": "かざり",
+"valley.repair": "修理"
 },
 "ko": {
 "btn.give": "전달",
@@ -4935,7 +4969,9 @@
 "winter.pass.on": "홀리데이 패스: 불빛 ×2",
 "winter.step": "가랜드가 더 밝게 빛나요!",
 "winter.days": "%d일 남음",
-"chain.cocoa": "코코아"
+"chain.cocoa": "코코아",
+"valley.decor": "장식",
+"valley.repair": "수리"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -5217,7 +5253,9 @@
 "winter.pass.on": "节日通行证：灯光 ×2",
 "winter.step": "彩灯更亮了！",
 "winter.days": "剩余 %d 天",
-"chain.cocoa": "可可"
+"chain.cocoa": "可可",
+"valley.decor": "装饰",
+"valley.repair": "修复"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -5499,7 +5537,9 @@
 "winter.pass.on": "節日通行證：燈光 ×2",
 "winter.step": "彩燈更亮了！",
 "winter.days": "剩餘 %d 天",
-"chain.cocoa": "可可"
+"chain.cocoa": "可可",
+"valley.decor": "裝飾",
+"valley.repair": "修復"
 },
 "hi": {
 "btn.give": "दें",
@@ -5781,7 +5821,9 @@
 "winter.pass.on": "त्योहार पास: रोशनी ×2",
 "winter.step": "झालर और चमकी!",
 "winter.days": "%d दिन बाकी",
-"chain.cocoa": "कोको"
+"chain.cocoa": "कोको",
+"valley.decor": "सजावट",
+"valley.repair": "मरम्मत"
 },
 "ms": {
 "btn.give": "Beri",
@@ -6063,6 +6105,8 @@
 "winter.pass.on": "Pas perayaan: lampu ×2",
 "winter.step": "Lampu hiasan makin terang!",
 "winter.days": "Tinggal %d hari",
-"chain.cocoa": "Koko"
+"chain.cocoa": "Koko",
+"valley.decor": "Hiasan",
+"valley.repair": "Baik pulih"
 }
 }

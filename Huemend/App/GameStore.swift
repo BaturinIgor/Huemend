@@ -511,6 +511,14 @@ final class GameStore: ObservableObject {
         if let cell = game.retrieve(storageIndex: index) { bump(cell); Sound.play(.hop); rev += 1; save() }
     }
 
+    /// Valley decoration for coins.
+    func buyDecor(location: Int, kind: Int) {
+        if game.buyDecor(location: location, kind: kind) {
+            Sound.play(.sparkle); Haptic.rigid(); rev += 1; save()
+            Track.log("decor_buy", ["location": location, "kind": kind])
+        } else { Sound.play(.fail) }
+    }
+
     /// Generator workshop level (coins).
     func upgradeGenerator(_ chain: String) {
         if game.upgradeGenerator(chain) {

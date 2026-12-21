@@ -54,7 +54,10 @@ final class ScreenshotTests: XCTestCase {
         let start = GameStore(preview: Game(seed: 7, now: { Date(timeIntervalSince1970: 1_800_000_000) }).state)
         let mid = GameStore(preview: Self.midState(), tutorial: Self.doneTutorial())
         mid.plumLine = "intro.colors"
-        let valley = GameStore(preview: Self.midState(), tutorial: Self.doneTutorial())
+        var vs = Self.midState()
+        let vloc = Catalog.standard.locations[min(vs.locationIndex, Catalog.standard.locations.count - 1)].id
+        for k in [0, 1, 4, 5] { vs.decor["\(vloc)/\(Market.decorKinds[k])"] = 1 }
+        let valley = GameStore(preview: vs, tutorial: Self.doneTutorial())
         valley.screen = .valley
         var list: [(String, AnyView)] = [
             ("board_start", AnyView(RootView(store: start))),
