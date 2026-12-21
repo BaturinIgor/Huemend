@@ -379,89 +379,99 @@ struct OrderCard: View {
         let missing = store.game.missing(for: order)
         let almost = !ready && missing.count == 1 && order.needs.count > 1
         let inner = height - 8
-        let bustW = floor(inner * 0.64)
-        let rest = width - bustW - 14
-        // three fixed item slots: a card never changes size, whatever it asks for
-        let itemIcon = floor(min(inner * 0.5, (rest - 4) / 3))
-        HStack(spacing: 4) {
-            Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
-                .frame(width: inner / 0.62 * 0.85, height: inner / 0.62)
-                .frame(width: bustW, height: inner, alignment: .top)
-                .clipShape(RoundedRectangle(cornerRadius: 10))
-                .scaleEffect(pulse ? 1.05 : 1, anchor: .bottom)
-            VStack(spacing: 3) {
-                HStack(spacing: 2) {
-                    ForEach(Array(order.needs.enumerated()), id: \.offset) { _, it in
-                        ZStack(alignment: .bottomTrailing) {
-                            Sprite(Art.itemName(it)).frame(width: itemIcon, height: itemIcon)
-                            if !missing.contains(it) {
-                                Sprite("order_check").frame(width: itemIcon * 0.5, height: itemIcon * 0.5).offset(x: 3, y: 3)
-                            }
+        // Igor (Dec 21): the order itself at the bottom; above it the villager on the left and the
+        // list of rewards on the right of the villager. Fixed size, nothing jumps.
+        let topH = floor(inner * 0.56)
+        let bubbleH = inner - topH
+        let bustW = floor(topH * 0.95)
+        let listW = width - bustW - 12
+        let itemIcon = floor(min(bubbleH - 6, (width - 20) / 3))
+        VStack(spacing: 2) {
+            HStack(alignment: .top, spacing: 4) {
+                Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
+                    .frame(width: topH / 0.62 * 0.85, height: topH / 0.62)
+                    .frame(width: bustW, height: topH, alignment: .top)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .scaleEffect(pulse ? 1.05 : 1, anchor: .bottom)
+                rewardList(listW, topH)
+            }
+            .frame(width: width - 8, height: topH, alignment: .leading)
+            HStack(spacing: 2) {
+                ForEach(Array(order.needs.enumerated()), id: \.offset) { _, it in
+                    ZStack(alignment: .bottomTrailing) {
+                        Sprite(Art.itemName(it)).frame(width: itemIcon, height: itemIcon)
+                        if !missing.contains(it) {
+                            Sprite("order_check").frame(width: itemIcon * 0.5, height: itemIcon * 0.5).offset(x: 3, y: 3)
                         }
                     }
                 }
-                .frame(width: rest, height: itemIcon)
-                rewardRow(rest)
             }
-            .frame(width: rest)
+            .frame(width: width - 8, height: bubbleH)
+            .background(
+                Stretch("order_bubble", corner: 0.3)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10)
+                            .stroke(ready ? Color(red: 0.4, green: 0.8, blue: 0.3) : (almost ? Color.orange : .clear), lineWidth: 3)
+                    )
+            )
+            .overlay {
+                if ready {
+                    Button { store.deliver(order) } label: {
+                        Outlined(text: L10n.t("btn.give"), size: 14)
+                            .padding(.horizontal, 14).padding(.vertical, 5)
+                            .background(Stretch("btn_green"))
+                    }
+                    .buttonStyle(Squish())
+                    .scaleEffect(pulse ? 1.08 : 0.96)
+                    .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatCount(6, autoreverses: true)) { pulse = true } }
+                }
+            }
         }
         .padding(4)
         .frame(width: width, height: height)
-        .background(
-            Stretch("order_bubble", corner: 0.3)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(ready ? Color(red: 0.4, green: 0.8, blue: 0.3) : (almost ? Color.orange : .clear), lineWidth: 3)
-                )
-        )
-        .overlay(alignment: .bottomTrailing) {
-            if ready {
-                Button { store.deliver(order) } label: {
-                    Outlined(text: L10n.t("btn.give"), size: 14)
-                        .padding(.horizontal, 12).padding(.vertical, 5)
-                        .background(Stretch("btn_green"))
-                }
-                .buttonStyle(Squish())
-                .scaleEffect(pulse ? 1.08 : 0.96)
-                .padding(.trailing, 4).padding(.bottom, 2)
-                .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatCount(6, autoreverses: true)) { pulse = true } }
-            }
-        }
         .contentShape(Rectangle())
         .onTapGesture { store.focusOrder(order) }
         .accessibilityAddTraits(.isButton)
     }
 
-    /// All rewards in one row of fixed slots; what does not fit becomes "+N" (the tap shows them all).
-    private func rewardRow(_ w: CGFloat) -> some View {
+    /// Every reward as a small list right of the villager: two columns, fixed slots, "+N" if more.
+    private func rewardList(_ w: CGFloat, _ h: CGFloat) -> some View {
         let all = Self.entries(order)
-        // r7: fit by real width (icon 15 + ~7 pt a character), the rest becomes "+N"
-        func wid(_ e: Entry) -> CGFloat { 17 + CGFloat(e.text?.count ?? 0) * 7.5 }
-        var shown: [Entry] = []
-        var used: CGFloat = 0
-        for (k, e) in all.enumerated() {
-            let reserve: CGFloat = k < all.count - 1 ? 24 : 0
-            if used + wid(e) + reserve > w { break }
-            shown.append(e); used += wid(e)
-        }
+        let rows = max(1, Int((h - 2) / 18))
+        let cap = rows * 2
+        let shown = all.count > cap ? Array(all.prefix(cap - 1)) : all
         let hidden = all.count - shown.count
-        return HStack(spacing: 2) {
-            ForEach(shown, id: \.self) { e in
-                HStack(spacing: 0) {
-                    Sprite(e.icon).frame(width: 15, height: 15)
-                        .colorMultiply(e.tint == nil ? .white : Self.tintColor(e.tint))
-                    if let t = e.text {
-                        Text(t).font(Theme.font(12)).foregroundColor(Theme.ink).fixedSize()
+        let colW = (w - 4) / 2
+        let cells: [Entry?] = shown.map { $0 } + (hidden > 0 ? [nil] : [])
+        return VStack(alignment: .leading, spacing: 2) {
+            ForEach(0..<rows, id: \.self) { r in
+                HStack(spacing: 4) {
+                    ForEach(0..<2, id: \.self) { c in
+                        let k = r * 2 + c
+                        Group {
+                            if k < cells.count {
+                                if let e = cells[k] {
+                                    HStack(spacing: 1) {
+                                        Sprite(e.icon).frame(width: 15, height: 15)
+                                            .colorMultiply(e.tint == nil ? .white : Self.tintColor(e.tint))
+                                        if let t = e.text {
+                                            Text(t).font(Theme.font(12)).foregroundColor(Theme.ink)
+                                                .lineLimit(1).minimumScaleFactor(0.7)
+                                        }
+                                    }
+                                } else {
+                                    Text("+\(hidden)").font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7))
+                                }
+                            }
+                        }
+                        .frame(width: colW, height: 16, alignment: .leading)
                     }
                 }
             }
-            if hidden > 0 {
-                Text("+\(hidden)").font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7)).fixedSize()
-            }
         }
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
-        .frame(width: w, height: 18)
+        .padding(.horizontal, 4).padding(.vertical, 3)
+        .frame(width: w, height: h, alignment: .topLeading)
+        .background(Stretch("panel_paper", corner: 0.3))
     }
 
     static func icon(_ r: OrderReward) -> String {

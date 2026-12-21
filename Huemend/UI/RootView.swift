@@ -25,7 +25,7 @@ struct RootView: View {
             let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
             // villagers stand above the board (genre layout); the board takes the rest, edge to edge
             // r7 (Igor): fixed-size cards with the villager on the left: a low strip, a bigger board
-            let orderH: CGFloat = W > 700 ? 132 : (H < 700 ? 88 : 98)
+            let orderH: CGFloat = W > 700 ? 140 : (H < 700 ? 96 : 108)
             let bottomH: CGFloat = 68
             let avail = H - safeTop - max(safeBottom, 6) - 56 - orderH - bottomH - 40 - 26
             let cell = floor(min((W - 10) / 7, avail / 9, 92))
