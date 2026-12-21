@@ -123,6 +123,8 @@ public struct GameState: Codable, Equatable {
     public var lotteryDay: Int = -1
     public var lotteryToday: Int = 0
     public var lotteryLuck: Int = 0
+    public var adEnergyDay: Int = -1
+    public var adEnergyToday: Int = 0
 
     /// Магазин и донат.
     public var purchased: [String] = []

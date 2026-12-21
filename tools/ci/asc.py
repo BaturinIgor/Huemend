@@ -642,6 +642,13 @@ Huemend is a free-to-play merge puzzle. It offers optional CONSUMABLE in-app pur
 - Card packs (album) and the Lucky Jar show their exact odds: the "?" button on each screen lists every prize with its chance.
 - The Lucky Jar is played only with in-game coins earned by play, never with real money.
 
+Where each product appears (all are consumables; a fresh install reaches level 3 in about 10 minutes):
+- gems_1..gems_6: Shop, any time (green "+" next to gems).
+- starter: offer after the first location is restored. rescue: when energy runs out. level_push / chapter_push: when a level or chapter is almost done. piggy: piggy bank once it holds enough gems.
+- brushes_s / brushes_l, ladder_1..3 (gift trail), one_plus (buy one, get the same pack free next day): event row from level 5.
+- race_push: Paint Race, from level 6. joker, pack_diamond, album_bundle: Album, from level 7.
+- winter_pass: "Winter Lights" seasonal event, visible only from Dec 26 to Jan 12.
+
 Ads: Google AdMob rewarded videos only, shown only when the player taps a "watch" button for a bonus. No forced or interstitial ads.
 Consent: Google UMP consent form where required (EEA/UK); the App Tracking Transparency prompt appears after the tutorial, never on first launch. Tracking is off unless the player allows it.
 There is no chat, user-generated content or social feature between players."""

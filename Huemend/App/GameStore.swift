@@ -428,7 +428,7 @@ final class GameStore: ObservableObject {
         Ads.shared.showRewarded { [weak self] ok in
             guard let self, ok else { return }
             Track.log("ad_reward", ["kind": "energy"])
-            self.game.addEnergy(25)
+            guard self.game.claimAdEnergy() else { Sound.play(.fail); return }
             self.bumpHUD("energy")
             Sound.play(.coin)
             self.overlay = nil
@@ -489,7 +489,7 @@ final class GameStore: ObservableObject {
         default: break
         }
         rev += 1
-        save()
+        saveNow()   // paid: on disk before StoreKit finishes the transaction
     }
 
     /// The most fitting offer right now (rescue, almost-level, almost-chapter, starter, piggy), if any.

@@ -281,8 +281,13 @@ struct WorkshopsScreen: View {
     }
 
     static func hours(_ t: TimeInterval) -> String {
-        let m = Int(t / 60)
-        return m % 60 == 0 ? "\(m / 60)h" : "\(m / 60)h\(m % 60)"
+        let f = DateComponentsFormatter()
+        f.allowedUnits = [.hour, .minute]
+        f.unitsStyle = .abbreviated
+        var cal = Calendar.current
+        cal.locale = Locale(identifier: L10n.lang)
+        f.calendar = cal
+        return f.string(from: t) ?? "\(Int(t / 3600))"
     }
     static func clock(_ t: TimeInterval) -> String {
         let s = max(0, Int(t))

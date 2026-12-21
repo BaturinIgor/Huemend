@@ -169,7 +169,7 @@ struct EnergyPopup: View {
                     }
                     .buttonStyle(Squish())
                 }
-                if ads.ready {
+                if ads.ready && store.game.adEnergyLeft > 0 {
                     ArtButton(title: L10n.t("energy.ad"), skin: "btn_blue", icon: "ic_ticket", size: 17) { store.adEnergy() }
                 }
             }

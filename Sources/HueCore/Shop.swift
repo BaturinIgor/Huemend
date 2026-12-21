@@ -70,19 +70,19 @@ public enum Shop {
     public static let starterWindow: TimeInterval = 48 * 3600
 
     public static let products: [ProductDef] = [
-        ProductDef(id: "starter", gems: 150, energy: 300, giftTier: 3, luckyBoost: 3600, skin: "chef", oneTime: true),
-        ProductDef(id: "rescue", gems: 20, energy: 300, frenzy: true),
+        ProductDef(id: "starter", gems: 400, energy: 500, giftTier: 3, luckyBoost: 3600, skin: "chef", oneTime: true),
+        ProductDef(id: "rescue", gems: 60, energy: 300, frenzy: true),
         ProductDef(id: "piggy"),
         ProductDef(id: "pass", oneTime: false),
-        ProductDef(id: "race_push", gems: 20, energy: 400),
+        ProductDef(id: "race_push", gems: 70, energy: 500),
         ProductDef(id: "brushes_s", brushes: 30),
         ProductDef(id: "brushes_l", gems: 50, brushes: 120),
         ProductDef(id: "pack_gold", packs: [.gold]),
         ProductDef(id: "pack_diamond", packs: [.diamond]),
         ProductDef(id: "joker", packs: [.silver], jokers: 1),
         ProductDef(id: "album_bundle", gems: 100, packs: [.diamond, .diamond, .gold], jokers: 2),
-        ProductDef(id: "chapter_push", gems: 30, energy: 300, stars: 40),
-        ProductDef(id: "level_push", gems: 10, energy: 200),
+        ProductDef(id: "chapter_push", gems: 60, energy: 300, stars: 40),
+        ProductDef(id: "level_push", gems: 40, energy: 300),
         ProductDef(id: "lucky", gems: 40, luckyBoost: 2 * 3600),
         ProductDef(id: "vip_week", vipDays: 7),
         ProductDef(id: "ladder_1"),
@@ -121,7 +121,12 @@ extension Game {
     public func grantPurchase(_ productId: String, transactionId: String) -> Bool {
         events = []
         guard let p = Shop.product(productId), !state.grantedTransactions.contains(transactionId) else { return false }
-        if p.oneTime, state.purchased.contains(productId) { return false }
+        if p.oneTime, state.purchased.contains(productId) {
+            // bought twice (e.g. a second device): never keep the money for nothing, pay its gems instead
+            state.grantedTransactions.append(transactionId)
+            state.gems += max(p.gems, 150)
+            return true
+        }
         state.grantedTransactions.append(transactionId)
         if !state.purchased.contains(productId) { state.purchased.append(productId) }
         var gems = p.gems
@@ -286,4 +291,26 @@ extension Game {
 
     /// Копилку можно разбить, когда в ней набралось достаточно.
     public var canBreakPiggy: Bool { state.piggyGems >= Shop.piggyMin }
+}
+
+/// Rewarded video for energy: 25 a view, at most `adEnergyDaily` views a day.
+public enum AdEnergy {
+    public static let amount = 25
+    public static let daily = 5
+}
+
+public extension Game {
+    var adEnergyLeft: Int {
+        let day = Int(now().timeIntervalSince1970 / 86400)
+        return state.adEnergyDay == day ? max(0, AdEnergy.daily - state.adEnergyToday) : AdEnergy.daily
+    }
+    @discardableResult
+    func claimAdEnergy() -> Bool {
+        let day = Int(now().timeIntervalSince1970 / 86400)
+        if day > state.adEnergyDay { state.adEnergyDay = day; state.adEnergyToday = 0 }
+        guard state.adEnergyToday < AdEnergy.daily else { return false }
+        state.adEnergyToday += 1
+        addEnergy(AdEnergy.amount)
+        return true
+    }
 }

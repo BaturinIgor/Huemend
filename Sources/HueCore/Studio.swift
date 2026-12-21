@@ -88,7 +88,8 @@ public extension Game {
         events = []
         guard lotteryOpen, lotteryLeft > 0, pay(Lottery.ticketCoins, .coins) else { return nil }
         let day = Int(now().timeIntervalSince1970 / 86400)
-        if state.lotteryDay != day { state.lotteryDay = day; state.lotteryToday = 0 }
+        // tickets come back only when the day moves forward (turning the clock back gives nothing)
+        if day > state.lotteryDay { state.lotteryDay = day; state.lotteryToday = 0 }
         state.lotteryToday += 1
         var roll = Int(random() * Double(Lottery.totalWeight))
         var prize = Lottery.prizes[0].reward

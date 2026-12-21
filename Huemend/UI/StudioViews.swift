@@ -452,6 +452,7 @@ struct LotteryPopup: View {
     @State private var pops = 0
     @State private var spin = false
     @State private var odds = false
+    @State private var busy = false
 
     var body: some View {
         let g = store.game, s = store.state
@@ -508,7 +509,7 @@ struct LotteryPopup: View {
                 }
             }
             if g.lotteryLeft > 0 {
-                CoinCostButton(price: Lottery.ticketCoins, have: s.coins, label: L10n.t("lottery.draw"), size: 17) { draw() }
+                CoinCostButton(price: Lottery.ticketCoins, have: s.coins, label: L10n.t("lottery.draw"), size: 17) { if !busy { draw() } }
             } else {
                 Text(L10n.t("lottery.left", 0)).font(Theme.font(13)).foregroundColor(Theme.ink)
             }
@@ -532,6 +533,8 @@ struct LotteryPopup: View {
                     .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.5)))
                 }
             }
+            Text(L10n.t("lottery.luck", Lottery.luckMax, Lottery.luckMax)).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.8))
+                .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
         }
         .frame(width: w)
         .onTapGesture { withAnimation { odds = false } }
@@ -590,6 +593,7 @@ struct LotteryPopup: View {
         withAnimation(.easeOut(duration: 0.15)) { reveal = false }
         guard let r = store.drawLottery() else { return }
         last = r
+        busy = true
         shake = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             shake = false
@@ -597,6 +601,7 @@ struct LotteryPopup: View {
             spin = true
             if r == Lottery.jackpot { Sound.play(.fanfare); Haptic.success() } else { Sound.play(.sparkle) }
             withAnimation(.spring(response: 0.45, dampingFraction: 0.55)) { reveal = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { busy = false }
         }
     }
 

@@ -49,14 +49,17 @@ struct WinterPopup: View {
                 .id(clock.second)
             }
             .environment(\.layoutDirection, .leftToRight)
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 5) {
-                    ForEach(Array(Winter.steps.enumerated()), id: \.offset) { i, need in
+            let steps = VStack(spacing: 5) {
+                ForEach(Array(Winter.steps.enumerated()), id: \.offset) { i, need in
+                    if RootView.forcedInsets == nil || i < 5 {
                         WinterStepRow(i: i, need: need, lights: s.winterLights, paid: i < s.winterPaid)
                     }
                 }
             }
-            .frame(maxHeight: 300)
+            // CI renders draw ScrollView content blank: show the first rows flat there.
+            if RootView.forcedInsets != nil { steps } else {
+                ScrollView(.vertical, showsIndicators: false) { steps }.frame(maxHeight: 300)
+            }
             if !s.winterPass {
                 VStack(spacing: 3) {
                     Text(L10n.t("winter.pass.desc", Winter.passBonusLights))

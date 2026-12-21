@@ -95,8 +95,9 @@ extension Game {
     /// Джекпот колеса и краскопада: 5000 энергии, алмазный конверт, золотая карточка, скин.
     func grantJackpot(bet: Int) {
         state.playsSinceJackpot = 0
-        addEnergy(MiniGames.jackpotEnergy * bet)
-        givePack(.diamond, count: bet)
+        // fixed prize whatever the bet (r9: ×5 bets made it 25 000 energy)
+        addEnergy(MiniGames.jackpotEnergy)
+        givePack(.diamond, count: 1)
         refreshAlbum()
         if let gold = Album.allCards.filter({ $0.stars == 5 && cardCount($0.id) == 0 }).randomElement(using: &rng) {
             state.cards[gold.id] = 1
