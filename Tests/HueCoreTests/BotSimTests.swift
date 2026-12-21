@@ -738,29 +738,33 @@ final class BotSimTests: XCTestCase {
             out += row(cells)
         }
 
-        func breakdown(_ title: String, perDay: Bool, _ pick: (BotLedger) -> [String: Int]) -> String {
+        /// Average per day from the start to day `upTo`, by source.
+        func breakdown(_ title: String, upTo: Int, _ pick: (BotLedger) -> [String: Int]) -> String {
             var keys: [String: Int] = [:]
             for (_, snaps, _) in rows {
-                for s in snaps[last] ?? [] {
+                for s in snaps[upTo] ?? [] {
                     for (k, v) in pick(s.ledger) { keys[k, default: 0] += v }
                 }
             }
             let cols = keys.sorted { a, b in a.value != b.value ? a.value > b.value : a.key < b.key }.map { $0.key }
-            var t = table(title, ["Тип игрока", "всего"] + cols)
-            let div = perDay ? Double(last) : 1.0
+            var t = table(title + ", в среднем в день за первые \(upTo) дн.", ["Тип игрока", "всего"] + cols)
+            let div = Double(upTo)
             for (p, snaps, _) in rows {
-                let ls = (snaps[last] ?? []).map { pick($0.ledger) }
+                let ls = (snaps[upTo] ?? []).map { pick($0.ledger) }
                 var cells = [p.name, f0(avg(ls.map { Double(sum($0)) }) / div)]
                 for k in cols { cells.append(f0(avg(ls.map { Double($0[k] ?? 0) }) / div)) }
                 t += row(cells)
             }
             return t
         }
-        out += breakdown("Энергия: откуда приходит, в день", perDay: true) { $0.energyIn }
-        out += breakdown("Монеты: доход в день", perDay: true) { $0.coinsIn }
-        out += breakdown("Монеты: траты в день", perDay: true) { $0.coinsOut }
-        out += breakdown("Кристаллы: доход за \(last) дней", perDay: false) { $0.gemsIn }
-        out += breakdown("Кристаллы: траты за \(last) дней", perDay: false) { $0.gemsOut }
+        let windows = [1, 3, 7, last].filter { marks.contains($0) }
+        out += byDay("Потрачено энергии всего к дню", digits: 0) { Double($0.ledger.energySpent) }
+        out += byDay("Минут в игре всего к дню", digits: 0) { $0.ledger.minutes }
+        for w in windows { out += breakdown("Энергия: откуда приходит", upTo: w) { $0.energyIn } }
+        for w in windows { out += breakdown("Монеты: доход", upTo: w) { $0.coinsIn } }
+        for w in windows { out += breakdown("Монеты: траты", upTo: w) { $0.coinsOut } }
+        for w in windows { out += breakdown("Кристаллы: доход", upTo: w) { $0.gemsIn } }
+        for w in windows { out += breakdown("Кристаллы: траты", upTo: w) { $0.gemsOut } }
         out += byDay("Монеты на руках", digits: 0) { Double($0.coins) }
         out += byDay("Кристаллы на руках", digits: 0) { Double($0.gems) }
 

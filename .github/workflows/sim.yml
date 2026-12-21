@@ -12,6 +12,9 @@ on:
         description: "Прогонов на тип игрока"
         default: "3"
 
+permissions:
+  contents: write
+
 concurrency:
   group: sim-${{ github.ref }}
   cancel-in-progress: true
@@ -37,6 +40,15 @@ jobs:
           grep -E "error:|Fatal error|failed" sim.log | head -30 | while IFS= read -r line; do
             echo "::error::${line//$'\n'/ }"
           done
+      - name: Push the report to branch `sim`
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/simout && cp sim-report*.md /tmp/simout/ 2>/dev/null || true
+          cd /tmp/simout && ls
+          git init -q -b sim && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "bots run ${{ github.run_number }} (${{ github.sha }})" || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "sim:sim"
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
