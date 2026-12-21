@@ -26,8 +26,9 @@ final class GoldenTests: XCTestCase {
         let t = done.nextGolden!
         XCTAssertEqual(t.location, "square")
         XCTAssertEqual(t.objectIndex, 0)
-        XCTAssertEqual(t.stars, Golden.stars(location: 0))
-        XCTAssertEqual(t.coins, Golden.stars(location: 0) * Golden.coinsPerStar)
+        XCTAssertEqual(t.stars, done.balance.goldenStarsBase)
+        XCTAssertEqual(t.coins, done.balance.goldenStarsBase * done.balance.goldenCoinsPerStar)
+        XCTAssertEqual(done.goldenPrice(location: 7).stars, done.balance.goldenStarsBase + 7 * done.balance.goldenStarsStep)
         XCTAssertFalse(done.canGild)
         XCTAssertFalse(done.gild())
     }

@@ -9,11 +9,6 @@ import Foundation
 /// Bots (round 11, 45 days): before this a strong free player had nothing to restore from day 11 and
 /// piled a million coins by day 45; an everyday player finished on day 25.
 public enum Golden {
-    /// Stars for one object of location `k` (0-based): 450 in the square … 800 at the lighthouse.
-    public static func stars(location k: Int) -> Int { 450 + 50 * max(0, k) }
-    /// Coins go with the stars: an order pays about 30 coins per star, so 25 leaves a little for other sinks.
-    public static let coinsPerStar = 25
-    public static func coins(location k: Int) -> Int { stars(location: k) * coinsPerStar }
     /// Small rewards, one per gilded object, in turn.
     public static let objectRewards: [[OrderReward]] = [[.chest(.energy, 1)], [.pack(.silver)], [.gems(10)], [.gift(3)]]
     public static func objectReward(number n: Int) -> [OrderReward] { objectRewards[max(0, n) % objectRewards.count] }
@@ -39,6 +34,13 @@ public struct GoldenTarget: Equatable {
 }
 
 public extension Game {
+    /// Stars and coins for one object of location `k` (0-based): 450 stars in the square … 800 at the
+    /// lighthouse, coins go with the stars (Balance.golden…).
+    func goldenPrice(location k: Int) -> (stars: Int, coins: Int) {
+        let stars = balance.goldenStarsBase + balance.goldenStarsStep * max(0, k)
+        return (stars, stars * balance.goldenCoinsPerStar)
+    }
+
     /// The energy bar's size: the base plus what gilded locations added.
     var energyCap: Int { balance.energyMax + state.energyCapBonus }
 
@@ -70,7 +72,7 @@ public extension Game {
             guard let i = loc.objects.firstIndex(where: { !isGilded(location: loc.id, object: $0.id) }) else { continue }
             let left = loc.objects.filter { !isGilded(location: loc.id, object: $0.id) }.count
             return GoldenTarget(location: loc.id, locationIndex: k, object: loc.objects[i].id, objectIndex: i,
-                                stars: Golden.stars(location: k), coins: Golden.coins(location: k),
+                                stars: goldenPrice(location: k).stars, coins: goldenPrice(location: k).coins,
                                 rewards: Golden.objectReward(number: state.gilded.count),
                                 lastInLocation: left == 1, lastInValley: state.gilded.count + 1 >= goldenTotal)
         }

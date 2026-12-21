@@ -780,6 +780,11 @@ final class BotSimTests: XCTestCase {
             case "giftDropChance": balance.giftDropChance = x
             case "generatorUpgradeChance": balance.generatorUpgradeChance = x
             case "finishedStarCoins": balance.finishedStarCoins = Int(x)
+            case "extraBigOrderGems": balance.extraBigOrderGems = Int(x)
+            case "extraBigOrderLevel": balance.extraBigOrderLevel = Int(x)
+            case "goldenStarsBase": balance.goldenStarsBase = Int(x)
+            case "goldenStarsStep": balance.goldenStarsStep = Int(x)
+            case "goldenCoinsPerStar": balance.goldenCoinsPerStar = Int(x)
             default: XCTFail("unknown balance key \(kv[0])")
             }
         }
