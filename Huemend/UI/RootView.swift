@@ -25,8 +25,9 @@ struct RootView: View {
             let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
             // villagers stand above the board (genre layout); the board takes the rest, edge to edge
             // r7 (Igor): fixed-size cards with the villager on the left: a low strip, a bigger board
-            let orderH: CGFloat = W > 700 ? 190 : (H < 700 ? 118 : 146)
-            let toolH: CGFloat = 54
+            // Igor (Dec 21): the buttons row moved into a 2×3 block left of the orders, the strip got taller
+            let orderH: CGFloat = W > 700 ? 210 : (H < 700 ? 138 : 166)
+            let toolH: CGFloat = 0
             // r8: the slot under the board only reserves what the home-indicator area can't hold;
             // the chain row / tips may hang into the safe area, the board gets the rest
             let infoH: CGFloat = max(30, 62 - safeBottom)
@@ -50,9 +51,6 @@ struct RootView: View {
                         // basket sit right under the counters; Plum's tips and villager lines take this row
                         // for a few seconds, a selected item shows its info here.
                         Spacer(minLength: 0)
-                        BottomBar(store: store, selected: $selected, width: UW)
-                            .frame(width: UW, height: toolH)
-                            .zIndex(6)
                         // the villagers stand right on the board's top edge, like Merge Restyle
                         OrderStrip(store: store, width: UW, height: orderH)
                             .zIndex(5)

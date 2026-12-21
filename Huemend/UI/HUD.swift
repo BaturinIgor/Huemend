@@ -147,6 +147,8 @@ struct OrderStrip: View {
     let width: CGFloat
     let height: CGFloat
 
+    @State private var showTray = false
+
     static func cardWidth(_ width: CGFloat) -> CGFloat {
         // three villagers side by side like the genre (a fourth peeks in on wide screens)
         floor((width - 16 - 12) / 3)
@@ -155,15 +157,37 @@ struct OrderStrip: View {
     var body: some View {
         let orders = store.state.orders
         let w = Self.cardWidth(width)
-        Group {
-            // ImageRenderer (CI screenshots) draws ScrollView content blank: plain row there, same layout
-            if RootView.forcedInsets != nil {
-                row(orders, w).frame(width: width, alignment: .leading).clipped()
-            } else {
-                ScrollView(.horizontal, showsIndicators: false) { row(orders, w) }
+        let s = min(1, (height - 4) / ButtonBlock.naturalH)
+        let bw = ButtonBlock.naturalW * s
+        HStack(spacing: 0) {
+            // Igor (Dec 21): valley, events and basket in a pinned 2×3 block; the orders scroll beside it
+            ButtonBlock(store: store, showTray: $showTray)
+                .frame(width: ButtonBlock.naturalW, height: ButtonBlock.naturalH)
+                .scaleEffect(s, anchor: .topLeading)
+                .frame(width: bw, height: bw / ButtonBlock.naturalW * ButtonBlock.naturalH, alignment: .topLeading)
+                .padding(.leading, 4)
+                .frame(maxHeight: .infinity, alignment: .center)
+                .zIndex(2)
+            Group {
+                // ImageRenderer (CI screenshots) draws ScrollView content blank: plain row there, same layout
+                if RootView.forcedInsets != nil {
+                    row(orders, w).frame(width: width - bw - 4, alignment: .leading).clipped()
+                } else {
+                    ScrollView(.horizontal, showsIndicators: false) { row(orders, w) }
+                }
             }
+            .frame(width: width - bw - 4, height: height)
         }
         .frame(width: width, height: height)
+        .overlay(alignment: .topLeading) {
+            if showTray {
+                FeatureTray(store: store, width: width - bw - 16) { showTray = false }
+                    .fixedSize()
+                    .offset(x: bw + 8, y: 4)
+                    .transition(.scale(scale: 0.8, anchor: .leading).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.75), value: showTray)
         .environment(\.layoutDirection, .leftToRight)
     }
 
@@ -205,6 +229,15 @@ enum FeatureList {
         add(.mini, done && Game.miniGamesLive && s.level >= MiniGames.minLevel)
         add(.lucky, (s.luckyBoostUntil ?? .distantPast) > Date())
         return ready + rest
+    }
+
+    /// Something to collect behind this tile (drives the dot on «•••»).
+    static func isReady(_ t: Tile, _ store: GameStore) -> Bool {
+        switch t {
+        case .calendar: return store.game.calendarReady
+        case .daily: return store.game.canClaimQuestChest
+        default: return false
+        }
     }
 
     /// Every button in the row has one look (Igor, Dec 21): a round 44 pt button with one icon,
@@ -332,6 +365,55 @@ struct LuckyIcon: View {
 }
 
 /// The dock between the valley button and the basket: the 3 most urgent features, then "More".
+/// Valley, up to 4 event buttons and the basket in 2 columns × 3 rows (Igor, Dec 21).
+struct ButtonBlock: View {
+    @ObservedObject var store: GameStore
+    @Binding var showTray: Bool
+    static let cellW = FeatureIcon.size + 6
+    static let cellH = FeatureIcon.size + 14
+    static let naturalW = cellW * 2 + 2
+    static let naturalH = cellH * 3
+
+    var body: some View {
+        let loc = store.game.currentLocation?.id ?? "square"
+        let canRestore = (store.game.nextObject?.stars ?? Int.max) <= store.state.stars
+        let all = FeatureList.available(store)
+        let shown = all.count > 4 ? Array(all.prefix(3)) : all
+        let more = all.count - shown.count
+        let cols = [GridItem(.fixed(Self.cellW), spacing: 2), GridItem(.fixed(Self.cellW), spacing: 2)]
+        LazyVGrid(columns: cols, spacing: 0) {
+            FeatureIcon(store: store, icon: "obj_\(loc)_0_fixed", label: L10n.num(store.state.stars), dot: canRestore,
+                        a11y: "loc.\(loc)") {
+                withAnimation(.easeInOut(duration: 0.35)) { store.screen = .valley }
+            }
+            .hudAnchor("stars_btn")
+            .frame(height: Self.cellH, alignment: .top)
+            FeatureIcon(store: store, icon: "storage_basket", label: "\(store.state.storage.count)/\(store.state.storageSize)",
+                        a11y: "storage.title") { store.present(.storage) }
+            .frame(height: Self.cellH, alignment: .top)
+            ForEach(shown, id: \.self) { t in
+                FeatureList.view(t, store).frame(height: Self.cellH, alignment: .top)
+            }
+            if more > 0 {
+                Button { Sound.play(.click); showTray.toggle() } label: {
+                    Outlined(text: showTray ? "×" : "•••", size: 16)
+                        .frame(width: FeatureIcon.size, height: FeatureIcon.size)
+                        .background(Stretch("btn_round_ring", corner: 0.5))
+                        .overlay(alignment: .topTrailing) {
+                            if all.dropFirst(3).contains(where: { FeatureList.isReady($0, store) }) {
+                                Sprite("badge_dot").frame(width: 14, height: 14).offset(x: 3, y: -3)
+                            }
+                        }
+                        .frame(width: FeatureIcon.size + 6, height: Self.cellH, alignment: .top)
+                }
+                .buttonStyle(Squish())
+                .accessibilityLabel(L10n.t("daily.title"))
+            }
+        }
+        .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
 struct EventDock: View {
     @ObservedObject var store: GameStore
     @Binding var showTray: Bool
@@ -501,10 +583,12 @@ struct OrderCard: View {
         VStack(spacing: -10) {
             ZStack(alignment: .topTrailing) {
                 // r8: the sprite never gets wider than its slot, so only the waist (under the ticket) is cut
-                let sh = min(topH / 0.56, width * 0.74 / 0.85)
+                // Igor (Dec 21): no gap: the villager's waist goes straight into the ticket
+                let sh = min(topH / 0.68, width * 0.74 / 0.85)
                 Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
                     .frame(width: sh * 0.85, height: sh)
-                    .frame(width: width * 0.78, height: topH, alignment: .top)
+                    .offset(y: sh * 0.3)
+                    .frame(width: width * 0.78, height: topH + 10, alignment: .bottom)
                     .clipped()
                     // idle life: a slow breath and sway on the shared beat, a hop when the order is ready
                     .scaleEffect(x: 1, y: breathe ? 1.025 : 1, anchor: .bottom)
@@ -512,7 +596,7 @@ struct OrderCard: View {
                     .animation(.easeInOut(duration: 1.6), value: breathe)
                     .offset(y: pulse ? -4 : 0)
                     .scaleEffect(pulse ? 1.04 : 1, anchor: .bottom)
-                    .frame(width: width, height: topH, alignment: .leading)
+                    .frame(width: width, height: topH + 10, alignment: .bottomLeading)
                 rewardPills(topH)
             }
             .frame(width: width, height: topH + 10, alignment: .top)
