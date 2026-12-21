@@ -48,7 +48,7 @@ struct WorkshopsScreen: View {
         let sheetW = min(W - 16, 520)
         let sheetH: CGFloat = 96 + 8 + 150 + 20
         ZStack(alignment: .top) {
-            map(W, H - sheetH - max(safeBottom, 8) + 30).id(clock.second)
+            map(W, H - sheetH - max(safeBottom, 8) + 30, sheetH: sheetH + max(safeBottom, 8) - 30)
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
                     Button { Sound.play(.click); store.overlay = nil } label: { Sprite("btn_close").frame(width: 42, height: 42) }
@@ -83,16 +83,42 @@ struct WorkshopsScreen: View {
     // MARK: map
 
     /// The portrait map fills the width; its plot band is fitted into the free height above the sheet.
-    private func map(_ w: CGFloat, _ h: CGFloat) -> some View {
+    /// The valley map is taller than the screen: it scrolls up and down, starting at the bottom
+    /// (first workshops). CI renders can't scroll, so they keep the fixed bottom crop.
+    @ViewBuilder private func map(_ w: CGFloat, _ h: CGFloat, sheetH: CGFloat) -> some View {
         let full = max(h / 0.82, w * 16 / 9)
         let mw = full * 9 / 16
-        return ZStack(alignment: .topLeading) {
+        if RootView.forcedInsets != nil {
+            mapContent(mw, full)
+                .offset(x: (w - mw) / 2, y: -(full - h) * 0.85)
+                .frame(width: w, height: h, alignment: .topLeading)
+                .clipped()
+                .ignoresSafeArea()
+        } else {
+            ScrollViewReader { pr in
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        mapContent(mw, full)
+                            .frame(width: w, height: full)
+                            .clipped()
+                        Color.clear.frame(height: sheetH).id("mapEnd")
+                    }
+                }
+                .onAppear { pr.scrollTo("mapEnd", anchor: .bottom) }
+            }
+            .ignoresSafeArea()
+        }
+    }
+
+    private func mapContent(_ mw: CGFloat, _ full: CGFloat) -> some View {
+        ZStack(alignment: .topLeading) {
             if let img = Art.ui("workshops_map") {
                 Image(uiImage: img).resizable().frame(width: mw, height: full)
             }
             ForEach(Array(Workshops.order.enumerated()), id: \.offset) { i, v in
                 plot(v, at: CGPoint(x: Self.plots[i].x * mw, y: Self.plots[i].y * full), size: min(mw * 0.22, 112))
             }
+            .id(clock.second)
             if store.game.courierActive {
                 Sprite("courier").frame(width: mw * 0.15, height: mw * 0.15)
                     .scaleEffect(x: walk ? -1 : 1, y: 1)
@@ -100,10 +126,6 @@ struct WorkshopsScreen: View {
             }
         }
         .frame(width: mw, height: full)
-        .offset(x: (w - mw) / 2, y: -(full - h) * 0.85)
-        .frame(width: w, height: h, alignment: .topLeading)
-        .clipped()
-        .ignoresSafeArea()
     }
 
     private var courierChip: some View {
