@@ -40,10 +40,11 @@ final class MiniGameTests: XCTestCase {
         clock.moveTo(.trail)
         let g = makeGame(clock)
         g.testMutate { $0.brushes = 100 }
-        g.rollDice(bet: 5)
+        // bets are capped at ×2: three rolls = 6 plays, past the first milestone (5)
+        for _ in 0..<3 { g.rollDice(bet: 2) }
         XCTAssertEqual(g.state.playMilestones, 1)
         clock.moveTo(.drip)
-        g.dropPaint(bet: 5)
+        for _ in 0..<2 { g.dropPaint(bet: 2) }
         XCTAssertEqual(g.state.playsTotal, 10)
         XCTAssertEqual(g.state.playMilestones, 2)
         XCTAssertTrue(g.events.contains(.playMilestone(1, threshold: 10)))
