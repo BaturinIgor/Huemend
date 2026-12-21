@@ -634,17 +634,17 @@ def cmd_review_show():
     say(f"- build attached: {b['attributes'].get('version') if b else 'NONE'}")
 
 # ---- App Review prep / IAP status / IAP review shots / build attach / submit ----
-REVIEW_NOTES = """No login or demo account is needed: the game starts immediately, all progress is stored on the device (optional iCloud sync).
+REVIEW_NOTES = """No login or demo account is needed: the game starts immediately, progress is stored on the device (optional Firebase anonymous backup).
 
-The game is free to play. It offers optional consumable and non-consumable in-app purchases and optional auto-renewable VIP subscriptions (weekly / monthly / yearly, one subscription group).
-- Shop: tap the Shop tab at the bottom-left of the home screen. All coin, gem, pack and bundle purchases are there.
-- VIP subscriptions: Shop tab > VIP. The paywall shows price, period, trial terms, Terms of Use, Privacy Policy, Restore Purchases and Manage Subscription links.
-- Card packs: the odds of every pack are shown in the shop via the "i" (odds) button on each pack.
+Huemend is a free-to-play merge puzzle. It offers optional CONSUMABLE in-app purchases only (no subscriptions):
+- Shop: tap the green "+" next to the gems or coins counter at the top of the board screen.
+- Special offers (starter, rescue, event packs) appear as small buttons in the event row under the top bar.
+- Card packs (album) and the Lucky Jar show their exact odds: the "?" button on each screen lists every prize with its chance.
+- The Lucky Jar is played only with in-game coins earned by play, never with real money.
 
-Ads: rewarded video ads are optional and are shown only when the player taps a "watch ad" button for a bonus. There are no forced ads.
-App Tracking Transparency: the ATT prompt is not shown on first launch; it appears after a few play sessions.
-Game Center is optional (leaderboards and achievements); the game is fully playable without signing in.
-There is no user-generated content, chat or social feature between players."""
+Ads: Google AdMob rewarded videos only, shown only when the player taps a "watch" button for a bonus. No forced or interstitial ads.
+Consent: Google UMP consent form where required (EEA/UK); the App Tracking Transparency prompt appears after the tutorial, never on first launch. Tracking is off unless the player allows it.
+There is no chat, user-generated content or social feature between players."""
 
 def cmd_review_prep():
     v, _ = editable_version()
@@ -656,7 +656,7 @@ def cmd_review_prep():
     say(f"- review detail: demoAccountRequired={r.get('demoAccountRequired')}, notes {len(r.get('notes') or '')} chars (contact untouched)")
     if "copyright" in v["attributes"]:
         a = call("PATCH", f"/appStoreVersions/{v['id']}", {"data": {"type": "appStoreVersions", "id": v["id"],
-            "attributes": {"copyright": "2026 dawnwell"}}})["data"]["attributes"]
+            "attributes": {"copyright": "2026 Igor Baturin"}}})["data"]["attributes"]
         say(f"- version {a.get('versionString')}: copyright {a.get('copyright')!r}")
     else:
         say("- copyright field not on appStoreVersions in this API version; not set")
