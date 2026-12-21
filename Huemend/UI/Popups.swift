@@ -88,13 +88,38 @@ struct LevelUpPopup: View {
 
     var body: some View {
         PopupCard(title: L10n.t("lvl.up", level), width: width) {
-            Sprite("plum_cheer").frame(height: 150)
-                .scaleEffect(shown ? 1 : 0.5)
-                .rotationEffect(.degrees(shown ? 0 : -12))
+            ZStack {
+                HaloGlow(size: 190)
+                Twinkles(size: 170)
+                Sprite("plum_cheer").frame(height: 150)
+                    .scaleEffect(shown ? 1 : 0.5)
+                    .rotationEffect(.degrees(shown ? 0 : -12))
+            }
+            .frame(height: 160)
             HStack(spacing: 18) {
                 reward("ic_energy", "+\(store.game.balance.levelUpEnergy)")
                 reward("ic_gem", "+\(store.game.balance.levelUpGems)")
                 reward("chest_energy_0", "+1")
+            }
+            // what this level opens: one icon per new feature, so a level means something
+            let fresh = Self.unlocks(level, store.game)
+            if !fresh.isEmpty {
+                VStack(spacing: 4) {
+                    Outlined(text: L10n.t("lvl.new"), size: 15, color: Theme.gold)
+                    HStack(spacing: 10) {
+                        ForEach(fresh, id: \.self) { k in
+                            VStack(spacing: 2) {
+                                Sprite(k.icon).frame(width: 44, height: 44)
+                                Text(L10n.t(k.title)).font(Theme.font(11)).foregroundColor(Theme.ink)
+                                    .lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.7)
+                                    .frame(width: 70)
+                            }
+                            .scaleEffect(shown ? 1 : 0.3)
+                        }
+                    }
+                }
+                .padding(8)
+                .background(Stretch("panel_paper", corner: 0.25))
             }
             if ads.ready {
                 // a free second helping of energy for a video: the happy moment, not the stuck one
@@ -114,6 +139,26 @@ struct LevelUpPopup: View {
             Sprite(icon).frame(width: 46, height: 46)
             Outlined(text: text, size: 18)
         }
+    }
+
+    struct Unlock: Hashable { let icon: String; let title: String }
+
+    /// Features that open exactly at this level (same constants the game checks).
+    static func unlocks(_ level: Int, _ g: Game) -> [Unlock] {
+        var r: [Unlock] = []
+        func add(_ l: Int, _ icon: String, _ title: String) { if l == level { r.append(Unlock(icon: icon, title: title)) } }
+        add(Game.calendarLevel, "ic_gift", "cal.title")
+        if Game.miniGamesLive { add(MiniGames.minLevel, "brush_1", "mg.wheel") }
+        add(Race.minLevel, "race_chest_3", "race.title")
+        add(MiniGames.albumLevel, "ui_album", "album.title")
+        add(g.balance.marathonLevel, "chest_energy_1", "marathon.title")
+        add(Lottery.minLevel, "lottery_jar", "lottery.title")
+        add(Fountain.minLevel, "fountain_0", "fountain.title")
+        add(Workshops.minLevel, "workshop_willow_0", "ws.title")
+        add(Studio.minLevel, "paint_jar_0", "studio.title")
+        add(Wardrobe.minLevel, "outfit_willow_1", "wardrobe.title")
+        for (mult, l) in g.balance.boostLevels where l == level { r.append(Unlock(icon: "icon_boost", title: "boost.x\(mult)")) }
+        return Array(r.prefix(3))
     }
 }
 

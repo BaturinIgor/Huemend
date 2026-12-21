@@ -38,3 +38,15 @@ W = {
 for l, v in W.items():
     L[l]["notif.winter"] = v[0]
     L[l]["notif.winter.end"] = v[1]
+
+# level-up: what opens now
+N = {"en": ("New!", "Boost"), "ru": ("Новое!", "Буст"), "de": ("Neu!", "Boost"), "fr": ("Nouveau !", "Boost"),
+     "es": ("¡Nuevo!", "Impulso"), "it": ("Novità!", "Boost"), "pt": ("Novo!", "Turbo"), "nl": ("Nieuw!", "Boost"),
+     "sv": ("Nytt!", "Boost"), "pl": ("Nowość!", "Doładowanie"), "tr": ("Yeni!", "Güçlendirme"), "uk": ("Нове!", "Буст"),
+     "ar": ("جديد!", "تعزيز"), "id": ("Baru!", "Boost"), "th": ("ใหม่!", "บูสต์"), "vi": ("Mới!", "Tăng tốc"),
+     "ja": ("新登場！", "ブースト"), "ko": ("새로 열림!", "부스트"), "zh-Hans": ("新内容！", "加速"), "zh-Hant": ("新內容！", "加速"),
+     "hi": ("नया!", "बूस्ट"), "ms": ("Baharu!", "Galakan")}
+for l, (new, boost) in N.items():
+    L[l]["lvl.new"] = new
+    for m in (2, 4, 8):
+        L[l]["boost.x%d" % m] = "%s ×%d" % (boost, m)

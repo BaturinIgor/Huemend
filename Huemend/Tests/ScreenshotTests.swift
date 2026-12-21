@@ -64,7 +64,7 @@ final class ScreenshotTests: XCTestCase {
             ("board_mid", AnyView(RootView(store: mid))),
             ("valley", AnyView(RootView(store: valley))),
         ]
-        let popups: [(String, Overlay)] = [("levelup", .levelUp(5)), ("energy", .noEnergy), ("storage", .storage),
+        let popups: [(String, Overlay)] = [("levelup", .levelUp(Lottery.minLevel)), ("energy", .noEnergy), ("storage", .storage),
                                            ("settings", .settings), ("chain", .chain("bake")),
                                            ("chapter", .chapter("meadow", finale: true)), ("shop", .shop),
                                            ("offer_starter", .offer(.starter)), ("offer_rescue", .offer(.rescue)), ("offer_race", .offer(.raceAlmost)), ("offer_joker", .offer(.albumOneAway)), ("offer_album", .offer(.albumFinal)), ("offer_piggy", .offer(.piggyFull)),

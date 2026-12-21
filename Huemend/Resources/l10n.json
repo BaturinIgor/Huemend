@@ -263,7 +263,11 @@
 "shop.first": "First purchase",
 "daily.left": "Tasks left: %d",
 "notif.winter": "Winter Lights are on in the valley! Light the trees with Plum.",
-"notif.winter.end": "Winter Lights end in 2 days: collect your last rewards!"
+"notif.winter.end": "Winter Lights end in 2 days: collect your last rewards!",
+"lvl.new": "New!",
+"boost.x2": "Boost ×2",
+"boost.x4": "Boost ×4",
+"boost.x8": "Boost ×8"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -529,7 +533,11 @@
 "shop.first": "Первая покупка",
 "daily.left": "Осталось заданий: %d",
 "notif.winter": "В долине зажглись «Зимние огни»! Зажги ёлки вместе с Пламом.",
-"notif.winter.end": "«Зимние огни» закончатся через 2 дня: забери последние награды!"
+"notif.winter.end": "«Зимние огни» закончатся через 2 дня: забери последние награды!",
+"lvl.new": "Новое!",
+"boost.x2": "Буст ×2",
+"boost.x4": "Буст ×4",
+"boost.x8": "Буст ×8"
 },
 "de": {
 "btn.give": "Geben",
@@ -864,7 +872,11 @@
 "shop.first": "Erster Kauf",
 "daily.left": "Noch Aufgaben: %d",
 "notif.winter": "Die Winterlichter leuchten im Tal! Schmücke die Bäume mit Plum.",
-"notif.winter.end": "Die Winterlichter enden in 2 Tagen: hol dir die letzten Belohnungen!"
+"notif.winter.end": "Die Winterlichter enden in 2 Tagen: hol dir die letzten Belohnungen!",
+"lvl.new": "Neu!",
+"boost.x2": "Boost ×2",
+"boost.x4": "Boost ×4",
+"boost.x8": "Boost ×8"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1199,7 +1211,11 @@
 "shop.first": "1er achat",
 "daily.left": "Tâches restantes : %d",
 "notif.winter": "Les Lumières d'hiver brillent dans la vallée ! Illumine les sapins avec Plum.",
-"notif.winter.end": "Les Lumières d'hiver finissent dans 2 jours : récupère tes dernières récompenses !"
+"notif.winter.end": "Les Lumières d'hiver finissent dans 2 jours : récupère tes dernières récompenses !",
+"lvl.new": "Nouveau !",
+"boost.x2": "Boost ×2",
+"boost.x4": "Boost ×4",
+"boost.x8": "Boost ×8"
 },
 "es": {
 "btn.give": "Dar",
@@ -1534,7 +1550,11 @@
 "shop.first": "Primera compra",
 "daily.left": "Tareas restantes: %d",
 "notif.winter": "¡Las Luces de invierno brillan en el valle! Ilumina los árboles con Plum.",
-"notif.winter.end": "Las Luces de invierno terminan en 2 días: ¡recoge tus últimas recompensas!"
+"notif.winter.end": "Las Luces de invierno terminan en 2 días: ¡recoge tus últimas recompensas!",
+"lvl.new": "¡Nuevo!",
+"boost.x2": "Impulso ×2",
+"boost.x4": "Impulso ×4",
+"boost.x8": "Impulso ×8"
 },
 "it": {
 "btn.give": "Dai",
@@ -1869,7 +1889,11 @@
 "shop.first": "Primo acquisto",
 "daily.left": "Compiti rimasti: %d",
 "notif.winter": "Le Luci d'inverno brillano nella valle! Illumina gli alberi con Plum.",
-"notif.winter.end": "Le Luci d'inverno finiscono tra 2 giorni: ritira gli ultimi premi!"
+"notif.winter.end": "Le Luci d'inverno finiscono tra 2 giorni: ritira gli ultimi premi!",
+"lvl.new": "Novità!",
+"boost.x2": "Boost ×2",
+"boost.x4": "Boost ×4",
+"boost.x8": "Boost ×8"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2204,7 +2228,11 @@
 "shop.first": "Primeira compra",
 "daily.left": "Tarefas restantes: %d",
 "notif.winter": "As Luzes de inverno acenderam no vale! Ilumine as árvores com o Plum.",
-"notif.winter.end": "As Luzes de inverno acabam em 2 dias: pegue suas últimas recompensas!"
+"notif.winter.end": "As Luzes de inverno acabam em 2 dias: pegue suas últimas recompensas!",
+"lvl.new": "Novo!",
+"boost.x2": "Turbo ×2",
+"boost.x4": "Turbo ×4",
+"boost.x8": "Turbo ×8"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2539,7 +2567,11 @@
 "shop.first": "Eerste aankoop",
 "daily.left": "Nog taken: %d",
 "notif.winter": "De Winterlichtjes branden in het dal! Versier de bomen met Plum.",
-"notif.winter.end": "De Winterlichtjes eindigen over 2 dagen: haal je laatste beloningen!"
+"notif.winter.end": "De Winterlichtjes eindigen over 2 dagen: haal je laatste beloningen!",
+"lvl.new": "Nieuw!",
+"boost.x2": "Boost ×2",
+"boost.x4": "Boost ×4",
+"boost.x8": "Boost ×8"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2874,7 +2906,11 @@
 "shop.first": "Första köpet",
 "daily.left": "Uppgifter kvar: %d",
 "notif.winter": "Vinterljusen lyser i dalen! Tänd granarna med Plum.",
-"notif.winter.end": "Vinterljusen slutar om 2 dagar: hämta dina sista belöningar!"
+"notif.winter.end": "Vinterljusen slutar om 2 dagar: hämta dina sista belöningar!",
+"lvl.new": "Nytt!",
+"boost.x2": "Boost ×2",
+"boost.x4": "Boost ×4",
+"boost.x8": "Boost ×8"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -3209,7 +3245,11 @@
 "shop.first": "Pierwszy zakup",
 "daily.left": "Zostało zadań: %d",
 "notif.winter": "Zimowe światła rozbłysły w dolinie! Rozświetl choinki z Plumem.",
-"notif.winter.end": "Zimowe światła kończą się za 2 dni: odbierz ostatnie nagrody!"
+"notif.winter.end": "Zimowe światła kończą się za 2 dni: odbierz ostatnie nagrody!",
+"lvl.new": "Nowość!",
+"boost.x2": "Doładowanie ×2",
+"boost.x4": "Doładowanie ×4",
+"boost.x8": "Doładowanie ×8"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3544,7 +3584,11 @@
 "shop.first": "İlk satın alma",
 "daily.left": "Kalan görev: %d",
 "notif.winter": "Kış Işıkları vadide yandı! Plum ile ağaçları ışıklandır.",
-"notif.winter.end": "Kış Işıkları 2 gün sonra bitiyor: son ödüllerini al!"
+"notif.winter.end": "Kış Işıkları 2 gün sonra bitiyor: son ödüllerini al!",
+"lvl.new": "Yeni!",
+"boost.x2": "Güçlendirme ×2",
+"boost.x4": "Güçlendirme ×4",
+"boost.x8": "Güçlendirme ×8"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3879,7 +3923,11 @@
 "shop.first": "Перша покупка",
 "daily.left": "Залишилось завдань: %d",
 "notif.winter": "У долині засяяли «Зимові вогні»! Запали ялинки разом із Пламом.",
-"notif.winter.end": "«Зимові вогні» закінчаться за 2 дні: забери останні нагороди!"
+"notif.winter.end": "«Зимові вогні» закінчаться за 2 дні: забери останні нагороди!",
+"lvl.new": "Нове!",
+"boost.x2": "Буст ×2",
+"boost.x4": "Буст ×4",
+"boost.x8": "Буст ×8"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -4214,7 +4262,11 @@
 "shop.first": "أول شراء",
 "daily.left": "المهام المتبقية: %d",
 "notif.winter": "أضواء الشتاء أُضيئت في الوادي! زيّن الأشجار مع بلَم.",
-"notif.winter.end": "تنتهي أضواء الشتاء بعد يومين: اجمع آخر جوائزك!"
+"notif.winter.end": "تنتهي أضواء الشتاء بعد يومين: اجمع آخر جوائزك!",
+"lvl.new": "جديد!",
+"boost.x2": "تعزيز ×2",
+"boost.x4": "تعزيز ×4",
+"boost.x8": "تعزيز ×8"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4549,7 +4601,11 @@
 "shop.first": "Pembelian pertama",
 "daily.left": "Tugas tersisa: %d",
 "notif.winter": "Lampu Musim Dingin menyala di lembah! Terangi pohon bersama Plum.",
-"notif.winter.end": "Lampu Musim Dingin berakhir 2 hari lagi: ambil hadiah terakhirmu!"
+"notif.winter.end": "Lampu Musim Dingin berakhir 2 hari lagi: ambil hadiah terakhirmu!",
+"lvl.new": "Baru!",
+"boost.x2": "Boost ×2",
+"boost.x4": "Boost ×4",
+"boost.x8": "Boost ×8"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -4884,7 +4940,11 @@
 "shop.first": "ซื้อครั้งแรก",
 "daily.left": "งานที่เหลือ: %d",
 "notif.winter": "ไฟฤดูหนาวสว่างไสวทั่วหุบเขาแล้ว! มาประดับต้นไม้กับพลัมกัน",
-"notif.winter.end": "ไฟฤดูหนาวจะจบในอีก 2 วัน: รับรางวัลสุดท้ายเลย!"
+"notif.winter.end": "ไฟฤดูหนาวจะจบในอีก 2 วัน: รับรางวัลสุดท้ายเลย!",
+"lvl.new": "ใหม่!",
+"boost.x2": "บูสต์ ×2",
+"boost.x4": "บูสต์ ×4",
+"boost.x8": "บูสต์ ×8"
 },
 "vi": {
 "btn.give": "Giao",
@@ -5219,7 +5279,11 @@
 "shop.first": "Lần mua đầu",
 "daily.left": "Nhiệm vụ còn lại: %d",
 "notif.winter": "Đèn Mùa Đông đã sáng khắp thung lũng! Cùng Plum thắp sáng cây thông.",
-"notif.winter.end": "Đèn Mùa Đông kết thúc sau 2 ngày: nhận nốt phần thưởng nhé!"
+"notif.winter.end": "Đèn Mùa Đông kết thúc sau 2 ngày: nhận nốt phần thưởng nhé!",
+"lvl.new": "Mới!",
+"boost.x2": "Tăng tốc ×2",
+"boost.x4": "Tăng tốc ×4",
+"boost.x8": "Tăng tốc ×8"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5554,7 +5618,11 @@
 "shop.first": "初回購入",
 "daily.left": "残りのタスク：%d",
 "notif.winter": "谷に冬の灯りがともったよ！プラムと木を飾ろう。",
-"notif.winter.end": "冬の灯りはあと2日で終わり：最後のごほうびを受け取ろう！"
+"notif.winter.end": "冬の灯りはあと2日で終わり：最後のごほうびを受け取ろう！",
+"lvl.new": "新登場！",
+"boost.x2": "ブースト ×2",
+"boost.x4": "ブースト ×4",
+"boost.x8": "ブースト ×8"
 },
 "ko": {
 "btn.give": "전달",
@@ -5889,7 +5957,11 @@
 "shop.first": "첫 구매",
 "daily.left": "남은 과제: %d",
 "notif.winter": "계곡에 겨울 불빛이 켜졌어요! 플럼과 나무를 밝혀요.",
-"notif.winter.end": "겨울 불빛이 2일 후 끝나요: 마지막 보상을 받으세요!"
+"notif.winter.end": "겨울 불빛이 2일 후 끝나요: 마지막 보상을 받으세요!",
+"lvl.new": "새로 열림!",
+"boost.x2": "부스트 ×2",
+"boost.x4": "부스트 ×4",
+"boost.x8": "부스트 ×8"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -6224,7 +6296,11 @@
 "shop.first": "首次购买",
 "daily.left": "剩余任务：%d",
 "notif.winter": "山谷里的冬日灯火点亮啦！和梅子一起装饰树木吧。",
-"notif.winter.end": "冬日灯火将在2天后结束：快领取最后的奖励！"
+"notif.winter.end": "冬日灯火将在2天后结束：快领取最后的奖励！",
+"lvl.new": "新内容！",
+"boost.x2": "加速 ×2",
+"boost.x4": "加速 ×4",
+"boost.x8": "加速 ×8"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6559,7 +6635,11 @@
 "shop.first": "首次購買",
 "daily.left": "剩餘任務：%d",
 "notif.winter": "山谷裡的冬日燈火點亮啦！和梅子一起裝飾樹木吧。",
-"notif.winter.end": "冬日燈火將在2天後結束：快領取最後的獎勵！"
+"notif.winter.end": "冬日燈火將在2天後結束：快領取最後的獎勵！",
+"lvl.new": "新內容！",
+"boost.x2": "加速 ×2",
+"boost.x4": "加速 ×4",
+"boost.x8": "加速 ×8"
 },
 "hi": {
 "btn.give": "दें",
@@ -6894,7 +6974,11 @@
 "shop.first": "पहली खरीद",
 "daily.left": "बचे काम: %d",
 "notif.winter": "घाटी में सर्दियों की रोशनी जगमगा उठी! प्लम के साथ पेड़ सजाओ।",
-"notif.winter.end": "सर्दियों की रोशनी 2 दिन में खत्म: अपने आखिरी इनाम ले लो!"
+"notif.winter.end": "सर्दियों की रोशनी 2 दिन में खत्म: अपने आखिरी इनाम ले लो!",
+"lvl.new": "नया!",
+"boost.x2": "बूस्ट ×2",
+"boost.x4": "बूस्ट ×4",
+"boost.x8": "बूस्ट ×8"
 },
 "ms": {
 "btn.give": "Beri",
@@ -7229,6 +7313,10 @@
 "shop.first": "Pembelian pertama",
 "daily.left": "Tugasan berbaki: %d",
 "notif.winter": "Lampu Musim Sejuk menyala di lembah! Terangi pokok bersama Plum.",
-"notif.winter.end": "Lampu Musim Sejuk tamat dalam 2 hari: ambil ganjaran terakhir anda!"
+"notif.winter.end": "Lampu Musim Sejuk tamat dalam 2 hari: ambil ganjaran terakhir anda!",
+"lvl.new": "Baharu!",
+"boost.x2": "Galakan ×2",
+"boost.x4": "Galakan ×4",
+"boost.x8": "Galakan ×8"
 }
 }
