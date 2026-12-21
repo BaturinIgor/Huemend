@@ -6,7 +6,7 @@ import Foundation
 /// - «1+1»: buy a pack today, the same pack is free tomorrow.
 /// - Growing reward: every paid purchase within 24 h gives a bigger bonus on gems (+10/25/50%).
 public extension Game {
-    static let ladderLevel = 5
+    static let ladderLevel = 6
     static let ladderPeriodDays = 3
     /// Product id per step, nil = free step.
     static let ladderPaid: [Int: String] = [1: "ladder_1", 3: "ladder_2", 5: "ladder_3"]

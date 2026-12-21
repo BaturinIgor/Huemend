@@ -3,7 +3,7 @@ import Foundation
 /// «Монетный фонтан» (coin sink, Igor Dec 21): throw coins in, the fountain fills up and pays
 /// chests on the way; the top step pays a treasure pack. Resets every month.
 public enum Fountain {
-    public static let minLevel = 6
+    public static let minLevel = 11
     public static let throwSizes = [100, 500, 2000]
     /// Coins thrown in (cumulative) for each step.
     public static let steps = [500, 1500, 3000, 5000, 8000, 12000, 18000, 25000]
@@ -30,7 +30,7 @@ public enum Fountain {
 /// «Гардероб жителей» (coin sink): two outfits per villager (winter, party) for coins; the villager
 /// wears the chosen one on the order strip. Owning every outfit: +5 % coins from orders.
 public enum Wardrobe {
-    public static let minLevel = 8
+    public static let minLevel = 14
     public static let prices = [2500, 6000]
     public static let fullSetBonus = 5
     /// Collection steps (Igor Dec 21): owning N outfits gives a lasting coin bonus on orders

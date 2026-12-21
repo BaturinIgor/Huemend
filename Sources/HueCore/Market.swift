@@ -76,7 +76,8 @@ extension Game {
             slots.append(MarketSlot(goods: .item(item), price: item.value * 25, currency: .coins))
         }
         // сундук за монеты, конверт или кисти за кристаллы, подарок за кристаллы
-        let kind = ChestKind.allCases.randomElement(using: &rng)!
+        // no coin chest: 600 coins bought ~300 coins
+        let kind = ChestKind.allCases.filter { $0 != .coins }.randomElement(using: &rng)!
         slots.append(MarketSlot(goods: .chest(kind, 1), price: kind == .gems ? 1200 : 600, currency: .coins))
         if random() < 0.5 {
             slots.append(MarketSlot(goods: .pack(.gold), price: 60, currency: .gems))

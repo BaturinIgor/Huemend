@@ -35,7 +35,7 @@ public enum Race {
     public static let cycleDays = 4
     public static let activeDays = 3
     /// С какого уровня игрок участвует (первые дни он учится и так получает много).
-    public static let minLevel = 6
+    public static let minLevel = 7
     /// Пороги очков 12 ступеней. Сундуки на ступенях 3, 6, 9, 12.
     public static let thresholds = [40, 110, 260, 400, 600, 850, 1100, 1400, 1800, 2300, 2900, 3500]
 

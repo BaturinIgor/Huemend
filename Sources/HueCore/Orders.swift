@@ -170,7 +170,12 @@ extension Game {
         for cell in m.cells { state.cells[cell] = nil }
         state.orders.remove(at: idx)
         state.coins += order.coins * mult * (100 + wardrobeBonus) / 100
-        state.stars += order.stars * mult
+        if valleyFinished {
+            // nothing left to restore: stars would be dead, pay them as coins
+            state.coins += order.stars * mult * 20
+        } else {
+            state.stars += order.stars * mult
+        }
         state.passPoints += order.stars * mult
         if m.bonus { events.append(.colorBonus(id: order.id)) }
         state.ordersTotal += 1

@@ -5,20 +5,22 @@ import Foundation
 /// one of six paints; paint jars are bought for coins. A finished painting pays gems and hangs in
 /// the gallery, where frames are bought for coins (cosmetic).
 public enum Studio {
-    public static let minLevel = 10
+    public static let minLevel = 13
     public static let paintings = 6
     public static let colors = 6
-    public static let jarCoins = 60
-    public static let jarFills = 5
-    public static let doneGems = 20
+    public static let jarCoins = 150
+    public static let jarFills = 4
+    public static let doneGems = 30
     /// Wood (free), gold, crystal.
     public static let frameCoins = [0, 3000, 8000]
 }
 
 /// «Банка удачи»: honest odds shown on the screen, a few tickets a day, no flashing (child-safe).
 public enum Lottery {
-    public static let minLevel = 7
-    public static let ticketCoins = 300
+    public static let minLevel = 10
+    /// Tickets get dearer through the day: 1st 300 … 5th 1500 (the jar was a cheap gem faucet).
+    public static let ticketLadder = [300, 450, 700, 1000, 1500]
+    public static func ticketCoins(used: Int) -> Int { ticketLadder[min(max(0, used), ticketLadder.count - 1)] }
     public static let dailyTickets = 5
     /// Twelve prizes, rarest last (the gold pack is the jackpot). Weights sum to 100 = percent.
     public static let prizes: [(weight: Int, reward: OrderReward)] = [
@@ -26,8 +28,8 @@ public enum Lottery {
         (7, .gems(15)), (6, .chest(.coins, 1)), (5, .chest(.gems, 1)), (4, .pack(.silver)), (2, .gems(50)), (3, .pack(.gold)),
     ]
     public static var jackpot: OrderReward { prizes[prizes.count - 1].reward }
-    /// Luck meter: every draw without the jackpot adds one; the 10th is the jackpot for sure.
-    public static let luckMax = 10
+    /// Luck meter: every draw without the jackpot adds one; the 15th is the jackpot for sure.
+    public static let luckMax = 15
     public static var totalWeight: Int { prizes.reduce(0) { $0 + $1.weight } }
 }
 
@@ -84,10 +86,16 @@ public extension Game {
         return state.lotteryDay == day ? max(0, Lottery.dailyTickets - state.lotteryToday) : Lottery.dailyTickets
     }
 
+    /// Price of the next ticket today (dearer with each draw).
+    var lotteryPrice: Int {
+        let day = Int(now().timeIntervalSince1970 / 86400)
+        return Lottery.ticketCoins(used: state.lotteryDay == day ? state.lotteryToday : 0)
+    }
+
     /// One ticket: returns the prize (already paid) or nil if no coins / no tickets left today.
     func drawLottery() -> OrderReward? {
         events = []
-        guard lotteryOpen, lotteryLeft > 0, pay(Lottery.ticketCoins, .coins) else { return nil }
+        guard lotteryOpen, lotteryLeft > 0, pay(lotteryPrice, .coins) else { return nil }
         let day = Int(now().timeIntervalSince1970 / 86400)
         // tickets come back only when the day moves forward (turning the clock back gives nothing)
         if day > state.lotteryDay { state.lotteryDay = day; state.lotteryToday = 0 }

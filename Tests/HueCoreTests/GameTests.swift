@@ -37,17 +37,17 @@ final class BoardTests: XCTestCase {
     func testBoxesOpenByLevelNotByMerges() {
         let clock = Clock()
         let g = makeGame(clock)
-        // a box in row 1 (opens at level 8) with a pair right under it in row 2
+        // a box in row 1 (opens at level 10) with a pair right under it in row 2
         g.testSet(8, .fog(layers: 2, hidden: .gift(0)))
         g.testSet(15, .item(Item("paint", 1)))
         g.testSet(16, .item(Item("paint", 1)))
-        XCTAssertEqual(g.boxLevel(8), 8)
+        XCTAssertEqual(g.boxLevel(8), 10)
         XCTAssertTrue(g.move(from: 16, to: 15))
         if case .fog(2, _)? = g.state.cells[8] {} else { XCTFail("box must stay closed below its level") }
         // reaching the level turns the box into ice, one merge next to it frees it
-        g.testMutate { $0.level = 7; $0.xp = 0 }
-        g.addXP(10 * 7 * 7)
-        XCTAssertEqual(g.state.level, 8)
+        g.testMutate { $0.level = 9; $0.xp = 0 }
+        g.addXP(10 * 9 * 9)
+        XCTAssertEqual(g.state.level, 10)
         XCTAssertNil(g.boxLevel(8))
         if case .fog(1, _)? = g.state.cells[8] {} else { XCTFail("box must turn into ice at its level") }
     }
@@ -80,7 +80,7 @@ final class BoardTests: XCTestCase {
         var b = Balance(); b.giftDropChance = 0; b.generatorUpgradeChance = 0
         let g = makeGame(clock, balance: b)
         g.testSet(60, .generator(Generator("paint", 0)))
-        g.testMutate { $0.level = 15; $0.energy = 50; $0.energyUpdatedAt = clock.t }
+        g.testMutate { $0.level = 16; $0.energy = 50; $0.energyUpdatedAt = clock.t }
         XCTAssertEqual(g.boostOptions, [1, 2, 4])
         g.testMutate { $0.spawnBoost = 4 }
         XCTAssertTrue(g.tap(at: 60))
@@ -93,7 +93,7 @@ final class BoardTests: XCTestCase {
         var b = Balance(); b.giftDropChance = 0
         let g = makeGame(clock, balance: b)
         g.testSet(60, .generator(Generator("paint", 0)))
-        g.testMutate { $0.level = 6; $0.energy = 100; $0.energyUpdatedAt = clock.t; $0.gems = 0 }
+        g.testMutate { $0.level = 9; $0.energy = 100; $0.energyUpdatedAt = clock.t; $0.gems = 0 }
         g.tick()
         XCTAssertTrue(g.isMarathon)
         g.marathonSpend(260)
@@ -141,7 +141,7 @@ final class BoardTests: XCTestCase {
     func testLadderAlternatesFreeAndPaidInOrder() {
         let clock = Clock()
         let g = makeGame(clock)
-        g.testMutate { $0.level = 5; $0.gems = 0 }
+        g.testMutate { $0.level = 6; $0.gems = 0 }
         g.tick()
         XCTAssertTrue(g.claimLadderFree())          // step 0 free
         XCTAssertFalse(g.claimLadderFree())         // step 1 is paid

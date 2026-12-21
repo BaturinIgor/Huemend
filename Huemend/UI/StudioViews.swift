@@ -511,7 +511,7 @@ struct LotteryPopup: View {
                 }
             }
             if g.lotteryLeft > 0 {
-                CoinCostButton(price: Lottery.ticketCoins, have: s.coins, label: L10n.t("lottery.draw"), size: 17) { if !busy { draw() } }
+                CoinCostButton(price: store.game.lotteryPrice, have: s.coins, label: L10n.t("lottery.draw"), size: 17) { if !busy { draw() } }
             } else {
                 Text(L10n.t("lottery.left", 0)).font(Theme.font(13)).foregroundColor(Theme.ink)
             }

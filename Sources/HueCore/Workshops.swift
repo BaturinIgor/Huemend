@@ -8,7 +8,7 @@ import Foundation
 public enum Workshops {
     /// Villagers in the order their workshops open (by the location they first appear in).
     public static let order = ["willow", "mira", "toby", "bun", "pip", "brick", "plume", "gus"]
-    public static let minLevel = 9
+    public static let minLevel = 12
     /// Hours per batch.
     public static let cycleHours: [Double] = [1, 1.5, 2, 3, 4, 5, 6, 8]
     public static let buildCoins = [0, 900, 1500, 2500, 3500, 5000, 6500, 8000]
@@ -167,8 +167,8 @@ public extension Game {
             needs[v] = n
             total += n * (Workshops.index(v) / 3 + 1)
         }
-        var rewards: [OrderReward] = [.energy(4 * total)]
-        if total >= 5 { rewards.append(.gems(max(3, total / 2))) }
+        var rewards: [OrderReward] = [.energy(3 * total)]
+        if total >= 6 { rewards.append(.gems(min(8, total / 4))) }
         let roll = random()
         if roll < 0.25 { rewards.append(.pack(total >= 12 ? .silver : .copper)) }
         else if roll < 0.5 { rewards.append(.chest(.energy, min(2, total / 8))) }

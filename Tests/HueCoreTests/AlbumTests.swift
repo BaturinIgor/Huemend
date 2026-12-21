@@ -170,6 +170,24 @@ final class AlbumTests: XCTestCase {
         XCTAssertEqual(g.state.packs["gold"], 1)
     }
 
+    func testStarsBecomeCoinsAfterTheValleyIsDone() {
+        let clock = Clock()
+        let g = freshGame(clock)
+        let last = g.catalog.locations.count - 1
+        let loc = g.catalog.locations[last]
+        g.testMutate { st in
+            st.locationIndex = last
+            st.restored = loc.objects.map { "\(loc.id)/\($0.id)" }
+        }
+        XCTAssertTrue(g.valleyFinished)
+        let order = Order(id: 79, villager: "bun", needs: [Item("paint", 1)], coins: 0, stars: 3, xp: 0)
+        g.testMutate { $0.orders = [order]; $0.coins = 0; $0.stars = 0 }
+        g.testSet(0, .item(Item("paint", 1)))
+        XCTAssertTrue(g.deliver(orderId: 79))
+        XCTAssertEqual(g.state.stars, 0)
+        XCTAssertGreaterThanOrEqual(g.state.coins, 60)
+    }
+
     func testMonthMath() {
         // 2027-01-30 12:00 UTC: январь, 1 день до конца
         let d = Date(timeIntervalSince1970: 1_801_310_400)

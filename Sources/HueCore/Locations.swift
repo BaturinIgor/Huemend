@@ -26,6 +26,12 @@ extension Game {
 
     /// Чинит объект за звезды. Когда починены все, открывается следующая локация и ее цепочки.
     @discardableResult
+    /// The last location is fully coloured: stars have nothing left to buy.
+    public var valleyFinished: Bool {
+        guard let last = catalog.locations.last, state.locationIndex == catalog.locations.count - 1 else { return false }
+        return colorProgress(last.id) >= 1
+    }
+
     public func restore(object id: String) -> Bool {
         events = []
         guard let loc = currentLocation,
