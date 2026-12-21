@@ -31,6 +31,10 @@ on:
         description: "screens: only these screens, comma-separated (empty = all)"
         required: false
         default: ""
+      runner:
+        description: "macOS runner image (macos-15 has Xcode 26 too; use it when macos-26 is busy)"
+        required: false
+        default: "macos-26"
 
 concurrency:
   group: ios-${{ github.ref }}-${{ inputs.mode }}-${{ inputs.sizes }}
@@ -41,7 +45,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 150
     env:
       DEVELOPMENT_TEAM: ${{ secrets.APPLE_TEAM_ID }}
