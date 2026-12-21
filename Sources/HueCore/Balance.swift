@@ -74,10 +74,14 @@ public struct Balance: Equatable {
     public var extraBigOrderGems = 80
     public var extraBigOrderLevel = 6
     /// «Золотая долина»: stars for gilding one object of the first location, the step per location, and
-    /// coins per star (an order pays about 30 coins per star, so 25 leaves a little for other sinks).
-    public var goldenStarsBase = 450
-    public var goldenStarsStep = 50
-    public var goldenCoinsPerStar = 25
+    /// coins per star (an order pays about 30 coins per star).
+    /// Bots (45 days): at 450 + 50 a location and 25 coins a star an everyday player gilded 1.15 objects
+    /// a day and a strong free one was left with 4 thousand coins and unfinished workshops; a flatter
+    /// price and 20 coins a star give 0.94 a day to the everyday player, 1.7 to the strong one, and
+    /// leave coins for upgrades. The whole lap: 41 760 stars and 835 thousand coins.
+    public var goldenStarsBase = 600
+    public var goldenStarsStep = 15
+    public var goldenCoinsPerStar = 20
     public var storageSize = 4
 
     // Старт

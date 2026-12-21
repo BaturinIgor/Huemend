@@ -40,7 +40,7 @@ public struct GoldenTarget: Equatable {
 }
 
 public extension Game {
-    /// Stars and coins for one object of location `k` (0-based): 450 stars in the square … 800 at the
+    /// Stars and coins for one object of location `k` (0-based): 600 stars in the square … 705 at the
     /// lighthouse, coins go with the stars (Balance.golden…).
     func goldenPrice(location k: Int) -> (stars: Int, coins: Int) {
         let stars = balance.goldenStarsBase + balance.goldenStarsStep * max(0, k)
