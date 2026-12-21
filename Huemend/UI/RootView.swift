@@ -51,7 +51,8 @@ struct RootView: View {
                         Spacer(minLength: 0)
                         BoardView(store: store, cell: cell, selected: $selected)
                             .padding(4)
-                            .background(Stretch("panel_dark", corner: 0.2).opacity(0.35))
+                            .background(Stretch("panel_dark", corner: 0.2).opacity(0.8))
+                            .shadow(color: .black.opacity(0.3), radius: 6, y: 3)
                             .overlay { if store.game.isFrenzy { FrenzyFrame(beat: store.idleBeat, size: cell * 2.2).transition(.opacity) } }
                             .animation(.easeInOut(duration: 0.3), value: store.game.isFrenzy)
                             .hudAnchor("board")
@@ -198,6 +199,7 @@ struct BottomBar: View {
     @ObservedObject var store: GameStore
     @Binding var selected: Int?
     let width: CGFloat
+    @State private var showTray = false
 
     var body: some View {
         let loc = store.game.currentLocation?.id ?? "square"
@@ -227,8 +229,16 @@ struct BottomBar: View {
             .buttonStyle(Squish())
             .hudAnchor("stars_btn")
 
-            SelectionInfo(store: store, selected: $selected)
-                .frame(maxWidth: .infinity)
+            // r7 (3 reviewers): events live in the dock, in thumb reach; the order strip is orders only.
+            // A selected item shows its info here instead.
+            Group {
+                if selected != nil && store.state.cells[selected!] != nil {
+                    SelectionInfo(store: store, selected: $selected)
+                } else {
+                    EventDock(store: store, showTray: $showTray)
+                }
+            }
+            .frame(maxWidth: .infinity)
 
             Button { Sound.play(.click); store.present(.storage) } label: {
                 ZStack(alignment: .topTrailing) {
@@ -240,16 +250,17 @@ struct BottomBar: View {
             }
             .buttonStyle(Squish())
             .accessibilityLabel(L10n.t("storage.title"))
-
-            Button { Sound.play(.click); store.present(.settings) } label: {
-                Sprite("ic_settings").frame(width: 30, height: 30)
-                    .frame(width: 44, height: 44)
-                    .background(Stretch("btn_round_ring"))
-            }
-            .buttonStyle(Squish())
-            .accessibilityLabel(L10n.t("settings.title"))
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 10)
+        // "More": every other feature on a tray right above the dock
+        .overlay(alignment: .bottom) {
+            if showTray {
+                FeatureTray(store: store, width: width - 20) { showTray = false }
+                    .offset(y: -76)
+                    .transition(.scale(scale: 0.8, anchor: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.75), value: showTray)
     }
 }
 

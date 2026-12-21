@@ -29,9 +29,14 @@ struct TopBar: View {
         let s = store.state
         let pill = min(132, (width - 16 - 62) / 3)
         HStack(spacing: 4) {
-            LevelBadge(level: s.level, xp: s.xp, need: store.game.balance.xpToNext(level: s.level))
-                .frame(width: 56, height: 56)
-                .hudAnchor("level")
+            // r7: settings moved from the dock to the avatar (UX review)
+            Button { Sound.play(.click); store.present(.settings) } label: {
+                LevelBadge(level: s.level, xp: s.xp, need: store.game.balance.xpToNext(level: s.level))
+                    .frame(width: 56, height: 56)
+            }
+            .buttonStyle(Squish())
+            .hudAnchor("level")
+            .accessibilityLabel(L10n.t("settings.title"))
             Spacer(minLength: 0)
             EnergyCounter(store: store, clock: store.clock)
                 .frame(width: pill)
@@ -39,16 +44,29 @@ struct TopBar: View {
                 .onTapGesture { store.present(.noEnergy) }
             Counter(icon: "hud_coin", value: L10n.num(s.coins), sub: nil, bump: store.hudBump["coins"] ?? 0)
                 .frame(width: pill)
+                .overlay(alignment: .trailing) { PlusBadge() }
                 .hudAnchor("coins")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
             Counter(icon: "hud_gem", value: L10n.num(s.gems), sub: nil, bump: store.hudBump["gems"] ?? 0)
                 .frame(width: pill)
+                .overlay(alignment: .trailing) { PlusBadge() }
                 .hudAnchor("gems")
                 .onTapGesture { Sound.play(.click); store.present(.shop) }
         }
         .padding(.horizontal, 8)
     }
 
+}
+
+/// The genre's "+" on a currency pill: tap opens the shop.
+struct PlusBadge: View {
+    var body: some View {
+        Outlined(text: "+", size: 15)
+            .frame(width: 20, height: 20)
+            .background(Stretch("btn_green", corner: 0.45))
+            .offset(x: 4)
+            .allowsHitTesting(false)
+    }
 }
 
 /// The only HUD piece that changes every second: it observes the small clock, not the whole game.
@@ -123,20 +141,12 @@ struct Counter: View {
     }
 }
 
-/// Reports where the feature tiles end inside the strip, to show the "back to start" button.
-struct StripStartKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
-}
-
-/// Orders (Igor, Dec 21): one scrolling strip. It starts with the feature tiles (calendar, marathon,
-/// gift path, race, boost, daily tasks...), then the villagers' orders. Every card has the same size:
-/// villager on the left, wanted items and ALL rewards in a row on the right. Nothing jumps.
+/// Orders (Igor, Dec 21): a scrolling strip of fixed-size cards: villager on the left, wanted items and
+/// ALL rewards in a row on the right. Nothing jumps. r7 (3 reviewers): orders only, events live in the dock.
 struct OrderStrip: View {
     @ObservedObject var store: GameStore
     let width: CGFloat
     let height: CGFloat
-    @State private var atStart = true
 
     static func cardWidth(_ width: CGFloat) -> CGFloat {
         width > 600 ? 236 : max(150, min(178, (width - 24) / 2.2))
@@ -150,36 +160,7 @@ struct OrderStrip: View {
             if RootView.forcedInsets != nil {
                 row(orders, w).frame(width: width, alignment: .leading).clipped()
             } else {
-                ScrollViewReader { proxy in
-                    ScrollView(.horizontal, showsIndicators: false) { row(orders, w) }
-                        .coordinateSpace(name: "strip")
-                        .onPreferenceChange(StripStartKey.self) { x in
-                            let v = x > 24
-                            if v != atStart { atStart = v }
-                        }
-                        .overlay(alignment: .leading) {
-                            if !atStart && FeatureTiles.available(store).count > 0 {
-                                Button {
-                                    Sound.play(.click)
-                                    withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) { proxy.scrollTo("features", anchor: .leading) }
-                                } label: {
-                                    Outlined(text: "‹", size: 24)
-                                        .frame(width: 30, height: 44)
-                                        .background(Stretch("btn_purple", corner: 0.4))
-                                        .overlay(alignment: .topTrailing) {
-                                            if FeatureTiles.anyReady(store) {
-                                                Sprite("badge_dot").frame(width: 13, height: 13).offset(x: 4, y: -4)
-                                            }
-                                        }
-                                }
-                                .buttonStyle(Squish())
-                                .padding(.leading, 2)
-                                .transition(.opacity)
-                                .accessibilityLabel(L10n.t("daily.title"))
-                            }
-                        }
-                        .animation(.easeInOut(duration: 0.2), value: atStart)
-                }
+                ScrollView(.horizontal, showsIndicators: false) { row(orders, w) }
             }
         }
         .frame(width: width, height: height)
@@ -188,13 +169,6 @@ struct OrderStrip: View {
 
     private func row(_ orders: [Order], _ w: CGFloat) -> some View {
         HStack(spacing: 6) {
-            if !FeatureTiles.available(store).isEmpty {
-                FeatureTiles(store: store, height: height - 8)
-                    .id("features")
-                    .background(GeometryReader { g in
-                        Color.clear.preference(key: StripStartKey.self, value: g.frame(in: .named("strip")).maxX)
-                    })
-            }
             ForEach(orders) { o in
                 OrderCard(store: store, order: o, width: w, height: height - 8)
                     .zIndex(store.orderLine?.order == o.id ? 1 : 0)
@@ -210,53 +184,29 @@ struct OrderStrip: View {
     }
 }
 
-/// The feature tiles at the start of the strip: round buttons in two rows on one panel.
-struct FeatureTiles: View {
+/// Every feature button the player has unlocked, most urgent first (a gift waiting beats a timer).
+enum FeatureList {
     enum Tile: Hashable { case boost, daily, calendar, marathon, ladder, race, mini, album, lucky }
-    @ObservedObject var store: GameStore
-    let height: CGFloat
 
     static func available(_ store: GameStore) -> [Tile] {
         let g = store.game, s = store.state
         let done = store.tutorial.isDone
-        var t: [Tile] = []
-        if g.boostOptions.count > 1 { t.append(.boost) }
-        if done { t.append(.daily) }
-        if done && s.level >= Game.calendarLevel { t.append(.calendar) }
-        if done && g.isMarathon && g.marathonNext != nil { t.append(.marathon) }
+        var ready: [Tile] = [], rest: [Tile] = []
+        func add(_ t: Tile, _ on: Bool, _ hot: Bool = false) { if on { if hot { ready.append(t) } else { rest.append(t) } } }
+        add(.calendar, done && s.level >= Game.calendarLevel, g.calendarReady)
+        add(.daily, done, g.canClaimQuestChest)
+        add(.boost, g.boostOptions.count > 1)
+        add(.race, done && s.race != nil)
+        add(.marathon, done && g.isMarathon && g.marathonNext != nil)
+        add(.album, done && (s.level >= MiniGames.albumLevel || s.packs.values.contains { $0 > 0 }))
         // paid: never before the chapter-1 finale (r5 rule)
-        if done && g.isLadderOpen && s.locationIndex >= 1 { t.append(.ladder) }
-        if done && s.race != nil { t.append(.race) }
-        if done && Game.miniGamesLive && s.level >= MiniGames.minLevel { t.append(.mini) }
-        if done && (s.level >= MiniGames.albumLevel || s.packs.values.contains { $0 > 0 }) { t.append(.album) }
-        if (s.luckyBoostUntil ?? .distantPast) > Date() { t.append(.lucky) }
-        return t
+        add(.ladder, done && g.isLadderOpen && s.locationIndex >= 1)
+        add(.mini, done && Game.miniGamesLive && s.level >= MiniGames.minLevel)
+        add(.lucky, (s.luckyBoostUntil ?? .distantPast) > Date())
+        return ready + rest
     }
 
-    static func anyReady(_ store: GameStore) -> Bool {
-        store.game.calendarReady || store.game.canClaimQuestChest
-    }
-
-    var body: some View {
-        let tiles = Self.available(store)
-        let cols = stride(from: 0, to: tiles.count, by: 2).map { Array(tiles[$0..<min($0 + 2, tiles.count)]) }
-        HStack(spacing: 6) {
-            ForEach(cols, id: \.self) { col in
-                VStack(spacing: 0) {
-                    ForEach(col, id: \.self) { t in
-                        tile(t).frame(width: 54, height: (height - 8) / 2, alignment: .top)
-                    }
-                    if col.count == 1 { Spacer(minLength: 0) }
-                }
-            }
-        }
-        .padding(.horizontal, 6)
-        .padding(.top, 4)
-        .frame(height: height, alignment: .top)
-        .background(Stretch("order_bubble", corner: 0.3))
-    }
-
-    @ViewBuilder private func tile(_ t: Tile) -> some View {
+    @ViewBuilder static func view(_ t: Tile, _ store: GameStore) -> some View {
         switch t {
         case .boost: BoostButton(store: store)
         case .daily: DailyButton(store: store)
@@ -268,6 +218,66 @@ struct FeatureTiles: View {
         case .album: AlbumButton(store: store)
         case .lucky: LuckyBadge(store: store, clock: store.clock)
         }
+    }
+}
+
+/// The dock between the valley button and the basket: the 3 most urgent features, then "More".
+struct EventDock: View {
+    @ObservedObject var store: GameStore
+    @Binding var showTray: Bool
+
+    var body: some View {
+        let all = FeatureList.available(store)
+        let shown = all.count > 4 ? Array(all.prefix(3)) : all
+        let more = all.count - shown.count
+        HStack(spacing: 4) {
+            ForEach(shown, id: \.self) { t in
+                FeatureList.view(t, store)
+                    .scaleEffect(1.2)
+                    .frame(width: 50, height: 58)
+            }
+            if more > 0 {
+                Button { Sound.play(.click); showTray.toggle() } label: {
+                    Outlined(text: showTray ? "×" : "•••", size: 16)
+                        .frame(width: 44, height: 44)
+                        .background(Stretch("btn_round_ring"))
+                        .overlay(alignment: .bottom) { Outlined(text: "+\(more)", size: 12).offset(y: 6) }
+                }
+                .buttonStyle(Squish())
+                .frame(width: 50, height: 58)
+                .accessibilityLabel(L10n.t("daily.title"))
+            }
+        }
+        .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
+/// "More": the remaining features on one panel above the dock; any tap closes it.
+struct FeatureTray: View {
+    @ObservedObject var store: GameStore
+    let width: CGFloat
+    let close: () -> Void
+
+    var body: some View {
+        let all = Array(FeatureList.available(store).dropFirst(3))
+        let perRow = max(1, Int((width - 16) / 60))
+        let rows = stride(from: 0, to: all.count, by: perRow).map { Array(all[$0..<min($0 + perRow, all.count)]) }
+        VStack(spacing: 14) {
+            ForEach(rows, id: \.self) { r in
+                HStack(spacing: 10) {
+                    ForEach(r, id: \.self) { t in
+                        FeatureList.view(t, store)
+                            .scaleEffect(1.2)
+                            .frame(width: 50, height: 52)
+                            .simultaneousGesture(TapGesture().onEnded { close() })
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 12)
+        .background(Stretch("panel_paper", corner: 0.25))
+        .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
+        .environment(\.layoutDirection, .leftToRight)
     }
 }
 
@@ -488,7 +498,7 @@ struct ComboBar: View {
                     .frame(width: max(18, barW * CGFloat(min(1, max(0, fill)))))
                     .opacity(fill > 0.01 ? 1 : 0)
                     .animation(.spring(response: 0.35, dampingFraction: 0.7), value: fill)
-                if !frenzy && fill < 0.05 {
+                if !frenzy && fill < 0.05 && store.state.level < 4 {
                     // empty meter: say what it is
                     Outlined(text: L10n.t("fx.combo"), size: 12, minScale: 0.55)
                         .opacity(0.85)

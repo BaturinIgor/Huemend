@@ -69,7 +69,9 @@ struct BoardView: View {
                 if let p = cells[i], !store.hidden.contains(i) {
                     PieceView(piece: p, size: cell, pop: store.pops[i] ?? 0, beat: store.idleBeat,
                               hint: store.hintPair.contains(i), lifted: dragFrom == i && dragging,
-                              selected: selected == i, index: i, boxLevel: store.game.boxLevel(i))
+                              selected: selected == i, index: i,
+                              // r7: one "Lv N" per locked row (the middle box), not seven
+                              boxLevel: i % cols == cols / 2 ? store.game.boxLevel(i) : nil)
                         .equatable()
                         .frame(width: cell, height: cell)
                         .position(center(i))
@@ -118,7 +120,9 @@ struct BoardView: View {
         let dark = (i / cols + i % cols) % 2 == 1
         ZStack {
             // flat, quiet cells like the genre leaders: the items are the picture, the floor is not
+            // r7 (UX + art review): a clear two-tone jade checker so pastel items pop off the floor
             Sprite(dark ? "cell_dark" : "cell_light")
+                .colorMultiply(dark ? Color(red: 0.62, green: 0.86, blue: 0.82) : Color(red: 0.80, green: 0.95, blue: 0.91))
             if case .generator? = p {
                 // generators stand on a warm gold tile with a soft glow (Igor: "generators must stand out")
                 Sprite("cell_light").colorMultiply(Color(red: 1, green: 0.82, blue: 0.4))
