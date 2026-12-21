@@ -11,6 +11,8 @@ struct PopupHost: View {
     /// Height of the window: tall popups tighten on small phones (iPhone SE).
     static var screenH: CGFloat = 800
     static var compact: Bool { screenH < 720 }
+    /// How much the cards are blown up on a big screen: tall scrolling cards divide their height by it.
+    static var scale: CGFloat = 1
     @ObservedObject var store: GameStore
     let overlay: Overlay
     let width: CGFloat

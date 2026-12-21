@@ -95,7 +95,7 @@ struct ShopPopup: View {
                 // ImageRenderer (CI shots) draws ScrollView content blank: the same window the player
                 // sees before scrolling (r11: the flat list was taller than the screen and cut the title)
                 rows(s, col)
-                    .frame(maxHeight: PopupHost.screenH * 0.72, alignment: .top)
+                    .frame(maxHeight: PopupHost.screenH * 0.72 / PopupHost.scale, alignment: .top)
                     .clipped()
                     .mask(VStack(spacing: 0) {
                         Color.black
@@ -105,7 +105,7 @@ struct ShopPopup: View {
                 ViewThatFits(in: .vertical) {
                     rows(s, col)
                     ScrollView(.vertical, showsIndicators: false) { rows(s, col) }
-                        .frame(maxHeight: UIScreen.main.bounds.height * 0.72)
+                        .frame(maxHeight: UIScreen.main.bounds.height * 0.72 / PopupHost.scale)
                 }
             }
         }

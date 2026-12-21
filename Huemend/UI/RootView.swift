@@ -20,7 +20,9 @@ struct RootView: View {
     var body: some View {
         GeometryReader { geo in
             let W = geo.size.width, H = geo.size.height
-            let _ = { PopupHost.screenH = H }()
+            // r11: iPad cards a notch bigger (they looked phone-sized in the middle of a big screen)
+            let popScale: CGFloat = W >= 700 ? min(1.35, (H - 120) / 820) : 1
+            let _ = { PopupHost.screenH = H; PopupHost.scale = popScale }()
             let safeTop = Self.forcedInsets?.top ?? geo.safeAreaInsets.top
             let safeBottom = Self.forcedInsets?.bottom ?? geo.safeAreaInsets.bottom
             // villagers stand above the board (genre layout); the board takes the rest, edge to edge
@@ -132,7 +134,7 @@ struct RootView: View {
                     Theme.dim.ignoresSafeArea().onTapGesture { if case .levelUp = o { } else { store.overlay = nil } }
                     PopupHost(store: store, overlay: o, width: min(W - 32, 420), selected: $selected)
                         // iPad: the same tuned layout, just larger
-                        .scaleEffect(W >= 700 ? min(1.35, (H - 120) / 900) : 1)
+                        .scaleEffect(popScale)
                         .transition(.scale(scale: 0.85).combined(with: .opacity))
                         .zIndex(50)
                 }

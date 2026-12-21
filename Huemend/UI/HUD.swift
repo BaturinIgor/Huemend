@@ -180,12 +180,13 @@ struct OrderStrip: View {
             Group {
                 // ImageRenderer (CI screenshots) draws ScrollView content blank: plain row there, same layout
                 if RootView.forcedInsets != nil {
-                    row(orders, w, height).frame(width: width - bw - 4, alignment: .leading).clipped()
+                    row(orders, w, height, window: width - bw - 4).frame(width: width - bw - 4, alignment: .leading).clipped()
                 } else {
-                    ScrollView(.horizontal, showsIndicators: false) { row(orders, w, height) }
+                    ScrollView(.horizontal, showsIndicators: false) { row(orders, w, height, window: width - bw - 4) }
                 }
             }
             .frame(width: width - bw - 4, height: height)
+            .coordinateSpace(name: "orderStrip")
             // r11: a ticket that does not fit melts into the scene instead of being cut by the screen edge:
             // it reads as "scroll for more"
             .mask(
@@ -209,8 +210,10 @@ struct OrderStrip: View {
         .environment(\.layoutDirection, .leftToRight)
     }
 
-    private func row(_ orders: [Order], _ w: CGFloat, _ height: CGFloat) -> some View {
+    private func row(_ orders: [Order], _ w: CGFloat, _ height: CGFloat, window: CGFloat) -> some View {
         let s = min(1.1, (height - 4) / ButtonBlock.naturalH)
+        // where the first card starts in the flat (screenshot) row: padding + the scrolling button block
+        let lead: CGFloat = 8 + (FeatureList.available(store).isEmpty ? 0 : ButtonBlock.naturalW * s + 6)
         return HStack(spacing: 6) {
             if !FeatureList.available(store).isEmpty {
                 ButtonBlock(store: store, showTray: $showTray, pinned: false)
@@ -219,8 +222,11 @@ struct OrderStrip: View {
                     .frame(width: ButtonBlock.naturalW * s, height: ButtonBlock.naturalH * s, alignment: .topLeading)
                     .frame(height: height - 8)
             }
-            ForEach(orders) { o in
-                OrderCard(store: store, order: o, width: w, height: height - 8)
+            ForEach(Array(orders.enumerated()), id: \.element.id) { i, o in
+                // r11: a card that is only partly in view keeps its villager and ticket but drops the
+                // reward pills until it is scrolled in (half a pill at the screen edge read as a glitch)
+                GatedOrderCard(store: store, order: o, width: w, height: height - 8, window: window,
+                               flatFits: lead + CGFloat(i) * (w + 6) + w <= window + 2)
                     .zIndex(store.orderLine?.order == o.id ? 1 : 0)
                     // a delivered card hops up and away, the new one drops in with a bounce
                     .transition(.asymmetric(
@@ -231,6 +237,35 @@ struct OrderStrip: View {
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
         .animation(.spring(response: 0.45, dampingFraction: 0.6), value: orders.map(\.id))
+    }
+}
+
+/// An order card that knows whether it is wholly inside the strip's window (see `OrderCard.pillsOn`).
+struct GatedOrderCard: View {
+    @ObservedObject var store: GameStore
+    let order: Order
+    let width: CGFloat
+    let height: CGFloat
+    let window: CGFloat
+    /// Screenshots can't measure (no scroll view there): the answer comes from the row's arithmetic.
+    let flatFits: Bool
+    @State private var fits = true
+
+    private struct MaxX: PreferenceKey {
+        static var defaultValue: CGFloat = 0
+        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+    }
+
+    var body: some View {
+        OrderCard(store: store, order: order, width: width, height: height,
+                  pillsOn: RootView.forcedInsets != nil ? flatFits : fits)
+            .background(GeometryReader { g in
+                Color.clear.preference(key: MaxX.self, value: g.frame(in: .named("orderStrip")).maxX)
+            })
+            .onPreferenceChange(MaxX.self) { x in
+                let f = x <= window + 6
+                if f != fits { fits = f }
+            }
     }
 }
 
@@ -597,6 +632,8 @@ struct OrderCard: View {
     let order: Order
     let width: CGFloat
     let height: CGFloat
+    /// Off while the card is only partly in view: half a pill at the screen edge reads as a glitch.
+    var pillsOn = true
     @State private var pulse = false
 
     /// One reward on the card: icon, amount, optional tint (the bonus colour).
@@ -664,6 +701,8 @@ struct OrderCard: View {
                     .scaleEffect(pulse ? 1.04 : 1, anchor: .bottom)
                     .frame(width: width, height: topH + 10, alignment: .bottomLeading)
                 rewardPills(topH)
+                    .opacity(pillsOn ? 1 : 0)
+                    .animation(.easeOut(duration: 0.2), value: pillsOn)
             }
             .frame(width: width, height: topH + 10, alignment: .top)
             HStack(spacing: 3) {

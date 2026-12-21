@@ -61,8 +61,10 @@ struct WorkshopsScreen: View {
             map(W, H - sheetH - max(safeBottom, 8) + 30, sheetH: sheetH + max(safeBottom, 8) - 30)
             // a soft shade under the top bar: the title and the courier read as a bar, not as things
             // lying on a workshop
-            LinearGradient(colors: [Theme.ink.opacity(0.55), .clear], startPoint: .top, endPoint: .bottom)
-                .frame(width: W, height: safeTop + 84 * big).ignoresSafeArea().allowsHitTesting(false)
+            LinearGradient(stops: [.init(color: Theme.ink.opacity(0.6), location: 0),
+                                   .init(color: Theme.ink.opacity(0.5), location: 0.62),
+                                   .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom)
+                .frame(width: W, height: safeTop + 100 * big).ignoresSafeArea().allowsHitTesting(false)
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
                     Button { Sound.play(.click); store.overlay = nil } label: { Sprite("btn_close").frame(width: 42, height: 42) }
