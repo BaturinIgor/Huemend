@@ -75,6 +75,7 @@ struct RootView: View {
                                     .transition(.opacity)
                             } else if store.plumLine != nil {
                                 PlumHelper(store: store, width: UW, compact: true, strip: true)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .allowsHitTesting(store.tutorial.isDone || !store.tutorial.step.isBlocking)
                             } else {
                                 ComboBar(store: store, clock: store.clock, width: UW)

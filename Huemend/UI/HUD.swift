@@ -113,7 +113,7 @@ struct Counter: View {
                 if let sub { Text(sub).font(Theme.font(11)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }
             }
             .frame(maxWidth: .infinity)
-            .padding(.leading, 30)
+            .padding(.leading, 33)
             .padding(.trailing, plus ? 22 : 10)
             if plus {
                 // the genre's "+": a neat round green button inside the plaque's end, never over the digits
@@ -147,7 +147,7 @@ struct OrderStrip: View {
 
     static func cardWidth(_ width: CGFloat) -> CGFloat {
         // three villagers side by side like the genre (a fourth peeks in on wide screens)
-        width > 600 ? 190 : floor((width - 16 - 12) / 3)
+        floor((width - 16 - 12) / 3)
     }
 
     var body: some View {
@@ -498,8 +498,10 @@ struct OrderCard: View {
         // the villager stands IN the ticket (Igor: "pressed to the order"): the ticket overlaps the waist
         VStack(spacing: -10) {
             ZStack(alignment: .topTrailing) {
+                // r8: the sprite never gets wider than its slot, so only the waist (under the ticket) is cut
+                let sh = min(topH / 0.56, width * 0.74 / 0.85)
                 Sprite("vil_\(order.villager)_\(ready ? "joy" : "master")")
-                    .frame(width: topH / 0.56 * 0.85, height: topH / 0.56)
+                    .frame(width: sh * 0.85, height: sh)
                     .frame(width: width * 0.78, height: topH, alignment: .top)
                     .clipped()
                     // idle life: a slow breath and sway on the shared beat, a hop when the order is ready
@@ -554,26 +556,30 @@ struct OrderCard: View {
     /// The genre's reward pills (Merge Restyle): small, one width, see-through dark, white numbers.
     private func rewardPills(_ h: CGFloat) -> some View {
         let all = Self.entries(order)
-        let cap = max(1, Int((h + 2) / 19))
+        let cap = min(4, max(1, Int((h + 2) / 19)))
         let shown = all.count > cap ? Array(all.prefix(cap - 1)) : all
         let hidden = all.count - shown.count
         let pillW: CGFloat = 48
         return VStack(alignment: .trailing, spacing: 2) {
             ForEach(shown, id: \.self) { e in
                 HStack(spacing: 2) {
-                    Sprite(e.icon).frame(width: 13, height: 13)
+                    // r8: a reward without a number shows a bigger centred icon, never an empty pill
+                    Sprite(e.icon).frame(width: e.text == nil ? 16 : 13, height: e.text == nil ? 16 : 13)
                         .colorMultiply(e.tint == nil ? .white : Self.tintColor(e.tint))
-                    Text(e.text ?? "").font(Theme.font(12)).foregroundColor(.white)
-                        .lineLimit(1).minimumScaleFactor(0.7)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    if let t = e.text {
+                        Text(t).font(Theme.font(12)).foregroundColor(.white)
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
+                .frame(maxWidth: .infinity)
                 .padding(.horizontal, 4)
                 .frame(width: pillW, height: 17)
                 .background(RoundedRectangle(cornerRadius: 6).fill(Color.black.opacity(0.38)))
                 .overlay { if e.special { Shine(beat: store.idleBeat) } }
             }
             if hidden > 0 {
-                Text("+\(hidden)").font(Theme.font(12)).foregroundColor(.white)
+                Text("•••").font(Theme.font(12)).foregroundColor(.white)
                     .frame(width: pillW, height: 17)
                     .background(RoundedRectangle(cornerRadius: 6).fill(Color.black.opacity(0.38)))
             }
