@@ -198,8 +198,7 @@ struct StudioScreen: View {
                                 .padding(.horizontal, 4).background(Capsule().fill(Theme.ink.opacity(0.65)))
                                 .offset(y: 18)
                         } else {
-                            Image(systemName: "lock.fill").font(.system(size: 14, weight: .black)).foregroundColor(.white)
-                                .shadow(color: Theme.ink, radius: 1)
+                            Sprite("ic_lock").frame(width: 16, height: 20)   // Igor's brass padlock (Dec 22)
                         }
                     }
                     .frame(width: 50, height: 52)
@@ -435,7 +434,7 @@ struct GalleryPopup: View {
                 Sprite(done ? "painting_\(p)" : "painting_\(p)_line").frame(width: w * 0.7, height: w * 0.7)
                     .opacity(done ? 1 : 0.45)
                 Sprite("gallery_frame_\(f)").frame(width: w * 0.95, height: w * 0.95)
-                if !done { Image(systemName: "lock.fill").font(.system(size: 20, weight: .black)).foregroundColor(Theme.ink.opacity(0.6)) }
+                if !done { Sprite("ic_lock").frame(width: 24, height: 30) }
             }
             .frame(width: w, height: w * 0.95)
             if done, f + 1 < Studio.frameCoins.count {
@@ -491,10 +490,7 @@ struct LotteryPopup: View {
             .overlay { if reveal, let r = last { revealView(r, w: w, h: h) } }
             .overlay(alignment: .topTrailing) {
                 Button { Sound.play(.click); withAnimation { odds.toggle() } } label: {
-                    ZStack {
-                        Circle().fill(Theme.ink.opacity(0.55)).frame(width: 34, height: 34)
-                        Image(systemName: "questionmark").font(.system(size: 17, weight: .black)).foregroundColor(.white)
-                    }
+                    Sprite("ic_odds").frame(width: 36, height: 36)   // Igor's wooden "?" coin (Dec 22)
                 }
                 .buttonStyle(Squish()).padding(8)
                 .accessibilityLabel(L10n.t("lottery.odds"))

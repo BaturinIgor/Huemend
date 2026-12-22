@@ -100,7 +100,7 @@ struct ObjectsPanel: View {
         VStack(spacing: 6) {
             if golden {
                 HStack(spacing: 6) {
-                    Sprite("ic_star").frame(width: 18, height: 18)
+                    Sprite("ic_gild").frame(width: 22, height: 22)
                     Outlined(text: L10n.t("golden.title"), size: 15, color: Theme.gold)
                     Spacer()
                     if let t = store.game.nextGolden {
