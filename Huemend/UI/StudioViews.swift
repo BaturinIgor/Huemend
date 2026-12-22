@@ -250,15 +250,19 @@ struct StudioScreen: View {
                         .mask(Image(uiImage: m).resizable().frame(width: side, height: side).luminanceToAlpha())
                 }
                 ForEach(shown, id: \.offset) { _, r in
-                    Text("\(r.c + 1)")
+                    let label: String = String(r.c + 1)
+                    let lo: CGFloat = 12 / zoom
+                    let px: CGFloat = min(side - lo, max(lo, CGFloat(r.x) * k))
+                    let py: CGFloat = min(side - lo, max(lo, CGFloat(r.y) * k))
+                    let sc: CGFloat = (pulse ? 1.1 : 0.94) / zoom
+                    Text(label)
                         .font(Theme.num(12)).foregroundColor(.white)
                         .frame(width: 20, height: 20)
                         .background(Circle().fill(PaintColors.all[r.c]))
                         .overlay(Circle().stroke(Color.white, lineWidth: 1.5))
-                        .scaleEffect((pulse ? 1.1 : 0.94) / zoom)
+                        .scaleEffect(sc)
                         // a badge of an area at the very edge stays whole inside the frame
-                        .position(x: min(side - 12 / zoom, max(12 / zoom, CGFloat(r.x) * k)),
-                                  y: min(side - 12 / zoom, max(12 / zoom, CGFloat(r.y) * k)))
+                        .position(x: px, y: py)
                 }
                 if let p = popAt {
                     BurstPop(trigger: pops, sprite: "paint_burst_\(min(3, color % 4))", size: 70 / zoom).position(p)
