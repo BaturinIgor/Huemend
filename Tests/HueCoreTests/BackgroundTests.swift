@@ -186,7 +186,12 @@ final class DailyTests: XCTestCase {
         g.testMutate { s in for i in s.quests.indices { s.quests[i].progress = s.quests[i].target } }
         g.claimQuestChest()
         XCTAssertEqual(g.state.questStreak, 2)
+        // one missed day keeps the streak
         clock.advance(2 * 86400)
+        g.update()
+        XCTAssertEqual(g.state.questStreak, 2)
+        // two missed days in a row break it
+        clock.advance(86400)
         g.update()
         XCTAssertEqual(g.state.questStreak, 0)
     }

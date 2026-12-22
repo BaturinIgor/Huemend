@@ -52,8 +52,9 @@ extension Game {
     func refreshQuests() {
         let today = now().utcDay
         guard state.questDay != today else { return }
-        // серия рвется, если вчерашний сундук не забран
-        if state.questDay != Int.min, !(state.questDay == today - 1 && state.questChestClaimed) {
+        // r12 (psychologist, retention): one missed day no longer burns the streak; it breaks only when the
+        // last chest was claimed three or more days ago
+        if state.questDay != Int.min, !(state.questClaimedAt.map { $0.utcDay >= today - 2 } ?? false) {
             state.questStreak = 0
         }
         state.questDay = today
@@ -75,7 +76,7 @@ extension Game {
 
     public var canClaimQuestChest: Bool {
         !state.questChestClaimed && state.quests.count == 3
-            && (state.questClaimedAt.map { now().timeIntervalSince($0) >= 18 * 3600 } ?? true)
+            && (state.questClaimedAt.map { now().timeIntervalSince($0) >= 4 * 3600 } ?? true)
             && state.quests.allSatisfy { $0.done || ($0.kind == .play && !Game.miniGamesLive) }
     }
 

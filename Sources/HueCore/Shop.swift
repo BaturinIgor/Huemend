@@ -72,12 +72,13 @@ public enum Shop {
     public static let frenzyGems = 15
     public static let starterWindow: TimeInterval = 48 * 3600
 
+    // r12 (paying buyer 6.0): small offers also pay stars, the one thing a payer with spare energy still lacks
     public static let products: [ProductDef] = [
         ProductDef(id: "starter", gems: 400, energy: 500, giftTier: 3, luckyBoost: 3600, skin: "chef", oneTime: true),
-        ProductDef(id: "rescue", gems: 60, energy: 300, frenzy: true),
+        ProductDef(id: "rescue", gems: 60, energy: 300, stars: 30, frenzy: true),
         ProductDef(id: "piggy"),
         ProductDef(id: "pass", oneTime: false),
-        ProductDef(id: "race_push", gems: 70, energy: 500),
+        ProductDef(id: "race_push", gems: 70, energy: 500, stars: 40),
         ProductDef(id: "brushes_s", brushes: 30),
         ProductDef(id: "brushes_l", gems: 50, brushes: 120),
         ProductDef(id: "pack_gold", packs: [.gold]),
@@ -85,7 +86,7 @@ public enum Shop {
         ProductDef(id: "joker", packs: [.silver], jokers: 1),
         ProductDef(id: "album_bundle", gems: 100, packs: [.diamond, .diamond, .gold], jokers: 2),
         ProductDef(id: "chapter_push", gems: 60, energy: 300, stars: 40),
-        ProductDef(id: "level_push", gems: 40, energy: 300),
+        ProductDef(id: "level_push", gems: 40, energy: 300, stars: 40),
         ProductDef(id: "lucky", gems: 40, luckyBoost: 2 * 3600),
         ProductDef(id: "vip_week", vipDays: 7),
         ProductDef(id: "ladder_1"),

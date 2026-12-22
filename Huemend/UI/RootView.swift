@@ -136,6 +136,8 @@ struct RootView: View {
                     PopupHost(store: store, overlay: o, width: min(W - 32, 420), selected: $selected)
                         // iPad: the same tuned layout, just larger
                         .scaleEffect(popScale)
+                        // r12: cards sit in the space under the HUD, a tall one no longer covers the counters
+                        .padding(.top, hudH)
                         .transition(.scale(scale: 0.85).combined(with: .opacity))
                         .zIndex(50)
                 }
