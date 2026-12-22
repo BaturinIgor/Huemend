@@ -411,6 +411,41 @@ final class GameStore: ObservableObject {
         if game.state.restored.count == 3 || game.state.restored.count == 12 { reviewPending = true; if overlay == nil { popupClosed() } }
     }
 
+    /// Golden Valley (round 11): the next object gets its gold for stars and coins.
+    @Published var goldenBurst: [OrderReward] = []
+    func gild() {
+        lastAction = Date()
+        guard let t = game.nextGolden, game.gild() else { Sound.play(.fail); return }
+        let events = game.events
+        var won = t.rewards
+        if t.lastInLocation { won += Golden.locationRewards }
+        if t.lastInValley { won += Golden.valleyRewards }
+        Track.log("gild", ["location": t.location, "count": game.goldenCount])
+        Sound.play(.fanfare)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { Sound.play(.sparkle) }
+        Haptic.success()
+        bumpHUD("energy"); bumpHUD("coins"); bumpHUD("gems")
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { goldenBurst = won }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3.2) { [weak self] in
+            guard let self, self.goldenBurst == won else { return }
+            withAnimation(.easeOut(duration: 0.3)) { self.goldenBurst = [] }
+        }
+        if t.lastInValley { showToast("golden.valley.done") } else if t.lastInLocation { showToast("golden.location.done") }
+        play(events, origin: 0)
+        afterAction()
+    }
+
+    func buyExtraBigOrder() {
+        if game.buyExtraBigOrder() {
+            Sound.play(.coin); bumpHUD("gems"); Haptic.success()
+            Track.log("extra_big_order")
+            rev += 1; save()
+        } else {
+            Sound.play(.fail)
+            if game.state.gems < game.extraBigOrderPrice { present(.shop) }
+        }
+    }
+
     func buyEnergy(_ pack: Int) {
         if game.buyEnergy(pack: pack) {
             Sound.play(.coin); bumpHUD("energy"); overlay = nil; rev += 1; save()

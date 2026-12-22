@@ -338,7 +338,7 @@ struct OfferPopup: View {
                     }
             }
             if odds { OddsInfoButton(on: $odds) }
-            Text(reason == .albumFinal ? L10n.t("offer.album", Album.month(Date()).daysLeft + 1) : L10n.t(OfferPopup.lineKey(reason)))
+            Text(reason == .albumFinal ? L10n.t("offer.album", store.game.albumDaysLeft + 1) : L10n.t(OfferPopup.lineKey(reason)))
                 .font(Theme.font(15)).foregroundColor(Theme.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)

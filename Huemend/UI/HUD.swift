@@ -67,7 +67,7 @@ struct EnergyCounter: View {
 
     private var energyTimer: String? {
         _ = clock.second
-        guard store.state.energy < store.game.balance.energyMax, let t = store.game.nextEnergyIn, t <= 3600 else { return nil }
+        guard store.state.energy < store.game.energyCap, let t = store.game.nextEnergyIn, t <= 3600 else { return nil }
         let s = Int(t.rounded(.up))
         return String(format: "%d:%02d", s / 60, s % 60)
     }
@@ -232,6 +232,28 @@ struct OrderStrip: View {
                     .transition(.asymmetric(
                         insertion: .move(edge: .top).combined(with: .scale(scale: 0.6)).combined(with: .opacity),
                         removal: .offset(y: -30).combined(with: .scale(scale: 1.1)).combined(with: .opacity)))
+            }
+            if store.game.extraBigOrderAvailable {
+                // round 11 gem sink: one more big order today, the price is on the button
+                Button { store.buyExtraBigOrder() } label: {
+                    VStack(spacing: 6) {
+                        Sprite("ic_gift").frame(width: 44, height: 44)
+                        Text(L10n.t("bigorder.extra"))
+                            .font(Theme.font(12)).foregroundColor(Theme.ink)
+                            .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
+                        HStack(spacing: 3) {
+                            Sprite("ic_gem").frame(width: 16, height: 16)
+                            Outlined(text: "\(store.game.extraBigOrderPrice)", size: 15)
+                        }
+                        .padding(.horizontal, 10).padding(.vertical, 4)
+                        .background(Stretch(store.state.gems >= store.game.extraBigOrderPrice ? "btn_blue" : "btn_grey"))
+                    }
+                    .padding(8)
+                    .frame(width: w * 0.8)
+                    .background(Stretch("panel_paper"))
+                }
+                .buttonStyle(Squish())
+                .frame(height: height - 8, alignment: .bottom)
             }
         }
         .padding(.horizontal, 8)
@@ -479,9 +501,11 @@ struct ButtonBlock: View {
             let locDef = store.game.catalog.location(loc)
             let nextIdx = store.game.nextObject.flatMap { n in locDef?.objects.firstIndex { $0.id == n.id } }
             let need = store.game.nextObject?.stars
-            FeatureIcon(store: store, icon: nextIdx.map { "obj_\(loc)_\($0)_broken" } ?? "obj_\(loc)_0_fixed",
-                        label: need.map { "\(L10n.num(min(store.state.stars, $0)))/\(L10n.num($0))" } ?? L10n.num(store.state.stars),
-                        dot: canRestore,
+            // round 11: after the eighth location the goal is the next object to gild
+            let gold = store.game.nextGolden
+            FeatureIcon(store: store, icon: gold.map { "obj_\($0.location)_\($0.objectIndex)_fixed" } ?? nextIdx.map { "obj_\(loc)_\($0)_broken" } ?? "obj_\(loc)_0_fixed",
+                        label: (gold?.stars ?? need).map { "\(L10n.num(min(store.state.stars, $0)))/\(L10n.num($0))" } ?? L10n.num(store.state.stars),
+                        dot: canRestore || store.game.canGild,
                         a11y: "loc.\(loc)") {
                 withAnimation(.easeInOut(duration: 0.35)) { store.screen = .valley }
             }

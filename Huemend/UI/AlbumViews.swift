@@ -176,7 +176,7 @@ struct AlbumPopup: View {
                     HStack(spacing: 6) {
                         Outlined(text: L10n.t("album.sets", done), size: 15)
                         Spacer(minLength: 0)
-                        Text(L10n.t("album.days", Album.month(Date()).daysLeft + 1))
+                        Text(L10n.t("album.days", store.game.albumDaysLeft + 1))
                             .font(Theme.font(12)).foregroundColor(Theme.ink)
                         Button { Sound.play(.click); withAnimation(.easeInOut(duration: 0.2)) { showOdds.toggle() } } label: {
                             Sprite(showOdds ? "btn_back" : "ic_info").frame(width: 26, height: 26)

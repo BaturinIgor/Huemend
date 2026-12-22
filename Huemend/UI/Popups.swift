@@ -214,7 +214,7 @@ struct EnergyPopup: View {
                     ArtButton(title: L10n.t("energy.ad"), skin: "btn_blue", icon: "ic_ticket", size: 17) { store.adEnergy() }
                 }
             }
-            if let t = store.game.nextEnergyIn, t <= 3600, store.state.energy < store.game.balance.energyMax {
+            if let t = store.game.nextEnergyIn, t <= 3600, store.state.energy < store.game.energyCap {
                 Text(L10n.t("energy.next", Int(t.rounded(.up)))).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.7))
             }
         }

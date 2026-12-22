@@ -112,7 +112,7 @@ enum Notifs {
         // computed now, while the game state is at hand; the async settings check must not race a suspend
         var items: [(String, String, TimeInterval)] = []
         if let next = game.nextEnergyIn {
-            let left = Double(game.balance.energyMax - game.state.energy - 1) * game.regenInterval + next
+            let left = Double(game.energyCap - game.state.energy - 1) * game.regenInterval + next
             if left > 20 * 60 { items.append(("energy", L10n.t("notif.energy"), left)) }
         }
         // daily chest not claimed yet: a nudge at 20:00 local time today

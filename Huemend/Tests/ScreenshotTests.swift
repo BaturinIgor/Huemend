@@ -59,7 +59,17 @@ final class ScreenshotTests: XCTestCase {
         for k in [0, 1, 4, 5] { vs.decor["\(vloc)/\(Market.decorKinds[k])"] = 1 }
         let valley = GameStore(preview: vs, tutorial: Self.doneTutorial())
         valley.screen = .valley
+        // Golden Valley (round 11): everything restored, the square and three yard objects in gold
+        var gs = Self.midState()
+        let locs = Catalog.standard.locations
+        gs.locationIndex = locs.count - 1
+        gs.restored = locs.flatMap { l in l.objects.map { "\(l.id)/\($0.id)" } }
+        gs.gilded = (locs[0].objects.map { "\(locs[0].id)/\($0.id)" }) + (locs[1].objects.prefix(3).map { "\(locs[1].id)/\($0.id)" })
+        gs.stars = 680; gs.coins = 31_500; gs.level = 24
+        let golden = GameStore(preview: gs, tutorial: Self.doneTutorial())
+        golden.screen = .valley
         var list: [(String, AnyView)] = [
+            ("golden", AnyView(RootView(store: golden))),
             ("board_start", AnyView(RootView(store: start))),
             ("board_mid", AnyView(RootView(store: mid))),
             ("valley", AnyView(RootView(store: valley))),

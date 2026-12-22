@@ -269,7 +269,12 @@
 "boost.x4": "Boost ×4",
 "boost.x8": "Boost ×8",
 "bonus.frenzy": "Rainbow frenzy: free taps, 2 items each",
-"bonus.lucky": "Lucky merges 3× more often"
+"bonus.lucky": "Lucky merges 3× more often",
+"golden.title": "Golden Valley",
+"golden.progress": "In gold: %d of %d",
+"golden.location.done": "This place shines in gold! +5 max energy",
+"golden.valley.done": "The whole valley is golden!",
+"bigorder.extra": "One more big order"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -541,7 +546,12 @@
 "boost.x4": "Буст ×4",
 "boost.x8": "Буст ×8",
 "bonus.frenzy": "Радужный раж: нажатия бесплатны и дают по 2 предмета",
-"bonus.lucky": "Удачные слияния в 3 раза чаще"
+"bonus.lucky": "Удачные слияния в 3 раза чаще",
+"golden.title": "Золотая долина",
+"golden.progress": "В золоте: %d из %d",
+"golden.location.done": "Это место сияет золотом! +5 к запасу энергии",
+"golden.valley.done": "Вся долина в золоте!",
+"bigorder.extra": "Ещё один большой заказ"
 },
 "de": {
 "btn.give": "Geben",
@@ -882,7 +892,12 @@
 "boost.x4": "Boost ×4",
 "boost.x8": "Boost ×8",
 "bonus.frenzy": "Regenbogenrausch: Tippen kostet nichts und gibt 2 Teile",
-"bonus.lucky": "Glücks-Merges 3× häufiger"
+"bonus.lucky": "Glücks-Merges 3× häufiger",
+"golden.title": "Goldenes Tal",
+"golden.progress": "In Gold: %d von %d",
+"golden.location.done": "Dieser Ort glänzt golden! +5 max. Energie",
+"golden.valley.done": "Das ganze Tal ist golden!",
+"bigorder.extra": "Noch ein großer Auftrag"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1223,7 +1238,12 @@
 "boost.x4": "Boost ×4",
 "boost.x8": "Boost ×8",
 "bonus.frenzy": "Folie arc-en-ciel : touches gratuites, 2 objets à chaque fois",
-"bonus.lucky": "Fusions chanceuses 3× plus souvent"
+"bonus.lucky": "Fusions chanceuses 3× plus souvent",
+"golden.title": "Vallée dorée",
+"golden.progress": "En or : %d sur %d",
+"golden.location.done": "Ce lieu brille d'or ! +5 d'énergie max",
+"golden.valley.done": "Toute la vallée est dorée !",
+"bigorder.extra": "Encore une grande commande"
 },
 "es": {
 "btn.give": "Dar",
@@ -1564,7 +1584,12 @@
 "boost.x4": "Impulso ×4",
 "boost.x8": "Impulso ×8",
 "bonus.frenzy": "Locura arcoíris: toques gratis y 2 objetos cada vez",
-"bonus.lucky": "Fusiones con suerte 3× más a menudo"
+"bonus.lucky": "Fusiones con suerte 3× más a menudo",
+"golden.title": "Valle dorado",
+"golden.progress": "En oro: %d de %d",
+"golden.location.done": "¡Este lugar brilla en oro! +5 de energía máx.",
+"golden.valley.done": "¡Todo el valle es dorado!",
+"bigorder.extra": "Otro gran pedido"
 },
 "it": {
 "btn.give": "Dai",
@@ -1905,7 +1930,12 @@
 "boost.x4": "Boost ×4",
 "boost.x8": "Boost ×8",
 "bonus.frenzy": "Furia arcobaleno: tocchi gratis, 2 oggetti ogni volta",
-"bonus.lucky": "Fusioni fortunate 3× più spesso"
+"bonus.lucky": "Fusioni fortunate 3× più spesso",
+"golden.title": "Valle dorata",
+"golden.progress": "In oro: %d di %d",
+"golden.location.done": "Questo posto brilla d'oro! +5 energia max",
+"golden.valley.done": "Tutta la valle è dorata!",
+"bigorder.extra": "Un altro grande ordine"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2246,7 +2276,12 @@
 "boost.x4": "Turbo ×4",
 "boost.x8": "Turbo ×8",
 "bonus.frenzy": "Frenesi arco-íris: toques grátis, 2 itens de cada vez",
-"bonus.lucky": "Fusões de sorte 3× mais vezes"
+"bonus.lucky": "Fusões de sorte 3× mais vezes",
+"golden.title": "Vale dourado",
+"golden.progress": "Em ouro: %d de %d",
+"golden.location.done": "Este lugar brilha em ouro! +5 de energia máx.",
+"golden.valley.done": "O vale inteiro está dourado!",
+"bigorder.extra": "Mais um grande pedido"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2587,7 +2622,12 @@
 "boost.x4": "Boost ×4",
 "boost.x8": "Boost ×8",
 "bonus.frenzy": "Regenboogroes: tikken is gratis en geeft 2 items",
-"bonus.lucky": "Geluksmerges 3× zo vaak"
+"bonus.lucky": "Geluksmerges 3× zo vaak",
+"golden.title": "Gouden vallei",
+"golden.progress": "In goud: %d van %d",
+"golden.location.done": "Deze plek glanst van goud! +5 max. energie",
+"golden.valley.done": "De hele vallei is goud!",
+"bigorder.extra": "Nog een grote bestelling"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2928,7 +2968,12 @@
 "boost.x4": "Boost ×4",
 "boost.x8": "Boost ×8",
 "bonus.frenzy": "Regnbågsyra: tryck är gratis och ger 2 saker",
-"bonus.lucky": "Turmerges 3× oftare"
+"bonus.lucky": "Turmerges 3× oftare",
+"golden.title": "Gyllene dalen",
+"golden.progress": "I guld: %d av %d",
+"golden.location.done": "Platsen glänser i guld! +5 max energi",
+"golden.valley.done": "Hela dalen är gyllene!",
+"bigorder.extra": "En stor beställning till"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -3269,7 +3314,12 @@
 "boost.x4": "Doładowanie ×4",
 "boost.x8": "Doładowanie ×8",
 "bonus.frenzy": "Tęczowy szał: darmowe stuknięcia, po 2 przedmioty",
-"bonus.lucky": "Szczęśliwe połączenia 3× częściej"
+"bonus.lucky": "Szczęśliwe połączenia 3× częściej",
+"golden.title": "Złota dolina",
+"golden.progress": "W złocie: %d z %d",
+"golden.location.done": "To miejsce lśni złotem! +5 do maks. energii",
+"golden.valley.done": "Cała dolina jest złota!",
+"bigorder.extra": "Jeszcze jedno duże zamówienie"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3610,7 +3660,12 @@
 "boost.x4": "Güçlendirme ×4",
 "boost.x8": "Güçlendirme ×8",
 "bonus.frenzy": "Gökkuşağı çılgınlığı: dokunuşlar bedava, her biri 2 eşya",
-"bonus.lucky": "Şanslı birleştirmeler 3 kat sık"
+"bonus.lucky": "Şanslı birleştirmeler 3 kat sık",
+"golden.title": "Altın Vadi",
+"golden.progress": "Altın: %d / %d",
+"golden.location.done": "Burası altın gibi parlıyor! +5 maks. enerji",
+"golden.valley.done": "Bütün vadi altın oldu!",
+"bigorder.extra": "Bir büyük sipariş daha"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -3951,7 +4006,12 @@
 "boost.x4": "Буст ×4",
 "boost.x8": "Буст ×8",
 "bonus.frenzy": "Веселковий шал: натискання безкоштовні й дають по 2 предмети",
-"bonus.lucky": "Вдалі злиття втричі частіше"
+"bonus.lucky": "Вдалі злиття втричі частіше",
+"golden.title": "Золота долина",
+"golden.progress": "У золоті: %d з %d",
+"golden.location.done": "Це місце сяє золотом! +5 до запасу енергії",
+"golden.valley.done": "Уся долина в золоті!",
+"bigorder.extra": "Ще одне велике замовлення"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -4292,7 +4352,12 @@
 "boost.x4": "تعزيز ×4",
 "boost.x8": "تعزيز ×8",
 "bonus.frenzy": "هيجان قوس قزح: نقرات مجانية وكل نقرة تعطي قطعتين",
-"bonus.lucky": "دمج محظوظ أكثر بـ 3 مرات"
+"bonus.lucky": "دمج محظوظ أكثر بـ 3 مرات",
+"golden.title": "الوادي الذهبي",
+"golden.progress": "بالذهب: %d من %d",
+"golden.location.done": "هذا المكان يلمع ذهبًا! +5 للطاقة القصوى",
+"golden.valley.done": "الوادي كله صار ذهبيًا!",
+"bigorder.extra": "طلب كبير آخر"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4633,7 +4698,12 @@
 "boost.x4": "Boost ×4",
 "boost.x8": "Boost ×8",
 "bonus.frenzy": "Pesta pelangi: ketukan gratis, tiap ketukan 2 benda",
-"bonus.lucky": "Gabungan hoki 3× lebih sering"
+"bonus.lucky": "Gabungan hoki 3× lebih sering",
+"golden.title": "Lembah Emas",
+"golden.progress": "Berlapis emas: %d dari %d",
+"golden.location.done": "Tempat ini berkilau emas! +5 energi maks",
+"golden.valley.done": "Seluruh lembah berwarna emas!",
+"bigorder.extra": "Satu pesanan besar lagi"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -4974,7 +5044,12 @@
 "boost.x4": "บูสต์ ×4",
 "boost.x8": "บูสต์ ×8",
 "bonus.frenzy": "สายรุ้งคลั่ง: แตะฟรี ได้ครั้งละ 2 ชิ้น",
-"bonus.lucky": "รวมแบบโชคดีบ่อยขึ้น 3 เท่า"
+"bonus.lucky": "รวมแบบโชคดีบ่อยขึ้น 3 เท่า",
+"golden.title": "หุบเขาสีทอง",
+"golden.progress": "เป็นสีทอง: %d จาก %d",
+"golden.location.done": "ที่นี่เปล่งประกายสีทอง! พลังงานสูงสุด +5",
+"golden.valley.done": "ทั้งหุบเขาเป็นสีทองแล้ว!",
+"bigorder.extra": "ออร์เดอร์ใหญ่อีกหนึ่ง"
 },
 "vi": {
 "btn.give": "Giao",
@@ -5315,7 +5390,12 @@
 "boost.x4": "Tăng tốc ×4",
 "boost.x8": "Tăng tốc ×8",
 "bonus.frenzy": "Cuồng cầu vồng: chạm miễn phí, mỗi lần 2 món",
-"bonus.lucky": "Ghép may mắn nhiều gấp 3 lần"
+"bonus.lucky": "Ghép may mắn nhiều gấp 3 lần",
+"golden.title": "Thung lũng vàng",
+"golden.progress": "Đã dát vàng: %d trên %d",
+"golden.location.done": "Nơi này rực ánh vàng! +5 năng lượng tối đa",
+"golden.valley.done": "Cả thung lũng đã rực vàng!",
+"bigorder.extra": "Thêm một đơn lớn"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5656,7 +5736,12 @@
 "boost.x4": "ブースト ×4",
 "boost.x8": "ブースト ×8",
 "bonus.frenzy": "虹フィーバー：タップ無料で2個ずつ出る",
-"bonus.lucky": "ラッキーマージが3倍出やすい"
+"bonus.lucky": "ラッキーマージが3倍出やすい",
+"golden.title": "黄金の谷",
+"golden.progress": "金色：%d／%d",
+"golden.location.done": "ここが金色に輝いた！最大エネルギー＋5",
+"golden.valley.done": "谷じゅうが金色に！",
+"bigorder.extra": "大きな注文をもう1つ"
 },
 "ko": {
 "btn.give": "전달",
@@ -5997,7 +6082,12 @@
 "boost.x4": "부스트 ×4",
 "boost.x8": "부스트 ×8",
 "bonus.frenzy": "무지개 열풍: 탭이 무료, 한 번에 2개",
-"bonus.lucky": "행운 합치기 3배 더 자주"
+"bonus.lucky": "행운 합치기 3배 더 자주",
+"golden.title": "황금 골짜기",
+"golden.progress": "금빛: %d / %d",
+"golden.location.done": "이곳이 금빛으로 빛나요! 최대 에너지 +5",
+"golden.valley.done": "골짜기 전체가 금빛이에요!",
+"bigorder.extra": "큰 주문 하나 더"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -6338,7 +6428,12 @@
 "boost.x4": "加速 ×4",
 "boost.x8": "加速 ×8",
 "bonus.frenzy": "彩虹狂欢：点击免费，每次出2个",
-"bonus.lucky": "幸运合成概率×3"
+"bonus.lucky": "幸运合成概率×3",
+"golden.title": "金色山谷",
+"golden.progress": "已镀金：%d / %d",
+"golden.location.done": "这里金光闪闪！能量上限 +5",
+"golden.valley.done": "整个山谷都金灿灿了！",
+"bigorder.extra": "再来一个大订单"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6679,7 +6774,12 @@
 "boost.x4": "加速 ×4",
 "boost.x8": "加速 ×8",
 "bonus.frenzy": "彩虹狂歡：點擊免費，每次出2個",
-"bonus.lucky": "幸運合成機率×3"
+"bonus.lucky": "幸運合成機率×3",
+"golden.title": "金色山谷",
+"golden.progress": "已鍍金：%d / %d",
+"golden.location.done": "這裡金光閃閃！能量上限 +5",
+"golden.valley.done": "整個山谷都金燦燦了！",
+"bigorder.extra": "再來一張大訂單"
 },
 "hi": {
 "btn.give": "दें",
@@ -7020,7 +7120,12 @@
 "boost.x4": "बूस्ट ×4",
 "boost.x8": "बूस्ट ×8",
 "bonus.frenzy": "इंद्रधनुष धमाल: टैप मुफ़्त, हर बार 2 चीज़ें",
-"bonus.lucky": "क़िस्मत वाले मर्ज 3 गुना ज़्यादा"
+"bonus.lucky": "क़िस्मत वाले मर्ज 3 गुना ज़्यादा",
+"golden.title": "सुनहरी घाटी",
+"golden.progress": "सोने में: %d / %d",
+"golden.location.done": "यह जगह सोने सी चमक रही है! अधिकतम ऊर्जा +5",
+"golden.valley.done": "पूरी घाटी सुनहरी हो गई!",
+"bigorder.extra": "एक और बड़ा ऑर्डर"
 },
 "ms": {
 "btn.give": "Beri",
@@ -7361,6 +7466,11 @@
 "boost.x4": "Galakan ×4",
 "boost.x8": "Galakan ×8",
 "bonus.frenzy": "Pesta pelangi: ketikan percuma, 2 barang setiap kali",
-"bonus.lucky": "Gabungan bertuah 3× lebih kerap"
+"bonus.lucky": "Gabungan bertuah 3× lebih kerap",
+"golden.title": "Lembah Emas",
+"golden.progress": "Bersalut emas: %d daripada %d",
+"golden.location.done": "Tempat ini berkilau emas! +5 tenaga maks",
+"golden.valley.done": "Seluruh lembah sudah keemasan!",
+"bigorder.extra": "Satu lagi pesanan besar"
 }
 }
