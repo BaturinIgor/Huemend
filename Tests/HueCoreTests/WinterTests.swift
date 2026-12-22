@@ -83,7 +83,7 @@ final class WinterTests: XCTestCase {
     }
 
     func testBonusStepsAfterTheTop() {
-        XCTAssertEqual(Winter.tailNeed(0), 5300)
+        XCTAssertEqual(Winter.tailNeed(0), 5000)
         XCTAssertEqual(Winter.rewards(step: 9).count, 2)
         XCTAssertEqual(Winter.rewards(step: 10), [.chest(.energy, 1), .gems(10)])
         XCTAssertEqual(Winter.rewards(step: 25), Winter.rewards(step: 10))

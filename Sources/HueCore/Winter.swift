@@ -10,7 +10,7 @@ public enum Winter {
     public static let chain = "cocoa"
     public static let minLevel = 4
     /// Lights needed for each step (cumulative). A steady free player reaches the top in ~2 weeks.
-    public static let steps = [40, 120, 250, 450, 750, 1150, 1700, 2400, 3000, 3800]
+    public static let steps = [40, 120, 250, 450, 750, 1150, 1700, 2400, 3000, 3500]
     public static let passProduct = "winter_pass"
     public static let passBonusLights = 300
     /// Every delivered order lights the garland too (big order ×3), so the event moves without neglecting orders.
