@@ -77,14 +77,14 @@ struct RacePopup: View {
                     let rivals = store.game.raceRivals
                     let place = store.game.racePlace
                     let line: [(String?, Int)] = (rivals.map { (Optional($0.villager), $0.points) } + [(nil, points)])
-                        .sorted { $0.1 > $1.1 }
+                        .sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0 == nil }   // a tie goes to the player, like the place line
                     HStack(spacing: 4) {
                         ForEach(Array(line.enumerated()), id: \.offset) { n, e in
                             VStack(spacing: 1) {
                                 Group {
-                                    if let v = e.0 { Portrait(villager: v, mood: "idle") } else { Sprite("race_plum") }
+                                    if let v = e.0 { Sprite("vil_\(v)_master") } else { Sprite("race_plum") }   // whole figure, never cropped
                                 }
-                                .frame(width: PopupHost.compact ? 34 : 40, height: PopupHost.compact ? 34 : 40)
+                                .frame(width: PopupHost.compact ? 36 : 42, height: PopupHost.compact ? 40 : 48)
                                 Outlined(text: "\(n + 1). " + L10n.num(e.1, shortFrom: 10_000), size: 11, color: e.0 == nil ? Theme.gold : .white)
                                     .lineLimit(1).minimumScaleFactor(0.7)
                             }
