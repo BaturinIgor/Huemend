@@ -150,7 +150,7 @@ struct MiniGamePopup: View {
                 .environment(\.layoutDirection, .leftToRight)
 
                 let can = s.brushes >= bet && !busy
-                ArtButton(title: L10n.t("mg.play.\(kind.rawValue)") + "  -\(bet)", skin: "btn_green", icon: "brush_1",
+                ArtButton(title: L10n.t("mg.play.\(kind.rawValue)") + "  \u{2066}-\(bet)\u{2069}", skin: "btn_green", icon: "brush_1",
                           size: 18, enabled: can) { play(inner: inner, height: boardH) }
                 if s.brushes < bet && !busy {
                     Text(L10n.t("mg.nobrushes")).font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))

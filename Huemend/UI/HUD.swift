@@ -109,7 +109,8 @@ struct Counter: View {
             Sprite(icon)
             VStack(spacing: -2) {
                 // r5: numbers roll to the new value instead of snapping
-                Text(value).font(Theme.num(17)).foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.5)
+                Text(value).font(Theme.num(value.count >= 5 ? 14 : 17))   // r12: "31.5K" ran over the icon and the plus
+                   .foregroundColor(Theme.ink).lineLimit(1).minimumScaleFactor(0.5)
                     .contentTransition(.numericText())
                     .animation(.easeOut(duration: 0.35), value: value)
                 if let sub { Text(sub).font(Theme.num(10)).foregroundColor(Theme.ink.opacity(0.7)).lineLimit(1) }

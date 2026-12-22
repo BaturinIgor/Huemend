@@ -102,7 +102,8 @@ public extension Game {
         let length = Double(Race.activeDays) * 86400
         let f = max(0, min(1, 1 - r.endsAt.timeIntervalSince(now()) / length))
         let names = ["willow", "mira", "toby", "bun", "pip", "brick", "plume", "gus"]
-        let finals = [Race.thresholds[4], Race.thresholds[7], Race.thresholds[9], Race.thresholds[11]]
+        // r12: the slowest rivals are within a novice's reach (a novice scores about 850), the champion is not
+        let finals = [Race.thresholds[2], Race.thresholds[5], Race.thresholds[8], Race.thresholds[11]]
         return (0..<4).map { k in
             var h = UInt64(truncatingIfNeeded: r.index &* 31 &+ k &* 7919) &* 6364136223846793005 &+ 1442695040888963407
             h ^= h >> 33
