@@ -232,6 +232,7 @@ extension Game {
             addBrushes(order.bigOfDay ? 3 : 1)
         }
         events.append(.orderDelivered(id: order.id))
+        if isWinter { addWinterLights(Winter.orderLights * (order.bigOfDay ? 3 : 1) * (state.winterPass ? 2 : 1)) }
         addRacePoints(Game.racePoints(for: order) * (isGoldenHour ? 2 : 1) * mult)
         progressQuest(.order, 1)
         addXP(order.xp)

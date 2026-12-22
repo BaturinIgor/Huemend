@@ -36,6 +36,9 @@ struct WinterPopup: View {
             Text(L10n.t("winter.desc"))
                 .font(Theme.font(13)).foregroundColor(Theme.ink)
                 .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
+            Text(L10n.t("winter.orders", Winter.orderLights))
+                .font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
+                .multilineTextAlignment(.center).lineLimit(1).minimumScaleFactor(0.7)
             HStack(spacing: 10) {
                 HStack(spacing: 3) {
                     Sprite("ev_snow").frame(width: 20, height: 20)

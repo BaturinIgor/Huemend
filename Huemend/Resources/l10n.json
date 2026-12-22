@@ -275,7 +275,8 @@
 "golden.location.done": "This place shines in gold! +5 max energy",
 "golden.valley.done": "The whole valley is golden!",
 "bigorder.extra": "One more big order",
-"race.place": "Your place: %d of 5"
+"race.place": "Your place: %d of 5",
+"winter.orders": "Every order adds +%d lights too"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -553,7 +554,8 @@
 "golden.location.done": "Это место сияет золотом! +5 к запасу энергии",
 "golden.valley.done": "Вся долина в золоте!",
 "bigorder.extra": "Ещё один большой заказ",
-"race.place": "Твоё место: %d из 5"
+"race.place": "Твоё место: %d из 5",
+"winter.orders": "Каждый заказ тоже даёт +%d огоньков"
 },
 "de": {
 "btn.give": "Geben",
@@ -900,7 +902,8 @@
 "golden.location.done": "Dieser Ort glänzt golden! +5 max. Energie",
 "golden.valley.done": "Das ganze Tal ist golden!",
 "bigorder.extra": "Noch ein großer Auftrag",
-"race.place": "Dein Platz: %d von 5"
+"race.place": "Dein Platz: %d von 5",
+"winter.orders": "Jede Bestellung bringt auch +%d Lichter"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1247,7 +1250,8 @@
 "golden.location.done": "Ce lieu brille d'or ! +5 d'énergie max",
 "golden.valley.done": "Toute la vallée est dorée !",
 "bigorder.extra": "Encore une grande commande",
-"race.place": "Ta place : %d sur 5"
+"race.place": "Ta place : %d sur 5",
+"winter.orders": "Chaque commande donne aussi +%d lumières"
 },
 "es": {
 "btn.give": "Dar",
@@ -1594,7 +1598,8 @@
 "golden.location.done": "¡Este lugar brilla en oro! +5 de energía máx.",
 "golden.valley.done": "¡Todo el valle es dorado!",
 "bigorder.extra": "Otro gran pedido",
-"race.place": "Tu puesto: %d de 5"
+"race.place": "Tu puesto: %d de 5",
+"winter.orders": "Cada pedido también da +%d luces"
 },
 "it": {
 "btn.give": "Dai",
@@ -1941,7 +1946,8 @@
 "golden.location.done": "Questo posto brilla d'oro! +5 energia max",
 "golden.valley.done": "Tutta la valle è dorata!",
 "bigorder.extra": "Un altro grande ordine",
-"race.place": "La tua posizione: %d su 5"
+"race.place": "La tua posizione: %d su 5",
+"winter.orders": "Anche ogni ordine dà +%d luci"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2288,7 +2294,8 @@
 "golden.location.done": "Este lugar brilha em ouro! +5 de energia máx.",
 "golden.valley.done": "O vale inteiro está dourado!",
 "bigorder.extra": "Mais um grande pedido",
-"race.place": "Seu lugar: %d de 5"
+"race.place": "Seu lugar: %d de 5",
+"winter.orders": "Cada pedido também dá +%d luzes"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2635,7 +2642,8 @@
 "golden.location.done": "Deze plek glanst van goud! +5 max. energie",
 "golden.valley.done": "De hele vallei is goud!",
 "bigorder.extra": "Nog een grote bestelling",
-"race.place": "Jouw plaats: %d van 5"
+"race.place": "Jouw plaats: %d van 5",
+"winter.orders": "Elke bestelling geeft ook +%d lichtjes"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2982,7 +2990,8 @@
 "golden.location.done": "Platsen glänser i guld! +5 max energi",
 "golden.valley.done": "Hela dalen är gyllene!",
 "bigorder.extra": "En stor beställning till",
-"race.place": "Din plats: %d av 5"
+"race.place": "Din plats: %d av 5",
+"winter.orders": "Varje beställning ger också +%d ljus"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -3329,7 +3338,8 @@
 "golden.location.done": "To miejsce lśni złotem! +5 do maks. energii",
 "golden.valley.done": "Cała dolina jest złota!",
 "bigorder.extra": "Jeszcze jedno duże zamówienie",
-"race.place": "Twoje miejsce: %d z 5"
+"race.place": "Twoje miejsce: %d z 5",
+"winter.orders": "Każde zamówienie też daje +%d światełek"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3676,7 +3686,8 @@
 "golden.location.done": "Burası altın gibi parlıyor! +5 maks. enerji",
 "golden.valley.done": "Bütün vadi altın oldu!",
 "bigorder.extra": "Bir büyük sipariş daha",
-"race.place": "Sıran: %d / 5"
+"race.place": "Sıran: %d / 5",
+"winter.orders": "Her sipariş de +%d ışık verir"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -4023,7 +4034,8 @@
 "golden.location.done": "Це місце сяє золотом! +5 до запасу енергії",
 "golden.valley.done": "Уся долина в золоті!",
 "bigorder.extra": "Ще одне велике замовлення",
-"race.place": "Твоє місце: %d з 5"
+"race.place": "Твоє місце: %d з 5",
+"winter.orders": "Кожне замовлення теж дає +%d вогників"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -4370,7 +4382,8 @@
 "golden.location.done": "هذا المكان يلمع ذهبًا! +5 للطاقة القصوى",
 "golden.valley.done": "الوادي كله صار ذهبيًا!",
 "bigorder.extra": "طلب كبير آخر",
-"race.place": "مركزك: %d من 5"
+"race.place": "مركزك: %d من 5",
+"winter.orders": "كل طلب يمنحك أيضًا +%d أضواء"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4717,7 +4730,8 @@
 "golden.location.done": "Tempat ini berkilau emas! +5 energi maks",
 "golden.valley.done": "Seluruh lembah berwarna emas!",
 "bigorder.extra": "Satu pesanan besar lagi",
-"race.place": "Peringkatmu: %d dari 5"
+"race.place": "Peringkatmu: %d dari 5",
+"winter.orders": "Setiap pesanan juga memberi +%d cahaya"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -5064,7 +5078,8 @@
 "golden.location.done": "ที่นี่เปล่งประกายสีทอง! พลังงานสูงสุด +5",
 "golden.valley.done": "ทั้งหุบเขาเป็นสีทองแล้ว!",
 "bigorder.extra": "ออร์เดอร์ใหญ่อีกหนึ่ง",
-"race.place": "อันดับของคุณ: %d จาก 5"
+"race.place": "อันดับของคุณ: %d จาก 5",
+"winter.orders": "ทุกออเดอร์ได้ไฟเพิ่มอีก +%d"
 },
 "vi": {
 "btn.give": "Giao",
@@ -5411,7 +5426,8 @@
 "golden.location.done": "Nơi này rực ánh vàng! +5 năng lượng tối đa",
 "golden.valley.done": "Cả thung lũng đã rực vàng!",
 "bigorder.extra": "Thêm một đơn lớn",
-"race.place": "Hạng của bạn: %d trên 5"
+"race.place": "Hạng của bạn: %d trên 5",
+"winter.orders": "Mỗi đơn hàng cũng tặng +%d ánh đèn"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5758,7 +5774,8 @@
 "golden.location.done": "ここが金色に輝いた！最大エネルギー＋5",
 "golden.valley.done": "谷じゅうが金色に！",
 "bigorder.extra": "大きな注文をもう1つ",
-"race.place": "あなたの順位：5人中%d位"
+"race.place": "あなたの順位：5人中%d位",
+"winter.orders": "注文1件ごとにライト+%d"
 },
 "ko": {
 "btn.give": "전달",
@@ -6105,7 +6122,8 @@
 "golden.location.done": "이곳이 금빛으로 빛나요! 최대 에너지 +5",
 "golden.valley.done": "골짜기 전체가 금빛이에요!",
 "bigorder.extra": "큰 주문 하나 더",
-"race.place": "내 순위: 5명 중 %d위"
+"race.place": "내 순위: 5명 중 %d위",
+"winter.orders": "주문마다 불빛 +%d개"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -6452,7 +6470,8 @@
 "golden.location.done": "这里金光闪闪！能量上限 +5",
 "golden.valley.done": "整个山谷都金灿灿了！",
 "bigorder.extra": "再来一个大订单",
-"race.place": "你的名次：第 %d 名（共 5 名）"
+"race.place": "你的名次：第 %d 名（共 5 名）",
+"winter.orders": "每完成一个订单也能获得 +%d 灯火"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6799,7 +6818,8 @@
 "golden.location.done": "這裡金光閃閃！能量上限 +5",
 "golden.valley.done": "整個山谷都金燦燦了！",
 "bigorder.extra": "再來一張大訂單",
-"race.place": "你的名次：第 %d 名（共 5 名）"
+"race.place": "你的名次：第 %d 名（共 5 名）",
+"winter.orders": "每完成一筆訂單也能獲得 +%d 燈火"
 },
 "hi": {
 "btn.give": "दें",
@@ -7146,7 +7166,8 @@
 "golden.location.done": "यह जगह सोने सी चमक रही है! अधिकतम ऊर्जा +5",
 "golden.valley.done": "पूरी घाटी सुनहरी हो गई!",
 "bigorder.extra": "एक और बड़ा ऑर्डर",
-"race.place": "आपका स्थान: 5 में से %d"
+"race.place": "आपका स्थान: 5 में से %d",
+"winter.orders": "हर ऑर्डर पर भी +%d रोशनी"
 },
 "ms": {
 "btn.give": "Beri",
@@ -7493,6 +7514,7 @@
 "golden.location.done": "Tempat ini berkilau emas! +5 tenaga maks",
 "golden.valley.done": "Seluruh lembah sudah keemasan!",
 "bigorder.extra": "Satu lagi pesanan besar",
-"race.place": "Tempat anda: %d daripada 5"
+"race.place": "Tempat anda: %d daripada 5",
+"winter.orders": "Setiap pesanan juga memberi +%d cahaya"
 }
 }

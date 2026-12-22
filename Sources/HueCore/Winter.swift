@@ -13,6 +13,8 @@ public enum Winter {
     public static let steps = [40, 120, 250, 450, 750, 1150, 1700, 2400, 3300, 4500]
     public static let passProduct = "winter_pass"
     public static let passBonusLights = 300
+    /// Every delivered order lights the garland too (big order ×3), so the event moves without neglecting orders.
+    public static let orderLights = 8
     /// A pass that can no longer pay off (bought twice, or after the event) is paid back in gems.
     public static let passRefundGems = 500
     /// The pass leaves the shelf this long before the event ends.
@@ -75,7 +77,10 @@ public extension Game {
             state.winterPaid = 0
             state.winterPass = false
             state.winterMelted = false
-            placeOrPend(.generator(Generator(Winter.chain, 0)))
+            // round 12 bots: on a full board the stove went to the basket and expert players never saw the
+            // event; now it waits for the first free cell like every new generator
+            state.pendingGenerators.append(Winter.chain)
+            placePendingGenerators()
             events.append(.winterStarted)
         } else if state.winterSeason != nil, !state.winterMelted, calendarNow.winter == nil {
             meltWinter()
