@@ -929,6 +929,32 @@ def cmd_submit(confirm=None):
     v2 = call("GET", f"/appStoreVersions/{v['id']}")["data"]["attributes"]
     say(f"- version state now {v2.get('appStoreState')}")
 
+def cmd_submit_event(go=None):
+    """In-App Events in DRAFT / READY_FOR_REVIEW go to review in a submission of their own (the version is already waiting)."""
+    aid = app_id()
+    evs = [e for e in paged(f"/v1/apps/{aid}/appEvents") if e["attributes"].get("eventState") in ("DRAFT", "READY_FOR_REVIEW")]
+    for e in paged(f"/v1/apps/{aid}/appEvents"):
+        say(f"- event {e['attributes'].get('referenceName')}: {e['attributes'].get('eventState')}")
+    if not evs or go != "yes":
+        say("- dry run or nothing to submit"); return
+    ex = call("GET", "/reviewSubmissions", params={"filter[app]": aid, "filter[platform]": "IOS", "filter[state]": "READY_FOR_REVIEW", "limit": 5}).get("data", [])
+    rs = ex[0] if ex else call("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+        "relationships": {"app": {"data": {"type": "apps", "id": aid}}}}})["data"]
+    say(f"- reviewSubmission {rs['id']}")
+    added = 0
+    for e in evs:
+        try:
+            call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+                "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": rs["id"]}},
+                "appEvent": {"data": {"type": "appEvents", "id": e["id"]}}}}})
+            added += 1; say(f"- in-app event {e['attributes'].get('referenceName')} added")
+        except RuntimeError as err:
+            say(f"- in-app event {e['attributes'].get('referenceName')}: {str(err)[:1500]}")
+    if not added:
+        say("- nothing added, submission left unsubmitted"); return
+    s = call("PATCH", f"/reviewSubmissions/{rs['id']}", {"data": {"type": "reviewSubmissions", "id": rs["id"], "attributes": {"submitted": True}}})["data"]
+    say(f"- reviewSubmission {rs['id']}: {s['attributes'].get('state')}")
+
 def cmd_set_version(vs="1.0.0"):
     """Make the store version string match the build's CFBundleShortVersionString."""
     v, _ = editable_version()
@@ -1102,8 +1128,8 @@ if __name__ == "__main__":
             {"meta_push": cmd_meta_push, "shots_push": cmd_shots_push}[c](set(",".join(args).split(",")) - {""} or None)
         elif c == "set_version":
             cmd_set_version(args[0] if args else "1.0.0")
-        elif c in ("attach_build", "submit", "iap_submit", "app_avail"):
-            {"attach_build": cmd_attach_build, "submit": cmd_submit, "iap_submit": cmd_iap_submit, "app_avail": cmd_app_avail}[c](args[0] if args else None)
+        elif c in ("attach_build", "submit", "submit_event", "iap_submit", "app_avail"):
+            {"attach_build": cmd_attach_build, "submit": cmd_submit, "submit_event": cmd_submit_event, "iap_submit": cmd_iap_submit, "app_avail": cmd_app_avail}[c](args[0] if args else None)
         else:
             {"review_prep": cmd_review_prep, "iap_status": cmd_iap_status, "iap_shots": cmd_iap_shots, "status": cmd_status, "bundle": cmd_bundle, "testflight": cmd_testflight,
              "iaps": cmd_iaps, "builds": cmd_builds, "compliance": cmd_compliance, "subs": cmd_subs, "gamecenter": cmd_gamecenter, "crashes": cmd_crashes, "certs": cmd_certs, "diag": cmd_diag, "certs_snapshot": cmd_certs_snapshot, "certs_revoke_new": cmd_certs_revoke_new, "certs_revoke_api": cmd_certs_revoke_api, "age_show": cmd_age_show, "review_show": cmd_review_show, "age_set": cmd_age_set,
