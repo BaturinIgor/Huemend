@@ -32,6 +32,13 @@ struct HuemendApp: App {
     var body: some Scene {
         WindowGroup {
             RootView(store: store)
+                // App Store In-App Event link (huemend://winter): opens the event window when it is on.
+                .onOpenURL { url in
+                    guard url.scheme == "huemend", url.host == "winter" else { return }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                        if store.tutorial.isDone && store.game.isWinter { store.present(.winter) }
+                    }
+                }
                 .onAppear {
                     Sound.setLocation(store.state.locationIndex)
                     Sound.start()
