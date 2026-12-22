@@ -76,6 +76,8 @@ struct BotSnap {
     var openCells = 0
     var coins = 0
     var gems = 0
+    var winterSteps = 0
+    var winterLights = 0
     var ledger = BotLedger()
 }
 
@@ -731,6 +733,8 @@ final class Bot {
         s.openCells = g.state.cells.filter { if case .fog? = $0 { return false }; return true }.count
         s.coins = g.state.coins
         s.gems = g.state.gems
+        s.winterSteps = g.state.winterPaid
+        s.winterLights = g.state.winterLights
         s.ledger = L
         return s
     }
@@ -750,7 +754,8 @@ final class BotSimTests: XCTestCase {
         Game.miniGamesLive = true
         defer { Game.miniGamesLive = wasLive }
         // Feb 1, 2027, 00:00 UTC: outside the winter event
-        let start = Date(timeIntervalSince1970: 1_801_440_000)
+        // HUE_SIM_START (unix seconds) moves the start, e.g. 1798243200 = Dec 26, 2026 to play the winter event
+        let start = Date(timeIntervalSince1970: Double(env["HUE_SIM_START"] ?? "") ?? 1_801_440_000)
         let marks = BotSimTests.checkpoints.filter { $0 <= days }
         // What-if runs without touching the rules:
         // HUE_SIM_STARS=1,1,1.5,2,2,2,2,2 multiplies the star prices of locations 1...8,
@@ -921,6 +926,8 @@ final class BotSimTests: XCTestCase {
             func share(_ step: Int) -> String { f0(Double(all.filter { $0 >= step }.count) * 100 / n) }
             out += row([p.name, f1(Double(all.count) / Double(max(1, (snaps[last] ?? []).count))), f1(Double(all.reduce(0, +)) / n), share(3), share(6), share(9), share(12)])
         }
+        out += byDay("Зимние огни: ступеней пройдено (из \(Winter.steps.count))", digits: 1) { Double($0.winterSteps) }
+        out += byDay("Зимние огни: огоньков набрано", digits: 0) { Double($0.winterLights) }
         out += byDay("Монеты на руках", digits: 0) { Double($0.coins) }
         out += byDay("Кристаллы на руках", digits: 0) { Double($0.gems) }
 

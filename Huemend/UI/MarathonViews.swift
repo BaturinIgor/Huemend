@@ -125,9 +125,10 @@ struct LadderPopup: View {
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(col), spacing: 6), count: 4), spacing: 6) {
                 ForEach(0..<Game.ladderSteps, id: \.self) { i in
                     step(i, current: s.ladderStep, width: col)
+                        .environment(\.layoutDirection, .leftToRight)
                 }
             }
-            .environment(\.layoutDirection, .leftToRight)
+            // r11 RTL: the path runs from the right in Arabic, like the calendar
         }
     }
 

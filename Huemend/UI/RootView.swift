@@ -108,8 +108,9 @@ struct RootView: View {
                     ValleyView(store: store, size: geo.size)
                         .transition(.opacity)
                     VStack {
-                        TopBar(store: store, width: min(W, 700) / hudScale).frame(height: 56)
-                            .scaleEffect(hudScale).frame(height: hudH).padding(.top, safeTop)
+                        TopBar(store: store, width: min(W, 700) / hudScale)
+                            .frame(width: min(W, 700) / hudScale, height: 56)
+                            .scaleEffect(hudScale).frame(width: min(W, 700), height: hudH).padding(.top, safeTop)
                         Spacer()
                     }
                     ValleyNav(store: store, safeTop: safeTop + hudH - 56)

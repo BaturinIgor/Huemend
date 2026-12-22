@@ -88,6 +88,37 @@ public enum Race {
     }
 }
 
+/// A villager racing next to the player (round 12): no server, their points follow the clock.
+public struct RaceRival: Equatable {
+    public let villager: String
+    public let points: Int
+}
+
+public extension Game {
+    /// Four villagers run the same race: a slow one, a casual one, an everyday one and a champion.
+    /// Their score depends only on the race number and the time passed, so it is the same after a restart.
+    var raceRivals: [RaceRival] {
+        guard let r = state.race else { return [] }
+        let length = Double(Race.activeDays) * 86400
+        let f = max(0, min(1, 1 - r.endsAt.timeIntervalSince(now()) / length))
+        let names = ["willow", "mira", "toby", "bun", "pip", "brick", "plume", "gus"]
+        let finals = [Race.thresholds[4], Race.thresholds[7], Race.thresholds[9], Race.thresholds[11]]
+        return (0..<4).map { k in
+            var h = UInt64(truncatingIfNeeded: r.index &* 31 &+ k &* 7919) &* 6364136223846793005 &+ 1442695040888963407
+            h ^= h >> 33
+            let jitter = 0.85 + Double(h % 300) / 1000
+            let points = Int(Double(finals[k]) * jitter * pow(f, 0.9) / 10) * 10
+            return RaceRival(villager: names[(abs(r.index) + k * 3) % names.count], points: points)
+        }
+    }
+
+    /// The player's place among the five racers, 1 = first.
+    var racePlace: Int {
+        let mine = state.race?.points ?? 0
+        return 1 + raceRivals.filter { $0.points > mine }.count
+    }
+}
+
 extension Game {
     /// Очки заказа: сумма ценностей предметов (ступень t дает 2^t), большой заказ дня ×2.
     public static func racePoints(for order: Order) -> Int {

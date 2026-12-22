@@ -46,6 +46,7 @@ jobs:
           HUE_SIM_NAME: ${{ matrix.v.name }}
           HUE_SIM_STARS: ${{ matrix.v.stars }}
           HUE_SIM_BAL: ${{ matrix.v.bal }}
+          HUE_SIM_START: ${{ matrix.v.start }}
         run: swift test -c release -Xswiftc -enable-testing --filter BotSimTests 2>&1 | tee sim.log
       - name: Errors as annotations
         if: failure()

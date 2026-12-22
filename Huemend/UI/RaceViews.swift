@@ -72,6 +72,34 @@ struct RacePopup: View {
                     Spacer(minLength: 0)
                 }
                 Outlined(text: L10n.t("race.points", points), size: 18, color: Theme.gold)
+                // round 12 (genre fan, three rounds in a row): villagers race next to the player
+                if r != nil {
+                    let rivals = store.game.raceRivals
+                    let place = store.game.racePlace
+                    let line: [(String?, Int)] = (rivals.map { (Optional($0.villager), $0.points) } + [(nil, points)])
+                        .sorted { $0.1 > $1.1 }
+                    HStack(spacing: 4) {
+                        ForEach(Array(line.enumerated()), id: \.offset) { n, e in
+                            VStack(spacing: 1) {
+                                Group {
+                                    if let v = e.0 { Portrait(villager: v, mood: "idle") } else { Sprite("race_plum") }
+                                }
+                                .frame(width: PopupHost.compact ? 34 : 40, height: PopupHost.compact ? 34 : 40)
+                                Outlined(text: "\(n + 1). " + L10n.num(e.1, shortFrom: 10_000), size: 11, color: e.0 == nil ? Theme.gold : .white)
+                                    .lineLimit(1).minimumScaleFactor(0.7)
+                            }
+                            .frame(width: (inner - 16) / 5)
+                            .padding(.vertical, 3)
+                            .background(Stretch("tile_glow", corner: 0.3).opacity(e.0 == nil ? 0.9 : 0))
+                        }
+                    }
+                    .padding(.horizontal, 4).padding(.vertical, 2)
+                    .background(Stretch("panel_dark", corner: 0.25).opacity(0.85))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(L10n.t("race.place", place))
+                    Text(L10n.t("race.place", place))
+                        .font(Theme.font(13)).foregroundColor(Theme.ink)
+                }
                 ForEach(Array(RaceUI.chestSteps.enumerated()), id: \.offset) { i, step in
                     let done = given > step
                     let from = step >= 3 ? Race.thresholds[step - 3] : 0
