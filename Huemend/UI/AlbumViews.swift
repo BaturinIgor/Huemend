@@ -413,6 +413,16 @@ struct AlbumPopup: View {
         }
     }
 
+    /// Everything a finished set pays, as shown tiles.
+    private func setRewards(_ set: Int) -> [OrderReward] {
+        let r = Album.setReward(set)
+        var out: [OrderReward] = [.energy(r.energy), .gems(r.gems)]
+        if case .chest(let k, let t) = r.chest { out.append(.chest(k, t)) }
+        if let p = r.pack { out.append(.pack(p)) }
+        if set >= 9 { out.append(.rainbow) }
+        return out
+    }
+
     private func setPage(_ set: Int, inner: CGFloat) -> some View {
         let s = store.state
         let r = Album.setReward(set)
@@ -453,16 +463,17 @@ struct AlbumPopup: View {
             }
             .padding(.bottom, 4)
             .environment(\.layoutDirection, .leftToRight)
-            HStack(spacing: 8) {
+            // round 12: the set also pays a chest and a pack, the bar showed only energy and gems and looked stingy
+            VStack(spacing: 4) {
                 Text(L10n.t(full ? "album.done" : "album.reward")).font(Theme.font(13)).foregroundColor(Theme.ink)
-                    .lineLimit(1)
-                Sprite("ic_energy").frame(width: 20, height: 20)
-                Outlined(text: "\(r.energy)", size: 13)
-                Sprite("ic_gem").frame(width: 20, height: 20)
-                Outlined(text: "\(r.gems)", size: 13)
-                if let p = r.pack { Sprite("pack_\(PackKind.allCases.firstIndex(of: p) ?? 0)").frame(width: 28, height: 22) }
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                HStack(spacing: 5) {
+                    ForEach(Array(setRewards(set).enumerated()), id: \.offset) { _, x in
+                        RewardTile(reward: x, size: PopupHost.compact ? 36 : 42, look: full ? .done : .plain, countOne: true)
+                    }
+                }
+                .environment(\.layoutDirection, .leftToRight)
             }
-            .environment(\.layoutDirection, .leftToRight)
             .fixedSize()
             .padding(.horizontal, 12).padding(.vertical, 6)
             .background(Stretch("panel_paper", corner: 0.3))

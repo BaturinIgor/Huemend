@@ -211,7 +211,7 @@ struct ShopPopup: View {
             // r11: with only a width the picture collapsed to nothing next to a one-line title (EN); fixed box
             Sprite("ladder_header").frame(width: 76, height: 36).clipShape(RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 4) {
-                Outlined(text: L10n.t("ladder.title"), size: 16)
+                Outlined(text: L10n.t("ladder.title"), size: 16).lineLimit(1).minimumScaleFactor(0.6)
                 Text(L10n.t("ladder.step", store.state.ladderStep + 1, Game.ladderSteps))
                     .font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
             }
