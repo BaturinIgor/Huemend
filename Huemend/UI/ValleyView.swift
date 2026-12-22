@@ -107,6 +107,8 @@ struct ObjectsPanel: View {
                         HStack(spacing: 2) {
                             ForEach(Array(t.rewards.enumerated()), id: \.offset) { _, r in
                                 Sprite(OrderCard.icon(r)).frame(width: 18, height: 18)
+                                // r12: bare icons did not say what gilding pays
+                                if let n = OrderCard.amount(r) { Outlined(text: "+\(n)", size: 12) }
                             }
                             if t.lastInLocation { Sprite(OrderCard.icon(.pack(.gold))).frame(width: 18, height: 18) }
                         }
