@@ -550,6 +550,8 @@ def cmd_meta_push(only=None):
             attrs = {"description": L["description"], "keywords": L["keywords"], "promotionalText": L["promotional_text"],
                      "supportUrl": L.get("support_url") or m["support_url"]}
             if L.get("marketing_url"): attrs["marketingUrl"] = L["marketing_url"]
+            # "What's New" exists only from the second version on (the API refuses it on 1.0.0)
+            if L.get("whats_new") and v["attributes"].get("versionString") != "1.0.0": attrs["whatsNew"] = L["whats_new"]
             if loc not in have_v:   # a new appInfo localization creates the version one too
                 have_v = {l["attributes"]["locale"]: l["id"] for l in paged(f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations")}
             res.append("version " + _upsert("appStoreVersionLocalizations", "appStoreVersion", "appStoreVersions", v["id"], have_v, loc, attrs))
