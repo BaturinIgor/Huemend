@@ -276,7 +276,10 @@
 "golden.valley.done": "The whole valley is golden!",
 "bigorder.extra": "One more big order",
 "race.place": "Your place: %d of 5",
-"winter.orders": "Every order adds +%d lights too"
+"winter.orders": "Every order adds +%d lights too",
+"race.golden.soon": "Golden hour in %@: race points ×2",
+"race.golden.now": "Golden hour! Race points ×2, %@ left",
+"notif.golden": "The golden hour has begun: race points and luck are doubled for an hour"
 },
 "ru": {
 "btn.give": "Отдать",
@@ -555,7 +558,10 @@
 "golden.valley.done": "Вся долина в золоте!",
 "bigorder.extra": "Ещё один большой заказ",
 "race.place": "Твоё место: %d из 5",
-"winter.orders": "Каждый заказ тоже даёт +%d огоньков"
+"winter.orders": "Каждый заказ тоже даёт +%d огоньков",
+"race.golden.soon": "Золотой час через %@: очки гонки ×2",
+"race.golden.now": "Золотой час! Очки гонки ×2, ещё %@",
+"notif.golden": "Начался золотой час: очки гонки и удача удвоены на час"
 },
 "de": {
 "btn.give": "Geben",
@@ -903,7 +909,10 @@
 "golden.valley.done": "Das ganze Tal ist golden!",
 "bigorder.extra": "Noch ein großer Auftrag",
 "race.place": "Dein Platz: %d von 5",
-"winter.orders": "Jede Bestellung bringt auch +%d Lichter"
+"winter.orders": "Jede Bestellung bringt auch +%d Lichter",
+"race.golden.soon": "Goldene Stunde in %@: Rennpunkte ×2",
+"race.golden.now": "Goldene Stunde! Rennpunkte ×2, noch %@",
+"notif.golden": "Die goldene Stunde läuft: Rennpunkte und Glück sind eine Stunde lang verdoppelt"
 },
 "fr": {
 "btn.give": "Donner",
@@ -1251,7 +1260,10 @@
 "golden.valley.done": "Toute la vallée est dorée !",
 "bigorder.extra": "Encore une grande commande",
 "race.place": "Ta place : %d sur 5",
-"winter.orders": "Chaque commande donne aussi +%d lumières"
+"winter.orders": "Chaque commande donne aussi +%d lumières",
+"race.golden.soon": "Heure dorée dans %@ : points de course ×2",
+"race.golden.now": "Heure dorée ! Points de course ×2, encore %@",
+"notif.golden": "L'heure dorée a commencé : points de course et chance doublés pendant une heure"
 },
 "es": {
 "btn.give": "Dar",
@@ -1599,7 +1611,10 @@
 "golden.valley.done": "¡Todo el valle es dorado!",
 "bigorder.extra": "Otro gran pedido",
 "race.place": "Tu puesto: %d de 5",
-"winter.orders": "Cada pedido también da +%d luces"
+"winter.orders": "Cada pedido también da +%d luces",
+"race.golden.soon": "Hora dorada en %@: puntos de carrera ×2",
+"race.golden.now": "¡Hora dorada! Puntos de carrera ×2, quedan %@",
+"notif.golden": "Empezó la hora dorada: puntos de carrera y suerte dobles durante una hora"
 },
 "it": {
 "btn.give": "Dai",
@@ -1947,7 +1962,10 @@
 "golden.valley.done": "Tutta la valle è dorata!",
 "bigorder.extra": "Un altro grande ordine",
 "race.place": "La tua posizione: %d su 5",
-"winter.orders": "Anche ogni ordine dà +%d luci"
+"winter.orders": "Anche ogni ordine dà +%d luci",
+"race.golden.soon": "Ora d'oro tra %@: punti gara ×2",
+"race.golden.now": "Ora d'oro! Punti gara ×2, ancora %@",
+"notif.golden": "È iniziata l'ora d'oro: punti gara e fortuna raddoppiati per un'ora"
 },
 "pt": {
 "btn.give": "Entregar",
@@ -2295,7 +2313,10 @@
 "golden.valley.done": "O vale inteiro está dourado!",
 "bigorder.extra": "Mais um grande pedido",
 "race.place": "Seu lugar: %d de 5",
-"winter.orders": "Cada pedido também dá +%d luzes"
+"winter.orders": "Cada pedido também dá +%d luzes",
+"race.golden.soon": "Hora dourada em %@: pontos da corrida ×2",
+"race.golden.now": "Hora dourada! Pontos da corrida ×2, restam %@",
+"notif.golden": "A hora dourada começou: pontos da corrida e sorte em dobro por uma hora"
 },
 "nl": {
 "btn.give": "Geven",
@@ -2643,7 +2664,10 @@
 "golden.valley.done": "De hele vallei is goud!",
 "bigorder.extra": "Nog een grote bestelling",
 "race.place": "Jouw plaats: %d van 5",
-"winter.orders": "Elke bestelling geeft ook +%d lichtjes"
+"winter.orders": "Elke bestelling geeft ook +%d lichtjes",
+"race.golden.soon": "Gouden uur over %@: racepunten ×2",
+"race.golden.now": "Gouden uur! Racepunten ×2, nog %@",
+"notif.golden": "Het gouden uur is begonnen: racepunten en geluk een uur lang verdubbeld"
 },
 "sv": {
 "btn.give": "Ge",
@@ -2991,7 +3015,10 @@
 "golden.valley.done": "Hela dalen är gyllene!",
 "bigorder.extra": "En stor beställning till",
 "race.place": "Din plats: %d av 5",
-"winter.orders": "Varje beställning ger också +%d ljus"
+"winter.orders": "Varje beställning ger också +%d ljus",
+"race.golden.soon": "Gyllene timmen om %@: loppoäng ×2",
+"race.golden.now": "Gyllene timmen! Loppoäng ×2, %@ kvar",
+"notif.golden": "Gyllene timmen har börjat: loppoäng och tur dubblas i en timme"
 },
 "pl": {
 "btn.give": "Oddaj",
@@ -3339,7 +3366,10 @@
 "golden.valley.done": "Cała dolina jest złota!",
 "bigorder.extra": "Jeszcze jedno duże zamówienie",
 "race.place": "Twoje miejsce: %d z 5",
-"winter.orders": "Każde zamówienie też daje +%d światełek"
+"winter.orders": "Każde zamówienie też daje +%d światełek",
+"race.golden.soon": "Złota godzina za %@: punkty wyścigu ×2",
+"race.golden.now": "Złota godzina! Punkty wyścigu ×2, jeszcze %@",
+"notif.golden": "Zaczęła się złota godzina: punkty wyścigu i szczęście podwojone przez godzinę"
 },
 "tr": {
 "btn.give": "Ver",
@@ -3687,7 +3717,10 @@
 "golden.valley.done": "Bütün vadi altın oldu!",
 "bigorder.extra": "Bir büyük sipariş daha",
 "race.place": "Sıran: %d / 5",
-"winter.orders": "Her sipariş de +%d ışık verir"
+"winter.orders": "Her sipariş de +%d ışık verir",
+"race.golden.soon": "Altın saate %@ var: yarış puanı ×2",
+"race.golden.now": "Altın saat! Yarış puanı ×2, kalan %@",
+"notif.golden": "Altın saat başladı: yarış puanı ve şans bir saat boyunca iki katı"
 },
 "uk": {
 "btn.give": "Віддати",
@@ -4035,7 +4068,10 @@
 "golden.valley.done": "Уся долина в золоті!",
 "bigorder.extra": "Ще одне велике замовлення",
 "race.place": "Твоє місце: %d з 5",
-"winter.orders": "Кожне замовлення теж дає +%d вогників"
+"winter.orders": "Кожне замовлення теж дає +%d вогників",
+"race.golden.soon": "Золота година через %@: очки перегонів ×2",
+"race.golden.now": "Золота година! Очки перегонів ×2, ще %@",
+"notif.golden": "Почалася золота година: очки перегонів і удача подвоєні на годину"
 },
 "ar": {
 "btn.give": "سلّم",
@@ -4383,7 +4419,10 @@
 "golden.valley.done": "الوادي كله صار ذهبيًا!",
 "bigorder.extra": "طلب كبير آخر",
 "race.place": "مركزك: %d من 5",
-"winter.orders": "كل طلب يمنحك أيضًا +%d أضواء"
+"winter.orders": "كل طلب يمنحك أيضًا +%d أضواء",
+"race.golden.soon": "الساعة الذهبية بعد %@: نقاط السباق ×2",
+"race.golden.now": "الساعة الذهبية! نقاط السباق ×2، بقي %@",
+"notif.golden": "بدأت الساعة الذهبية: نقاط السباق والحظ مضاعفة لمدة ساعة"
 },
 "id": {
 "btn.give": "Berikan",
@@ -4731,7 +4770,10 @@
 "golden.valley.done": "Seluruh lembah berwarna emas!",
 "bigorder.extra": "Satu pesanan besar lagi",
 "race.place": "Peringkatmu: %d dari 5",
-"winter.orders": "Setiap pesanan juga memberi +%d cahaya"
+"winter.orders": "Setiap pesanan juga memberi +%d cahaya",
+"race.golden.soon": "Jam emas dalam %@: poin balapan ×2",
+"race.golden.now": "Jam emas! Poin balapan ×2, sisa %@",
+"notif.golden": "Jam emas dimulai: poin balapan dan keberuntungan berlipat dua selama satu jam"
 },
 "th": {
 "btn.give": "ส่ง",
@@ -5079,7 +5121,10 @@
 "golden.valley.done": "ทั้งหุบเขาเป็นสีทองแล้ว!",
 "bigorder.extra": "ออร์เดอร์ใหญ่อีกหนึ่ง",
 "race.place": "อันดับของคุณ: %d จาก 5",
-"winter.orders": "ทุกออเดอร์ได้ไฟเพิ่มอีก +%d"
+"winter.orders": "ทุกออเดอร์ได้ไฟเพิ่มอีก +%d",
+"race.golden.soon": "ชั่วโมงทองในอีก %@: แต้มแข่ง ×2",
+"race.golden.now": "ชั่วโมงทอง! แต้มแข่ง ×2 เหลือ %@",
+"notif.golden": "ชั่วโมงทองเริ่มแล้ว: แต้มแข่งและโชคเป็นสองเท่าหนึ่งชั่วโมง"
 },
 "vi": {
 "btn.give": "Giao",
@@ -5427,7 +5472,10 @@
 "golden.valley.done": "Cả thung lũng đã rực vàng!",
 "bigorder.extra": "Thêm một đơn lớn",
 "race.place": "Hạng của bạn: %d trên 5",
-"winter.orders": "Mỗi đơn hàng cũng tặng +%d ánh đèn"
+"winter.orders": "Mỗi đơn hàng cũng tặng +%d ánh đèn",
+"race.golden.soon": "Giờ vàng sau %@: điểm đua ×2",
+"race.golden.now": "Giờ vàng! Điểm đua ×2, còn %@",
+"notif.golden": "Giờ vàng đã bắt đầu: điểm đua và may mắn nhân đôi trong một giờ"
 },
 "ja": {
 "btn.give": "渡す",
@@ -5775,7 +5823,10 @@
 "golden.valley.done": "谷じゅうが金色に！",
 "bigorder.extra": "大きな注文をもう1つ",
 "race.place": "あなたの順位：5人中%d位",
-"winter.orders": "注文1件ごとにライト+%d"
+"winter.orders": "注文1件ごとにライト+%d",
+"race.golden.soon": "ゴールデンアワーまで%@：レースポイント×2",
+"race.golden.now": "ゴールデンアワー！レースポイント×2、残り%@",
+"notif.golden": "ゴールデンアワー開始：1時間、レースポイントと運が2倍"
 },
 "ko": {
 "btn.give": "전달",
@@ -6123,7 +6174,10 @@
 "golden.valley.done": "골짜기 전체가 금빛이에요!",
 "bigorder.extra": "큰 주문 하나 더",
 "race.place": "내 순위: 5명 중 %d위",
-"winter.orders": "주문마다 불빛 +%d개"
+"winter.orders": "주문마다 불빛 +%d개",
+"race.golden.soon": "황금 시간까지 %@: 레이스 점수 ×2",
+"race.golden.now": "황금 시간! 레이스 점수 ×2, %@ 남음",
+"notif.golden": "황금 시간이 시작됐어요: 한 시간 동안 레이스 점수와 행운이 두 배"
 },
 "zh-Hans": {
 "btn.give": "交付",
@@ -6471,7 +6525,10 @@
 "golden.valley.done": "整个山谷都金灿灿了！",
 "bigorder.extra": "再来一个大订单",
 "race.place": "你的名次：第 %d 名（共 5 名）",
-"winter.orders": "每完成一个订单也能获得 +%d 灯火"
+"winter.orders": "每完成一个订单也能获得 +%d 灯火",
+"race.golden.soon": "%@后黄金时段：竞赛积分 ×2",
+"race.golden.now": "黄金时段！竞赛积分 ×2，剩余 %@",
+"notif.golden": "黄金时段开始了：一小时内竞赛积分和幸运翻倍"
 },
 "zh-Hant": {
 "btn.give": "交付",
@@ -6819,7 +6876,10 @@
 "golden.valley.done": "整個山谷都金燦燦了！",
 "bigorder.extra": "再來一張大訂單",
 "race.place": "你的名次：第 %d 名（共 5 名）",
-"winter.orders": "每完成一筆訂單也能獲得 +%d 燈火"
+"winter.orders": "每完成一筆訂單也能獲得 +%d 燈火",
+"race.golden.soon": "%@後黃金時段：競賽積分 ×2",
+"race.golden.now": "黃金時段！競賽積分 ×2，剩餘 %@",
+"notif.golden": "黃金時段開始了：一小時內競賽積分和幸運加倍"
 },
 "hi": {
 "btn.give": "दें",
@@ -7167,7 +7227,10 @@
 "golden.valley.done": "पूरी घाटी सुनहरी हो गई!",
 "bigorder.extra": "एक और बड़ा ऑर्डर",
 "race.place": "आपका स्थान: 5 में से %d",
-"winter.orders": "हर ऑर्डर पर भी +%d रोशनी"
+"winter.orders": "हर ऑर्डर पर भी +%d रोशनी",
+"race.golden.soon": "%@ में सुनहरा घंटा: रेस अंक ×2",
+"race.golden.now": "सुनहरा घंटा! रेस अंक ×2, %@ बाकी",
+"notif.golden": "सुनहरा घंटा शुरू: एक घंटे तक रेस अंक और किस्मत दोगुनी"
 },
 "ms": {
 "btn.give": "Beri",
@@ -7515,6 +7578,9 @@
 "golden.valley.done": "Seluruh lembah sudah keemasan!",
 "bigorder.extra": "Satu lagi pesanan besar",
 "race.place": "Tempat anda: %d daripada 5",
-"winter.orders": "Setiap pesanan juga memberi +%d cahaya"
+"winter.orders": "Setiap pesanan juga memberi +%d cahaya",
+"race.golden.soon": "Jam emas dalam %@: mata perlumbaan ×2",
+"race.golden.now": "Jam emas! Mata perlumbaan ×2, baki %@",
+"notif.golden": "Jam emas bermula: mata perlumbaan dan tuah berganda selama sejam"
 }
 }

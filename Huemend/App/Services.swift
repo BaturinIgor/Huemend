@@ -122,6 +122,12 @@ enum Notifs {
             items.append(("streak", L10n.t("notif.streak"), eight.timeIntervalSinceNow))
         }
         // r5 retention: the free 1+1 copy, the marathon's last hour, boxes that open at the next level
+        // round 14: the evening golden hour (20:00 local), once, if the race is on
+        if game.state.race != nil, game.goldenIn > 10 * 60, game.state.questChestClaimed || game.state.quests.isEmpty,
+           let eight = Calendar.current.date(bySettingHour: 20, minute: 0, second: 0, of: Date()) {
+            let t = eight.timeIntervalSinceNow > 10 * 60 ? eight.timeIntervalSinceNow : eight.timeIntervalSinceNow + 86400
+            items.append(("golden", L10n.t("notif.golden"), t))
+        }
         if game.onePlusWaiting {
             let tomorrow = (Double(Date().utcDay + 1) * 86400) - Date().timeIntervalSince1970 + 9 * 3600
             items.append(("oneplus", L10n.t("notif.oneplus"), tomorrow))

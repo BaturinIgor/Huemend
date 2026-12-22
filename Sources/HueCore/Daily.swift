@@ -23,7 +23,22 @@ extension Game {
     /// Golden hours start at 12:00 and 20:00 on the player's own clock (round 13: they used to be
     /// 09:00 and 17:00 UTC, which is the middle of the night for half the world).
     public static let goldenStarts: [TimeInterval] = [12 * 3600, 20 * 3600]
-    public static let goldenLength: TimeInterval = 30 * 60
+    public static let goldenLength: TimeInterval = 60 * 60
+
+    /// Seconds until the next golden hour starts (0 while one is on) and until the current one ends.
+    public var goldenIn: TimeInterval {
+        let t = now().timeIntervalSince1970 + utcOffset
+        let s = t - floor(t / 86400) * 86400
+        if isGoldenHour { return 0 }
+        let next = Game.goldenStarts.first { $0 > s } ?? (Game.goldenStarts[0] + 86400)
+        return next - s
+    }
+    public var goldenLeft: TimeInterval {
+        let t = now().timeIntervalSince1970 + utcOffset
+        let s = t - floor(t / 86400) * 86400
+        guard let start = Game.goldenStarts.first(where: { s >= $0 && s < $0 + Game.goldenLength }) else { return 0 }
+        return start + Game.goldenLength - s
+    }
 
     /// Золотой час: удача ×2 и двойные очки гонки.
     public var isGoldenHour: Bool {

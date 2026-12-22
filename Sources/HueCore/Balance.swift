@@ -55,11 +55,11 @@ public struct Balance: Equatable {
     public var bubbleMinTier = 3
     public var bubbleMinLevel = 3
     /// Boost ×2/×4/×8 opens at these levels (Igor, Dec 20).
-    public var boostLevels: [Int: Int] = [2: 8, 4: 16, 8: 22]
+    public var boostLevels: [Int: Int] = [2: 8, 4: 16, 8: 28]
     /// Energy marathon: from this level, once a day, this long, steps by energy spent.
     public var marathonLevel = 9
     public var marathonLength: TimeInterval = 5 * 3600
-    public var marathonSteps = [80, 200, 350, 550, 800]
+    public var marathonSteps = [50, 200, 350, 550, 800]
     public var boxRowLevels = [14, 10, 6]
 
     // Заказы

@@ -42,6 +42,7 @@ struct HuemendApp: App {
                 .onChange(of: phase) { p in
                     if p == .background { store.saveNow(); Notifs.schedule(store.game) }
                     if p == .active {
+                        store.game.utcOffset = TimeInterval(TimeZone.current.secondsFromGMT())
                         Sound.playMusic()
                         UNUserNotificationCenter.current().setBadgeCount(0)
                     }

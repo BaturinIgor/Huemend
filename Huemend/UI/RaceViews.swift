@@ -72,6 +72,14 @@ struct RacePopup: View {
                     Spacer(minLength: 0)
                 }
                 Outlined(text: L10n.t("race.points", points), size: 18, color: Theme.gold)
+                // round 14: the golden hour (12:00 and 20:00 local) is announced ahead
+                if r != nil {
+                    let on = store.game.isGoldenHour
+                    let left: TimeInterval = on ? store.game.goldenLeft : store.game.goldenIn
+                    Text(L10n.t(on ? "race.golden.now" : "race.golden.soon", L10n.duration(left)))
+                        .font(Theme.font(12)).foregroundColor(on ? Theme.gold : Theme.ink.opacity(0.75))
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                }
                 // round 12 (genre fan, three rounds in a row): villagers race next to the player
                 if r != nil {
                     let rivals = store.game.raceRivals

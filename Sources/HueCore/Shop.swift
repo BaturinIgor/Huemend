@@ -245,13 +245,13 @@ extension Game {
             guard let shown = state.offerShownAt[r.rawValue] else { return true }
             return t.timeIntervalSince(shown) >= cooldown
         }
-        if state.energy < 1, !almostDoneOrders.isEmpty, cooled(.rescue, 8 * 3600) {
+        if state.energy < 1, !almostDoneOrders.isEmpty, cooled(.rescue, 12 * 3600) {
             result.append(Offer(reason: .rescue, productId: "rescue", expiresAt: nil))
         }
         if !state.purchased.contains("starter"), state.locationIndex >= 1 || state.energy < 1 {
             let first = state.offerShownAt["starter_first"] ?? t
             let ends = first.addingTimeInterval(Shop.starterWindow)
-            if ends > t, cooled(.starter, 6 * 3600) {
+            if ends > t, cooled(.starter, 12 * 3600) {
                 result.append(Offer(reason: .starter, productId: "starter", expiresAt: ends))
             }
         }
@@ -271,7 +271,7 @@ extension Game {
         if let loc = currentLocation {
             let left = loc.objects.filter { !isRestored(location: loc.id, object: $0.id) }
             if (1...2).contains(left.count), let cheapest = left.map(\.stars).min(),
-               state.stars < cheapest, cheapest - state.stars <= Shop.chapterPushCap, cooled(.chapterAlmost, 6 * 3600) {
+               state.stars < cheapest, cheapest - state.stars <= Shop.chapterPushCap, cooled(.chapterAlmost, 24 * 3600) {
                 result.append(Offer(reason: .chapterAlmost, productId: "chapter_push", expiresAt: nil))
             }
         }
