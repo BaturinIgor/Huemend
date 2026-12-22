@@ -15,6 +15,10 @@ public enum Winter {
     public static let passBonusLights = 300
     /// Every delivered order lights the garland too (big order ×3), so the event moves without neglecting orders.
     public static let orderLights = 8
+    /// After the tenth step the garland keeps paying: a small bonus every this many lights (bots: a payer
+    /// finished the track on day 3 of 18 and had nothing left to play for).
+    public static let tailEvery = 1500
+    public static func tailNeed(_ n: Int) -> Int { (steps.last ?? 0) + tailEvery * (n + 1) }
     /// A pass that can no longer pay off (bought twice, or after the event) is paid back in gems.
     public static let passRefundGems = 500
     /// The pass leaves the shelf this long before the event ends.
@@ -49,7 +53,8 @@ public enum Winter {
         case 6: return [.gift(2), .rainbow]              // + stove upgrade
         case 7: return [.gems(50), .pack(.gold)]
         case 8: return [.chest(.gems, 2), .chest(.energy, 2)]
-        default: return [.gems(100), .treasurePack]      // + winter skin
+        case 9: return [.gems(100), .treasurePack]       // + winter skin
+        default: return [.chest(.energy, 1), .gems(10)]  // bonus steps after the top, every `tailEvery` lights
         }
     }
     public static let stoveUpgradeSteps: Set<Int> = [3, 6]
@@ -75,6 +80,7 @@ public extension Game {
             state.winterSeason = s
             state.winterLights = 0
             state.winterPaid = 0
+            state.winterTail = 0
             state.winterPass = false
             state.winterMelted = false
             // round 12 bots: on a full board the stove went to the basket and expert players never saw the
@@ -124,6 +130,11 @@ public extension Game {
             }
             state.winterPaid += 1
             events.append(.winterStep(k))
+        }
+        while state.winterPaid >= Winter.steps.count, state.winterLights >= Winter.tailNeed(state.winterTail) {
+            for r in Winter.rewards(step: Winter.steps.count + state.winterTail) { pay(r, mult: 1) }
+            state.winterTail += 1
+            events.append(.winterStep(Winter.steps.count + state.winterTail - 1))
         }
     }
 

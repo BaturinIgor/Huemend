@@ -103,6 +103,8 @@ public struct GameState: Codable, Equatable {
     public var winterSeason: Int?
     public var winterLights: Int = 0
     public var winterPaid: Int = 0
+    /// Bonus steps paid after the top of the track.
+    public var winterTail: Int = 0
     public var winterPass = false
     public var winterMelted = false
     /// Valley workshops: per villager level + batch start, goods in stock, courier crates.

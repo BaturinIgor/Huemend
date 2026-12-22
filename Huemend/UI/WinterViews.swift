@@ -58,6 +58,11 @@ struct WinterPopup: View {
                         WinterStepRow(i: i, need: need, lights: s.winterLights, paid: i < s.winterPaid)
                     }
                 }
+                // after the top: the next bonus step, so there is always something to light
+                if s.winterPaid >= Winter.steps.count, RootView.forcedInsets == nil {
+                    WinterStepRow(i: Winter.steps.count + s.winterTail, need: Winter.tailNeed(s.winterTail),
+                                  lights: s.winterLights, paid: false)
+                }
             }
             // CI renders draw ScrollView content blank: show the first rows flat there.
             if RootView.forcedInsets != nil { steps } else {

@@ -81,4 +81,11 @@ final class WinterTests: XCTestCase {
         XCTAssertEqual(g.state.winterPaid, Winter.steps.count)
         XCTAssertTrue(g.state.purchased.contains("skin_" + Winter.skin))
     }
+
+    func testBonusStepsAfterTheTop() {
+        XCTAssertEqual(Winter.tailNeed(0), 6000)
+        XCTAssertEqual(Winter.rewards(step: 9).count, 2)
+        XCTAssertEqual(Winter.rewards(step: 10), [.chest(.energy, 1), .gems(10)])
+        XCTAssertEqual(Winter.rewards(step: 25), Winter.rewards(step: 10))
+    }
 }
