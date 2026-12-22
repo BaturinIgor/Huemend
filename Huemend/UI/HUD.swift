@@ -728,8 +728,12 @@ struct OrderCard: View {
                     .frame(width: width, height: topH + 10, alignment: .bottomLeading)
                 if store.game.isQuick(order) {
                     // Igor's ribbon with the paper plane (Dec 22) marks the quick order
-                    Sprite("badge_quick").frame(width: width * 0.44, height: width * 0.18)
-                        .frame(width: width, height: topH + 10, alignment: .topLeading)
+                    // it sits on the ticket's top left corner, like a tag tied to the order
+                    Sprite("badge_quick").frame(width: width * 0.4, height: width * 0.16)
+                        .rotationEffect(.degrees(-8))
+                        .frame(width: width, height: topH + 10, alignment: .bottomLeading)
+                        .offset(x: -2, y: -4)
+                        .zIndex(2)
                         .allowsHitTesting(false)
                 }
                 rewardPills(topH)

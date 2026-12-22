@@ -17,12 +17,12 @@ struct WinterPopup: View {
             ZStack(alignment: .bottom) {
                 if let img = Art.ui("ev_winter_banner") {
                     Image(uiImage: img).resizable().aspectRatio(contentMode: .fill)
-                        .frame(width: width - 32, height: 150).clipped()
+                        .frame(width: width - 32, height: PopupHost.compact ? 104 : 150).clipped()
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                         .accessibilityHidden(true)
                 }
                 HStack(alignment: .bottom, spacing: 4) {
-                    Sprite("plum_skin_winter").frame(width: 70, height: 70)
+                    Sprite("plum_skin_winter").frame(width: PopupHost.compact ? 56 : 70, height: PopupHost.compact ? 56 : 70)
                     Spacer(minLength: 0)
                     // the tree lights up as the garland fills: grey and dim at the start, full colour at the top
                     Sprite("ev_winter_tree").frame(width: PopupHost.compact ? 72 : 92, height: PopupHost.compact ? 84 : 108)
