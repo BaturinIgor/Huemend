@@ -44,8 +44,8 @@ extension Game {
     public static var miniGamesLive = false
 
     static let questTargets: [Quest.Kind: [Int]] = [
-        .merge: [30, 50, 80], .order: [5, 8, 12], .spawn: [40, 70, 100],
-        .chest: [2, 3, 5], .visitor: [1, 2, 3], .play: [5, 10, 15]
+        .merge: [30, 50, 80], .order: [3, 4, 6], .spawn: [40, 70, 100],
+        .chest: [2, 3, 5], .visitor: [1, 1, 2], .play: [5, 10, 15]
     ]
 
     /// Новые 3 задания каждый день UTC. Сложность растет с уровнем.

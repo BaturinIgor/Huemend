@@ -541,9 +541,17 @@ final class GameStore: ObservableObject {
         save()
     }
 
+    private var autoOfferShown = false
+
     /// After a happy moment: show the starter or full piggy once in a while.
     func offerAfterHappyMoment() {
-        guard overlay == nil, !isPreview, let r = currentOffer([.starter, .piggyFull, .raceAlmost, .albumOneAway, .albumFinal]) else { return }
+        // round 11 (bots counted 3–7 paid pop-ups a day): one unasked offer per session, three a day
+        let d = UserDefaults.standard, day = Int(Date().timeIntervalSince1970 / 86400)
+        let today = d.integer(forKey: "autoOfferDay") == day ? d.integer(forKey: "autoOfferCount") : 0
+        guard overlay == nil, !isPreview, !autoOfferShown, today < 3,
+              let r = currentOffer([.starter, .piggyFull, .raceAlmost, .albumOneAway, .albumFinal]) else { return }
+        autoOfferShown = true
+        d.set(day, forKey: "autoOfferDay"); d.set(today + 1, forKey: "autoOfferCount")
         overlay = .offer(r)
     }
 

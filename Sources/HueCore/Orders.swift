@@ -56,12 +56,26 @@ extension Game {
         let villager = (free.isEmpty ? activeVillagers : free).randomElement(using: &rng) ?? "willow"
         let maxNeeds = big ? 3 : min(3, 1 + state.level / 3)
         var needs: [Item] = []
+        // round 11 (bots: a 10-minutes-a-day player delivered 1.2 orders a day): one quick order is always
+        // in the strip, a single piece two tiers under the best one made
+        let quick = !big && state.level >= 4 && !state.orders.contains(where: isQuick)
         for _ in 0..<6 {
-            needs = makeNeeds(big: big, maxNeeds: maxNeeds)
+            needs = quick ? makeQuickNeeds() : makeNeeds(big: big, maxNeeds: maxNeeds)
             let key = needs.sorted { ($0.chain, $0.tier) < ($1.chain, $1.tier) }
             if !state.orders.contains(where: { $0.needs == key }) { break }
         }
         return finishOrder(villager: villager, needs: needs, big: big)
+    }
+
+    /// A quick order: one piece, at least two tiers under the best of its chain.
+    func isQuick(_ o: Order) -> Bool {
+        !o.bigOfDay && o.needs.count == 1 && o.needs[0].tier <= max(1, (state.bestTier[o.needs[0].chain] ?? 0) - 2)
+    }
+
+    private func makeQuickNeeds() -> [Item] {
+        let chain = state.unlockedChains.randomElement(using: &rng) ?? "paint"
+        let best = state.bestTier[chain] ?? 0
+        return [Item(chain, max(1, best - 2))]
     }
 
     private func makeNeeds(big: Bool, maxNeeds: Int) -> [Item] {

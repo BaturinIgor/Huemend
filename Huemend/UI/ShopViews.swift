@@ -150,8 +150,7 @@ struct ShopPopup: View {
                     gemTile(i, width: col)
                 }
                 if Game.miniGamesLive && s.level >= MiniGames.minLevel {
-                    eventTile("brushes_s", art: "brush_jar", width: col)
-                    eventTile("brushes_l", art: "brush_chest", width: col)
+                    // round 11 (parent, Apple): brushes feed chance games, so they are not sold on the shelf
                     eventTile("album_bundle", art: "pack_3", width: col)
                 }
             }

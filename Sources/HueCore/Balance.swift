@@ -59,7 +59,7 @@ public struct Balance: Equatable {
     /// Energy marathon: from this level, once a day, this long, steps by energy spent.
     public var marathonLevel = 9
     public var marathonLength: TimeInterval = 5 * 3600
-    public var marathonSteps = [100, 250, 450, 700, 1000]
+    public var marathonSteps = [80, 200, 350, 550, 800]
     public var boxRowLevels = [14, 10, 6]
 
     // Заказы

@@ -66,6 +66,8 @@ public enum Shop {
     public static let passTiers = 30
     public static let passPointsPerTier = 10
     /// round 11: 20/50/120 gems made free gems worth 1000+ energy a day for an active player
+    /// The most stars a chapter push adds; the offer shows only when the gap is within it.
+    public static let chapterPushCap = 400
     public static let energyForGems = [(gems: 30, energy: 100), (gems: 80, energy: 300), (gems: 200, energy: 800)]
     public static let frenzyGems = 15
     public static let starterWindow: TimeInterval = 48 * 3600
@@ -139,7 +141,13 @@ extension Game {
         state.gems += gems + gems * bonus / 100
         grantSpecial(productId, bonus: bonus)
         if p.energy > 0 { addEnergy(p.energy) }
-        state.stars += p.stars
+        // round 11: the chapter push finishes the next object (it used to give 40 stars toward objects of 136–837)
+        if productId == "chapter_push", let loc = currentLocation,
+           let cheapest = loc.objects.filter({ !isRestored(location: loc.id, object: $0.id) }).map(\.stars).min() {
+            state.stars += max(p.stars, min(Shop.chapterPushCap, cheapest - state.stars))
+        } else {
+            state.stars += p.stars
+        }
         if let tier = p.giftTier { placeOrPend(.gift(tier)) }
         if p.luckyBoost > 0 {
             let from = max(now(), state.luckyBoostUntil ?? .distantPast)
@@ -253,7 +261,7 @@ extension Game {
            next.progress >= 0.8, cooled(.raceAlmost, 4 * 3600) {
             result.append(Offer(reason: .raceAlmost, productId: "race_push", expiresAt: r.endsAt))
         }
-        if !setsOneAway.isEmpty, state.jokers == 0, cooled(.albumOneAway, 8 * 3600) {
+        if !setsOneAway.isEmpty, state.jokers == 0, cooled(.albumOneAway, 48 * 3600) {
             result.append(Offer(reason: .albumOneAway, productId: "joker", expiresAt: nil))
         }
         if isAlbumFinal, albumProgress >= 0.85, !state.albumClaimed, cooled(.albumFinal, 12 * 3600) {
@@ -262,7 +270,7 @@ extension Game {
         if let loc = currentLocation {
             let left = loc.objects.filter { !isRestored(location: loc.id, object: $0.id) }
             if (1...2).contains(left.count), let cheapest = left.map(\.stars).min(),
-               state.stars < cheapest, cooled(.chapterAlmost, 6 * 3600) {
+               state.stars < cheapest, cheapest - state.stars <= Shop.chapterPushCap, cooled(.chapterAlmost, 6 * 3600) {
                 result.append(Offer(reason: .chapterAlmost, productId: "chapter_push", expiresAt: nil))
             }
         }
@@ -270,7 +278,7 @@ extension Game {
         if state.energy < 1, need > 0, need - state.xp <= max(1, need / 10), cooled(.levelAlmost, 3 * 3600) {
             result.append(Offer(reason: .levelAlmost, productId: "level_push", expiresAt: nil))
         }
-        if state.piggyGems >= Shop.piggyMax, cooled(.piggyFull, 12 * 3600) {
+        if state.piggyGems >= Shop.piggyMax, cooled(.piggyFull, 72 * 3600) {
             result.append(Offer(reason: .piggyFull, productId: "piggy", expiresAt: nil))
         }
         if passPremiumWaiting >= 3, cooled(.passWaiting, 24 * 3600) {
