@@ -125,6 +125,20 @@ struct Sprite: View {
     }
 }
 
+/// A sprite stretched to the whole frame (a scroll behind a title, a wheel slice).
+struct FillSprite: View {
+    let name: String
+    init(_ name: String) { self.name = name }
+
+    var body: some View {
+        if let img = Art.ui(name) {
+            Image(uiImage: img).resizable().interpolation(.high).antialiased(true)
+        } else {
+            Color.clear
+        }
+    }
+}
+
 /// Full-screen scene background (location, menu), cropped to fill without widening the layout.
 struct SceneBackground: View {
     let name: String

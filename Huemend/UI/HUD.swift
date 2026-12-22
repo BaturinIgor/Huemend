@@ -725,6 +725,12 @@ struct OrderCard: View {
                     .offset(y: pulse ? -4 : 0)
                     .scaleEffect(pulse ? 1.04 : 1, anchor: .bottom)
                     .frame(width: width, height: topH + 10, alignment: .bottomLeading)
+                if store.game.isQuick(order) {
+                    // Igor's ribbon with the paper plane (Dec 22) marks the quick order
+                    Sprite("badge_quick").frame(width: width * 0.44, height: width * 0.18)
+                        .frame(width: width, height: topH + 10, alignment: .topLeading)
+                        .allowsHitTesting(false)
+                }
                 rewardPills(topH)
                     .opacity(pillsOn ? 1 : 0)
                     .animation(.easeOut(duration: 0.2), value: pillsOn)

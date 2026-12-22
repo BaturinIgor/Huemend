@@ -435,6 +435,9 @@ struct AlbumPopup: View {
                 }
                 .buttonStyle(Squish())
                 Outlined(text: L10n.t("album.set\(set)"), size: 17)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                    .padding(.horizontal, 30).frame(height: 40)
+                    .background(FillSprite("album_banner"))   // Igor's scroll (Dec 22)
                 Spacer(minLength: 0)
             }
             .environment(\.layoutDirection, .leftToRight)

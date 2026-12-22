@@ -68,7 +68,7 @@ extension Game {
     }
 
     /// A quick order: one piece, at least two tiers under the best of its chain.
-    func isQuick(_ o: Order) -> Bool {
+    public func isQuick(_ o: Order) -> Bool {
         !o.bigOfDay && o.needs.count == 1 && o.needs[0].tier <= max(1, (state.bestTier[o.needs[0].chain] ?? 0) - 2)
     }
 

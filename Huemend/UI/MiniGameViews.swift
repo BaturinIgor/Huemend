@@ -176,6 +176,14 @@ struct MiniGamePopup: View {
         return ZStack {
             ZStack {
                 Sprite("wheel_disc")
+                // Igor's golden slice (Dec 22) lies under the rarest prize
+                let grand = Wheel.sectors.indices.min { Wheel.sectors[$0].weight < Wheel.sectors[$1].weight } ?? 0
+                let rad: CGFloat = size * 0.41
+                let half: CGFloat = CGFloat(tan(Double.pi / Double(n)))
+                FillSprite("wheel_grand")
+                    .frame(width: rad * 2 * half, height: rad)
+                    .offset(y: -rad / 2)
+                    .rotationEffect(.degrees(Double(grand) * 360 / Double(n)))
                 ForEach(0..<n, id: \.self) { i in
                     let p = Wheel.sectors[i].prize
                     VStack(spacing: 0) {
