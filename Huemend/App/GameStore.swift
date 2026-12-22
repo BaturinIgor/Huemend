@@ -203,6 +203,7 @@ final class GameStore: ObservableObject {
             loaded = try? GameState.decoded(data)
         }
         game = Game(state: loaded)
+        game.utcOffset = TimeInterval(TimeZone.current.secondsFromGMT())
         if let tutorial {
             self.tutorial = tutorial
         } else if let d = UserDefaults.standard.data(forKey: "huemend.tutorial.v1"),

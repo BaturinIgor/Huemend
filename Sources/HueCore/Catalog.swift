@@ -61,7 +61,7 @@ public struct Catalog: Equatable {
             LocationDef(id: "orchard", chains: ["fruit"], villagers: ["pip", "bun", "mira"],
                         objects: objs(["apple_tree", "fruit_stand", "ladder", "footbridge", "swing", "water_wheel", "picnic", "shed"], base: 4, step: 2, scale: 4)),
             LocationDef(id: "yard", chains: ["wood"], villagers: ["toby", "pip", "bun"],
-                        objects: objs(["workshop", "log_pile", "sawhorse", "cart", "mailbox", "arch_bridge", "toy_stand", "weather_vane"], base: 5, step: 2, scale: 8)),
+                        objects: objs(["workshop", "log_pile", "sawhorse", "cart", "mailbox", "arch_bridge", "toy_stand", "weather_vane"], base: 5, step: 2, scale: 6)),
             LocationDef(id: "cave", chains: ["gem"], villagers: ["brick", "toby", "willow"],
                         objects: objs(["cave_arch", "mine_cart", "crystal_cluster", "lantern_post", "tool_rack", "gem_stall", "rope_elevator", "geode"], base: 6, step: 2, scale: 12)),
             LocationDef(id: "teagarden", chains: ["tea"], villagers: ["plume", "mira", "bun"],

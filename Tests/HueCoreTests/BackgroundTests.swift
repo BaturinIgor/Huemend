@@ -134,9 +134,14 @@ final class DailyTests: XCTestCase {
         let clock = Clock()
         let g = makeGame(clock)
         let midnight = floor(clock.t.timeIntervalSince1970 / 86400) * 86400
-        clock.t = Date(timeIntervalSince1970: midnight + 9 * 3600 + 60)
+        clock.t = Date(timeIntervalSince1970: midnight + 12 * 3600 + 60)
         XCTAssertTrue(g.isGoldenHour)
-        clock.t = Date(timeIntervalSince1970: midnight + 10 * 3600)
+        clock.t = Date(timeIntervalSince1970: midnight + 13 * 3600)
+        XCTAssertFalse(g.isGoldenHour)
+        clock.t = Date(timeIntervalSince1970: midnight + 20 * 3600 + 29 * 60)
+        XCTAssertTrue(g.isGoldenHour)
+        // the hour follows the player's own clock
+        g.utcOffset = 3 * 3600
         XCTAssertFalse(g.isGoldenHour)
         clock.t = Date(timeIntervalSince1970: midnight + 17 * 3600 + 29 * 60)
         XCTAssertTrue(g.isGoldenHour)

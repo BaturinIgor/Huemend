@@ -20,13 +20,14 @@ public struct Quest: Codable, Equatable {
 extension Game {
     // MARK: - Золотой час
 
-    /// Начала золотых часов (секунды от полуночи UTC): 09:00 и 17:00 UTC = 12:00 и 20:00 МСК.
-    public static let goldenStarts: [TimeInterval] = [9 * 3600, 17 * 3600]
+    /// Golden hours start at 12:00 and 20:00 on the player's own clock (round 13: they used to be
+    /// 09:00 and 17:00 UTC, which is the middle of the night for half the world).
+    public static let goldenStarts: [TimeInterval] = [12 * 3600, 20 * 3600]
     public static let goldenLength: TimeInterval = 30 * 60
 
     /// Золотой час: удача ×2 и двойные очки гонки.
     public var isGoldenHour: Bool {
-        let t = now().timeIntervalSince1970
+        let t = now().timeIntervalSince1970 + utcOffset
         let sinceMidnight = t - floor(t / 86400) * 86400
         return Game.goldenStarts.contains { sinceMidnight >= $0 && sinceMidnight < $0 + Game.goldenLength }
     }

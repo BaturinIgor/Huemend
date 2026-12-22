@@ -364,7 +364,8 @@ enum FeatureList {
         case .race:
             let next = g.raceNextChest
             FeatureIcon(store: store, icon: next.map { "race_chest_\($0.chest.rawValue)" } ?? "race_chest_3_open",
-                        label: next.map { "\(Int($0.progress * 100))%" }, bumpKey: "race", a11y: "race.title") { store.present(.race) }
+                        label: g.isGoldenHour ? "×2" : next.map { "\(Int($0.progress * 100))%" }, gold: g.isGoldenHour,
+                        bumpKey: "race", a11y: "race.title") { store.present(.race) }
         case .mini:
             FeatureIcon(store: store, icon: "brush_1", label: "\(s.brushes)", dot: s.brushes > 0,
                         bumpKey: "mini", a11y: "mg.\(g.currentMiniGame.rawValue)") { store.present(.miniGame) }

@@ -7,6 +7,8 @@ public final class Game {
     public let catalog: Catalog
     public let balance: Balance
     public var now: () -> Date
+    /// The player's offset from UTC in seconds (the app sets it): golden hours run on the local clock.
+    public var utcOffset: TimeInterval = 0
     var rng: SplitMix64
     /// События последнего действия для анимаций, звуков и хаптики.
     public internal(set) var events: [GameEvent] = []
