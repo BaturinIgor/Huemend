@@ -110,6 +110,12 @@ enum Autoplay {
         cells[57] = .generator(Generator("paint", 2)); cells[59] = .generator(Generator("flower", 1)); cells[61] = .generator(Generator("bake", 0))
         cells[56] = .item(Item("paint", 8, .purple)); cells[62] = .chest(.energy, 0)
         s.cells = cells
+        // one quick order (a single low piece), so the screenshots show its ribbon
+        s.bestTier = ["paint": 8, "flower": 6, "bake": 6]
+        if s.orders.count > 1 {
+            let o = s.orders[1]
+            s.orders[1] = Order(id: o.id, villager: o.villager, needs: [Item("flower", 2, nil)], coins: 12, stars: 2, xp: 4)
+        }
         s.race = RaceState(index: 1, endsAt: Date().addingTimeInterval(30 * 3600 + 1500))
         s.race?.points = 820; s.race?.stepsGiven = 5
         s.packs = ["silver": 2, "gold": 1]; s.jokers = 1; s.dupeStars = 46

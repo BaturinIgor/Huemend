@@ -98,7 +98,7 @@ struct MiniGamePopup: View {
                     Spacer(minLength: 0)
                     Button { Sound.play(.click); withAnimation(.easeInOut(duration: 0.2)) { showOdds.toggle() } } label: {
                         HStack(spacing: 4) {
-                            Sprite(showOdds ? "btn_back" : "ic_info").frame(width: 20, height: 20)
+                            Sprite(showOdds ? "btn_back" : "ic_odds").frame(width: 22, height: 22)
                             Outlined(text: L10n.t(showOdds ? "mg.back" : "mg.odds"), size: 13)
                         }
                         .padding(.horizontal, 10).frame(height: 32)
@@ -179,9 +179,10 @@ struct MiniGamePopup: View {
                 // Igor's golden slice (Dec 22) lies under the rarest prize
                 let grand = Wheel.sectors.indices.min { Wheel.sectors[$0].weight < Wheel.sectors[$1].weight } ?? 0
                 let rad: CGFloat = size * 0.41
-                let half: CGFloat = CGFloat(tan(Double.pi / Double(n)))
-                FillSprite("wheel_grand")
-                    .frame(width: rad * 2 * half, height: rad)
+                // the art keeps its own proportions; a wedge mask trims it to the sector's angle
+                Sprite("wheel_grand")
+                    .frame(width: rad, height: rad)
+                    .mask(Wedge(half: Double.pi / Double(n)))
                     .offset(y: -rad / 2)
                     .rotationEffect(.degrees(Double(grand) * 360 / Double(n)))
                 ForEach(0..<n, id: \.self) { i in
@@ -396,5 +397,19 @@ struct OddsTable: View {
             }
         }
         .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
+/// A wedge with its tip at the bottom centre of the frame, `half` radians to each side.
+struct Wedge: Shape {
+    let half: Double
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        let tip = CGPoint(x: r.midX, y: r.maxY)
+        p.move(to: tip)
+        p.addArc(center: tip, radius: r.height * 1.05, startAngle: .radians(-Double.pi / 2 - half),
+                 endAngle: .radians(-Double.pi / 2 + half), clockwise: false)
+        p.closeSubpath()
+        return p
     }
 }

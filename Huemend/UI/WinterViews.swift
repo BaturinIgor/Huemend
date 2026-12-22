@@ -25,17 +25,18 @@ struct WinterPopup: View {
                     Sprite("plum_skin_winter").frame(width: 70, height: 70)
                     Spacer(minLength: 0)
                     // the tree lights up as the garland fills: grey and dim at the start, full colour at the top
-                    Sprite("ev_winter_tree").frame(width: 92, height: 108)
+                    Sprite("ev_winter_tree").frame(width: PopupHost.compact ? 72 : 92, height: PopupHost.compact ? 84 : 108)
                         .saturation(0.3 + 0.7 * progress)
                         .brightness(-0.15 * (1 - progress))
                         .shadow(color: Color.yellow.opacity(0.6 * progress), radius: 10 * progress)
                 }
                 .padding(.horizontal, 10)
             }
-            .frame(width: width - 32, height: 150)
+            .frame(width: width - 32, height: PopupHost.compact ? 104 : 150)
             Text(L10n.t("winter.desc"))
-                .font(Theme.font(13)).foregroundColor(Theme.ink)
-                .multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
+                .font(Theme.font(PopupHost.compact ? 12 : 13)).foregroundColor(Theme.ink)
+                .multilineTextAlignment(.center).lineLimit(4).minimumScaleFactor(0.7)
+                .fixedSize(horizontal: false, vertical: true)
             Text(L10n.t("winter.orders", Winter.orderLights))
                 .font(Theme.font(12)).foregroundColor(Theme.ink.opacity(0.75))
                 .multilineTextAlignment(.center).lineLimit(1).minimumScaleFactor(0.7)
