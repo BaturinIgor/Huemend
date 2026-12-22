@@ -292,6 +292,8 @@ struct BurstPop: View {
             .scaleEffect(s).opacity(o)
             .allowsHitTesting(false)
             .onChange(of: trigger) { _ in
+                // Reduce Motion: no burst (r11)
+                guard !UIAccessibility.isReduceMotionEnabled else { return }
                 s = 0.3; o = 1
                 withAnimation(.easeOut(duration: 0.5)) { s = 1.25 }
                 withAnimation(.easeIn(duration: 0.35).delay(0.35)) { o = 0 }

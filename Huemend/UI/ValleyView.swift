@@ -42,6 +42,8 @@ struct ValleyView: View {
                     HaloGlow(size: size.width * 1.6)
                         .opacity(0.55 * gold)
                         .position(x: size.width * 0.5, y: size.height * 0.18)
+                        .frame(width: size.width, height: size.height)
+                        .clipped()
                         .animation(.easeInOut(duration: 1.2), value: gold)
                 }
             }
@@ -59,6 +61,8 @@ struct ValleyView: View {
             }
         }
         .frame(width: size.width, height: size.height)
+        // r11 art QA: the paint-wave mask is wider than the screen and pushed the whole screen to the right
+        .clipped()
         .onAppear { shownProgress = progress; before = progress }
         .onChange(of: store.waveLocation) { w in
             guard w != nil else { return }
@@ -99,6 +103,16 @@ struct ObjectsPanel: View {
                     Sprite("ic_star").frame(width: 18, height: 18)
                     Outlined(text: L10n.t("golden.title"), size: 15, color: Theme.gold)
                     Spacer()
+                    if let t = store.game.nextGolden {
+                        HStack(spacing: 2) {
+                            ForEach(Array(t.rewards.enumerated()), id: \.offset) { _, r in
+                                Sprite(OrderCard.icon(r)).frame(width: 18, height: 18)
+                            }
+                            if t.lastInLocation { Sprite(OrderCard.icon(.pack(.gold))).frame(width: 18, height: 18) }
+                        }
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(Capsule().fill(Color.black.opacity(0.25)))
+                    }
                     Outlined(text: L10n.t("golden.progress", store.game.goldenCount, store.game.goldenTotal), size: 13)
                 }
             }
@@ -174,14 +188,15 @@ struct ObjectCard: View {
                     VStack(spacing: 0) {
                         HStack(spacing: 2) {
                             Sprite("ic_star").frame(width: 13, height: 13)
-                            Outlined(text: L10n.num(g.stars), size: 12)
+                            Outlined(text: L10n.num(g.stars), size: 13)
                         }
                         HStack(spacing: 2) {
                             Sprite("ic_coin").frame(width: 13, height: 13)
-                            Outlined(text: L10n.num(g.coins, shortFrom: 1000), size: 12)
+                            Outlined(text: L10n.num(g.coins, shortFrom: 1000), size: 13)
                         }
                     }
-                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .frame(width: width * 0.86)
+                    .padding(.vertical, 3)
                     .background(Stretch(can ? "btn_yellow" : "btn_grey"))
                 }
                 .buttonStyle(Squish())

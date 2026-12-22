@@ -373,10 +373,10 @@ struct StudioScreen: View {
                             .accessibilityLabel("\(c + 1)")
                             Button { store.buyPaint(c) } label: {
                                 HStack(spacing: 1) {
-                                    Outlined(text: "+", size: 11)
                                     Sprite("ic_coin").frame(width: 12, height: 12)
                                     Outlined(text: "\(Studio.jarCoins)", size: 11)
                                 }
+                                .fixedSize()
                                 .padding(.horizontal, 5).padding(.vertical, 2)
                                 .background(Stretch(s.coins >= Studio.jarCoins ? "btn_green" : "btn_grey", corner: 0.4))
                             }
